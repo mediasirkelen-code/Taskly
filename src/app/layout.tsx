@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Plus_Jakarta_Sans } from "next/font/google";
+import { NuqsAdapter } from "nuqs/adapters/next/app";
 import { Toaster } from "@/components/ui/sonner";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import "./globals.css";
 
-const inter = Inter({
-  variable: "--font-inter",
+const jakarta = Plus_Jakarta_Sans({
+  variable: "--font-jakarta",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "500", "600", "700", "800"],
 });
 
 export const metadata: Metadata = {
@@ -24,11 +25,13 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="no">
-      <body className={`${inter.variable} antialiased`}>
-        <Header />
-        <main className="min-h-[calc(100vh-64px)]">{children}</main>
-        <Footer />
-        <Toaster />
+      <body className={`${jakarta.variable} antialiased`}>
+        <NuqsAdapter>
+          <Header />
+          <main className="min-h-[calc(100vh-72px)]">{children}</main>
+          <Footer />
+          <Toaster />
+        </NuqsAdapter>
       </body>
     </html>
   );

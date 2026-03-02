@@ -1,0 +1,134 @@
+"use server";
+
+import { revalidatePath } from "next/cache";
+import { createClient } from "@/lib/supabase/server";
+import { bidSchema } from "@/lib/validations";
+
+export async function submitBid(jobId: string, formData: FormData) {
+  const supabase = await createClient();
+  if (!supabase) return { error: "Ikke autentisert" };
+
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user) return { error: "Ikke autentisert" };
+
+  // Resolve business_id from profile
+  const { data: business } = await supabase
+    .from("businesses")
+    .select("id")
+    .eq("profile_id", user.id)
+    .single();
+
+  if (!business) return { error: "Ingen bedriftsprofil funnet" };
+
+  // Verify job is still open
+  const { data: job } = await supabase
+    .from("jobs")
+    .select("id, status, consumer_id")
+    .eq("id", jobId)
+    .single();
+
+  if (!job) return { error: "Oppdraget finnes ikke" };
+  if (job.status !== "open") return { error: "Oppdraget er ikke lenger åpent for anbud" };
+
+  // Validate input
+  const raw = {
+    amount: formData.get("amount"),
+    description: formData.get("description"),
+    estimated_days: formData.get("estimated_days") || undefined,
+  };
+
+  const result = bidSchema.safeParse(raw);
+  if (!result.success) {
+    return { error: result.error.issues[0].message };
+  }
+
+  // Check for existing bid
+  const { data: existingBid } = await supabase
+    .from("bids")
+    .select("id")
+    .eq("job_id", jobId)
+    .eq("business_id", business.id)
+    .maybeSingle();
+
+  if (existingBid) return { error: "Du har allerede gitt anbud på denne jobben" };
+
+  // Insert bid
+  const { error } = await supabase.from("bids").insert({
+    job_id: jobId,
+    business_id: business.id,
+    amount: result.data.amount,
+    description: result.data.description,
+    estimated_days: result.data.estimated_days ?? null,
+  });
+
+  if (error) {
+    console.error("submitBid error:", error);
+    return { error: "Kunne ikke sende anbud. Prøv igjen." };
+  }
+
+  // Auto-create conversation (non-critical — don't fail the bid)
+  try {
+    const { data: existingConv } = await supabase
+      .from("conversations")
+      .select("id")
+      .eq("job_id", jobId)
+      .eq("consumer_id", job.consumer_id)
+      .eq("business_id", business.id)
+      .maybeSingle();
+
+    if (!existingConv) {
+      await supabase.from("conversations").insert({
+        job_id: jobId,
+        consumer_id: job.consumer_id,
+        business_id: business.id,
+      });
+    }
+  } catch (convError) {
+    console.error("Auto-create conversation error:", convError);
+  }
+
+  revalidatePath(`/finn-jobber/${jobId}`);
+  revalidatePath("/mine-anbud");
+  revalidatePath("/dashboard");
+  return { success: true };
+}
+
+export async function withdrawBid(bidId: string) {
+  const supabase = await createClient();
+  if (!supabase) return { error: "Ikke autentisert" };
+
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user) return { error: "Ikke autentisert" };
+
+  // Verify ownership
+  const { data: bid } = await supabase
+    .from("bids")
+    .select("id, business_id, businesses!inner(profile_id)")
+    .eq("id", bidId)
+    .single();
+
+  if (!bid) return { error: "Anbud ikke funnet" };
+
+  const businesses = bid.businesses as unknown as { profile_id: string };
+  if (businesses.profile_id !== user.id) {
+    return { error: "Ingen tilgang" };
+  }
+
+  const { error } = await supabase
+    .from("bids")
+    .update({ status: "withdrawn" })
+    .eq("id", bidId);
+
+  if (error) {
+    console.error("withdrawBid error:", error);
+    return { error: "Kunne ikke trekke tilbake anbudet" };
+  }
+
+  revalidatePath("/mine-anbud");
+  revalidatePath("/dashboard");
+  return { success: true };
+}

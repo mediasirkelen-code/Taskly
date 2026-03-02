@@ -154,11 +154,11 @@ export default function Home() {
             {/* Hero image */}
             <div className="hidden lg:block">
               <Image
-                src="/images/hero-craftsman.png"
-                alt="Håndverker på jobb"
+                src="/images/hero-tools-mandala.png"
+                alt="Hus omgitt av håndverksverktøy i papirklipp-stil"
                 width={600}
-                height={500}
-                className="rounded-2xl shadow-2xl object-cover"
+                height={400}
+                className="object-contain drop-shadow-2xl"
                 priority
               />
             </div>

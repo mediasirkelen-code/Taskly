@@ -1,0 +1,60 @@
+import { z } from "zod";
+
+export const registerSchema = z.object({
+  email: z.string().email("Ugyldig e-postadresse"),
+  password: z.string().min(8, "Passordet må være minst 8 tegn"),
+  full_name: z.string().min(2, "Navn må være minst 2 tegn"),
+  phone: z.string().optional(),
+  role: z.enum(["consumer", "business"], { message: "Velg en rolle" }),
+});
+
+export const loginSchema = z.object({
+  email: z.string().email("Ugyldig e-postadresse"),
+  password: z.string().min(1, "Passord er påkrevd"),
+});
+
+export const businessProfileSchema = z.object({
+  company_name: z.string().min(2, "Firmanavn må være minst 2 tegn"),
+  org_number: z.string().regex(/^\d{9}$/, "Organisasjonsnummer må være 9 siffer").optional().or(z.literal("")),
+  description: z.string().max(1000, "Beskrivelse kan ikke være lengre enn 1000 tegn").optional(),
+  city: z.string().min(1, "By er påkrevd"),
+  postal_code: z.string().regex(/^\d{4}$/, "Postnummer må være 4 siffer"),
+  address: z.string().optional(),
+  category_ids: z.array(z.string()).min(1, "Velg minst én kategori"),
+});
+
+export const jobSchema = z.object({
+  title: z.string().min(5, "Tittel må være minst 5 tegn").max(100, "Tittel kan ikke være lengre enn 100 tegn"),
+  description: z.string().min(20, "Beskrivelse må være minst 20 tegn").max(2000, "Beskrivelse kan ikke være lengre enn 2000 tegn"),
+  category_id: z.string().uuid("Velg en kategori"),
+  city: z.string().min(1, "By er påkrevd"),
+  postal_code: z.string().regex(/^\d{4}$/, "Postnummer må være 4 siffer"),
+  address: z.string().optional(),
+  budget_min: z.coerce.number().min(0, "Budsjett kan ikke være negativt").optional(),
+  budget_max: z.coerce.number().min(0, "Budsjett kan ikke være negativt").optional(),
+  deadline: z.string().optional(),
+});
+
+export const bidSchema = z.object({
+  amount: z.coerce.number().min(1, "Beløp må være minst 1 kr"),
+  description: z.string().min(10, "Beskrivelse må være minst 10 tegn").max(1000, "Beskrivelse kan ikke være lengre enn 1000 tegn"),
+  estimated_days: z.coerce.number().min(1, "Estimert tid må være minst 1 dag").optional(),
+});
+
+export const reviewSchema = z.object({
+  rating: z.coerce.number().min(1).max(5, "Rating må være mellom 1 og 5"),
+  comment: z.string().max(1000, "Kommentar kan ikke være lengre enn 1000 tegn").optional(),
+});
+
+export const messageSchema = z.object({
+  content: z.string().min(1, "Melding kan ikke være tom").max(2000, "Melding kan ikke være lengre enn 2000 tegn"),
+});
+
+export type MessageInput = z.infer<typeof messageSchema>;
+
+export type RegisterInput = z.infer<typeof registerSchema>;
+export type LoginInput = z.infer<typeof loginSchema>;
+export type BusinessProfileInput = z.infer<typeof businessProfileSchema>;
+export type JobInput = z.infer<typeof jobSchema>;
+export type BidInput = z.infer<typeof bidSchema>;
+export type ReviewInput = z.infer<typeof reviewSchema>;
