@@ -1,0 +1,91 @@
+import Link from "next/link";
+import Image from "next/image";
+import { createClient } from "@/lib/supabase/server";
+import { UserNav } from "@/components/user-nav";
+import { MobileNav } from "@/components/mobile-nav";
+import { Button } from "@/components/ui/button";
+import type { Database } from "@/types/database";
+
+type Profile = Database["public"]["Tables"]["profiles"]["Row"];
+
+export async function Header() {
+  const supabase = await createClient();
+
+  let user = null;
+  let profile: Profile | null = null;
+
+  if (supabase) {
+    const { data } = await supabase.auth.getUser();
+    user = data.user;
+
+    if (user) {
+      const { data: profileData } = await supabase
+        .from("profiles")
+        .select("*")
+        .eq("id", user.id)
+        .single();
+      profile = profileData as Profile | null;
+    }
+  }
+
+  return (
+    <header className="sticky top-0 z-50 border-b border-sand-200 bg-white/95 backdrop-blur-md">
+      <div className="mx-auto flex h-18 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+        {/* Left: Logo */}
+        <Link href="/" className="flex items-center gap-2 shrink-0">
+          <Image
+            src="/logo/taskly-logo-horizontal.svg"
+            alt="Taskly"
+            width={240}
+            height={64}
+            priority
+          />
+        </Link>
+
+        {/* Center: Navigation */}
+        <nav className="hidden lg:flex items-center gap-8">
+          <Link
+            href="/tjenester"
+            className="text-sm font-medium text-foreground hover:text-primary transition-colors"
+          >
+            Tjenester
+          </Link>
+          <Link
+            href="#slik-fungerer-det"
+            className="text-sm font-medium text-foreground hover:text-primary transition-colors"
+          >
+            Slik fungerer det
+          </Link>
+          <Link
+            href="/registrer-bedrift"
+            className="text-sm font-medium text-foreground hover:text-primary transition-colors"
+          >
+            For bedrifter
+          </Link>
+        </nav>
+
+        {/* Right: Auth + CTA */}
+        <div className="flex items-center gap-3 shrink-0">
+          {user && profile ? (
+            <UserNav user={user} profile={profile} />
+          ) : (
+            <div className="hidden lg:flex items-center gap-3">
+              <Link
+                href="/logg-inn"
+                className="text-sm font-medium text-foreground hover:text-primary transition-colors"
+              >
+                Logg inn
+              </Link>
+              <Button variant="cta" asChild>
+                <Link href="/opprett-jobb">Legg ut jobb</Link>
+              </Button>
+            </div>
+          )}
+
+          {/* Mobile menu */}
+          <MobileNav isLoggedIn={!!user} />
+        </div>
+      </div>
+    </header>
+  );
+}
