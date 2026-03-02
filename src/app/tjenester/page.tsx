@@ -10,40 +10,40 @@ const categoryGroups = [
   {
     title: "Oppussing",
     items: [
-      { name: "Baderom", icon: "/icons/categories/baderom.svg", slug: "baderom" },
-      { name: "Kjøkken", icon: "/icons/categories/kjokken.svg", slug: "kjokken" },
-      { name: "Gulvlegging", icon: "/icons/categories/gulvlegging.svg", slug: "gulvlegging" },
+      { name: "Baderom", icon: "/icons/categories/baderom.png", slug: "baderom" },
+      { name: "Kjøkken", icon: "/icons/categories/kjokken.png", slug: "kjokken" },
+      { name: "Gulvlegging", icon: "/icons/categories/gulvlegging.png", slug: "gulvlegging" },
     ],
   },
   {
     title: "Utendørs",
     items: [
-      { name: "Takarbeid", icon: "/icons/categories/takarbeid.svg", slug: "takarbeid" },
-      { name: "Fasade", icon: "/icons/categories/fasade.svg", slug: "fasade" },
-      { name: "Hagearbeid", icon: "/icons/categories/hagearbeid.svg", slug: "hagearbeid" },
+      { name: "Takarbeid", icon: "/icons/categories/takarbeid.png", slug: "takarbeid" },
+      { name: "Fasade", icon: "/icons/categories/fasade.png", slug: "fasade" },
+      { name: "Hagearbeid", icon: "/icons/categories/hagearbeid.png", slug: "hagearbeid" },
     ],
   },
   {
     title: "Installasjon",
     items: [
-      { name: "Elektriker", icon: "/icons/categories/elektriker.svg", slug: "elektriker" },
-      { name: "Rørlegger", icon: "/icons/categories/rorlegger.svg", slug: "rorlegger" },
-      { name: "Varmesystemer", icon: "/icons/categories/varmesystemer.svg", slug: "varmesystemer" },
+      { name: "Elektriker", icon: "/icons/categories/elektriker.png", slug: "elektriker" },
+      { name: "Rørlegger", icon: "/icons/categories/rorlegger.png", slug: "rorlegger" },
+      { name: "Varmesystemer", icon: "/icons/categories/varmesystemer.png", slug: "varmesystemer" },
     ],
   },
   {
     title: "Vedlikehold",
     items: [
-      { name: "Maling", icon: "/icons/categories/maling.svg", slug: "maling" },
-      { name: "Renhold", icon: "/icons/categories/renhold.svg", slug: "renhold" },
-      { name: "Snekker", icon: "/icons/categories/snekker.svg", slug: "snekker" },
+      { name: "Maling", icon: "/icons/categories/maling.png", slug: "maling" },
+      { name: "Renhold", icon: "/icons/categories/renhold.png", slug: "renhold" },
+      { name: "Snekker", icon: "/icons/categories/snekker.png", slug: "snekker" },
     ],
   },
   {
     title: "Annet",
     items: [
-      { name: "Flytting & Transport", icon: "/icons/categories/flytting.svg", slug: "flytting" },
-      { name: "Annet", icon: "/icons/categories/annet.svg", slug: "annet" },
+      { name: "Flytting & Transport", icon: "/icons/categories/flytting.png", slug: "flytting" },
+      { name: "Annet", icon: "/icons/categories/annet.png", slug: "annet" },
     ],
   },
 ];

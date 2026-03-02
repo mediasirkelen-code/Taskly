@@ -17,14 +17,14 @@ import {
 } from "lucide-react";
 
 const popularCategories = [
-  { name: "Baderom", icon: "/icons/categories/baderom.svg", slug: "baderom" },
-  { name: "Kjøkken", icon: "/icons/categories/kjokken.svg", slug: "kjokken" },
-  { name: "Maling", icon: "/icons/categories/maling.svg", slug: "maling" },
-  { name: "Elektriker", icon: "/icons/categories/elektriker.svg", slug: "elektriker" },
-  { name: "Rørlegger", icon: "/icons/categories/rorlegger.svg", slug: "rorlegger" },
-  { name: "Snekker", icon: "/icons/categories/snekker.svg", slug: "snekker" },
-  { name: "Gulvlegging", icon: "/icons/categories/gulvlegging.svg", slug: "gulvlegging" },
-  { name: "Hagearbeid", icon: "/icons/categories/hagearbeid.svg", slug: "hagearbeid" },
+  { name: "Baderom", icon: "/icons/categories/baderom.png", slug: "baderom" },
+  { name: "Kjøkken", icon: "/icons/categories/kjokken.png", slug: "kjokken" },
+  { name: "Maling", icon: "/icons/categories/maling.png", slug: "maling" },
+  { name: "Elektriker", icon: "/icons/categories/elektriker.png", slug: "elektriker" },
+  { name: "Rørlegger", icon: "/icons/categories/rorlegger.png", slug: "rorlegger" },
+  { name: "Snekker", icon: "/icons/categories/snekker.png", slug: "snekker" },
+  { name: "Gulvlegging", icon: "/icons/categories/gulvlegging.png", slug: "gulvlegging" },
+  { name: "Hagearbeid", icon: "/icons/categories/hagearbeid.png", slug: "hagearbeid" },
 ];
 
 const quickPills = [
