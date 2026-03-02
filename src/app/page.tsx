@@ -218,7 +218,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ─── Section 3: How It Works — Zigzag Storytelling ─── */}
+      {/* ─── Section 3: How It Works — Horizontal Steps ─── */}
       <section id="slik-fungerer-det" className="bg-sand-100 overflow-hidden">
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
           <div className="text-center mb-16">
@@ -230,84 +230,61 @@ export default function Home() {
             </h2>
           </div>
 
-          <div className="mx-auto max-w-3xl space-y-10">
-            {/* Step 1 */}
-            <div className="relative rounded-2xl bg-white p-6 sm:p-8 shadow-sm border border-sand-200">
-              <div className="flex items-start gap-5">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary text-base font-bold text-white shadow-md">
-                  1
-                </div>
-                <div>
-                  <h3 className="text-xl font-bold text-foreground">Beskriv jobben</h3>
-                  <p className="mt-2 text-muted-foreground leading-relaxed">
-                    Fortell oss hva du trenger hjelp med — det tar bare et par
-                    minutter. Legg gjerne ved bilder for et bedre tilbud.
-                  </p>
-                  <ul className="mt-3 space-y-1.5 text-sm text-muted-foreground">
-                    <li className="flex items-center gap-2">
-                      <CheckCircle className="size-4 text-primary shrink-0" />
-                      Helt gratis å legge ut
-                    </li>
-                    <li className="flex items-center gap-2">
-                      <CheckCircle className="size-4 text-primary shrink-0" />
-                      Ingen forpliktelser
-                    </li>
-                  </ul>
-                </div>
-              </div>
-            </div>
+          <div className="grid gap-6 md:grid-cols-3 md:gap-0">
+            {[
+              {
+                num: "01",
+                title: "Beskriv jobben",
+                description: "Fortell oss hva du trenger hjelp med — det tar bare et par minutter.",
+                bullets: ["Helt gratis å legge ut", "Ingen forpliktelser"],
+                accent: "bg-primary",
+              },
+              {
+                num: "02",
+                title: "Motta anbud",
+                description: "Kvalifiserte håndverkere sender deg anbud med pris og tidsestimat.",
+                bullets: ["2–5 anbud innen 24 timer", "Se profiler og anmeldelser"],
+                accent: "bg-terracotta-500",
+              },
+              {
+                num: "03",
+                title: "Velg og start",
+                description: "Sammenlign tilbudene og velg håndverkeren som passer best.",
+                bullets: ["Du bestemmer hvem du jobber med", "Trygg betaling via plattformen"],
+                accent: "bg-primary",
+              },
+            ].map((step, i) => (
+              <div key={step.num} className="relative flex flex-col items-center text-center px-4 md:px-8">
+                {/* Connecting line between steps (desktop only) */}
+                {i < 2 && (
+                  <div className="hidden md:block absolute top-12 left-[calc(50%+2rem)] w-[calc(100%-4rem)] border-t-2 border-dashed border-sand-200" />
+                )}
 
-            {/* Step 2 */}
-            <div className="relative rounded-2xl bg-white p-6 sm:p-8 shadow-sm border border-sand-200">
-              <div className="flex items-start gap-5">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-terracotta-500 text-base font-bold text-white shadow-md">
-                  2
-                </div>
-                <div>
-                  <h3 className="text-xl font-bold text-foreground">Motta anbud</h3>
-                  <p className="mt-2 text-muted-foreground leading-relaxed">
-                    Kvalifiserte håndverkere i ditt nærområde sender deg anbud
-                    med pris, beskrivelse og tidsestimat.
-                  </p>
-                  <ul className="mt-3 space-y-1.5 text-sm text-muted-foreground">
-                    <li className="flex items-center gap-2">
-                      <CheckCircle className="size-4 text-primary shrink-0" />
-                      Vanligvis 2–5 anbud innen 24 timer
-                    </li>
-                    <li className="flex items-center gap-2">
-                      <CheckCircle className="size-4 text-primary shrink-0" />
-                      Se priser, profiler og anmeldelser
-                    </li>
-                  </ul>
-                </div>
-              </div>
-            </div>
+                {/* Large watermark number */}
+                <span className="text-[5rem] font-extrabold leading-none text-primary/[0.06] select-none">
+                  {step.num}
+                </span>
 
-            {/* Step 3 */}
-            <div className="relative rounded-2xl bg-white p-6 sm:p-8 shadow-sm border border-sand-200">
-              <div className="flex items-start gap-5">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary text-base font-bold text-white shadow-md">
-                  3
+                {/* Step number pill */}
+                <div className={`-mt-8 mb-4 flex h-10 w-10 items-center justify-center rounded-full ${step.accent} text-sm font-bold text-white shadow-md relative z-10`}>
+                  {i + 1}
                 </div>
-                <div>
-                  <h3 className="text-xl font-bold text-foreground">Velg og start</h3>
-                  <p className="mt-2 text-muted-foreground leading-relaxed">
-                    Sammenlign tilbudene, les anmeldelser fra andre kunder, og
-                    velg den håndverkeren som passer best for deg.
-                  </p>
-                  <ul className="mt-3 space-y-1.5 text-sm text-muted-foreground">
-                    <li className="flex items-center gap-2">
-                      <CheckCircle className="size-4 text-primary shrink-0" />
-                      Du bestemmer hvem du vil jobbe med
+
+                <h3 className="text-lg font-bold text-foreground">{step.title}</h3>
+                <p className="mt-2 text-sm text-muted-foreground leading-relaxed max-w-xs">
+                  {step.description}
+                </p>
+
+                <ul className="mt-4 space-y-1.5 text-sm text-muted-foreground">
+                  {step.bullets.map((bullet) => (
+                    <li key={bullet} className="flex items-center gap-2 justify-center">
+                      <CheckCircle className="size-3.5 text-primary shrink-0" />
+                      {bullet}
                     </li>
-                    <li className="flex items-center gap-2">
-                      <CheckCircle className="size-4 text-primary shrink-0" />
-                      Trygg betaling gjennom plattformen
-                    </li>
-                  </ul>
-                </div>
+                  ))}
+                </ul>
               </div>
-            </div>
+            ))}
           </div>
 
           <div className="mt-16 text-center">
@@ -318,60 +295,91 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ─── Section 4: Find Business ─── */}
+      {/* ─── Section 4: Social Proof — Reviews + Trust Merged ─── */}
       <section className="bg-white">
-        <div className="mx-auto max-w-3xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20 text-center">
-          <h2 className="text-2xl font-bold text-foreground sm:text-3xl">
-            Finn en spesifikk bedrift
-          </h2>
-          <p className="mt-2 text-muted-foreground">
-            Søk etter bedriftsnavn eller tjeneste i ditt område
-          </p>
+        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
+          <div className="text-center mb-14">
+            <p className="text-sm font-semibold uppercase tracking-widest text-primary mb-2">
+              Ekte tilbakemeldinger
+            </p>
+            <h2 className="text-3xl font-bold text-foreground sm:text-4xl">
+              Tusenvis stoler på Taskly
+            </h2>
+          </div>
 
-          <div className="mt-8 rounded-2xl bg-sand-50 p-2 border border-sand-200">
-            <div className="flex flex-col gap-2 sm:flex-row">
-              <div className="relative flex-1">
-                <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-                <input
-                  type="text"
-                  placeholder="Bedriftsnavn eller tjeneste"
-                  className="h-12 w-full rounded-xl bg-white pl-10 pr-4 text-sm outline-none placeholder:text-muted-foreground focus:ring-2 focus:ring-primary/20"
-                />
+          <div className="grid gap-8 lg:grid-cols-5">
+            {/* Featured testimonial spotlight */}
+            <div className="lg:col-span-3 rounded-2xl bg-sand-50 border border-sand-200 p-8 sm:p-10 flex flex-col justify-between">
+              <div>
+                <div className="flex gap-1 mb-5">
+                  {Array.from({ length: 5 }).map((_, i) => (
+                    <Star
+                      key={i}
+                      className="size-5 fill-terracotta-500 text-terracotta-500"
+                    />
+                  ))}
+                </div>
+                <blockquote className="text-xl sm:text-2xl font-medium text-foreground leading-relaxed">
+                  &ldquo;{reviews[0].text}&rdquo;
+                </blockquote>
               </div>
-              <div className="relative flex-1 sm:max-w-[200px]">
-                <MapPin className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-                <input
-                  type="text"
-                  placeholder="Sted / Postnr"
-                  className="h-12 w-full rounded-xl bg-white pl-10 pr-4 text-sm outline-none placeholder:text-muted-foreground focus:ring-2 focus:ring-primary/20"
-                />
+              <div className="mt-8 flex items-center justify-between">
+                <div className="flex items-center gap-3">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary text-sm font-bold text-white">
+                    {reviews[0].name.split(" ").map(n => n[0]).join("")}
+                  </div>
+                  <div>
+                    <p className="text-sm font-semibold text-foreground">{reviews[0].name}</p>
+                    <p className="text-xs text-muted-foreground">{reviews[0].location}</p>
+                  </div>
+                </div>
+                <span className="rounded-full bg-white border border-sand-200 px-3 py-1 text-xs font-medium text-muted-foreground">
+                  {reviews[0].service}
+                </span>
               </div>
-              <Button size="lg" className="h-12 rounded-xl px-8">
-                <Search className="size-4" />
-                Søk
-              </Button>
+            </div>
+
+            {/* Trust metrics sidebar */}
+            <div className="lg:col-span-2 flex flex-col gap-4">
+              {[
+                {
+                  icon: ShieldCheck,
+                  title: "Verifiserte bedrifter",
+                  description: "Alle er verifisert med organisasjonsnummer",
+                },
+                {
+                  icon: MessageSquareHeart,
+                  title: "Ekte anmeldelser",
+                  description: "Les tilbakemeldinger fra andre kunder",
+                },
+                {
+                  icon: Banknote,
+                  title: "Helt gratis å bruke",
+                  description: "Du betaler kun for selve arbeidet",
+                },
+              ].map((feature) => (
+                <div
+                  key={feature.title}
+                  className="flex items-start gap-4 rounded-xl border border-sand-200 bg-sand-50 p-5 transition-colors hover:border-primary/20"
+                >
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-teal-50">
+                    <feature.icon className="size-5 text-primary" />
+                  </div>
+                  <div>
+                    <h3 className="text-sm font-semibold text-foreground">{feature.title}</h3>
+                    <p className="mt-0.5 text-xs text-muted-foreground">{feature.description}</p>
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
-        </div>
-      </section>
 
-      {/* ─── Section 5: Reviews ─── */}
-      <section className="bg-sand-100">
-        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
-          <div className="text-center mb-12">
-            <h2 className="text-2xl font-bold text-foreground sm:text-3xl">
-              Hva kundene sier
-            </h2>
-            <p className="mt-2 text-muted-foreground">
-              Tusenvis av fornøyde kunder har brukt Taskly
-            </p>
-          </div>
-
-          <div className="grid gap-6 md:grid-cols-3">
-            {reviews.map((review) => (
+          {/* Remaining reviews */}
+          <div className="mt-8 grid gap-6 md:grid-cols-2">
+            {reviews.slice(1).map((review) => (
               <div
                 key={review.name}
-                className="rounded-xl border border-sand-200 bg-white p-6"
+                className="rounded-xl border border-sand-200 bg-sand-50 p-6"
               >
                 <div className="flex gap-1 mb-3">
                   {Array.from({ length: 5 }).map((_, i) => (
@@ -389,11 +397,16 @@ export default function Home() {
                   &ldquo;{review.text}&rdquo;
                 </p>
                 <div className="mt-4 flex items-center justify-between">
-                  <div>
-                    <p className="text-sm font-medium text-foreground">{review.name}</p>
-                    <p className="text-xs text-muted-foreground">{review.location}</p>
+                  <div className="flex items-center gap-3">
+                    <div className="flex h-8 w-8 items-center justify-center rounded-full bg-teal-100 text-xs font-bold text-primary">
+                      {review.name.split(" ").map(n => n[0]).join("")}
+                    </div>
+                    <div>
+                      <p className="text-sm font-medium text-foreground">{review.name}</p>
+                      <p className="text-xs text-muted-foreground">{review.location}</p>
+                    </div>
                   </div>
-                  <span className="rounded-full bg-sand-100 px-3 py-1 text-xs font-medium text-muted-foreground">
+                  <span className="rounded-full bg-white border border-sand-200 px-3 py-1 text-xs font-medium text-muted-foreground">
                     {review.service}
                   </span>
                 </div>
@@ -403,56 +416,15 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ─── Section 6: Trust Section ─── */}
-      <section className="bg-white">
-        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
-          <div className="text-center mb-12">
-            <h2 className="text-2xl font-bold text-foreground sm:text-3xl">
-              Derfor velger folk Taskly
-            </h2>
-          </div>
-
-          <div className="grid gap-8 md:grid-cols-3">
-            {[
-              {
-                icon: ShieldCheck,
-                title: "Trygge og verifiserte",
-                description:
-                  "Alle bedrifter er verifisert med organisasjonsnummer. Du kan stole på at du finner seriøse fagfolk.",
-              },
-              {
-                icon: MessageSquareHeart,
-                title: "Ekte anmeldelser",
-                description:
-                  "Les anmeldelser fra andre kunder og sammenlign tilbud for å finne den rette for deg.",
-              },
-              {
-                icon: Banknote,
-                title: "Helt gratis å bruke",
-                description:
-                  "Det koster ingenting å legge ut en jobb og motta anbud. Du betaler kun for arbeidet.",
-              },
-            ].map((feature) => (
-              <div key={feature.title} className="flex flex-col items-center text-center">
-                <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-teal-50">
-                  <feature.icon className="size-7 text-primary" />
-                </div>
-                <h3 className="text-lg font-semibold text-foreground">{feature.title}</h3>
-                <p className="mt-2 text-sm text-muted-foreground max-w-xs">
-                  {feature.description}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ─── Section 7: Inspiration / Blog ─── */}
+      {/* ─── Section 5: Inspiration / Blog — Editorial Grid ─── */}
       <section className="bg-sand-100">
-        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
+        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
           <div className="flex items-end justify-between mb-10">
             <div>
-              <h2 className="text-2xl font-bold text-foreground sm:text-3xl">
+              <p className="text-sm font-semibold uppercase tracking-widest text-primary mb-2">
+                Kunnskap
+              </p>
+              <h2 className="text-3xl font-bold text-foreground sm:text-4xl">
                 Inspirasjon og tips
               </h2>
               <p className="mt-2 text-muted-foreground">
@@ -461,49 +433,86 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="grid gap-6 md:grid-cols-3">
-            {blogPosts.map((post) => (
-              <article
-                key={post.title}
-                className="group overflow-hidden rounded-xl border border-sand-200 bg-white transition-shadow hover:shadow-md"
-              >
-                {/* Gradient placeholder for blog image */}
-                <div className="h-44 bg-gradient-to-br from-teal-100 to-teal-50" />
-                <div className="p-5">
-                  <span className="text-xs font-medium text-primary">{post.category}</span>
-                  <h3 className="mt-1 text-base font-semibold text-foreground group-hover:text-primary transition-colors">
-                    {post.title}
-                  </h3>
-                  <p className="mt-2 text-sm text-muted-foreground line-clamp-2">
-                    {post.excerpt}
-                  </p>
-                </div>
-              </article>
-            ))}
+          <div className="grid gap-6 md:grid-cols-2">
+            {/* Featured large article */}
+            <article className="group row-span-2 overflow-hidden rounded-2xl border border-sand-200 bg-white transition-shadow hover:shadow-lg cursor-pointer">
+              <div className="h-56 sm:h-72 bg-gradient-to-br from-teal-200 via-teal-100 to-teal-50" />
+              <div className="p-6 sm:p-8">
+                <span className="inline-block rounded-full bg-terracotta-50 px-3 py-1 text-xs font-semibold text-terracotta-600">
+                  {blogPosts[0].category}
+                </span>
+                <h3 className="mt-3 text-xl sm:text-2xl font-bold text-foreground group-hover:text-primary transition-colors leading-snug">
+                  {blogPosts[0].title}
+                </h3>
+                <p className="mt-3 text-sm text-muted-foreground leading-relaxed">
+                  {blogPosts[0].excerpt}
+                </p>
+                <span className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-primary">
+                  Les mer <ArrowRight className="size-3.5" />
+                </span>
+              </div>
+            </article>
+
+            {/* Smaller stacked articles */}
+            {blogPosts.slice(1).map((post, i) => {
+              const gradients = [
+                "from-terracotta-100 via-terracotta-50 to-sand-50",
+                "from-sand-200 via-teal-50 to-sand-50",
+              ];
+              const pillStyles = [
+                "bg-teal-50 text-teal-700",
+                "bg-sand-200 text-foreground",
+              ];
+              return (
+                <article
+                  key={post.title}
+                  className="group overflow-hidden rounded-2xl border border-sand-200 bg-white transition-shadow hover:shadow-lg cursor-pointer flex flex-col"
+                >
+                  <div className={`h-36 bg-gradient-to-br ${gradients[i]}`} />
+                  <div className="p-5 flex-1 flex flex-col">
+                    <span className={`inline-block self-start rounded-full px-3 py-1 text-xs font-semibold ${pillStyles[i]}`}>
+                      {post.category}
+                    </span>
+                    <h3 className="mt-2 text-base font-bold text-foreground group-hover:text-primary transition-colors">
+                      {post.title}
+                    </h3>
+                    <p className="mt-2 text-sm text-muted-foreground line-clamp-2 flex-1">
+                      {post.excerpt}
+                    </p>
+                    <span className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-primary">
+                      Les mer <ArrowRight className="size-3.5" />
+                    </span>
+                  </div>
+                </article>
+              );
+            })}
           </div>
         </div>
       </section>
 
-      {/* ─── Section 8: Business CTA ─── */}
+      {/* ─── Section 6: Business CTA ─── */}
       <section className="bg-teal-950 text-white">
-        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
-          <div className="grid items-center gap-12 lg:grid-cols-2">
+        <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
+          <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
             <div>
-              <h2 className="text-3xl font-bold sm:text-4xl">
+              <p className="text-sm font-semibold uppercase tracking-widest text-terracotta-400 mb-3">
+                For fagfolk
+              </p>
+              <h2 className="text-3xl font-bold sm:text-4xl lg:text-5xl lg:leading-[1.1]">
                 Er du håndverker?
               </h2>
-              <p className="mt-4 text-lg text-white/70 max-w-md">
+              <p className="mt-5 text-lg text-white/70 max-w-md leading-relaxed">
                 Registrer bedriften din på Taskly og få tilgang til hundrevis av
                 nye oppdrag hver uke. Det er gratis å komme i gang.
               </p>
-              <div className="mt-8">
+              <div className="mt-10">
                 <Button variant="cta" size="xl" asChild>
                   <Link href="/registrer-bedrift">Registrer bedrift gratis</Link>
                 </Button>
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-2 gap-5">
               {[
                 { value: "1 000+", label: "Registrerte bedrifter", icon: Briefcase },
                 { value: "500+", label: "Nye jobber per uke", icon: TrendingUp },
@@ -512,11 +521,11 @@ export default function Home() {
               ].map((stat) => (
                 <div
                   key={stat.label}
-                  className="rounded-xl border border-white/10 bg-white/5 p-5"
+                  className="rounded-2xl border border-white/10 bg-white/[0.06] p-6 backdrop-blur-sm"
                 >
-                  <stat.icon className="size-5 text-terracotta-400 mb-2" />
-                  <p className="text-2xl font-bold">{stat.value}</p>
-                  <p className="text-sm text-white/60">{stat.label}</p>
+                  <stat.icon className="size-5 text-terracotta-400 mb-3" />
+                  <p className="text-3xl font-extrabold tracking-tight">{stat.value}</p>
+                  <p className="mt-1 text-sm text-white/50">{stat.label}</p>
                 </div>
               ))}
             </div>
