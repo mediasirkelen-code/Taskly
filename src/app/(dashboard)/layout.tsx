@@ -166,7 +166,7 @@ export default async function DashboardLayout({
   }
 
   return (
-    <div className="px-4 py-6 sm:px-6 lg:px-8">
+    <div className="mx-auto px-4 py-6 sm:px-6 lg:px-8" style={{ maxWidth: "80%" }}>
       <div className="flex gap-6 flex-col lg:flex-row">
         {/* Mobile sidebar trigger */}
         <div className="lg:hidden">

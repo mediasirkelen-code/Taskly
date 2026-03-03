@@ -89,6 +89,13 @@ export async function registerBusiness(formData: FormData) {
     }
   }
 
+  // Extract BankID/Vipps verification data (if present)
+  const verifiedRole = (formData.get("verified_role") as string) || null;
+  const verifiedName = (formData.get("verified_name") as string) || null;
+  const verifiedBankIdId = (formData.get("verified_bankid_id") as string) || null;
+  const verificationMethod = (formData.get("verification_method") as string) || null;
+  const hasBankIdVerification = verifiedRole && verifiedName && verifiedBankIdId;
+
   // Server-side brreg re-validation if org number provided
   let brregData: {
     company_name: string;
@@ -97,13 +104,14 @@ export async function registerBusiness(formData: FormData) {
     postal_code: string;
     city: string;
   } | null = null;
-  let verificationStatus: "none" | "pending" = "none";
+  let verificationStatus: "none" | "pending" | "verified" = "none";
 
   if (orgNumber && /^\d{9}$/.test(orgNumber)) {
     const brregResult = await lookupBrreg(orgNumber);
     if (brregResult.success) {
       brregData = brregResult.data;
-      verificationStatus = "pending";
+      // Auto-verify if BankID/Vipps verification was completed, otherwise pending for manual review
+      verificationStatus = hasBankIdVerification ? "verified" : "pending";
     }
     // If brreg lookup fails, we still allow registration but without verification
   }
@@ -137,6 +145,13 @@ export async function registerBusiness(formData: FormData) {
     address: result.data.address || null,
     slug,
     verification_status: verificationStatus,
+    ...(hasBankIdVerification && {
+      verified_role: verifiedRole,
+      verified_person_name: verifiedName,
+      verification_method: verificationMethod,
+      bankid_unique_id: verifiedBankIdId,
+      verified_at: new Date().toISOString(),
+    }),
     ...(brregData && {
       brreg_company_name: brregData.company_name,
       brreg_address: brregData.address,

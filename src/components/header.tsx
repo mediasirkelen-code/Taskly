@@ -4,6 +4,7 @@ import { createClient } from "@/lib/supabase/server";
 import { UserNav } from "@/components/user-nav";
 import { MobileNav } from "@/components/mobile-nav";
 import { Button } from "@/components/ui/button";
+import { HeaderContainer } from "@/components/header-container";
 import type { Database } from "@/types/database";
 
 type Profile = Database["public"]["Tables"]["profiles"]["Row"];
@@ -48,7 +49,7 @@ export async function Header() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-sand-200 bg-white/95 backdrop-blur-md">
-      <div className="mx-auto flex h-18 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+      <HeaderContainer>
         {/* Left: Logo */}
         <Link href="/" className="flex items-center gap-2 shrink-0">
           <Image
@@ -103,7 +104,7 @@ export async function Header() {
           {/* Mobile menu */}
           <MobileNav isLoggedIn={!!user} forBedrifterHref={forBedrifterHref} />
         </div>
-      </div>
+      </HeaderContainer>
     </header>
   );
 }

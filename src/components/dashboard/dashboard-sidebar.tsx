@@ -1,3 +1,5 @@
+"use client";
+
 import { BusinessProfileCard } from "./business-profile-card";
 import { RecentActivityList } from "./recent-activity-list";
 import { SidebarNav, type NavItem } from "./sidebar-nav";

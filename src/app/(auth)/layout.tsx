@@ -10,7 +10,17 @@ export default function AuthLayout({
   return (
     <div className="flex min-h-screen">
       {/* Left panel */}
-      <div className="hidden lg:flex lg:w-1/2 relative overflow-hidden bg-gradient-to-b from-primary to-primary/90 items-center justify-center p-12">
+      <div className="hidden lg:flex lg:w-1/2 relative overflow-hidden items-center justify-center p-12">
+        {/* Background image */}
+        <Image
+          src="/images/hero-craftsman.png"
+          alt=""
+          fill
+          className="object-cover"
+          priority
+        />
+        {/* Brand color overlay */}
+        <div className="absolute inset-0 bg-gradient-to-b from-primary/85 to-primary/90" />
         {/* Subtle radial glow */}
         <div className="absolute top-1/4 left-1/2 -translate-x-1/2 h-[500px] w-[500px] rounded-full bg-white/[0.04] blur-3xl" />
 

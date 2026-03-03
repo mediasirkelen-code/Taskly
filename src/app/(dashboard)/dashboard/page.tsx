@@ -318,7 +318,7 @@ async function ConsumerDashboard({ userId }: { userId: string }) {
               </Link>
             </Button>
           </div>
-          <div className="space-y-3">
+          <div className="flex flex-col gap-3">
             {activeJobs.map((job) => {
               const cats = job.categories as unknown as { name: string } | null;
               const bids = job.bids as unknown as { count: number }[];

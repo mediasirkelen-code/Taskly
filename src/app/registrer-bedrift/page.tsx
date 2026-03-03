@@ -8,6 +8,10 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { registerBusiness } from "@/lib/actions/business";
 import { lookupBrreg, type BrregResult } from "@/lib/actions/brreg";
+import {
+  verifyBusinessIdentity,
+  type VerificationResult,
+} from "@/lib/actions/verify-business";
 import { categoryGroups, type CategoryGroup } from "@/data/categories";
 import { CategoryIcon } from "@/components/ui/category-icon";
 import {
@@ -25,16 +29,33 @@ import {
   X,
   Lock,
   ShieldCheck,
+  AlertCircle,
 } from "lucide-react";
 
-const TOTAL_STEPS = 4;
+const TOTAL_STEPS = 5;
 
 const STEP_META = [
   { label: "Bedrift", icon: Building2 },
+  { label: "Verifisering", icon: ShieldCheck },
   { label: "Tjenester", icon: Briefcase },
   { label: "Sted", icon: MapPin },
   { label: "Bekreft", icon: CheckCircle },
 ];
+
+const SESSION_STORAGE_KEY = "taskly_registrer_bedrift_state";
+
+interface WizardPersistedState {
+  step: number;
+  companyName: string;
+  orgNumber: string;
+  description: string;
+  selectedCategories: string[];
+  city: string;
+  postalCode: string;
+  address: string;
+  brregLocked: boolean;
+  pendingCriiptoCallback: boolean;
+}
 
 export default function RegistrerBedriftPage() {
   const [step, setStep] = useState(1);
@@ -60,6 +81,209 @@ export default function RegistrerBedriftPage() {
   const [expandedGroups, setExpandedGroups] = useState<Set<string>>(new Set());
   const [categorySearch, setCategorySearch] = useState("");
 
+  // Verification state (Step 2)
+  const [verificationResult, setVerificationResult] =
+    useState<VerificationResult | null>(null);
+  const [verificationLoading, setVerificationLoading] = useState(false);
+  const [verificationError, setVerificationError] = useState<string | null>(
+    null
+  );
+  const criiptoInitRef = useRef(false);
+
+  // Restore state from sessionStorage on mount (for mobile redirect flow)
+  useEffect(() => {
+    try {
+      const saved = sessionStorage.getItem(SESSION_STORAGE_KEY);
+      if (!saved) return;
+
+      const state: WizardPersistedState = JSON.parse(saved);
+      setCompanyName(state.companyName);
+      setOrgNumber(state.orgNumber);
+      setDescription(state.description);
+      setSelectedCategories(state.selectedCategories);
+      setCity(state.city);
+      setPostalCode(state.postalCode);
+      setAddress(state.address);
+      setBrregLocked(state.brregLocked);
+
+      // Check for Criipto callback in URL
+      if (state.pendingCriiptoCallback) {
+        setStep(2);
+        handleCriiptoCallback(state.orgNumber);
+      } else {
+        setStep(state.step);
+      }
+
+      sessionStorage.removeItem(SESSION_STORAGE_KEY);
+    } catch {
+      // Ignore parse errors
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // Handle Criipto OIDC callback from URL hash/params
+  async function handleCriiptoCallback(org: string) {
+    const hash = window.location.hash;
+    const params = new URLSearchParams(hash.replace(/^#/, ""));
+    const idToken = params.get("id_token");
+
+    // Also check query params (for code flow)
+    const urlParams = new URLSearchParams(window.location.search);
+    const errorParam = urlParams.get("error");
+
+    // Clean up URL
+    window.history.replaceState(null, "", window.location.pathname);
+
+    if (errorParam) {
+      setVerificationError(
+        errorParam === "access_denied"
+          ? "Verifisering ble avbrutt."
+          : "Feil under verifisering. Prøv igjen."
+      );
+      return;
+    }
+
+    if (!idToken) return;
+
+    setVerificationLoading(true);
+    setVerificationError(null);
+
+    try {
+      const result = await verifyBusinessIdentity(idToken, org);
+      setVerificationResult(result);
+      if (!result.verified) {
+        setVerificationError(result.reason);
+      }
+    } catch {
+      setVerificationError("Noe gikk galt under verifisering. Prøv igjen.");
+    } finally {
+      setVerificationLoading(false);
+    }
+  }
+
+  // Initialize Criipto auth
+  async function startCriiptoAuth(acrValues: string) {
+    const domain = process.env.NEXT_PUBLIC_CRIIPTO_DOMAIN;
+    const clientId = process.env.NEXT_PUBLIC_CRIIPTO_CLIENT_ID;
+
+    if (!domain || !clientId) {
+      setVerificationError(
+        "Identitetsverifisering er ikke konfigurert. Kontakt support."
+      );
+      return;
+    }
+
+    // Save wizard state before redirect
+    const wizardState: WizardPersistedState = {
+      step: 2,
+      companyName,
+      orgNumber,
+      description,
+      selectedCategories,
+      city,
+      postalCode,
+      address,
+      brregLocked,
+      pendingCriiptoCallback: true,
+    };
+    sessionStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(wizardState));
+
+    // Build OIDC authorization URL
+    const redirectUri = `${window.location.origin}/registrer-bedrift`;
+    const state = crypto.randomUUID();
+    const nonce = crypto.randomUUID();
+
+    sessionStorage.setItem("criipto_state", state);
+    sessionStorage.setItem("criipto_nonce", nonce);
+
+    const authUrl = new URL(`https://${domain}/oauth2/authorize`);
+    authUrl.searchParams.set("response_type", "id_token");
+    authUrl.searchParams.set("client_id", clientId);
+    authUrl.searchParams.set("redirect_uri", redirectUri);
+    authUrl.searchParams.set("scope", "openid");
+    authUrl.searchParams.set("acr_values", acrValues);
+    authUrl.searchParams.set("state", state);
+    authUrl.searchParams.set("nonce", nonce);
+    authUrl.searchParams.set("response_mode", "fragment");
+
+    // Try popup on desktop, fallback to redirect
+    const isMobile =
+      /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+      window.innerWidth < 768;
+
+    if (isMobile) {
+      window.location.href = authUrl.toString();
+    } else {
+      const popup = window.open(
+        authUrl.toString(),
+        "criipto-auth",
+        "width=500,height=700,left=200,top=100"
+      );
+
+      if (!popup) {
+        // Popup blocked — fallback to redirect
+        window.location.href = authUrl.toString();
+        return;
+      }
+
+      // Poll for popup result
+      setVerificationLoading(true);
+      const interval = setInterval(async () => {
+        try {
+          if (popup.closed) {
+            clearInterval(interval);
+            setVerificationLoading(false);
+            // Remove saved state since we're not redirecting
+            sessionStorage.removeItem(SESSION_STORAGE_KEY);
+            return;
+          }
+
+          const popupUrl = popup.location.href;
+          if (popupUrl.includes("/registrer-bedrift")) {
+            clearInterval(interval);
+            popup.close();
+            sessionStorage.removeItem(SESSION_STORAGE_KEY);
+
+            // Extract id_token from popup URL hash
+            const popupHash = popup.location.hash;
+            const popupParams = new URLSearchParams(
+              popupHash.replace(/^#/, "")
+            );
+            const token = popupParams.get("id_token");
+            const popupError = popupParams.get("error");
+
+            if (popupError) {
+              setVerificationLoading(false);
+              setVerificationError(
+                popupError === "access_denied"
+                  ? "Verifisering ble avbrutt."
+                  : "Feil under verifisering. Prøv igjen."
+              );
+              return;
+            }
+
+            if (token) {
+              try {
+                const result = await verifyBusinessIdentity(token, orgNumber);
+                setVerificationResult(result);
+                if (!result.verified) {
+                  setVerificationError(result.reason);
+                }
+              } catch {
+                setVerificationError(
+                  "Noe gikk galt under verifisering. Prøv igjen."
+                );
+              }
+            }
+            setVerificationLoading(false);
+          }
+        } catch {
+          // Cross-origin — popup hasn't redirected back yet, keep polling
+        }
+      }, 500);
+    }
+  }
+
   // Brreg auto-lookup on 9-digit input
   const handleOrgNumberChange = useCallback(
     (value: string) => {
@@ -67,7 +291,7 @@ export default function RegistrerBedriftPage() {
       setOrgNumber(cleaned);
       setBrregError(null);
 
-      if (brregLocked) return; // Don't re-lookup if locked
+      if (brregLocked) return;
 
       if (debounceRef.current) clearTimeout(debounceRef.current);
 
@@ -100,6 +324,9 @@ export default function RegistrerBedriftPage() {
     setCity("");
     setPostalCode("");
     setAddress("");
+    // Also reset verification since it depends on org number
+    setVerificationResult(null);
+    setVerificationError(null);
   }, []);
 
   // Cleanup debounce on unmount
@@ -154,10 +381,16 @@ export default function RegistrerBedriftPage() {
   function canProceed(): boolean {
     switch (step) {
       case 1:
-        return companyName.trim().length >= 2;
+        return (
+          companyName.trim().length >= 2 &&
+          /^\d{9}$/.test(orgNumber) &&
+          brregLocked
+        );
       case 2:
-        return selectedCategories.length > 0;
+        return verificationResult?.verified === true;
       case 3:
+        return selectedCategories.length > 0;
+      case 4:
         return city.trim().length > 0 && /^\d{4}$/.test(postalCode);
       default:
         return true;
@@ -185,6 +418,14 @@ export default function RegistrerBedriftPage() {
     formData.set("postal_code", postalCode);
     formData.set("address", address);
     formData.set("category_ids", JSON.stringify(selectedCategories));
+
+    // Add verification data if verified
+    if (verificationResult?.verified) {
+      formData.set("verified_role", verificationResult.role);
+      formData.set("verified_name", verificationResult.personName);
+      formData.set("verified_bankid_id", verificationResult.uniqueUserId);
+      formData.set("verification_method", verificationResult.method);
+    }
 
     const result = await registerBusiness(formData);
     if (result?.error) {
@@ -268,9 +509,7 @@ export default function RegistrerBedriftPage() {
                 <div className="space-y-2">
                   <Label htmlFor="org_number">
                     Organisasjonsnummer{" "}
-                    <span className="text-muted-foreground font-normal">
-                      (anbefalt)
-                    </span>
+                    <span className="text-destructive">*</span>
                   </Label>
                   <div className="relative">
                     <Input
@@ -313,7 +552,7 @@ export default function RegistrerBedriftPage() {
                   )}
                   {!brregLocked && !brregError && (
                     <p className="text-xs text-muted-foreground">
-                      Fylles inn automatisk fra Brønnøysundregistrene.
+                      Påkrevd for verifisering med BankID.
                     </p>
                   )}
                 </div>
@@ -370,8 +609,159 @@ export default function RegistrerBedriftPage() {
           </div>
         )}
 
-        {/* ═══════════ Step 2: Services ═══════════ */}
+        {/* ═══════════ Step 2: Identity Verification ═══════════ */}
         {step === 2 && (
+          <div className="animate-in fade-in slide-in-from-right-4 duration-300">
+            <StepHeader
+              icon={ShieldCheck}
+              title={`Bekreft din rolle i ${companyName}`}
+              subtitle="For å registrere denne bedriften, må vi bekrefte at du har en offisiell rolle i selskapet."
+            />
+
+            <div className="space-y-4">
+              {/* Verification buttons */}
+              {!verificationResult?.verified && (
+                <div className="rounded-xl border border-sand-200 bg-white p-6 space-y-3">
+                  <p className="text-sm text-muted-foreground mb-4">
+                    Velg hvordan du vil verifisere identiteten din. Vi sjekker
+                    deretter om du har en registrert rolle i{" "}
+                    <span className="font-medium text-foreground">
+                      {companyName}
+                    </span>{" "}
+                    via Brønnøysundregistrene.
+                  </p>
+
+                  <button
+                    onClick={() =>
+                      startCriiptoAuth("urn:grn:authn:no:bankid:substantial")
+                    }
+                    disabled={verificationLoading}
+                    className="flex w-full items-center gap-4 rounded-lg border-2 border-sand-200 bg-white p-4 text-left transition-all hover:border-primary hover:shadow-sm disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+                  >
+                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#00315C]">
+                      <span className="text-lg font-bold text-white">B</span>
+                    </div>
+                    <div>
+                      <span className="text-sm font-semibold text-foreground">
+                        Verifiser med BankID
+                      </span>
+                      <p className="text-xs text-muted-foreground">
+                        Bruk BankID på mobil eller kodebrikke
+                      </p>
+                    </div>
+                    {verificationLoading && (
+                      <Loader2 className="ml-auto size-5 animate-spin text-muted-foreground" />
+                    )}
+                  </button>
+
+                  <button
+                    onClick={() =>
+                      startCriiptoAuth("urn:grn:authn:no:vipps")
+                    }
+                    disabled={verificationLoading}
+                    className="flex w-full items-center gap-4 rounded-lg border-2 border-sand-200 bg-white p-4 text-left transition-all hover:border-primary hover:shadow-sm disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+                  >
+                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#FF5B24]">
+                      <span className="text-lg font-bold text-white">V</span>
+                    </div>
+                    <div>
+                      <span className="text-sm font-semibold text-foreground">
+                        Verifiser med Vipps
+                      </span>
+                      <p className="text-xs text-muted-foreground">
+                        Bruk Vipps-appen for å bekrefte identiteten din
+                      </p>
+                    </div>
+                    {verificationLoading && (
+                      <Loader2 className="ml-auto size-5 animate-spin text-muted-foreground" />
+                    )}
+                  </button>
+                </div>
+              )}
+
+              {/* Verification error */}
+              {verificationError && !verificationResult?.verified && (
+                <div className="rounded-xl border border-destructive/20 bg-destructive/5 p-4">
+                  <div className="flex items-start gap-3">
+                    <AlertCircle className="size-5 text-destructive shrink-0 mt-0.5" />
+                    <div>
+                      <p className="text-sm font-medium text-destructive">
+                        Verifisering mislyktes
+                      </p>
+                      <p className="mt-1 text-sm text-destructive/80">
+                        {verificationError}
+                      </p>
+                      <button
+                        onClick={() => {
+                          setVerificationError(null);
+                          setVerificationResult(null);
+                        }}
+                        className="mt-2 text-sm font-medium text-primary hover:underline cursor-pointer"
+                      >
+                        Prøv igjen
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* Verification success */}
+              {verificationResult?.verified && (
+                <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-6">
+                  <div className="flex items-start gap-3">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-emerald-100">
+                      <ShieldCheck className="size-5 text-emerald-700" />
+                    </div>
+                    <div>
+                      <p className="text-sm font-semibold text-emerald-900">
+                        Verifisert som {verificationResult.role}
+                      </p>
+                      <p className="mt-1 text-sm text-emerald-700">
+                        {verificationResult.personName}
+                        {" · "}
+                        {new Date(
+                          verificationResult.birthdate
+                        ).toLocaleDateString("nb-NO", {
+                          day: "2-digit",
+                          month: "2-digit",
+                          year: "numeric",
+                        })}
+                      </p>
+                      <p className="mt-2 text-xs text-emerald-600">
+                        Verifisert via{" "}
+                        {verificationResult.method === "vipps"
+                          ? "Vipps"
+                          : "BankID"}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* Info box */}
+              <div className="rounded-xl border border-sand-200 bg-sand-50 p-4">
+                <p className="text-xs text-muted-foreground leading-relaxed">
+                  Vi sjekker om din identitet matcher en person med en offisiell
+                  rolle (daglig leder, styreleder, styremedlem, o.l.) i{" "}
+                  <span className="font-medium text-foreground">
+                    {companyName}
+                  </span>
+                  . Informasjonen hentes fra Brønnøysundregistrene og
+                  sammenlignes med identiteten din fra BankID/Vipps.
+                </p>
+              </div>
+            </div>
+
+            <StepNav
+              onBack={handleBack}
+              onNext={handleNext}
+              nextDisabled={!canProceed()}
+            />
+          </div>
+        )}
+
+        {/* ═══════════ Step 3: Services ═══════════ */}
+        {step === 3 && (
           <div className="animate-in fade-in slide-in-from-right-4 duration-300">
             <StepHeader
               icon={Briefcase}
@@ -522,8 +912,8 @@ export default function RegistrerBedriftPage() {
           </div>
         )}
 
-        {/* ═══════════ Step 3: Location ═══════════ */}
-        {step === 3 && (
+        {/* ═══════════ Step 4: Location ═══════════ */}
+        {step === 4 && (
           <div className="animate-in fade-in slide-in-from-right-4 duration-300">
             <StepHeader
               icon={MapPin}
@@ -616,8 +1006,8 @@ export default function RegistrerBedriftPage() {
           </div>
         )}
 
-        {/* ═══════════ Step 4: Review & submit ═══════════ */}
-        {step === 4 && (
+        {/* ═══════════ Step 5: Review & submit ═══════════ */}
+        {step === 5 && (
           <div className="animate-in fade-in slide-in-from-right-4 duration-300">
             <StepHeader
               icon={CheckCircle}
@@ -655,7 +1045,29 @@ export default function RegistrerBedriftPage() {
                 </div>
               </ReviewSection>
 
-              <ReviewSection title="Tjenester" onEdit={() => setStep(2)}>
+              {/* Verification review */}
+              {verificationResult?.verified && (
+                <ReviewSection title="Verifisering" onEdit={() => setStep(2)}>
+                  <div className="flex items-center gap-3 text-sm">
+                    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-emerald-100">
+                      <ShieldCheck className="size-4 text-emerald-700" />
+                    </div>
+                    <div>
+                      <p className="font-medium text-emerald-900">
+                        {verificationResult.role}
+                      </p>
+                      <p className="text-xs text-emerald-700">
+                        {verificationResult.personName} · via{" "}
+                        {verificationResult.method === "vipps"
+                          ? "Vipps"
+                          : "BankID"}
+                      </p>
+                    </div>
+                  </div>
+                </ReviewSection>
+              )}
+
+              <ReviewSection title="Tjenester" onEdit={() => setStep(3)}>
                 <div className="flex flex-wrap gap-2">
                   {selectedCategories.map((slug) => {
                     const cat = categoryGroups
@@ -679,7 +1091,7 @@ export default function RegistrerBedriftPage() {
                 </div>
               </ReviewSection>
 
-              <ReviewSection title="Sted" onEdit={() => setStep(3)}>
+              <ReviewSection title="Sted" onEdit={() => setStep(4)}>
                 <div className="flex items-center gap-2 text-sm text-foreground">
                   <MapPin className="size-4 text-muted-foreground shrink-0" />
                   {city} {postalCode}

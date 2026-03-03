@@ -38,6 +38,10 @@ interface Business {
   rejection_reason: string | null;
   verified_at: string | null;
   verified_by: string | null;
+  verified_role: string | null;
+  verified_person_name: string | null;
+  verification_method: string | null;
+  bankid_unique_id: string | null;
   created_at: string;
   profile_id: string | null;
   profile: BusinessProfile | null;
@@ -164,6 +168,7 @@ function VerificationCard({
   }
 
   const isPending = business.verification_status === "pending";
+  const isBankIdVerified = business.verification_method !== null;
 
   return (
     <>
@@ -191,22 +196,30 @@ function VerificationCard({
               </p>
             </div>
           </div>
-          <Badge
-            className={cn(
-              "text-xs",
-              isPending
-                ? "bg-amber-100 text-amber-700"
-                : business.verification_status === "verified"
-                  ? "bg-green-100 text-green-700"
-                  : "bg-red-100 text-red-700"
+          <div className="flex items-center gap-2">
+            {isBankIdVerified && business.verification_status === "verified" && (
+              <Badge className="bg-emerald-100 text-emerald-800 text-xs gap-1">
+                <ShieldCheck className="h-3 w-3" />
+                {business.verification_method === "vipps" ? "Vipps" : "BankID"}
+              </Badge>
             )}
-          >
-            {isPending
-              ? "Venter"
-              : business.verification_status === "verified"
-                ? "Godkjent"
-                : "Avvist"}
-          </Badge>
+            <Badge
+              className={cn(
+                "text-xs",
+                isPending
+                  ? "bg-amber-100 text-amber-700"
+                  : business.verification_status === "verified"
+                    ? "bg-green-100 text-green-700"
+                    : "bg-red-100 text-red-700"
+              )}
+            >
+              {isPending
+                ? "Venter"
+                : business.verification_status === "verified"
+                  ? "Godkjent"
+                  : "Avvist"}
+            </Badge>
+          </div>
         </div>
 
         {/* Data comparison */}
@@ -279,7 +292,23 @@ function VerificationCard({
         {/* Verified info */}
         {business.verification_status === "verified" && business.verified_at && (
           <div className="mx-6 mb-4 rounded-lg border border-green-200 bg-green-50 p-3 text-sm text-green-800">
-            Godkjent {formatDate(business.verified_at)}
+            {isBankIdVerified ? (
+              <div className="space-y-1">
+                <div className="flex items-center gap-2 font-medium">
+                  <ShieldCheck className="h-4 w-4 text-green-700" />
+                  Automatisk verifisert via{" "}
+                  {business.verification_method === "vipps" ? "Vipps" : "BankID"}
+                </div>
+                <p className="text-green-700">
+                  {business.verified_person_name} — {business.verified_role}
+                </p>
+                <p className="text-xs text-green-600">
+                  {formatDate(business.verified_at)}
+                </p>
+              </div>
+            ) : (
+              <>Godkjent {formatDate(business.verified_at)}</>
+            )}
           </div>
         )}
 
