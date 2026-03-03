@@ -71,7 +71,7 @@ export function MessagingShell({
         </SheetContent>
       </Sheet>
 
-      <div className="flex h-[calc(100vh-10rem)] rounded-xl border overflow-hidden bg-background">
+      <div className="flex h-[calc(100vh-10rem)] rounded-xl border overflow-hidden bg-sand-200">
         {/* Left column — full expanded list */}
         {showFullPanel && (
           <div
@@ -82,7 +82,7 @@ export function MessagingShell({
                 : "w-full lg:w-72 xl:w-80"
             )}
           >
-            <div className="sticky top-0 z-10 flex items-center justify-between border-b bg-background px-4 py-3">
+            <div className="sticky top-0 z-10 flex items-center justify-between border-b bg-sand-200 px-4 py-3">
               <h2 className="text-lg font-semibold">Meldinger</h2>
               {isConversationOpen && (
                 <button

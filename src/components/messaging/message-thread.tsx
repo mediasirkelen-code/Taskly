@@ -218,7 +218,7 @@ export function MessageThread({
   return (
     <div
       ref={containerRef}
-      className="flex-1 overflow-y-auto bg-sand-200/40 px-4 py-4"
+      className="flex-1 overflow-y-auto bg-sand-50 px-4 py-4"
     >
       {messages.length === 0 && (
         <div className="flex h-full flex-col items-center justify-center gap-2">
