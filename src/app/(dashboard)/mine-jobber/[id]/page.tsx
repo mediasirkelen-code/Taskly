@@ -58,6 +58,17 @@ export default async function MineJobberDetailPage({
     .eq("job_id", id)
     .order("created_at", { ascending: false });
 
+  // Fetch conversations for this job
+  const { data: jobConversations } = await supabase
+    .from("conversations")
+    .select("id, business_id")
+    .eq("job_id", id);
+
+  const conversationMap = new Map<string, string>();
+  (jobConversations ?? []).forEach((c) => {
+    conversationMap.set(c.business_id, c.id);
+  });
+
   // Fetch review data if job is completed
   let existingReview: { rating: number; comment: string | null; created_at: string } | undefined;
   let acceptedBusiness: { id: string; company_name: string } | undefined;
@@ -260,6 +271,14 @@ export default async function MineJobberDetailPage({
                         )}
                         <BidStatusBadge status={bid.status as BidStatus} />
                         <BidActions bidId={bid.id} status={bid.status} />
+                        {(() => {
+                          const convId = conversationMap.get(biz.id);
+                          return convId ? (
+                            <Button variant="outline" size="sm" asChild>
+                              <Link href={`/meldinger/${convId}`}>Send melding</Link>
+                            </Button>
+                          ) : null;
+                        })()}
                       </div>
                     </div>
                   </CardContent>
