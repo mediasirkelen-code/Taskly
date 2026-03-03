@@ -2,6 +2,7 @@ import { redirect } from "next/navigation";
 import { createDashboardClient } from "@/lib/supabase/server";
 import { DashboardSidebar } from "@/components/dashboard/dashboard-sidebar";
 import { ConsumerSidebar } from "@/components/dashboard/consumer-sidebar";
+import { RealtimeMessengerProvider } from "@/components/messaging/realtime-messenger-provider";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
 import { Menu } from "lucide-react";
@@ -45,6 +46,7 @@ export default async function DashboardLayout({
     .eq("is_read", false);
 
   let sidebarContent: React.ReactNode;
+  let unreadMessageCount = 0;
 
   if (profile.role === "business") {
     // Fetch business (simple query — no nested joins with .single())
@@ -59,7 +61,7 @@ export default async function DashboardLayout({
     }
 
     // Fetch unread message count for business
-    let unreadMessageCount = 0;
+    unreadMessageCount = 0;
     const { data: bizConvs } = await supabase
       .from("conversations")
       .select("id")
@@ -173,7 +175,7 @@ export default async function DashboardLayout({
       .eq("consumer_id", user.id);
 
     // Fetch unread message count for consumer
-    let unreadMessageCount = 0;
+    unreadMessageCount = 0;
     const { data: consumerConvs } = await supabase
       .from("conversations")
       .select("id")
@@ -204,29 +206,35 @@ export default async function DashboardLayout({
   }
 
   return (
-    <div className="mx-auto px-4 py-6 sm:px-6 lg:px-8" style={{ maxWidth: "80%" }}>
-      <div className="flex gap-6 flex-col lg:flex-row">
-        {/* Mobile sidebar trigger */}
-        <div className="lg:hidden">
-          <Sheet>
-            <SheetTrigger asChild>
-              <Button variant="outline" size="sm">
-                <Menu className="mr-2 h-4 w-4" />
-                Meny
-              </Button>
-            </SheetTrigger>
-            <SheetContent side="left" className="w-80 p-4">
-              {sidebarContent}
-            </SheetContent>
-          </Sheet>
+    <RealtimeMessengerProvider
+      userId={user.id}
+      userName={profile.full_name ?? "Bruker"}
+      initialUnreadTotal={unreadMessageCount}
+    >
+      <div className="mx-auto px-4 py-6 sm:px-6 lg:px-8" style={{ maxWidth: "80%" }}>
+        <div className="flex gap-6 flex-col lg:flex-row">
+          {/* Mobile sidebar trigger */}
+          <div className="lg:hidden">
+            <Sheet>
+              <SheetTrigger asChild>
+                <Button variant="outline" size="sm">
+                  <Menu className="mr-2 h-4 w-4" />
+                  Meny
+                </Button>
+              </SheetTrigger>
+              <SheetContent side="left" className="w-80 p-4">
+                {sidebarContent}
+              </SheetContent>
+            </Sheet>
+          </div>
+
+          {/* Desktop sidebar */}
+          <div className="hidden lg:block">{sidebarContent}</div>
+
+          {/* Main content */}
+          <main className="flex-1 min-w-0">{children}</main>
         </div>
-
-        {/* Desktop sidebar */}
-        <div className="hidden lg:block">{sidebarContent}</div>
-
-        {/* Main content */}
-        <main className="flex-1 min-w-0">{children}</main>
       </div>
-    </div>
+    </RealtimeMessengerProvider>
   );
 }

@@ -11,6 +11,7 @@ import {
   Bell,
   User,
 } from "lucide-react";
+import { useRealtimeMessengerOptional } from "@/components/messaging/realtime-messenger-provider";
 
 type ConsumerProfile = {
   full_name: string | null;
@@ -36,11 +37,14 @@ export function ConsumerSidebar({
         .slice(0, 2)
     : "?";
 
+  const realtime = useRealtimeMessengerOptional();
+  const liveUnreadMessages = realtime?.unreadTotal ?? unreadMessageCount;
+
   const navItems: NavItem[] = [
     { href: "/dashboard", label: "Oversikt", icon: LayoutDashboard },
     { href: "/mine-jobber", label: "Mine jobber", icon: Briefcase },
     { href: "/opprett-jobb", label: "Legg ut jobb", icon: PlusCircle },
-    { href: "/meldinger", label: "Meldinger", icon: MessageSquare, badge: unreadMessageCount },
+    { href: "/meldinger", label: "Meldinger", icon: MessageSquare, badge: liveUnreadMessages },
     { href: "/varsler", label: "Varsler", icon: Bell, badge: unreadCount },
     { href: "/profil", label: "Profil", icon: User },
   ];

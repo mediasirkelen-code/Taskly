@@ -11,6 +11,7 @@ import {
   Bell,
 } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
+import { useRealtimeMessengerOptional } from "@/components/messaging/realtime-messenger-provider";
 
 type BusinessProfile = {
   company_name: string;
@@ -44,11 +45,14 @@ export function DashboardSidebar({
   unreadCount?: number;
   unreadMessageCount?: number;
 }) {
+  const realtime = useRealtimeMessengerOptional();
+  const liveUnreadMessages = realtime?.unreadTotal ?? unreadMessageCount;
+
   const navItems: NavItem[] = [
     { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
     { href: "/finn-jobber", label: "Finn jobber", icon: FileText },
     { href: "/mine-anbud", label: "Mine anbud", icon: Gavel },
-    { href: "/meldinger", label: "Meldinger", icon: MessageSquare, badge: unreadMessageCount },
+    { href: "/meldinger", label: "Meldinger", icon: MessageSquare, badge: liveUnreadMessages },
     { href: "/varsler", label: "Varsler", icon: Bell, badge: unreadCount },
   ];
 
