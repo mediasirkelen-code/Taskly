@@ -2,12 +2,48 @@ import { createDashboardClient } from "@/lib/supabase/server";
 import { redirect, notFound } from "next/navigation";
 import Link from "next/link";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, MoreHorizontal } from "lucide-react";
 import { MessageThread } from "@/components/messaging/message-thread";
 import { MessageInput } from "@/components/messaging/message-input";
 import { TypingIndicator } from "@/components/messaging/typing-indicator";
 import { ConversationContextPanel } from "@/components/messaging/conversation-context-panel";
+import { cn } from "@/lib/utils";
 import type { Message } from "@/components/messaging/message-thread";
+
+const statusLabel: Record<string, string> = {
+  open: "Aktiv",
+  in_progress: "I gang",
+  completed: "Fullført",
+  cancelled: "Kansellert",
+  pending: "Venter",
+  accepted: "Akseptert",
+  rejected: "Avslått",
+  withdrawn: "Trukket",
+};
+
+const statusColors: Record<string, string> = {
+  open: "bg-emerald-100 text-emerald-800",
+  in_progress: "bg-amber-100 text-amber-800",
+  completed: "bg-muted text-foreground",
+  cancelled: "bg-red-100 text-red-800",
+  accepted: "bg-emerald-100 text-emerald-800",
+  rejected: "bg-red-100 text-red-800",
+  pending: "bg-amber-100 text-amber-800",
+  withdrawn: "bg-muted text-muted-foreground",
+};
+
+function StatusBadge({ status }: { status: string }) {
+  return (
+    <span
+      className={cn(
+        "inline-flex shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold",
+        statusColors[status] ?? "bg-muted text-muted-foreground"
+      )}
+    >
+      {statusLabel[status] ?? status}
+    </span>
+  );
+}
 
 function getInitials(name: string): string {
   return name
@@ -160,7 +196,7 @@ export default async function ConversationPage({
       {/* Chat column */}
       <div className="flex flex-1 min-w-0 flex-col">
         {/* Chat header */}
-        <div className="flex items-center gap-3 border-b px-4 py-3 shadow-[0_1px_3px_rgba(0,0,0,0.05)]">
+        <div className="flex items-center gap-3 border-b bg-background px-4 py-3">
           <Link
             href="/meldinger"
             className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg hover:bg-muted transition-colors lg:hidden"
@@ -175,13 +211,24 @@ export default async function ConversationPage({
             </AvatarFallback>
           </Avatar>
           <div className="min-w-0 flex-1">
-            <p className="truncate text-sm font-semibold">{otherName}</p>
+            <div className="flex items-center gap-2">
+              <p className="truncate text-sm font-semibold">{otherName}</p>
+              {job && (
+                <StatusBadge status={job.status} />
+              )}
+            </div>
             {job && (
               <p className="truncate text-xs text-muted-foreground">
                 {job.title}
               </p>
             )}
           </div>
+          <button
+            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-muted-foreground hover:bg-muted transition-colors"
+            aria-label="Flere valg"
+          >
+            <MoreHorizontal className="h-5 w-5" />
+          </button>
         </div>
 
         {/* Messages */}

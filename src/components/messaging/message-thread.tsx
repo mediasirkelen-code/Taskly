@@ -221,15 +221,30 @@ export function MessageThread({
       className="flex-1 overflow-y-auto bg-white px-4 py-4"
     >
       {messages.length === 0 && (
-        <div className="flex h-full flex-col items-center justify-center gap-2">
-          <div className="flex h-12 w-12 items-center justify-center rounded-full bg-muted/60">
-            <svg className="h-5 w-5 text-muted-foreground/50" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
-            </svg>
+        <div className="flex h-full flex-col items-center justify-center gap-3">
+          {/* Illustrated chat bubbles */}
+          <div className="relative w-28 h-24">
+            <div className="absolute left-0 top-1 flex h-10 w-16 items-center justify-center rounded-2xl rounded-bl-sm bg-muted/50">
+              <div className="flex gap-1">
+                <span className="h-1.5 w-1.5 rounded-full bg-muted-foreground/30" />
+                <span className="h-1.5 w-1.5 rounded-full bg-muted-foreground/30" />
+                <span className="h-1.5 w-1.5 rounded-full bg-muted-foreground/30" />
+              </div>
+            </div>
+            <div className="absolute right-0 bottom-1 flex h-10 w-16 items-center justify-center rounded-2xl rounded-br-sm bg-primary/10">
+              <div className="flex gap-1">
+                <span className="h-1.5 w-1.5 rounded-full bg-primary/30" />
+                <span className="h-1.5 w-1.5 rounded-full bg-primary/30" />
+                <span className="h-1.5 w-1.5 rounded-full bg-primary/30" />
+              </div>
+            </div>
           </div>
-          <p className="text-sm text-muted-foreground">
-            Ingen meldinger ennå. Send den første meldingen!
-          </p>
+          <div className="text-center">
+            <p className="font-medium text-foreground">Ingen meldinger enda</p>
+            <p className="mt-0.5 text-sm text-muted-foreground">
+              Send den første meldingen til {otherName}.
+            </p>
+          </div>
         </div>
       )}
 

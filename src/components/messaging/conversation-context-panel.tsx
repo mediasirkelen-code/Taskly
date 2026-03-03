@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Briefcase, MapPin, Calendar, Star, ShieldCheck, ExternalLink } from "lucide-react";
+import { Briefcase, MapPin, Calendar, Star, ShieldCheck, ArrowRight } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { cn } from "@/lib/utils";
 
@@ -114,10 +114,10 @@ export function ConversationContextPanel({ job, bid, otherParty }: ContextProps)
           )}
           <Link
             href={`/finn-jobber/${job.id}`}
-            className="inline-flex items-center gap-1 text-xs font-medium text-primary hover:underline"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary hover:underline"
           >
             Se full jobb
-            <ExternalLink className="h-3 w-3" />
+            <ArrowRight className="h-3 w-3" />
           </Link>
         </div>
       )}
@@ -191,13 +191,108 @@ export function ConversationContextPanel({ job, bid, otherParty }: ContextProps)
         {otherParty.profileUrl && (
           <Link
             href={otherParty.profileUrl}
-            className="inline-flex items-center gap-1 text-xs font-medium text-primary hover:underline"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary hover:underline"
           >
-            Se profil
-            <ExternalLink className="h-3 w-3" />
+            Vis profil
+            <ArrowRight className="h-3 w-3" />
           </Link>
         )}
       </div>
+
+      {/* Status timeline */}
+      {job && (
+        <div className="rounded-xl border bg-card p-4 space-y-3">
+          <h3 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+            Status
+          </h3>
+          <StatusTimeline status={job.status} />
+        </div>
+      )}
+    </div>
+  );
+}
+
+const TIMELINE_STEPS = [
+  { key: "open", label: "Jobb opprettet" },
+  { key: "in_progress", label: "I gang" },
+  { key: "completed", label: "Fullført" },
+];
+
+const STATUS_ORDER: Record<string, number> = {
+  open: 0,
+  in_progress: 1,
+  completed: 2,
+  cancelled: -1,
+};
+
+function StatusTimeline({ status }: { status: string }) {
+  const currentStep = STATUS_ORDER[status] ?? -1;
+  const isCancelled = status === "cancelled";
+
+  if (isCancelled) {
+    return (
+      <div className="flex items-center gap-3">
+        <div className="flex h-6 w-6 items-center justify-center rounded-full bg-red-100">
+          <div className="h-2 w-2 rounded-full bg-red-500" />
+        </div>
+        <span className="text-sm font-medium text-red-700">Kansellert</span>
+      </div>
+    );
+  }
+
+  return (
+    <div className="space-y-0">
+      {TIMELINE_STEPS.map((step, i) => {
+        const stepIdx = i;
+        const isCompleted = stepIdx <= currentStep;
+        const isActive = stepIdx === currentStep;
+        const isLast = i === TIMELINE_STEPS.length - 1;
+
+        return (
+          <div key={step.key} className="flex items-stretch gap-3">
+            <div className="flex flex-col items-center">
+              <div
+                className={cn(
+                  "flex h-5 w-5 items-center justify-center rounded-full border-2",
+                  isActive
+                    ? "border-primary bg-primary"
+                    : isCompleted
+                      ? "border-primary bg-primary"
+                      : "border-muted-foreground/30 bg-background"
+                )}
+              >
+                {isCompleted && (
+                  <div className="h-1.5 w-1.5 rounded-full bg-white" />
+                )}
+              </div>
+              {!isLast && (
+                <div
+                  className={cn(
+                    "w-0.5 flex-1 min-h-5",
+                    stepIdx < currentStep
+                      ? "bg-primary"
+                      : "bg-muted-foreground/20"
+                  )}
+                />
+              )}
+            </div>
+            <div className="pb-4">
+              <p
+                className={cn(
+                  "text-sm leading-5",
+                  isActive
+                    ? "font-semibold text-foreground"
+                    : isCompleted
+                      ? "font-medium text-foreground"
+                      : "text-muted-foreground"
+                )}
+              >
+                {step.label}
+              </p>
+            </div>
+          </div>
+        );
+      })}
     </div>
   );
 }

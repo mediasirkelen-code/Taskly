@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
-import { ChevronsLeft, ChevronsRight } from "lucide-react";
+import { ChevronsLeft, ChevronsRight, Plus } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { GroupedConversationList } from "./grouped-conversation-list";
 import {
@@ -76,23 +76,29 @@ export function MessagingShell({
         {showFullPanel && (
           <div
             className={cn(
-              "shrink-0 border-r overflow-y-auto bg-secondary motion-safe:animate-in motion-safe:slide-in-from-left motion-safe:duration-300",
+              "shrink-0 border-r overflow-y-auto bg-background motion-safe:animate-in motion-safe:slide-in-from-left motion-safe:duration-300",
               isConversationOpen
                 ? "hidden lg:block lg:w-72 xl:w-80"
                 : "w-full lg:w-72 xl:w-80"
             )}
           >
-            <div className="sticky top-0 z-10 flex items-center justify-between border-b bg-secondary px-4 py-3">
-              <h2 className="text-lg font-semibold">Meldinger</h2>
-              {isConversationOpen && (
-                <button
-                  onClick={() => setPanelExpanded(false)}
-                  className="flex h-7 w-7 items-center justify-center rounded-md text-muted-foreground hover:bg-muted transition-colors"
-                  aria-label="Minimer panel"
-                >
-                  <ChevronsLeft className="h-4 w-4" />
-                </button>
-              )}
+            <div className="sticky top-0 z-10 border-b bg-background px-4 py-3 space-y-3">
+              <div className="flex items-center justify-between">
+                <h2 className="text-lg font-semibold">Meldinger</h2>
+                {isConversationOpen && (
+                  <button
+                    onClick={() => setPanelExpanded(false)}
+                    className="flex h-7 w-7 items-center justify-center rounded-md text-muted-foreground hover:bg-muted transition-colors"
+                    aria-label="Minimer panel"
+                  >
+                    <ChevronsLeft className="h-4 w-4" />
+                  </button>
+                )}
+              </div>
+              <button className="flex w-full items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90">
+                <Plus className="h-4 w-4" />
+                Ny melding
+              </button>
             </div>
             <GroupedConversationList activeId={activeId} />
           </div>
