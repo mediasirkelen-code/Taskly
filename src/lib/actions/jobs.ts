@@ -286,3 +286,197 @@ export async function deleteJobImage(imageId: string) {
 
   return { success: true };
 }
+
+export async function getJobForEdit(jobId: string) {
+  const supabase = await createClient();
+  if (!supabase) return null;
+
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user) return null;
+
+  const { data: job } = await supabase
+    .from("jobs")
+    .select(
+      "id, title, description, city, postal_code, address, budget_min, budget_max, deadline, status, consumer_id"
+    )
+    .eq("id", jobId)
+    .single();
+
+  if (!job || job.consumer_id !== user.id || job.status !== "open") return null;
+
+  const { data: jobCategories } = await supabase
+    .from("job_categories")
+    .select("category_id")
+    .eq("job_id", jobId);
+
+  const { data: jobImages } = await supabase
+    .from("job_images")
+    .select("id, storage_path, sort_order")
+    .eq("job_id", jobId)
+    .order("sort_order");
+
+  const { count: bidCount } = await supabase
+    .from("bids")
+    .select("id", { count: "exact", head: true })
+    .eq("job_id", jobId);
+
+  return {
+    ...job,
+    category_ids: jobCategories?.map((c) => c.category_id) ?? [],
+    images: jobImages ?? [],
+    hasBids: (bidCount ?? 0) > 0,
+  };
+}
+
+export async function updateJob(jobId: string, formData: FormData) {
+  const supabase = await createClient();
+  if (!supabase) return { error: "Ikke autentisert" };
+
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user) return { error: "Ikke autentisert" };
+
+  // Verify ownership and status
+  const { data: job } = await supabase
+    .from("jobs")
+    .select("id, consumer_id, status")
+    .eq("id", jobId)
+    .single();
+
+  if (!job) return { error: "Oppdrag ikke funnet" };
+  if (job.consumer_id !== user.id) return { error: "Ingen tilgang" };
+  if (job.status !== "open") return { error: "Kun åpne oppdrag kan redigeres" };
+
+  // Check bid count
+  const { count: bidCount } = await supabase
+    .from("bids")
+    .select("id", { count: "exact", head: true })
+    .eq("job_id", jobId);
+
+  const hasBids = (bidCount ?? 0) > 0;
+
+  if (hasBids) {
+    // Bids-locked mode: only description can be updated
+    const description = formData.get("description") as string;
+    if (
+      !description ||
+      description.length < 20 ||
+      description.length > 2000
+    ) {
+      return {
+        error: "Beskrivelse må være mellom 20 og 2000 tegn",
+      };
+    }
+
+    const { error: updateError } = await supabase
+      .from("jobs")
+      .update({ description })
+      .eq("id", jobId);
+
+    if (updateError) {
+      console.error("updateJob (bids-locked) error:", updateError);
+      return { error: "Kunne ikke oppdatere oppdraget. Prøv igjen." };
+    }
+  } else {
+    // No bids: full update allowed
+    const categoryIdsRaw = formData.get("category_ids");
+    let categoryIds: string[] = [];
+    try {
+      categoryIds = JSON.parse(categoryIdsRaw as string);
+    } catch {
+      return { error: "Ugyldig kategori-data" };
+    }
+
+    const raw = {
+      title: formData.get("title"),
+      description: formData.get("description"),
+      category_ids: categoryIds,
+      city: formData.get("city"),
+      postal_code: formData.get("postal_code"),
+      address: formData.get("address") || undefined,
+      budget_min: formData.get("budget_min") || undefined,
+      budget_max: formData.get("budget_max") || undefined,
+      deadline: formData.get("deadline") || undefined,
+    };
+
+    const result = jobSchema.safeParse(raw);
+    if (!result.success) {
+      return { error: result.error.issues[0].message };
+    }
+
+    const { error: updateError } = await supabase
+      .from("jobs")
+      .update({
+        category_id: result.data.category_ids[0],
+        title: result.data.title,
+        description: result.data.description,
+        city: result.data.city,
+        postal_code: result.data.postal_code,
+        address: result.data.address ?? null,
+        budget_min: result.data.budget_min ?? null,
+        budget_max: result.data.budget_max ?? null,
+        deadline: result.data.deadline ?? null,
+      })
+      .eq("id", jobId);
+
+    if (updateError) {
+      console.error("updateJob error:", updateError);
+      return { error: "Kunne ikke oppdatere oppdraget. Prøv igjen." };
+    }
+
+    // Update categories: delete existing + re-insert
+    await supabase.from("job_categories").delete().eq("job_id", jobId);
+
+    const catRows = result.data.category_ids.map((catId) => ({
+      job_id: jobId,
+      category_id: catId,
+    }));
+
+    const { error: catError } = await supabase
+      .from("job_categories")
+      .insert(catRows);
+
+    if (catError) {
+      console.error("updateJob category insert error:", catError);
+    }
+  }
+
+  // Handle new images (both modes)
+  const imagePaths = formData.getAll("image_paths") as string[];
+  if (imagePaths.length > 0) {
+    // Get current max sort_order
+    const { data: existingImages } = await supabase
+      .from("job_images")
+      .select("sort_order")
+      .eq("job_id", jobId)
+      .order("sort_order", { ascending: false })
+      .limit(1);
+
+    const startOrder =
+      existingImages && existingImages.length > 0
+        ? existingImages[0].sort_order + 1
+        : 0;
+
+    const imageRows = imagePaths.map((path, index) => ({
+      job_id: jobId,
+      storage_path: path,
+      sort_order: startOrder + index,
+    }));
+
+    const { error: imgError } = await supabase
+      .from("job_images")
+      .insert(imageRows);
+
+    if (imgError) {
+      console.error("updateJob image insert error:", imgError);
+    }
+  }
+
+  revalidatePath(`/mine-jobber/${jobId}`);
+  revalidatePath("/finn-jobber");
+  revalidatePath("/dashboard");
+  return { success: true };
+}
