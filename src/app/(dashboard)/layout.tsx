@@ -2,6 +2,7 @@ import { redirect } from "next/navigation";
 import { createDashboardClient } from "@/lib/supabase/server";
 import { DashboardSidebar } from "@/components/dashboard/dashboard-sidebar";
 import { ConsumerSidebar } from "@/components/dashboard/consumer-sidebar";
+import { DashboardShell } from "@/components/dashboard/dashboard-shell";
 import { RealtimeMessengerProvider } from "@/components/messaging/realtime-messenger-provider";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
@@ -212,9 +213,9 @@ export default async function DashboardLayout({
       initialUnreadTotal={unreadMessageCount}
     >
       <div className="mx-auto px-4 py-6 sm:px-6 lg:px-8" style={{ maxWidth: "80%" }}>
-        <div className="flex gap-6 flex-col lg:flex-row">
-          {/* Mobile sidebar trigger */}
-          <div className="lg:hidden">
+        <DashboardShell
+          sidebar={sidebarContent}
+          mobileTrigger={
             <Sheet>
               <SheetTrigger asChild>
                 <Button variant="outline" size="sm">
@@ -226,14 +227,10 @@ export default async function DashboardLayout({
                 {sidebarContent}
               </SheetContent>
             </Sheet>
-          </div>
-
-          {/* Desktop sidebar */}
-          <div className="hidden lg:block">{sidebarContent}</div>
-
-          {/* Main content */}
-          <main className="flex-1 min-w-0">{children}</main>
-        </div>
+          }
+        >
+          {children}
+        </DashboardShell>
       </div>
     </RealtimeMessengerProvider>
   );
