@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState, useCallback } from "react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Check, CheckCheck, Copy } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { markAsRead } from "@/lib/actions/messages";
 import { useRealtimeMessenger } from "./realtime-messenger-provider";
@@ -31,7 +32,7 @@ function formatDateLabel(dateStr: string): string {
 
   const dateOnly = date.toDateString();
   if (dateOnly === today.toDateString()) return "I dag";
-  if (dateOnly === yesterday.toDateString()) return "I g\u00e5r";
+  if (dateOnly === yesterday.toDateString()) return "I går";
 
   return date.toLocaleDateString("nb-NO", {
     day: "numeric",
@@ -74,7 +75,6 @@ function clusterMessages(messages: Message[], currentUserId: string): MessageClu
   const clusters: MessageCluster[] = [];
   for (const msg of messages) {
     if (msg.message_type === "system") {
-      // System messages are their own cluster
       clusters.push({ senderId: msg.sender_id, messages: [msg], isOwn: false });
       continue;
     }
@@ -95,6 +95,91 @@ function clusterMessages(messages: Message[], currentUserId: string): MessageClu
   return clusters;
 }
 
+/** Single message bubble with hover actions */
+function MessageBubble({
+  msg,
+  isOwn,
+  isLast,
+  otherName,
+  otherAvatar,
+}: {
+  msg: Message;
+  isOwn: boolean;
+  isLast: boolean;
+  otherName: string;
+  otherAvatar: string | null;
+}) {
+  const [copied, setCopied] = useState(false);
+
+  const handleCopy = useCallback(async () => {
+    await navigator.clipboard.writeText(msg.content);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 1500);
+  }, [msg.content]);
+
+  return (
+    <div
+      className={cn(
+        "group relative flex items-end gap-2",
+        isLast ? "" : "mb-1",
+        isOwn ? "justify-end" : "justify-start",
+        "motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-1 motion-safe:duration-300"
+      )}
+    >
+      {/* Avatar or spacer for received messages */}
+      {!isOwn && (
+        isLast ? (
+          <Avatar size="sm" className="shrink-0 ring-2 ring-white shadow-sm">
+            <AvatarImage src={otherAvatar ?? undefined} alt={otherName} />
+            <AvatarFallback className="text-[10px]">
+              {getInitials(otherName)}
+            </AvatarFallback>
+          </Avatar>
+        ) : (
+          <div className="w-8 shrink-0" />
+        )
+      )}
+
+      {/* Hover action (copy) — appears on opposite side of bubble */}
+      <button
+        onClick={handleCopy}
+        className={cn(
+          "flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white shadow-md border border-sand-200 text-muted-foreground opacity-0 transition-all duration-150 hover:text-foreground hover:scale-110 group-hover:opacity-100 focus:opacity-100",
+          isOwn ? "order-first" : "order-last"
+        )}
+        aria-label="Kopier melding"
+      >
+        {copied ? (
+          <Check className="h-3 w-3 text-teal-600" />
+        ) : (
+          <Copy className="h-3 w-3" />
+        )}
+      </button>
+
+      {/* Message bubble */}
+      <div
+        className={cn(
+          "max-w-[70%] rounded-2xl px-3.5 py-2.5 transition-shadow duration-150",
+          isOwn
+            ? cn(
+                "bg-teal-700 text-white shadow-md shadow-teal-900/10",
+                isLast ? "rounded-br-sm" : ""
+              )
+            : cn(
+                "bg-white text-foreground shadow-sm border border-sand-200/60",
+                isLast ? "rounded-bl-sm" : ""
+              ),
+          "group-hover:shadow-lg"
+        )}
+      >
+        <p className="whitespace-pre-wrap break-words text-[13.5px] leading-relaxed">
+          {msg.content}
+        </p>
+      </div>
+    </div>
+  );
+}
+
 export function MessageThread({
   conversationId,
   initialMessages,
@@ -112,17 +197,14 @@ export function MessageThread({
   const bottomRef = useRef<HTMLDivElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
 
-  // Set active conversation + hydrate initial messages
   useEffect(() => {
     setActiveConversation(conversationId, initialMessages);
     markAsRead(conversationId);
-
     return () => {
       setActiveConversation(null);
     };
   }, [conversationId, initialMessages, setActiveConversation]);
 
-  // Auto-scroll to bottom (scoped to container, not the whole page)
   useEffect(() => {
     const container = containerRef.current;
     if (container) {
@@ -136,12 +218,17 @@ export function MessageThread({
   return (
     <div
       ref={containerRef}
-      className="flex-1 overflow-y-auto bg-sand-100/40 px-4 py-4"
+      className="flex-1 overflow-y-auto bg-gradient-to-b from-sand-50 via-sand-100/30 to-sand-50 px-4 py-4"
     >
       {messages.length === 0 && (
-        <div className="flex h-full items-center justify-center">
+        <div className="flex h-full flex-col items-center justify-center gap-2">
+          <div className="flex h-12 w-12 items-center justify-center rounded-full bg-sand-200/60">
+            <svg className="h-5 w-5 text-muted-foreground/50" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+            </svg>
+          </div>
           <p className="text-sm text-muted-foreground">
-            Ingen meldinger enn&aring;. Send den f&oslash;rste meldingen!
+            Ingen meldinger ennå. Send den første meldingen!
           </p>
         </div>
       )}
@@ -151,20 +238,17 @@ export function MessageThread({
 
         return (
           <div key={dateKey}>
-            {/* Date separator */}
-            <div className="my-4 flex items-center gap-3">
-              <div className="h-px flex-1 bg-border" />
-              <span className="text-xs font-medium text-muted-foreground">
+            {/* Date separator — pill badge style */}
+            <div className="my-6 flex items-center justify-center">
+              <span className="rounded-full bg-sand-200/80 px-3.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground shadow-sm">
                 {formatDateLabel(dayMessages[0].created_at)}
               </span>
-              <div className="h-px flex-1 bg-border" />
             </div>
 
-            {/* Clusters for this day */}
+            {/* Clusters */}
             {clusters.map((cluster, clusterIdx) => {
               const isSystemCluster = cluster.messages[0].message_type === "system";
 
-              // System messages render as their own centered cluster
               if (isSystemCluster) {
                 const msg = cluster.messages[0];
                 return (
@@ -172,8 +256,8 @@ export function MessageThread({
                     key={msg.id}
                     className="mb-6 flex justify-center motion-safe:animate-in motion-safe:fade-in motion-safe:duration-200"
                   >
-                    <div className="rounded-lg bg-muted/60 px-4 py-2 text-center">
-                      <p className="text-xs text-muted-foreground">{msg.content}</p>
+                    <div className="rounded-lg bg-sand-200/50 px-4 py-2 text-center shadow-sm">
+                      <p className="text-xs font-medium text-muted-foreground">{msg.content}</p>
                       <p className="mt-0.5 text-[10px] text-muted-foreground/70">
                         {formatTime(msg.created_at)}
                       </p>
@@ -188,15 +272,15 @@ export function MessageThread({
                 <div
                   key={`cluster-${clusterIdx}-${cluster.messages[0].id}`}
                   className={cn(
-                    "mb-6",
+                    "mb-5",
                     cluster.isOwn ? "flex flex-col items-end" : "flex flex-col items-start"
                   )}
                 >
                   {/* Sender label */}
                   <p
                     className={cn(
-                      "mb-1 text-xs font-medium text-muted-foreground",
-                      cluster.isOwn ? "text-right" : "text-left",
+                      "mb-1.5 text-[11px] font-semibold tracking-wide text-muted-foreground/80",
+                      cluster.isOwn ? "text-right pr-1" : "text-left",
                       !cluster.isOwn && "ml-10"
                     )}
                   >
@@ -206,65 +290,37 @@ export function MessageThread({
                   {/* Messages in cluster */}
                   {cluster.messages.map((msg, msgIdx) => {
                     const isLast = msgIdx === cluster.messages.length - 1;
-
                     return (
-                      <div
+                      <MessageBubble
                         key={msg.id}
-                        className={cn(
-                          isLast ? "" : "mb-1",
-                          "flex items-end gap-2 motion-safe:animate-in motion-safe:fade-in motion-safe:duration-200",
-                          cluster.isOwn ? "justify-end" : "justify-start"
-                        )}
-                      >
-                        {/* Avatar or spacer for received messages */}
-                        {!cluster.isOwn && (
-                          isLast ? (
-                            <Avatar size="sm" className="shrink-0">
-                              <AvatarImage
-                                src={otherAvatar ?? undefined}
-                                alt={otherName}
-                              />
-                              <AvatarFallback className="text-[10px]">
-                                {getInitials(otherName)}
-                              </AvatarFallback>
-                            </Avatar>
-                          ) : (
-                            <div className="w-8 shrink-0" />
-                          )
-                        )}
-
-                        {/* Message bubble */}
-                        <div
-                          className={cn(
-                            "max-w-[75%] rounded-2xl px-3.5 py-2 shadow-sm",
-                            cluster.isOwn
-                              ? cn(
-                                  "bg-primary text-primary-foreground",
-                                  isLast && "rounded-br-md"
-                                )
-                              : cn(
-                                  "bg-sand-100 text-foreground",
-                                  isLast && "rounded-bl-md"
-                                )
-                          )}
-                        >
-                          <p className="whitespace-pre-wrap break-words text-sm">
-                            {msg.content}
-                          </p>
-                        </div>
-                      </div>
+                        msg={msg}
+                        isOwn={cluster.isOwn}
+                        isLast={isLast}
+                        otherName={otherName}
+                        otherAvatar={otherAvatar}
+                      />
                     );
                   })}
 
-                  {/* Timestamp after last message in cluster */}
-                  <p
+                  {/* Timestamp + read receipt after last message */}
+                  <div
                     className={cn(
-                      "mt-1 text-[10px] text-muted-foreground",
-                      cluster.isOwn ? "text-right" : "text-left ml-10"
+                      "mt-1.5 flex items-center gap-1",
+                      cluster.isOwn ? "justify-end pr-1" : "justify-start ml-10"
                     )}
                   >
-                    {formatTime(lastMsgInCluster.created_at)}
-                  </p>
+                    <span className="text-[11px] text-muted-foreground/70">
+                      {formatTime(lastMsgInCluster.created_at)}
+                    </span>
+                    {/* Read receipt for own messages */}
+                    {cluster.isOwn && (
+                      lastMsgInCluster.is_read ? (
+                        <CheckCheck className="h-3.5 w-3.5 text-teal-500" />
+                      ) : (
+                        <Check className="h-3.5 w-3.5 text-muted-foreground/50" />
+                      )
+                    )}
+                  </div>
                 </div>
               );
             })}
