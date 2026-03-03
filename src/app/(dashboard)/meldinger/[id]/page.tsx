@@ -1,12 +1,23 @@
 import { createDashboardClient } from "@/lib/supabase/server";
 import { redirect, notFound } from "next/navigation";
 import Link from "next/link";
-import { Button } from "@/components/ui/button";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { ArrowLeft } from "lucide-react";
 import { MessageThread } from "@/components/messaging/message-thread";
 import { MessageInput } from "@/components/messaging/message-input";
 import { TypingIndicator } from "@/components/messaging/typing-indicator";
 import { ConversationContextPanel } from "@/components/messaging/conversation-context-panel";
 import type { Message } from "@/components/messaging/message-thread";
+
+function getInitials(name: string): string {
+  return name
+    .split(" ")
+    .filter(Boolean)
+    .map((part) => part[0])
+    .join("")
+    .toUpperCase()
+    .slice(0, 2) || "?";
+}
 
 export default async function ConversationPage({
   params,
@@ -149,15 +160,20 @@ export default async function ConversationPage({
       {/* Chat column */}
       <div className="flex flex-1 min-w-0 flex-col">
         {/* Chat header */}
-        <div className="flex items-center gap-3 border-b px-4 py-3">
-          <Button
-            variant="ghost"
-            size="sm"
-            asChild
-            className="shrink-0 lg:hidden"
+        <div className="flex items-center gap-3 border-b px-4 py-3 shadow-[0_1px_3px_rgba(0,0,0,0.05)]">
+          <Link
+            href="/meldinger"
+            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg hover:bg-muted transition-colors lg:hidden"
+            aria-label="Tilbake til samtaler"
           >
-            <Link href="/meldinger">Tilbake</Link>
-          </Button>
+            <ArrowLeft className="h-4 w-4" />
+          </Link>
+          <Avatar className="h-8 w-8 shrink-0">
+            <AvatarImage src={otherAvatar ?? undefined} alt={otherName} />
+            <AvatarFallback className="text-xs">
+              {getInitials(otherName)}
+            </AvatarFallback>
+          </Avatar>
           <div className="min-w-0 flex-1">
             <p className="truncate text-sm font-semibold">{otherName}</p>
             {job && (
@@ -184,7 +200,7 @@ export default async function ConversationPage({
       </div>
 
       {/* Context panel (desktop only) */}
-      <div className="hidden w-72 shrink-0 border-l overflow-y-auto xl:block xl:w-80">
+      <div className="hidden w-72 shrink-0 border-l overflow-y-auto xl:block xl:w-80 motion-safe:animate-in motion-safe:slide-in-from-right motion-safe:duration-300">
         <ConversationContextPanel {...contextData} />
       </div>
     </div>

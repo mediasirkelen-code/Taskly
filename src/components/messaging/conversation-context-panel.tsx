@@ -1,5 +1,7 @@
 import Link from "next/link";
-import { Separator } from "@/components/ui/separator";
+import { Briefcase, MapPin, Calendar, Star, ShieldCheck, ExternalLink } from "lucide-react";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { cn } from "@/lib/utils";
 
 type ContextProps = {
   job: {
@@ -32,103 +34,167 @@ type ContextProps = {
 const statusLabel: Record<string, string> = {
   open: "Aktiv",
   in_progress: "I gang",
-  completed: "Fullfort",
+  completed: "Fullført",
   cancelled: "Kansellert",
   pending: "Venter",
   accepted: "Akseptert",
-  rejected: "Avslatt",
+  rejected: "Avslått",
   withdrawn: "Trukket",
 };
 
+const statusColors: Record<string, string> = {
+  open: "bg-teal-100 text-teal-800",
+  in_progress: "bg-amber-100 text-amber-800",
+  completed: "bg-sand-200 text-foreground",
+  cancelled: "bg-red-100 text-red-800",
+  accepted: "bg-teal-100 text-teal-800",
+  rejected: "bg-red-100 text-red-800",
+  pending: "bg-amber-100 text-amber-800",
+  withdrawn: "bg-sand-200 text-muted-foreground",
+};
+
+function StatusBadge({ status }: { status: string }) {
+  return (
+    <span
+      className={cn(
+        "inline-flex rounded-full px-2.5 py-0.5 text-xs font-medium",
+        statusColors[status] ?? "bg-muted text-muted-foreground"
+      )}
+    >
+      {statusLabel[status] ?? status}
+    </span>
+  );
+}
+
 function formatBudget(min: number | null, max: number | null): string {
   const fmt = (n: number) => n.toLocaleString("nb-NO", { maximumFractionDigits: 0 });
-  if (min && max) return `${fmt(min)} - ${fmt(max)} kr`;
+  if (min && max) return `${fmt(min)} – ${fmt(max)} kr`;
   if (max) return `Inntil ${fmt(max)} kr`;
   if (min) return `Fra ${fmt(min)} kr`;
   return "Ikke oppgitt";
 }
 
+function getInitials(name: string): string {
+  return name
+    .split(" ")
+    .filter(Boolean)
+    .map((part) => part[0])
+    .join("")
+    .toUpperCase()
+    .slice(0, 2) || "?";
+}
+
 export function ConversationContextPanel({ job, bid, otherParty }: ContextProps) {
   return (
-    <div className="p-4 space-y-5 text-sm">
-      {/* Job section */}
+    <div className="space-y-3 p-4">
+      {/* Job card */}
       {job && (
-        <div className="space-y-2">
-          <h3 className="font-semibold text-xs uppercase tracking-wide text-muted-foreground">
-            Jobb
-          </h3>
-          <p className="font-semibold">{job.title}</p>
+        <div className="rounded-xl border bg-card p-4 space-y-3">
+          <div className="flex items-center justify-between gap-2">
+            <h3 className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+              <Briefcase className="h-3.5 w-3.5" />
+              Jobb
+            </h3>
+            <StatusBadge status={job.status} />
+          </div>
+          <p className="font-semibold text-sm">{job.title}</p>
           {job.categoryName && (
-            <p className="text-muted-foreground">Kategori: {job.categoryName}</p>
+            <span className="inline-flex rounded-md bg-sand-100 px-2 py-0.5 text-xs text-muted-foreground">
+              {job.categoryName}
+            </span>
           )}
-          <p className="text-muted-foreground">
-            Status: {statusLabel[job.status] ?? job.status}
-          </p>
-          <p className="text-muted-foreground">
-            Budsjett: {formatBudget(job.budgetMin, job.budgetMax)}
+          <p className="text-sm font-bold">
+            {formatBudget(job.budgetMin, job.budgetMax)}
           </p>
           {job.city && (
-            <p className="text-muted-foreground">Sted: {job.city}</p>
+            <p className="flex items-center gap-1.5 text-sm text-muted-foreground">
+              <MapPin className="h-3.5 w-3.5 shrink-0" />
+              {job.city}
+            </p>
           )}
           <Link
             href={`/finn-jobber/${job.id}`}
-            className="text-xs text-primary hover:underline"
+            className="inline-flex items-center gap-1 text-xs font-medium text-primary hover:underline"
           >
             Se full jobb
+            <ExternalLink className="h-3 w-3" />
           </Link>
         </div>
       )}
 
-      <Separator />
-
-      {/* Bid section */}
+      {/* Bid card */}
       {bid && (
-        <>
-          <div className="space-y-2">
-            <h3 className="font-semibold text-xs uppercase tracking-wide text-muted-foreground">
+        <div className="rounded-xl border bg-card p-4 space-y-3">
+          <div className="flex items-center justify-between gap-2">
+            <h3 className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
               Anbud
             </h3>
-            <p className="font-semibold">
-              {bid.amount.toLocaleString("nb-NO")} kr
-            </p>
-            {bid.estimatedDays && (
-              <p className="text-muted-foreground">
-                Estimert: {bid.estimatedDays} dager
-              </p>
-            )}
-            {bid.description && (
-              <p className="text-muted-foreground line-clamp-3">
-                {bid.description}
-              </p>
-            )}
-            <p className="text-muted-foreground">
-              Status: {statusLabel[bid.status] ?? bid.status}
-            </p>
+            <StatusBadge status={bid.status} />
           </div>
-          <Separator />
-        </>
+          <p className="text-lg font-bold">
+            {bid.amount.toLocaleString("nb-NO")} kr
+          </p>
+          {bid.estimatedDays && (
+            <p className="flex items-center gap-1.5 text-sm text-muted-foreground">
+              <Calendar className="h-3.5 w-3.5 shrink-0" />
+              Estimert: {bid.estimatedDays} dager
+            </p>
+          )}
+          {bid.description && (
+            <p className="text-sm text-muted-foreground line-clamp-3">
+              {bid.description}
+            </p>
+          )}
+        </div>
       )}
 
-      {/* Other party section */}
-      <div className="space-y-2">
-        <h3 className="font-semibold text-xs uppercase tracking-wide text-muted-foreground">
+      {/* Profile card */}
+      <div className="rounded-xl border bg-card p-4 space-y-3">
+        <h3 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
           {otherParty.isBusiness ? "Bedrift" : "Oppdragsgiver"}
         </h3>
-        <p className="font-semibold">{otherParty.name}</p>
-        {otherParty.isBusiness && otherParty.rating > 0 && (
-          <p className="text-muted-foreground">
-            {otherParty.rating.toFixed(1)} ({otherParty.totalReviews} vurderinger)
-          </p>
-        )}
+        <div className="flex items-center gap-3">
+          <Avatar className="h-10 w-10">
+            <AvatarImage src={otherParty.avatar ?? undefined} alt={otherParty.name} />
+            <AvatarFallback>{getInitials(otherParty.name)}</AvatarFallback>
+          </Avatar>
+          <div>
+            <p className="font-semibold text-sm">{otherParty.name}</p>
+            {otherParty.isBusiness && otherParty.rating > 0 && (
+              <div className="flex items-center gap-1 mt-0.5">
+                <div className="flex items-center gap-0.5">
+                  {Array.from({ length: 5 }).map((_, i) => (
+                    <Star
+                      key={i}
+                      className={cn(
+                        "h-3 w-3",
+                        i < Math.round(otherParty.rating)
+                          ? "fill-amber-400 text-amber-400"
+                          : "text-muted-foreground/30"
+                      )}
+                    />
+                  ))}
+                </div>
+                <span className="text-xs text-muted-foreground">
+                  ({otherParty.totalReviews})
+                </span>
+              </div>
+            )}
+          </div>
+        </div>
         {otherParty.isBusiness && otherParty.isVerified && (
-          <p className="text-muted-foreground">Verifisert</p>
+          <div className="flex items-center gap-1.5 text-sm text-teal-700">
+            <ShieldCheck className="h-4 w-4" />
+            <span className="font-medium">Verifisert</span>
+          </div>
         )}
         {otherParty.profileUrl && (
           <Link
             href={otherParty.profileUrl}
-            className="text-xs text-primary hover:underline"
+            className="inline-flex items-center gap-1 text-xs font-medium text-primary hover:underline"
           >
             Se profil
+            <ExternalLink className="h-3 w-3" />
           </Link>
         )}
       </div>
