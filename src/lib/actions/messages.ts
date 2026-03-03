@@ -159,7 +159,7 @@ export async function getConversations(): Promise<{
     .from("businesses")
     .select("id, profile_id")
     .eq("profile_id", user.id)
-    .single();
+    .maybeSingle();
 
   const isBusiness = !!business;
 
@@ -171,7 +171,7 @@ export async function getConversations(): Promise<{
       id, job_id, consumer_id, business_id, last_message_at, created_at,
       jobs(id, title, status),
       profiles!conversations_consumer_id_fkey(full_name, avatar_url),
-      businesses!conversations_business_id_fkey(profile_id, company_name, profiles(full_name, avatar_url))
+      businesses!conversations_business_id_fkey(profile_id, company_name, profiles!businesses_profile_id_fkey(full_name, avatar_url))
     `
     )
     .or(
@@ -182,7 +182,7 @@ export async function getConversations(): Promise<{
     .order("last_message_at", { ascending: false, nullsFirst: false });
 
   if (error) {
-    console.error("getConversations error:", error);
+    console.error("getConversations error:", JSON.stringify(error, null, 2));
     return { error: "Kunne ikke hente samtaler" };
   }
 
