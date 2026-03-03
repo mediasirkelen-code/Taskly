@@ -503,6 +503,7 @@ export type Database = {
           content: string;
           is_read: boolean;
           created_at: string;
+          message_type: string;
         };
         Insert: {
           id?: string;
@@ -511,10 +512,12 @@ export type Database = {
           content: string;
           is_read?: boolean;
           created_at?: string;
+          message_type?: string;
         };
         Update: {
           content?: string;
           is_read?: boolean;
+          message_type?: string;
         };
         Relationships: [
           {

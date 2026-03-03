@@ -106,7 +106,7 @@ export default async function ConversationPage({
     content: m.content,
     is_read: m.is_read,
     created_at: m.created_at,
-    message_type: (m as Record<string, unknown>).message_type as string ?? "text",
+    message_type: m.message_type ?? "text",
   }));
 
   const contextData = {
