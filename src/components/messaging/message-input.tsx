@@ -47,7 +47,7 @@ export function MessageInput({
   }
 
   return (
-    <div className="border-t border-sand-200/60 bg-sand-50 px-4 pb-4 pt-3">
+    <div className="border-t border-sand-200/60 bg-white px-4 pb-4 pt-3">
       <div className="flex items-end gap-2 rounded-2xl border border-sand-200 bg-sand-50/80 px-3 py-2 transition-colors focus-within:border-teal-300 focus-within:ring-2 focus-within:ring-teal-100">
         <Textarea
           value={content}

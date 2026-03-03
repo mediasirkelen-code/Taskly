@@ -71,18 +71,18 @@ export function MessagingShell({
         </SheetContent>
       </Sheet>
 
-      <div className="flex h-[calc(100vh-10rem)] rounded-xl border overflow-hidden bg-sand-200">
+      <div className="flex h-[calc(100vh-10rem)] rounded-xl border overflow-hidden bg-background">
         {/* Left column — full expanded list */}
         {showFullPanel && (
           <div
             className={cn(
-              "shrink-0 border-r overflow-y-auto motion-safe:animate-in motion-safe:slide-in-from-left motion-safe:duration-300",
+              "shrink-0 border-r overflow-y-auto bg-sand-100 motion-safe:animate-in motion-safe:slide-in-from-left motion-safe:duration-300",
               isConversationOpen
                 ? "hidden lg:block lg:w-72 xl:w-80"
                 : "w-full lg:w-72 xl:w-80"
             )}
           >
-            <div className="sticky top-0 z-10 flex items-center justify-between border-b bg-sand-200 px-4 py-3">
+            <div className="sticky top-0 z-10 flex items-center justify-between border-b bg-sand-100 px-4 py-3">
               <h2 className="text-lg font-semibold">Meldinger</h2>
               {isConversationOpen && (
                 <button

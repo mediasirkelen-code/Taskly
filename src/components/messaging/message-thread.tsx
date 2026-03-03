@@ -166,7 +166,7 @@ function MessageBubble({
                 isLast ? "rounded-br-sm" : ""
               )
             : cn(
-                "bg-white text-foreground shadow-sm border border-sand-200/60",
+                "bg-sand-100 text-foreground shadow-sm",
                 isLast ? "rounded-bl-sm" : ""
               ),
           "group-hover:shadow-lg"
@@ -218,7 +218,7 @@ export function MessageThread({
   return (
     <div
       ref={containerRef}
-      className="flex-1 overflow-y-auto bg-sand-50 px-4 py-4"
+      className="flex-1 overflow-y-auto bg-white px-4 py-4"
     >
       {messages.length === 0 && (
         <div className="flex h-full flex-col items-center justify-center gap-2">
