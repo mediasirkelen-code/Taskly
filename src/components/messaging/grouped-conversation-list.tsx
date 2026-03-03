@@ -2,8 +2,8 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { ChevronDown } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 import { useRealtimeMessenger } from "./realtime-messenger-provider";
 import type { GroupedConversations } from "@/lib/actions/messages";
@@ -85,19 +85,24 @@ function JobGroup({
     <div>
       <button
         onClick={() => setOpen(!open)}
-        className="flex w-full items-center justify-between gap-2 px-4 py-2.5 text-left text-sm hover:bg-muted/50 transition-colors"
+        className="flex w-full cursor-pointer items-center justify-between gap-2 px-4 py-2.5 text-left text-sm hover:bg-muted/50 transition-colors"
       >
         <span className="flex items-center gap-2 min-w-0">
-          <span className="text-xs text-muted-foreground">{open ? "v" : ">"}</span>
+          <ChevronDown
+            className={cn(
+              "h-4 w-4 shrink-0 text-muted-foreground transition-transform duration-200",
+              open ? "rotate-0" : "-rotate-90"
+            )}
+          />
           <span className="truncate font-medium">{group.jobTitle}</span>
           <span className="shrink-0 text-xs text-muted-foreground">
             ({group.conversations.length})
           </span>
         </span>
         {totalUnread > 0 && (
-          <Badge className="shrink-0 text-[10px] px-1.5 py-0">
+          <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-primary text-[10px] font-bold text-primary-foreground">
             {totalUnread}
-          </Badge>
+          </span>
         )}
       </button>
 
@@ -112,8 +117,8 @@ function JobGroup({
                 key={conv.id}
                 href={`/meldinger/${conv.id}`}
                 className={cn(
-                  "flex items-center gap-3 px-4 py-3 pl-8 transition-colors hover:bg-sand-50",
-                  isActive && "bg-sand-100"
+                  "flex min-h-14 items-center gap-3 border-l-[3px] border-transparent px-4 py-3 pl-8 transition-colors hover:bg-sand-50",
+                  isActive && "border-primary bg-sand-50"
                 )}
               >
                 <Avatar size="sm" className="shrink-0">
@@ -148,9 +153,9 @@ function JobGroup({
                 </div>
 
                 {hasUnread && (
-                  <Badge className="shrink-0 text-[10px] px-1.5 py-0">
+                  <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-primary text-[10px] font-bold text-primary-foreground">
                     {conv.unreadCount}
-                  </Badge>
+                  </span>
                 )}
               </Link>
             );
