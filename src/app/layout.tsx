@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
+import { headers } from "next/headers";
 import { NuqsAdapter } from "nuqs/adapters/next/app";
 import { Toaster } from "@/components/ui/sonner";
 import { Header } from "@/components/header";
@@ -18,18 +19,22 @@ export const metadata: Metadata = {
     "Norges markedsplass for håndverkstjenester. Legg ut en jobb og motta anbud fra kvalifiserte håndverkere.",
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const headersList = await headers();
+  const pathname = headersList.get("x-pathname") || "";
+  const isAdmin = pathname.startsWith("/admin");
+
   return (
     <html lang="no">
       <body className={`${jakarta.variable} antialiased`}>
         <NuqsAdapter>
-          <Header />
-          <main className="min-h-[calc(100vh-72px)]">{children}</main>
-          <Footer />
+          {!isAdmin && <Header />}
+          {isAdmin ? children : <main className="min-h-[calc(100vh-72px)]">{children}</main>}
+          {!isAdmin && <Footer />}
           <Toaster />
         </NuqsAdapter>
       </body>
