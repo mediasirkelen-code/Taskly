@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { MessageThread } from "@/components/messaging/message-thread";
 import { MessageInput } from "@/components/messaging/message-input";
+import { TypingIndicator } from "@/components/messaging/typing-indicator";
 import { ConversationContextPanel } from "@/components/messaging/conversation-context-panel";
 import type { Message } from "@/components/messaging/message-thread";
 
@@ -175,6 +176,8 @@ export default async function ConversationPage({
           otherName={otherName}
           otherAvatar={otherAvatar}
         />
+
+        <TypingIndicator conversationId={conversationId} />
 
         {/* Input */}
         <MessageInput conversationId={conversationId} />
