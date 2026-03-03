@@ -40,7 +40,7 @@ export function MessageInput({
   }
 
   return (
-    <div className="px-4 pb-4 pt-2">
+    <div className="bg-sand-100/40 px-4 pb-4 pt-2">
       <div className="flex items-end gap-2 rounded-2xl border border-sand-200 bg-sand-50 px-3 py-2">
         <Textarea
           value={content}
