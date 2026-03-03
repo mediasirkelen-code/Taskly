@@ -126,6 +126,7 @@ export type ConversationItem = {
   id: string;
   jobTitle: string;
   jobId: string;
+  jobStatus: string;
   otherName: string;
   otherAvatar: string | null;
   lastMessage: string | null;
@@ -133,8 +134,16 @@ export type ConversationItem = {
   unreadCount: number;
 };
 
+export type GroupedConversations = {
+  jobId: string;
+  jobTitle: string;
+  jobStatus: string;
+  conversations: ConversationItem[];
+};
+
 export async function getConversations(): Promise<{
   data?: ConversationItem[];
+  grouped?: GroupedConversations[];
   error?: string;
 }> {
   const supabase = await createClient();
@@ -160,7 +169,7 @@ export async function getConversations(): Promise<{
     .select(
       `
       id, job_id, consumer_id, business_id, last_message_at, created_at,
-      jobs(id, title),
+      jobs(id, title, status),
       profiles!conversations_consumer_id_fkey(full_name, avatar_url),
       businesses!conversations_business_id_fkey(profile_id, company_name, profiles(full_name, avatar_url))
     `
@@ -180,7 +189,7 @@ export async function getConversations(): Promise<{
   // Build the result with last message and unread counts
   const items: ConversationItem[] = await Promise.all(
     (conversations ?? []).map(async (conv) => {
-      const jobs = conv.jobs as unknown as { id: string; title: string } | null;
+      const jobs = conv.jobs as unknown as { id: string; title: string; status: string } | null;
       const consumerProfile = conv.profiles as unknown as {
         full_name: string | null;
         avatar_url: string | null;
@@ -226,6 +235,7 @@ export async function getConversations(): Promise<{
         id: conv.id,
         jobTitle: jobs?.title ?? "Ukjent oppdrag",
         jobId: jobs?.id ?? "",
+        jobStatus: jobs?.status ?? "open",
         otherName,
         otherAvatar,
         lastMessage: lastMsg?.content ?? null,
@@ -235,7 +245,25 @@ export async function getConversations(): Promise<{
     })
   );
 
-  return { data: items };
+  // Group by job
+  const jobMap = new Map<string, GroupedConversations>();
+  for (const item of items) {
+    const existing = jobMap.get(item.jobId);
+    if (existing) {
+      existing.conversations.push(item);
+    } else {
+      jobMap.set(item.jobId, {
+        jobId: item.jobId,
+        jobTitle: item.jobTitle,
+        jobStatus: item.jobStatus,
+        conversations: [item],
+      });
+    }
+  }
+
+  const grouped = Array.from(jobMap.values());
+
+  return { data: items, grouped };
 }
 
 export async function markAsRead(conversationId: string) {

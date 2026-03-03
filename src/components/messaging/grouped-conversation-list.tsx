@@ -1,0 +1,162 @@
+"use client";
+
+import { useState } from "react";
+import Link from "next/link";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Badge } from "@/components/ui/badge";
+import { cn } from "@/lib/utils";
+import type { GroupedConversations } from "@/lib/actions/messages";
+
+function formatTimeAgo(dateStr: string | null): string {
+  if (!dateStr) return "";
+  const now = new Date();
+  const date = new Date(dateStr);
+  const diffMs = now.getTime() - date.getTime();
+  const diffMinutes = Math.floor(diffMs / (1000 * 60));
+  const diffHours = Math.floor(diffMs / (1000 * 60 * 60));
+  const diffDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+
+  if (diffMinutes < 1) return "Naa";
+  if (diffMinutes < 60) return `${diffMinutes}m`;
+  if (diffHours < 24) return `${diffHours}t`;
+  if (diffDays < 7) return `${diffDays}d`;
+
+  return date.toLocaleDateString("nb-NO", {
+    day: "numeric",
+    month: "short",
+  });
+}
+
+function getInitials(name: string): string {
+  return name
+    .split(" ")
+    .filter(Boolean)
+    .map((part) => part[0])
+    .join("")
+    .toUpperCase()
+    .slice(0, 2) || "?";
+}
+
+const ACTIVE_STATUSES = ["open", "in_progress"];
+
+export function GroupedConversationList({
+  grouped,
+  activeId,
+}: {
+  grouped: GroupedConversations[];
+  activeId?: string;
+}) {
+  const activeJobs = grouped.filter((g) => ACTIVE_STATUSES.includes(g.jobStatus));
+  const finishedJobs = grouped.filter((g) => !ACTIVE_STATUSES.includes(g.jobStatus));
+
+  if (grouped.length === 0) {
+    return (
+      <div className="py-12 text-center text-sm text-muted-foreground">
+        Ingen samtaler ennaa
+      </div>
+    );
+  }
+
+  return (
+    <div>
+      {activeJobs.map((group) => (
+        <JobGroup key={group.jobId} group={group} activeId={activeId} defaultOpen />
+      ))}
+      {finishedJobs.map((group) => (
+        <JobGroup key={group.jobId} group={group} activeId={activeId} defaultOpen={false} />
+      ))}
+    </div>
+  );
+}
+
+function JobGroup({
+  group,
+  activeId,
+  defaultOpen,
+}: {
+  group: GroupedConversations;
+  activeId?: string;
+  defaultOpen: boolean;
+}) {
+  const [open, setOpen] = useState(defaultOpen);
+  const totalUnread = group.conversations.reduce((sum, c) => sum + c.unreadCount, 0);
+
+  return (
+    <div>
+      <button
+        onClick={() => setOpen(!open)}
+        className="flex w-full items-center justify-between gap-2 px-4 py-2.5 text-left text-sm hover:bg-muted/50 transition-colors"
+      >
+        <span className="flex items-center gap-2 min-w-0">
+          <span className="text-xs text-muted-foreground">{open ? "v" : ">"}</span>
+          <span className="truncate font-medium">{group.jobTitle}</span>
+          <span className="shrink-0 text-xs text-muted-foreground">
+            ({group.conversations.length})
+          </span>
+        </span>
+        {totalUnread > 0 && (
+          <Badge className="shrink-0 text-[10px] px-1.5 py-0">
+            {totalUnread}
+          </Badge>
+        )}
+      </button>
+
+      {open && (
+        <div>
+          {group.conversations.map((conv) => {
+            const isActive = activeId === conv.id;
+            const hasUnread = conv.unreadCount > 0;
+
+            return (
+              <Link
+                key={conv.id}
+                href={`/meldinger/${conv.id}`}
+                className={cn(
+                  "flex items-center gap-3 px-4 py-3 pl-8 transition-colors hover:bg-sand-50",
+                  isActive && "bg-sand-100"
+                )}
+              >
+                <Avatar size="sm" className="shrink-0">
+                  <AvatarImage src={conv.otherAvatar ?? undefined} alt={conv.otherName} />
+                  <AvatarFallback className="text-[10px]">
+                    {getInitials(conv.otherName)}
+                  </AvatarFallback>
+                </Avatar>
+
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center justify-between gap-2">
+                    <span
+                      className={cn(
+                        "truncate text-sm",
+                        hasUnread ? "font-bold" : "font-medium"
+                      )}
+                    >
+                      {conv.otherName}
+                    </span>
+                    <span className="shrink-0 text-[10px] text-muted-foreground">
+                      {formatTimeAgo(conv.lastMessageAt)}
+                    </span>
+                  </div>
+                  <p
+                    className={cn(
+                      "truncate text-xs",
+                      hasUnread ? "font-medium text-foreground" : "text-muted-foreground"
+                    )}
+                  >
+                    {conv.lastMessage ?? "Ingen meldinger ennaa"}
+                  </p>
+                </div>
+
+                {hasUnread && (
+                  <Badge className="shrink-0 text-[10px] px-1.5 py-0">
+                    {conv.unreadCount}
+                  </Badge>
+                )}
+              </Link>
+            );
+          })}
+        </div>
+      )}
+    </div>
+  );
+}
