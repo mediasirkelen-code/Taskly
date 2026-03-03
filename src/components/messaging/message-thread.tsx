@@ -1,10 +1,10 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { cn } from "@/lib/utils";
-import { createClient } from "@/lib/supabase/client";
 import { markAsRead } from "@/lib/actions/messages";
+import { useRealtimeMessenger } from "./realtime-messenger-provider";
 
 export type Message = {
   id: string;
@@ -77,55 +77,26 @@ export function MessageThread({
   otherName: string;
   otherAvatar: string | null;
 }) {
-  const [messages, setMessages] = useState<Message[]>(initialMessages);
+  const { activeMessages, setActiveConversation } = useRealtimeMessenger();
   const bottomRef = useRef<HTMLDivElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
+
+  // Set active conversation + hydrate initial messages
+  useEffect(() => {
+    setActiveConversation(conversationId, initialMessages);
+    markAsRead(conversationId);
+
+    return () => {
+      setActiveConversation(null);
+    };
+  }, [conversationId, initialMessages, setActiveConversation]);
 
   // Auto-scroll to bottom
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: "smooth" });
-  }, [messages]);
+  }, [activeMessages]);
 
-  // Mark as read on mount
-  useEffect(() => {
-    markAsRead(conversationId);
-  }, [conversationId]);
-
-  // Subscribe to realtime messages
-  useEffect(() => {
-    const supabase = createClient();
-
-    const channel = supabase
-      .channel(`messages:${conversationId}`)
-      .on(
-        "postgres_changes",
-        {
-          event: "INSERT",
-          schema: "public",
-          table: "messages",
-          filter: `conversation_id=eq.${conversationId}`,
-        },
-        (payload) => {
-          const newMessage = payload.new as Message;
-          setMessages((prev) => {
-            // Avoid duplicates
-            if (prev.some((m) => m.id === newMessage.id)) return prev;
-            return [...prev, newMessage];
-          });
-
-          // Mark as read if message is from other party
-          if (newMessage.sender_id !== currentUserId) {
-            markAsRead(conversationId);
-          }
-        }
-      )
-      .subscribe();
-
-    return () => {
-      supabase.removeChannel(channel);
-    };
-  }, [conversationId, currentUserId]);
-
+  const messages = activeMessages.length > 0 ? activeMessages : initialMessages;
   const dateGroups = groupMessagesByDate(messages);
 
   return (
