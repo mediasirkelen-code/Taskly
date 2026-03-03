@@ -2,9 +2,7 @@ import { updateSession } from "@/lib/supabase/middleware";
 import type { NextRequest } from "next/server";
 
 export async function proxy(request: NextRequest) {
-  const response = await updateSession(request);
-  response.headers.set("x-pathname", request.nextUrl.pathname);
-  return response;
+  return await updateSession(request);
 }
 
 export const config = {

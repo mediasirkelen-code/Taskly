@@ -24,8 +24,16 @@ export default async function DashboardLayout({
     .eq("id", user.id)
     .single();
 
-  if (!profile || profile.role !== "business") {
-    redirect("/dashboard");
+  if (!profile) {
+    redirect("/logg-inn");
+  }
+
+  if (profile.role === "admin") {
+    redirect("/admin");
+  }
+
+  if (profile.role !== "business") {
+    redirect("/");
   }
 
   // Fetch business with categories
