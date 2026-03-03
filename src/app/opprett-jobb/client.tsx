@@ -35,6 +35,7 @@ import {
   ImageUploadZone,
   type UploadedImage,
 } from "@/components/jobs/image-upload-zone";
+import { PostalCodeInput } from "@/components/ui/postal-code-input";
 import { createJob } from "@/lib/actions/jobs";
 
 type Category = {
@@ -549,33 +550,15 @@ export function OpprettJobbClient({ categories, repostData }: OpprettJobbClientP
 
             <div className="space-y-4">
               <div className="rounded-xl border border-sand-200 bg-white p-5 space-y-5">
-                <div className="grid grid-cols-2 gap-4">
-                  <div className="space-y-2">
-                    <Label htmlFor="city">
-                      By <span className="text-destructive">*</span>
-                    </Label>
-                    <Input
-                      id="city"
-                      placeholder="F.eks. Oslo"
-                      value={city}
-                      onChange={(e) => setCity(e.target.value)}
-                      autoFocus
-                    />
-                  </div>
-                  <div className="space-y-2">
-                    <Label htmlFor="postal_code">
-                      Postnummer <span className="text-destructive">*</span>
-                    </Label>
-                    <Input
-                      id="postal_code"
-                      placeholder="F.eks. 0150"
-                      value={postalCode}
-                      onChange={(e) => setPostalCode(e.target.value)}
-                      maxLength={4}
-                      inputMode="numeric"
-                    />
-                  </div>
-                </div>
+                <PostalCodeInput
+                  postalCode={postalCode}
+                  cityName={city}
+                  onPostalCodeChange={(pc, cn) => {
+                    setPostalCode(pc);
+                    setCity(cn);
+                  }}
+                  autoFocus
+                />
                 <div className="space-y-2">
                   <Label htmlFor="address">Adresse (valgfritt)</Label>
                   <Input
