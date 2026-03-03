@@ -1,6 +1,6 @@
-import Link from "next/link";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Card, CardContent } from "@/components/ui/card";
+import { SidebarNav, type NavItem } from "./sidebar-nav";
 import {
   LayoutDashboard,
   Briefcase,
@@ -16,19 +16,12 @@ type ConsumerProfile = {
   job_count: number;
 };
 
-const NAV_LINKS = [
-  { href: "/dashboard", label: "Oversikt", icon: LayoutDashboard },
-  { href: "/mine-jobber", label: "Mine jobber", icon: Briefcase },
-  { href: "/opprett-jobb", label: "Legg ut jobb", icon: PlusCircle },
-  { href: "/meldinger", label: "Meldinger", icon: MessageSquare },
-  { href: "/varsler", label: "Varsler", icon: Bell },
-  { href: "/profil", label: "Profil", icon: User },
-];
-
 export function ConsumerSidebar({
   profile,
+  unreadCount = 0,
 }: {
   profile: ConsumerProfile;
+  unreadCount?: number;
 }) {
   const initials = profile.full_name
     ? profile.full_name
@@ -39,8 +32,17 @@ export function ConsumerSidebar({
         .slice(0, 2)
     : "?";
 
+  const navItems: NavItem[] = [
+    { href: "/dashboard", label: "Oversikt", icon: LayoutDashboard },
+    { href: "/mine-jobber", label: "Mine jobber", icon: Briefcase },
+    { href: "/opprett-jobb", label: "Legg ut jobb", icon: PlusCircle },
+    { href: "/meldinger", label: "Meldinger", icon: MessageSquare },
+    { href: "/varsler", label: "Varsler", icon: Bell, badge: unreadCount },
+    { href: "/profil", label: "Profil", icon: User },
+  ];
+
   return (
-    <aside className="w-full space-y-4 lg:w-72 xl:w-80">
+    <aside className="w-full space-y-3 lg:w-72 xl:w-80">
       {/* Profile card */}
       <Card className="p-0">
         <CardContent className="p-5">
@@ -49,12 +51,13 @@ export function ConsumerSidebar({
               <AvatarImage src={profile.avatar_url ?? undefined} />
               <AvatarFallback>{initials}</AvatarFallback>
             </Avatar>
-            <div>
-              <p className="font-semibold">
+            <div className="min-w-0">
+              <p className="truncate font-semibold">
                 {profile.full_name || "Bruker"}
               </p>
               <p className="text-xs text-muted-foreground">
-                {profile.job_count} {profile.job_count === 1 ? "jobb" : "jobber"} lagt ut
+                {profile.job_count}{" "}
+                {profile.job_count === 1 ? "jobb" : "jobber"} lagt ut
               </p>
             </div>
           </div>
@@ -64,18 +67,7 @@ export function ConsumerSidebar({
       {/* Navigation */}
       <Card className="p-0">
         <CardContent className="p-2">
-          <nav className="flex flex-col gap-0.5">
-            {NAV_LINKS.map(({ href, label, icon: Icon }) => (
-              <Link
-                key={href}
-                href={href}
-                className="flex items-center gap-2 rounded-md px-3 py-2 text-sm font-medium text-foreground hover:bg-sand-100 transition-colors"
-              >
-                <Icon className="h-4 w-4" />
-                {label}
-              </Link>
-            ))}
-          </nav>
+          <SidebarNav items={navItems} />
         </CardContent>
       </Card>
     </aside>

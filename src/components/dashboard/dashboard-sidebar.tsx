@@ -1,11 +1,12 @@
-import Link from "next/link";
 import { BusinessProfileCard } from "./business-profile-card";
 import { RecentActivityList } from "./recent-activity-list";
+import { SidebarNav, type NavItem } from "./sidebar-nav";
 import {
   LayoutDashboard,
   FileText,
   Gavel,
   MessageSquare,
+  Bell,
 } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 
@@ -15,6 +16,12 @@ type BusinessProfile = {
   avg_rating: number;
   total_reviews: number;
   categories: { name: string }[];
+  availability: string;
+  slug?: string | null;
+  verification_status?: string;
+  jobs_completed?: number;
+  avg_response_hours?: number;
+  completeness?: number;
 };
 
 type ActivityItem = {
@@ -27,46 +34,27 @@ type ActivityItem = {
 export function DashboardSidebar({
   business,
   recentActivity,
+  unreadCount = 0,
 }: {
   business: BusinessProfile;
   recentActivity: ActivityItem[];
+  unreadCount?: number;
 }) {
+  const navItems: NavItem[] = [
+    { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
+    { href: "/finn-jobber", label: "Finn jobber", icon: FileText },
+    { href: "/mine-anbud", label: "Mine anbud", icon: Gavel },
+    { href: "/meldinger", label: "Meldinger", icon: MessageSquare },
+    { href: "/varsler", label: "Varsler", icon: Bell, badge: unreadCount },
+  ];
+
   return (
-    <aside className="w-full space-y-4 lg:w-72 xl:w-80">
+    <aside className="w-full space-y-3 lg:w-72 xl:w-80">
       <BusinessProfileCard business={business} />
 
       <Card className="p-0">
         <CardContent className="p-2">
-          <nav className="flex flex-col gap-0.5">
-            <Link
-              href="/dashboard"
-              className="flex items-center gap-2 rounded-md px-3 py-2 text-sm font-medium text-foreground hover:bg-sand-100 transition-colors"
-            >
-              <LayoutDashboard className="h-4 w-4" />
-              Dashboard
-            </Link>
-            <Link
-              href="/finn-jobber"
-              className="flex items-center gap-2 rounded-md px-3 py-2 text-sm font-medium text-foreground hover:bg-sand-100 transition-colors"
-            >
-              <FileText className="h-4 w-4" />
-              Finn jobber
-            </Link>
-            <Link
-              href="/mine-anbud"
-              className="flex items-center gap-2 rounded-md px-3 py-2 text-sm font-medium text-foreground hover:bg-sand-100 transition-colors"
-            >
-              <Gavel className="h-4 w-4" />
-              Mine anbud
-            </Link>
-            <Link
-              href="/meldinger"
-              className="flex items-center gap-2 rounded-md px-3 py-2 text-sm font-medium text-foreground hover:bg-sand-100 transition-colors"
-            >
-              <MessageSquare className="h-4 w-4" />
-              Meldinger
-            </Link>
-          </nav>
+          <SidebarNav items={navItems} />
         </CardContent>
       </Card>
 

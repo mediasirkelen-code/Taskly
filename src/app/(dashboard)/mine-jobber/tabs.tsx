@@ -31,17 +31,18 @@ export function MineJobberTabs({
   };
 
   return (
-    <div className="flex gap-1 rounded-lg bg-muted p-1">
+    <div className="flex gap-1 border-b">
       {TAB_OPTIONS.map((tab) => {
         const count = counts[tab.value as keyof typeof counts];
+        const isActive = activeStatus === tab.value;
         return (
           <button
             key={tab.value}
             onClick={() => handleTabChange(tab.value)}
             className={cn(
-              "flex items-center gap-1.5 rounded-md px-3 py-1.5 text-sm font-medium transition-colors",
-              activeStatus === tab.value
-                ? "bg-background text-foreground shadow-sm"
+              "relative flex items-center gap-1.5 px-4 py-2.5 text-sm font-medium transition-colors",
+              isActive
+                ? "text-foreground"
                 : "text-muted-foreground hover:text-foreground"
             )}
           >
@@ -49,14 +50,18 @@ export function MineJobberTabs({
             {count > 0 && (
               <span
                 className={cn(
-                  "rounded-full px-1.5 py-0.5 text-xs",
-                  activeStatus === tab.value
-                    ? "bg-primary/10 text-primary"
-                    : "bg-muted-foreground/10"
+                  "rounded-full px-1.5 py-0.5 text-xs tabular-nums",
+                  isActive
+                    ? "bg-primary/10 text-primary font-medium"
+                    : "bg-muted text-muted-foreground"
                 )}
               >
                 {count}
               </span>
+            )}
+            {/* Active indicator */}
+            {isActive && (
+              <span className="absolute inset-x-0 -bottom-px h-0.5 rounded-full bg-primary" />
             )}
           </button>
         );

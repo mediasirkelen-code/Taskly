@@ -4,7 +4,14 @@ import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { MapPin, Clock, Gavel, Briefcase, PlusCircle } from "lucide-react";
+import {
+  MapPin,
+  Clock,
+  Gavel,
+  Briefcase,
+  PlusCircle,
+  ChevronRight,
+} from "lucide-react";
 import { MineJobberTabs } from "./tabs";
 
 export const metadata = {
@@ -95,6 +102,14 @@ export default async function MineJobberPage({
     cancelled: "destructive",
   };
 
+  const statusAccent: Record<string, string> = {
+    open: "bg-primary",
+    in_progress: "bg-amber-400",
+    completed: "bg-green-500",
+    cancelled: "bg-muted-foreground/30",
+    draft: "bg-muted-foreground/20",
+  };
+
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
@@ -115,7 +130,7 @@ export default async function MineJobberPage({
       <MineJobberTabs activeStatus={statusFilter} counts={counts} />
 
       {jobs && jobs.length > 0 ? (
-        <div className="space-y-3">
+        <Card className="divide-y p-0">
           {(jobs as Array<{
             id: string; title: string; description: string; status: string;
             city: string | null; postal_code: string | null;
@@ -126,49 +141,55 @@ export default async function MineJobberPage({
             const cats = job.categories as unknown as { name: string; slug: string } | null;
             const bids = job.bids as unknown as { count: number }[];
             const bidCount = bids?.[0]?.count ?? 0;
+            const accent = statusAccent[job.status] ?? "bg-muted-foreground/20";
 
             return (
-              <Link key={job.id} href={`/mine-jobber/${job.id}`}>
-                <Card className="p-0 transition-shadow hover:shadow-md">
-                  <CardContent className="p-4 sm:p-5">
-                    <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-                      <div className="min-w-0 flex-1">
-                        <p className="font-semibold hover:text-primary transition-colors">
-                          {job.title}
-                        </p>
-                        <div className="mt-1.5 flex flex-wrap items-center gap-2">
-                          {cats?.name && (
-                            <Badge variant="secondary" className="text-xs">{cats.name}</Badge>
-                          )}
-                          {job.city && (
-                            <span className="flex items-center gap-1 text-xs text-muted-foreground">
-                              <MapPin className="h-3 w-3" />{job.city}
-                            </span>
-                          )}
-                          <span className="flex items-center gap-1 text-xs text-muted-foreground">
-                            <Clock className="h-3 w-3" />
-                            {formatTimeAgo(job.created_at)}
-                          </span>
-                        </div>
-                      </div>
-                      <div className="flex items-center gap-3 sm:flex-col sm:items-end">
-                        <Badge variant={statusVariant[job.status] ?? "secondary"}>
-                          {statusLabel[job.status] ?? job.status}
-                        </Badge>
-                        {bidCount > 0 && (
-                          <span className="flex items-center gap-1 text-sm font-medium text-primary">
-                            <Gavel className="h-3.5 w-3.5" />
-                            {bidCount} anbud
-                          </span>
-                        )}
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
+              <Link
+                key={job.id}
+                href={`/mine-jobber/${job.id}`}
+                className="group flex items-center gap-4 px-4 py-5 transition-colors hover:bg-sand-50 sm:px-5"
+              >
+                {/* Status accent bar */}
+                <div className={`h-10 w-1 shrink-0 rounded-full ${accent}`} />
+
+                {/* Content */}
+                <div className="min-w-0 flex-1">
+                  <p className="font-semibold text-foreground group-hover:text-primary transition-colors">
+                    {job.title}
+                  </p>
+                  <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1">
+                    {cats?.name && (
+                      <Badge variant="secondary" className="text-xs">{cats.name}</Badge>
+                    )}
+                    {job.city && (
+                      <span className="flex items-center gap-1 text-xs text-muted-foreground">
+                        <MapPin className="h-3 w-3" />{job.city}
+                      </span>
+                    )}
+                    <span className="flex items-center gap-1 text-xs text-muted-foreground">
+                      <Clock className="h-3 w-3" />
+                      {formatTimeAgo(job.created_at)}
+                    </span>
+                  </div>
+                </div>
+
+                {/* Status + bids */}
+                <div className="flex shrink-0 items-center gap-3">
+                  {bidCount > 0 && (
+                    <span className="flex items-center gap-1 text-sm font-medium text-primary">
+                      <Gavel className="h-3.5 w-3.5" />
+                      {bidCount}
+                    </span>
+                  )}
+                  <Badge variant={statusVariant[job.status] ?? "secondary"}>
+                    {statusLabel[job.status] ?? job.status}
+                  </Badge>
+                  <ChevronRight className="h-4 w-4 text-muted-foreground/40 transition-colors group-hover:text-muted-foreground" />
+                </div>
               </Link>
             );
           })}
-        </div>
+        </Card>
       ) : (
         <div className="rounded-2xl border border-dashed p-12 text-center">
           <Briefcase className="mx-auto h-12 w-12 text-muted-foreground/50" />

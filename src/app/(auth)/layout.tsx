@@ -9,41 +9,80 @@ export default function AuthLayout({
 }) {
   return (
     <div className="flex min-h-screen">
-      <div className="hidden lg:flex lg:w-1/2 bg-primary items-center justify-center p-12">
-        <div className="text-center max-w-md">
+      {/* Left panel */}
+      <div className="hidden lg:flex lg:w-1/2 relative overflow-hidden bg-gradient-to-b from-primary to-primary/90 items-center justify-center p-12">
+        {/* Subtle radial glow */}
+        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 h-[500px] w-[500px] rounded-full bg-white/[0.04] blur-3xl" />
+
+        <div className="relative max-w-md">
+          {/* Logo */}
           <Image
             src="/logo/taskly-checkmark-mono-light.svg"
             alt="Taskly"
-            width={120}
-            height={120}
-            className="mx-auto mb-8"
+            width={64}
+            height={64}
+            className="mb-10 opacity-90"
           />
-          <h1 className="text-3xl font-bold text-primary-foreground mb-4">
-            Finn riktig håndverker
+
+          {/* Headline */}
+          <h1 className="text-4xl font-bold tracking-tight text-primary-foreground">
+            Finn riktig h&aring;ndverker
           </h1>
-          <p className="text-primary-foreground/80 text-lg mb-8">
-            Legg ut en jobb og motta anbud fra kvalifiserte håndverkere i ditt
-            nærområde.
+          <p className="mt-4 text-lg leading-relaxed text-primary-foreground/70">
+            Legg ut en jobb og motta anbud fra kvalifiserte h&aring;ndverkere i
+            ditt n&aelig;romr&aring;de.
           </p>
 
           {/* Trust badges */}
-          <div className="space-y-4 text-left">
+          <div className="mt-10 space-y-3">
             {[
-              { icon: CheckCircle, text: "Gratis å legge ut jobber" },
+              { icon: CheckCircle, text: "Gratis \u00e5 legge ut jobber" },
               { icon: Shield, text: "Verifiserte fagfolk" },
-              { icon: Users, text: "Over 1 000 aktive håndverkere" },
+              { icon: Users, text: "Over 1 000 aktive h\u00e5ndverkere" },
             ].map((badge) => (
-              <div key={badge.text} className="flex items-center gap-3 text-primary-foreground/80">
-                <badge.icon className="size-5 shrink-0" />
-                <span className="text-sm">{badge.text}</span>
+              <div
+                key={badge.text}
+                className="flex items-center gap-3 rounded-lg bg-white/[0.08] px-4 py-3"
+              >
+                <badge.icon className="h-5 w-5 shrink-0 text-primary-foreground/80" />
+                <span className="text-sm font-medium text-primary-foreground/90">
+                  {badge.text}
+                </span>
               </div>
             ))}
           </div>
+
+          {/* Social proof */}
+          <div className="mt-10 flex items-center gap-3 border-t border-white/10 pt-8">
+            <div className="flex -space-x-2">
+              {[
+                "bg-amber-400",
+                "bg-sky-400",
+                "bg-rose-400",
+                "bg-emerald-400",
+              ].map((color, i) => (
+                <div
+                  key={i}
+                  className={`h-8 w-8 rounded-full border-2 border-primary ${color} flex items-center justify-center text-xs font-semibold text-white`}
+                >
+                  {["JK", "MS", "AL", "TS"][i]}
+                </div>
+              ))}
+            </div>
+            <p className="text-sm text-primary-foreground/60">
+              <span className="font-semibold text-primary-foreground/80">
+                2 400+
+              </span>{" "}
+              forn&oslash;yde kunder
+            </p>
+          </div>
         </div>
       </div>
-      <div className="flex-1 flex items-center justify-center p-6">
+
+      {/* Right panel - form */}
+      <div className="flex flex-1 items-center justify-center p-6">
         <div className="w-full max-w-md">
-          <Link href="/" className="flex items-center gap-2 mb-8 lg:hidden">
+          <Link href="/" className="mb-8 flex items-center gap-2 lg:hidden">
             <Image
               src="/logo/taskly-checkmark-color.svg"
               alt="Taskly"
