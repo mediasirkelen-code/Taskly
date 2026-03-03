@@ -58,6 +58,24 @@ export default async function DashboardLayout({
       redirect("/registrer-bedrift");
     }
 
+    // Fetch unread message count for business
+    let unreadMessageCount = 0;
+    const { data: bizConvs } = await supabase
+      .from("conversations")
+      .select("id")
+      .eq("business_id", business.id);
+
+    if (bizConvs && bizConvs.length > 0) {
+      const convIds = bizConvs.map((c) => c.id);
+      const { count: msgCount } = await supabase
+        .from("messages")
+        .select("*", { count: "exact", head: true })
+        .in("conversation_id", convIds)
+        .eq("is_read", false)
+        .neq("sender_id", user.id);
+      unreadMessageCount = msgCount ?? 0;
+    }
+
     // Fetch categories separately
     const { data: bizCatRows } = await supabase
       .from("business_categories")
@@ -144,6 +162,7 @@ export default async function DashboardLayout({
         business={businessProfile}
         recentActivity={recentActivity}
         unreadCount={unreadCount ?? 0}
+        unreadMessageCount={unreadMessageCount}
       />
     );
   } else {
@@ -153,6 +172,24 @@ export default async function DashboardLayout({
       .select("*", { count: "exact", head: true })
       .eq("consumer_id", user.id);
 
+    // Fetch unread message count for consumer
+    let unreadMessageCount = 0;
+    const { data: consumerConvs } = await supabase
+      .from("conversations")
+      .select("id")
+      .eq("consumer_id", user.id);
+
+    if (consumerConvs && consumerConvs.length > 0) {
+      const convIds = consumerConvs.map((c) => c.id);
+      const { count: msgCount } = await supabase
+        .from("messages")
+        .select("*", { count: "exact", head: true })
+        .in("conversation_id", convIds)
+        .eq("is_read", false)
+        .neq("sender_id", user.id);
+      unreadMessageCount = msgCount ?? 0;
+    }
+
     sidebarContent = (
       <ConsumerSidebar
         profile={{
@@ -161,6 +198,7 @@ export default async function DashboardLayout({
           job_count: jobCount ?? 0,
         }}
         unreadCount={unreadCount ?? 0}
+        unreadMessageCount={unreadMessageCount}
       />
     );
   }

@@ -37,16 +37,18 @@ export function DashboardSidebar({
   business,
   recentActivity,
   unreadCount = 0,
+  unreadMessageCount = 0,
 }: {
   business: BusinessProfile;
   recentActivity: ActivityItem[];
   unreadCount?: number;
+  unreadMessageCount?: number;
 }) {
   const navItems: NavItem[] = [
     { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
     { href: "/finn-jobber", label: "Finn jobber", icon: FileText },
     { href: "/mine-anbud", label: "Mine anbud", icon: Gavel },
-    { href: "/meldinger", label: "Meldinger", icon: MessageSquare },
+    { href: "/meldinger", label: "Meldinger", icon: MessageSquare, badge: unreadMessageCount },
     { href: "/varsler", label: "Varsler", icon: Bell, badge: unreadCount },
   ];
 

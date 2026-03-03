@@ -21,9 +21,11 @@ type ConsumerProfile = {
 export function ConsumerSidebar({
   profile,
   unreadCount = 0,
+  unreadMessageCount = 0,
 }: {
   profile: ConsumerProfile;
   unreadCount?: number;
+  unreadMessageCount?: number;
 }) {
   const initials = profile.full_name
     ? profile.full_name
@@ -38,7 +40,7 @@ export function ConsumerSidebar({
     { href: "/dashboard", label: "Oversikt", icon: LayoutDashboard },
     { href: "/mine-jobber", label: "Mine jobber", icon: Briefcase },
     { href: "/opprett-jobb", label: "Legg ut jobb", icon: PlusCircle },
-    { href: "/meldinger", label: "Meldinger", icon: MessageSquare },
+    { href: "/meldinger", label: "Meldinger", icon: MessageSquare, badge: unreadMessageCount },
     { href: "/varsler", label: "Varsler", icon: Bell, badge: unreadCount },
     { href: "/profil", label: "Profil", icon: User },
   ];
