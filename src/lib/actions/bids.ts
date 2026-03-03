@@ -68,7 +68,8 @@ export async function submitBid(jobId: string, formData: FormData) {
     return { error: "Kunne ikke sende anbud. Prøv igjen." };
   }
 
-  // Auto-create conversation (non-critical — don't fail the bid)
+  // Auto-create conversation and insert system message
+  let conversationId: string | null = null;
   try {
     const { data: existingConv } = await supabase
       .from("conversations")
@@ -78,11 +79,28 @@ export async function submitBid(jobId: string, formData: FormData) {
       .eq("business_id", business.id)
       .maybeSingle();
 
-    if (!existingConv) {
-      await supabase.from("conversations").insert({
-        job_id: jobId,
-        consumer_id: job.consumer_id,
-        business_id: business.id,
+    if (existingConv) {
+      conversationId = existingConv.id;
+    } else {
+      const { data: newConv } = await supabase
+        .from("conversations")
+        .insert({
+          job_id: jobId,
+          consumer_id: job.consumer_id,
+          business_id: business.id,
+        })
+        .select("id")
+        .single();
+      conversationId = newConv?.id ?? null;
+    }
+
+    if (conversationId) {
+      const amount = result.data.amount;
+      await supabase.from("messages").insert({
+        conversation_id: conversationId,
+        sender_id: user.id,
+        content: `Nytt anbud lagt inn: ${amount.toLocaleString("nb-NO")} kr`,
+        message_type: "system",
       });
     }
   } catch (convError) {
@@ -91,8 +109,9 @@ export async function submitBid(jobId: string, formData: FormData) {
 
   revalidatePath(`/finn-jobber/${jobId}`);
   revalidatePath("/mine-anbud");
+  revalidatePath("/meldinger");
   revalidatePath("/dashboard");
-  return { success: true };
+  return { success: true, conversationId };
 }
 
 export async function withdrawBid(bidId: string) {
