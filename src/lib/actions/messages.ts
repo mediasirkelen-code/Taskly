@@ -64,6 +64,64 @@ export async function sendMessage(conversationId: string, content: string) {
   return { success: true };
 }
 
+export async function startConversation(jobId: string): Promise<{
+  conversationId?: string;
+  error?: string;
+}> {
+  const supabase = await createClient();
+  if (!supabase) return { error: "Ikke autentisert" };
+
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user) return { error: "Ikke autentisert" };
+
+  const { data: business } = await supabase
+    .from("businesses")
+    .select("id")
+    .eq("profile_id", user.id)
+    .single();
+
+  if (!business) return { error: "Ingen bedriftsprofil funnet" };
+
+  const { data: job } = await supabase
+    .from("jobs")
+    .select("id, consumer_id, status")
+    .eq("id", jobId)
+    .single();
+
+  if (!job) return { error: "Oppdraget finnes ikke" };
+  if (job.consumer_id === user.id) return { error: "Du kan ikke sende melding til deg selv" };
+
+  const { data: existing } = await supabase
+    .from("conversations")
+    .select("id")
+    .eq("job_id", jobId)
+    .eq("consumer_id", job.consumer_id)
+    .eq("business_id", business.id)
+    .maybeSingle();
+
+  if (existing) return { conversationId: existing.id };
+
+  const { data: conv, error } = await supabase
+    .from("conversations")
+    .insert({
+      job_id: jobId,
+      consumer_id: job.consumer_id,
+      business_id: business.id,
+    })
+    .select("id")
+    .single();
+
+  if (error) {
+    console.error("startConversation error:", error);
+    return { error: "Kunne ikke opprette samtale" };
+  }
+
+  revalidatePath("/meldinger");
+  return { conversationId: conv.id };
+}
+
 export type ConversationItem = {
   id: string;
   jobTitle: string;
