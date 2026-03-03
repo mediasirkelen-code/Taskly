@@ -34,7 +34,7 @@ export async function getFilteredJobs({
       status, deadline, created_at, consumer_id,
       category_id,
       categories!inner(id, name, slug),
-      profiles!inner(id, full_name, avatar_url),
+      profiles!consumer_id(id, full_name, avatar_url),
       bids(count)
     `,
       { count: "exact" }

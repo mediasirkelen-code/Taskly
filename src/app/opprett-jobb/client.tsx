@@ -14,6 +14,7 @@ import {
   MapPin,
   Banknote,
   ImageIcon,
+  CheckCircle,
 } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -37,81 +38,98 @@ interface OpprettJobbClientProps {
   categories: Category[];
 }
 
-const stepLabels = ["Velg kategori", "Beskriv jobben", "Se over"];
+const TOTAL_STEPS = 6;
 
-const tips = [
-  "Vær tydelig med hva du trenger hjelp til.",
-  "Ta gjerne med omtrentlig budsjett og tidsplan.",
-  "Legg ved bilder som viser oppdraget.",
-];
+function getCategoryIcon(category: Category): string | null {
+  // Map slug to local PNG if the DB icon isn't a valid path
+  if (category.icon?.startsWith("/")) return category.icon;
+  return `/icons/categories/${category.slug}.png`;
+}
 
 export function OpprettJobbClient({ categories }: OpprettJobbClientProps) {
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
 
-  // Step state
-  const [step, setStep] = useState<1 | 2 | 3>(1);
+  const [step, setStep] = useState(1);
 
   // Step 1: Category
   const [selectedCategoryId, setSelectedCategoryId] = useState<string | null>(
     null
   );
 
-  // Step 2: Details
+  // Step 2: Title + Description
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
+
+  // Step 3: Location
   const [city, setCity] = useState("");
   const [postalCode, setPostalCode] = useState("");
   const [address, setAddress] = useState("");
+
+  // Step 4: Budget + Deadline
   const [budgetMin, setBudgetMin] = useState("");
   const [budgetMax, setBudgetMax] = useState("");
   const [deadline, setDeadline] = useState("");
+
+  // Step 5: Images
   const [images, setImages] = useState<UploadedImage[]>([]);
 
   const selectedCategory = categories.find((c) => c.id === selectedCategoryId);
 
-  // Validation
-  const canProceedStep1 = selectedCategoryId !== null;
-  const canProceedStep2 =
-    title.trim().length >= 5 &&
-    description.trim().length >= 20 &&
-    city.trim().length >= 1 &&
-    /^\d{4}$/.test(postalCode);
+  // Validation per step
+  function canProceed(): boolean {
+    switch (step) {
+      case 1:
+        return selectedCategoryId !== null;
+      case 2:
+        return title.trim().length >= 5 && description.trim().length >= 20;
+      case 3:
+        return city.trim().length >= 1 && /^\d{4}$/.test(postalCode);
+      case 4:
+        return true; // optional
+      case 5:
+        return true; // optional
+      default:
+        return true;
+    }
+  }
 
   function handleNext() {
-    if (step === 1 && canProceedStep1) {
-      setStep(2);
-    } else if (step === 2) {
-      if (!canProceedStep2) {
-        if (title.trim().length < 5) {
-          toast.error("Tittel må være minst 5 tegn.");
-          return;
-        }
-        if (description.trim().length < 20) {
-          toast.error("Beskrivelse må være minst 20 tegn.");
-          return;
-        }
-        if (city.trim().length < 1) {
-          toast.error("By er påkrevd.");
-          return;
-        }
-        if (!/^\d{4}$/.test(postalCode)) {
-          toast.error("Postnummer må være 4 siffer.");
-          return;
-        }
+    if (step === 2 && !canProceed()) {
+      if (title.trim().length < 5) {
+        toast.error("Tittel må være minst 5 tegn.");
         return;
       }
-      setStep(3);
+      if (description.trim().length < 20) {
+        toast.error("Beskrivelse må være minst 20 tegn.");
+        return;
+      }
+      return;
+    }
+    if (step === 3 && !canProceed()) {
+      if (city.trim().length < 1) {
+        toast.error("By er påkrevd.");
+        return;
+      }
+      if (!/^\d{4}$/.test(postalCode)) {
+        toast.error("Postnummer må være 4 siffer.");
+        return;
+      }
+      return;
+    }
+    if (step < TOTAL_STEPS) {
+      setStep((s) => s + 1);
     }
   }
 
   function handleBack() {
-    if (step === 2) setStep(1);
-    if (step === 3) setStep(2);
+    if (step > 1) setStep((s) => s - 1);
   }
 
-  function handleEditStep(targetStep: 1 | 2) {
-    setStep(targetStep);
+  function handleCategorySelect(id: string) {
+    setSelectedCategoryId(id);
+    // Auto-advance after a brief moment
+    setTimeout(() => setStep(2), 150);
   }
 
   function handleSubmit() {
@@ -145,112 +163,73 @@ export function OpprettJobbClient({ categories }: OpprettJobbClientProps) {
     });
   }
 
+  const progress = (step / TOTAL_STEPS) * 100;
+
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-      {/* Breadcrumb */}
-      <nav className="mb-6 text-sm text-muted-foreground">
-        <Link href="/" className="hover:text-primary transition-colors">
-          Hjem
-        </Link>
-        <span className="mx-2">&gt;</span>
-        <span className="text-foreground">Legg ut jobb</span>
-      </nav>
-
-      {/* Page title */}
-      <h1 className="text-2xl font-bold text-foreground sm:text-3xl">
-        Legg ut en jobb
-      </h1>
-
-      {/* Step Indicator */}
-      <div className="mt-8 mb-10">
-        <div className="flex items-center">
-          {stepLabels.map((label, index) => {
-            const stepNumber = (index + 1) as 1 | 2 | 3;
-            const isCompleted = step > stepNumber;
-            const isCurrent = step === stepNumber;
-
-            return (
-              <div key={label} className="flex items-center">
-                <div className="flex items-center gap-2">
-                  <div
-                    className={`flex h-8 w-8 items-center justify-center rounded-full text-sm font-semibold ${
-                      isCompleted
-                        ? "bg-primary text-primary-foreground"
-                        : isCurrent
-                          ? "bg-primary text-primary-foreground"
-                          : "border-2 border-sand-200 text-muted-foreground"
-                    }`}
-                  >
-                    {isCompleted ? (
-                      <Check className="h-4 w-4" />
-                    ) : (
-                      stepNumber
-                    )}
-                  </div>
-                  <span
-                    className={`text-sm font-medium ${
-                      isCurrent || isCompleted
-                        ? "text-primary"
-                        : "text-muted-foreground"
-                    }`}
-                  >
-                    {label}
-                  </span>
-                </div>
-
-                {index < stepLabels.length - 1 && (
-                  <div
-                    className={`mx-4 h-px w-12 sm:w-20 ${
-                      isCompleted ? "bg-primary" : "bg-sand-200"
-                    }`}
-                  />
-                )}
-              </div>
-            );
-          })}
+    <div className="min-h-[80vh] flex flex-col">
+      {/* Progress bar */}
+      <div className="bg-sand-100">
+        <div className="mx-auto max-w-2xl px-4 pt-8 sm:px-6">
+          <div className="h-1 w-full rounded-full bg-sand-200 overflow-hidden">
+            <div
+              className="h-full rounded-full bg-primary transition-all duration-300 ease-out"
+              style={{ width: `${progress}%` }}
+            />
+          </div>
+          <p className="mt-3 text-xs text-muted-foreground">
+            Steg {step} av {TOTAL_STEPS}
+          </p>
         </div>
       </div>
 
-      {/* Main content */}
-      <div className="grid gap-8 lg:grid-cols-[1fr_300px]">
-        <div>
-          {/* Step 1: Category Selection */}
+      {/* Content */}
+      <div className="flex-1 bg-sand-100">
+        <div className="mx-auto max-w-2xl px-4 py-8 sm:px-6 sm:py-12">
+          {/* ── Step 1: Category ── */}
           {step === 1 && (
             <div>
-              <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
+              <h1 className="text-2xl font-bold text-foreground sm:text-3xl">
+                Hva slags jobb er det?
+              </h1>
+              <p className="mt-2 text-muted-foreground">
+                Velg kategorien som passer best.
+              </p>
+
+              <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3">
                 {categories.map((category) => {
                   const isSelected = selectedCategoryId === category.id;
+                  const iconSrc = getCategoryIcon(category);
                   return (
                     <button
                       key={category.id}
-                      onClick={() => setSelectedCategoryId(category.id)}
-                      className={`group flex flex-col items-center gap-3 rounded-xl border-2 p-5 text-center transition-all cursor-pointer ${
+                      onClick={() => handleCategorySelect(category.id)}
+                      className={`group flex flex-col items-center gap-3 rounded-xl border-2 p-4 text-center transition-all cursor-pointer ${
                         isSelected
                           ? "border-primary bg-teal-50 shadow-sm"
                           : "border-sand-200 bg-white hover:border-primary/30 hover:shadow-sm"
                       }`}
                     >
-                      {category.icon ? (
+                      {iconSrc ? (
                         <Image
-                          src={category.icon}
+                          src={iconSrc}
                           alt={category.name}
-                          width={96}
-                          height={96}
-                          className="h-24 w-24"
+                          width={64}
+                          height={64}
+                          className="h-16 w-16"
                         />
                       ) : (
-                        <div className="flex h-24 w-24 items-center justify-center rounded-full bg-sand-100">
-                          <span className="text-3xl text-muted-foreground">
+                        <div className="flex h-16 w-16 items-center justify-center rounded-full bg-sand-100">
+                          <span className="text-2xl text-muted-foreground">
                             ?
                           </span>
                         </div>
                       )}
                       <span
-                        className={`text-sm font-medium ${
+                        className={`text-sm font-medium transition-colors ${
                           isSelected
                             ? "text-primary"
                             : "text-foreground group-hover:text-primary"
-                        } transition-colors`}
+                        }`}
                       >
                         {category.name}
                       </span>
@@ -258,138 +237,184 @@ export function OpprettJobbClient({ categories }: OpprettJobbClientProps) {
                   );
                 })}
               </div>
-
-              <div className="mt-8">
-                <Button
-                  variant="cta"
-                  size="lg"
-                  disabled={!canProceedStep1}
-                  onClick={handleNext}
-                >
-                  Gå videre
-                  <ChevronRight className="ml-1 h-4 w-4" />
-                </Button>
-              </div>
             </div>
           )}
 
-          {/* Step 2: Job Details Form */}
+          {/* ── Step 2: Title + Description ── */}
           {step === 2 && (
-            <div className="space-y-6">
-              {/* Title */}
-              <div className="space-y-2">
-                <Label htmlFor="title">
-                  Tittel <span className="text-destructive">*</span>
-                </Label>
-                <Input
-                  id="title"
-                  placeholder="F.eks. Maling av stue og gang"
-                  value={title}
-                  onChange={(e) => setTitle(e.target.value)}
-                  maxLength={100}
-                />
-                <p className="text-xs text-muted-foreground">
-                  {title.length}/100 tegn
-                </p>
-              </div>
+            <div>
+              <h1 className="text-2xl font-bold text-foreground sm:text-3xl">
+                Fortell kort om jobben
+              </h1>
+              <p className="mt-2 text-muted-foreground">
+                En god tittel og beskrivelse gir deg bedre anbud.
+              </p>
 
-              {/* Description */}
-              <div className="space-y-2">
-                <Label htmlFor="description">
-                  Beskrivelse <span className="text-destructive">*</span>
-                </Label>
-                <Textarea
-                  id="description"
-                  placeholder="Beskriv oppdraget i detalj. Hva trenger du hjelp med? Omfang, materialer, spesielle ønsker..."
-                  value={description}
-                  onChange={(e) => setDescription(e.target.value)}
-                  maxLength={2000}
-                  className="min-h-32"
-                />
-                <p className="text-xs text-muted-foreground">
-                  {description.length}/2000 tegn
-                </p>
-              </div>
+              <div className="mt-8 space-y-6">
+                <div className="rounded-xl border border-sand-200 bg-white p-5 space-y-5">
+                  <div className="space-y-2">
+                    <Label htmlFor="title">
+                      Tittel <span className="text-destructive">*</span>
+                    </Label>
+                    <Input
+                      id="title"
+                      placeholder="F.eks. Maling av stue og gang"
+                      value={title}
+                      onChange={(e) => setTitle(e.target.value)}
+                      maxLength={100}
+                      autoFocus
+                    />
+                    <p className="text-xs text-muted-foreground">
+                      {title.length}/100
+                    </p>
+                  </div>
 
-              {/* City + Postal code grid */}
-              <div className="grid grid-cols-2 gap-4">
-                <div className="space-y-2">
-                  <Label htmlFor="city">
-                    By <span className="text-destructive">*</span>
-                  </Label>
-                  <Input
-                    id="city"
-                    placeholder="F.eks. Oslo"
-                    value={city}
-                    onChange={(e) => setCity(e.target.value)}
-                  />
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor="postal_code">
-                    Postnummer <span className="text-destructive">*</span>
-                  </Label>
-                  <Input
-                    id="postal_code"
-                    placeholder="F.eks. 0150"
-                    value={postalCode}
-                    onChange={(e) => setPostalCode(e.target.value)}
-                    maxLength={4}
-                    inputMode="numeric"
-                  />
+                  <div className="space-y-2">
+                    <Label htmlFor="description">
+                      Beskrivelse <span className="text-destructive">*</span>
+                    </Label>
+                    <Textarea
+                      id="description"
+                      placeholder="Hva trenger du hjelp med? Jo mer detaljer, desto bedre anbud får du."
+                      value={description}
+                      onChange={(e) => setDescription(e.target.value)}
+                      maxLength={2000}
+                      className="min-h-36"
+                    />
+                    <p className="text-xs text-muted-foreground">
+                      {description.length}/2000
+                    </p>
+                  </div>
                 </div>
               </div>
 
-              {/* Address */}
-              <div className="space-y-2">
-                <Label htmlFor="address">Adresse (valgfritt)</Label>
-                <Input
-                  id="address"
-                  placeholder="F.eks. Storgata 1"
-                  value={address}
-                  onChange={(e) => setAddress(e.target.value)}
-                />
-              </div>
+              <StepNav
+                onBack={handleBack}
+                onNext={handleNext}
+                nextDisabled={!canProceed()}
+              />
+            </div>
+          )}
 
-              {/* Budget grid */}
-              <div className="grid grid-cols-2 gap-4">
-                <div className="space-y-2">
-                  <Label htmlFor="budget_min">Budsjett fra (kr)</Label>
-                  <Input
-                    id="budget_min"
-                    type="number"
-                    placeholder="F.eks. 5000"
-                    value={budgetMin}
-                    onChange={(e) => setBudgetMin(e.target.value)}
-                    min={0}
-                  />
+          {/* ── Step 3: Location ── */}
+          {step === 3 && (
+            <div>
+              <h1 className="text-2xl font-bold text-foreground sm:text-3xl">
+                Hvor skal jobben utføres?
+              </h1>
+              <p className="mt-2 text-muted-foreground">
+                Så vi kan finne fagfolk i ditt område.
+              </p>
+
+              <div className="mt-8 rounded-xl border border-sand-200 bg-white p-5 space-y-5">
+                <div className="grid grid-cols-2 gap-4">
+                  <div className="space-y-2">
+                    <Label htmlFor="city">
+                      By <span className="text-destructive">*</span>
+                    </Label>
+                    <Input
+                      id="city"
+                      placeholder="F.eks. Oslo"
+                      value={city}
+                      onChange={(e) => setCity(e.target.value)}
+                      autoFocus
+                    />
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="postal_code">
+                      Postnummer <span className="text-destructive">*</span>
+                    </Label>
+                    <Input
+                      id="postal_code"
+                      placeholder="F.eks. 0150"
+                      value={postalCode}
+                      onChange={(e) => setPostalCode(e.target.value)}
+                      maxLength={4}
+                      inputMode="numeric"
+                    />
+                  </div>
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="budget_max">Budsjett til (kr)</Label>
+                  <Label htmlFor="address">Adresse (valgfritt)</Label>
                   <Input
-                    id="budget_max"
-                    type="number"
-                    placeholder="F.eks. 15000"
-                    value={budgetMax}
-                    onChange={(e) => setBudgetMax(e.target.value)}
-                    min={0}
+                    id="address"
+                    placeholder="F.eks. Storgata 1"
+                    value={address}
+                    onChange={(e) => setAddress(e.target.value)}
                   />
                 </div>
               </div>
 
-              {/* Deadline */}
-              <div className="space-y-2">
-                <Label htmlFor="deadline">Ønsket frist (valgfritt)</Label>
-                <Input
-                  id="deadline"
-                  type="date"
-                  value={deadline}
-                  onChange={(e) => setDeadline(e.target.value)}
-                />
+              <StepNav
+                onBack={handleBack}
+                onNext={handleNext}
+                nextDisabled={!canProceed()}
+              />
+            </div>
+          )}
+
+          {/* ── Step 4: Budget + Deadline (optional) ── */}
+          {step === 4 && (
+            <div>
+              <h1 className="text-2xl font-bold text-foreground sm:text-3xl">
+                Har du et budsjett eller en tidsfrist?
+              </h1>
+              <p className="mt-2 text-muted-foreground">
+                Helt valgfritt — du kan hoppe over dette.
+              </p>
+
+              <div className="mt-8 rounded-xl border border-sand-200 bg-white p-5 space-y-5">
+                <div className="grid grid-cols-2 gap-4">
+                  <div className="space-y-2">
+                    <Label htmlFor="budget_min">Budsjett fra (kr)</Label>
+                    <Input
+                      id="budget_min"
+                      type="number"
+                      placeholder="F.eks. 5000"
+                      value={budgetMin}
+                      onChange={(e) => setBudgetMin(e.target.value)}
+                      min={0}
+                      autoFocus
+                    />
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="budget_max">Budsjett til (kr)</Label>
+                    <Input
+                      id="budget_max"
+                      type="number"
+                      placeholder="F.eks. 15000"
+                      value={budgetMax}
+                      onChange={(e) => setBudgetMax(e.target.value)}
+                      min={0}
+                    />
+                  </div>
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="deadline">Ønsket frist</Label>
+                  <Input
+                    id="deadline"
+                    type="date"
+                    value={deadline}
+                    onChange={(e) => setDeadline(e.target.value)}
+                  />
+                </div>
               </div>
 
-              {/* Image upload */}
-              <div className="space-y-2">
-                <Label>Bilder (valgfritt)</Label>
+              <StepNav onBack={handleBack} onNext={handleNext} skipLabel="Hopp over" />
+            </div>
+          )}
+
+          {/* ── Step 5: Images (optional) ── */}
+          {step === 5 && (
+            <div>
+              <h1 className="text-2xl font-bold text-foreground sm:text-3xl">
+                Har du bilder av jobben?
+              </h1>
+              <p className="mt-2 text-muted-foreground">
+                Bilder hjelper håndverkere å forstå oppdraget bedre. Valgfritt.
+              </p>
+
+              <div className="mt-8 rounded-xl border border-sand-200 bg-white p-5">
                 <ImageUploadZone
                   images={images}
                   onImagesChange={setImages}
@@ -397,42 +422,27 @@ export function OpprettJobbClient({ categories }: OpprettJobbClientProps) {
                 />
               </div>
 
-              {/* Navigation buttons */}
-              <div className="flex items-center gap-3 pt-4">
-                <Button variant="outline" size="lg" onClick={handleBack}>
-                  <ChevronLeft className="mr-1 h-4 w-4" />
-                  Tilbake
-                </Button>
-                <Button variant="cta" size="lg" onClick={handleNext}>
-                  Gå videre
-                  <ChevronRight className="ml-1 h-4 w-4" />
-                </Button>
-              </div>
+              <StepNav onBack={handleBack} onNext={handleNext} skipLabel="Hopp over" />
             </div>
           )}
 
-          {/* Step 3: Review */}
-          {step === 3 && (
-            <div className="space-y-6">
-              <div className="rounded-xl border border-sand-200 overflow-hidden">
-                {/* Category section */}
-                <div className="flex items-center justify-between border-b border-sand-200 bg-sand-50 px-5 py-3">
-                  <h3 className="text-sm font-semibold text-foreground">
-                    Kategori
-                  </h3>
-                  <button
-                    onClick={() => handleEditStep(1)}
-                    className="flex items-center gap-1 text-xs text-primary hover:underline cursor-pointer"
-                  >
-                    <Pencil className="h-3 w-3" />
-                    Rediger
-                  </button>
-                </div>
-                <div className="px-5 py-4 bg-white">
+          {/* ── Step 6: Review ── */}
+          {step === 6 && (
+            <div>
+              <h1 className="text-2xl font-bold text-foreground sm:text-3xl">
+                Ser alt riktig ut?
+              </h1>
+              <p className="mt-2 text-muted-foreground">
+                Gå gjennom detaljene før du publiserer.
+              </p>
+
+              <div className="mt-8 space-y-4">
+                {/* Category */}
+                <ReviewSection title="Kategori" onEdit={() => setStep(1)}>
                   <div className="flex items-center gap-3">
-                    {selectedCategory?.icon && (
+                    {selectedCategory && (
                       <Image
-                        src={selectedCategory.icon}
+                        src={getCategoryIcon(selectedCategory)!}
                         alt={selectedCategory.name}
                         width={40}
                         height={40}
@@ -443,169 +453,192 @@ export function OpprettJobbClient({ categories }: OpprettJobbClientProps) {
                       {selectedCategory?.name}
                     </span>
                   </div>
-                </div>
+                </ReviewSection>
 
-                {/* Details section */}
-                <div className="flex items-center justify-between border-b border-t border-sand-200 bg-sand-50 px-5 py-3">
-                  <h3 className="text-sm font-semibold text-foreground">
-                    Jobbdetaljer
-                  </h3>
-                  <button
-                    onClick={() => handleEditStep(2)}
-                    className="flex items-center gap-1 text-xs text-primary hover:underline cursor-pointer"
-                  >
-                    <Pencil className="h-3 w-3" />
-                    Rediger
-                  </button>
-                </div>
-                <div className="px-5 py-4 bg-white space-y-4">
-                  {/* Title */}
-                  <div>
-                    <p className="text-xs text-muted-foreground uppercase tracking-wide mb-1">
-                      Tittel
-                    </p>
-                    <p className="font-medium text-foreground">{title}</p>
-                  </div>
-
-                  {/* Description */}
-                  <div>
-                    <p className="text-xs text-muted-foreground uppercase tracking-wide mb-1">
-                      Beskrivelse
-                    </p>
-                    <p className="text-sm text-foreground whitespace-pre-wrap leading-relaxed">
-                      {description}
-                    </p>
-                  </div>
-
-                  {/* Location */}
-                  <div className="flex items-start gap-2">
-                    <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" />
+                {/* Job details */}
+                <ReviewSection title="Jobbdetaljer" onEdit={() => setStep(2)}>
+                  <div className="space-y-3">
                     <div>
-                      <p className="text-xs text-muted-foreground uppercase tracking-wide mb-1">
-                        Sted
+                      <p className="text-xs text-muted-foreground mb-0.5">
+                        Tittel
                       </p>
-                      <p className="text-sm text-foreground">
-                        {city} {postalCode}
-                        {address && `, ${address}`}
+                      <p className="font-medium text-foreground">{title}</p>
+                    </div>
+                    <div>
+                      <p className="text-xs text-muted-foreground mb-0.5">
+                        Beskrivelse
+                      </p>
+                      <p className="text-sm text-foreground whitespace-pre-wrap leading-relaxed">
+                        {description}
                       </p>
                     </div>
                   </div>
+                </ReviewSection>
 
-                  {/* Budget */}
-                  {(budgetMin || budgetMax) && (
-                    <div className="flex items-start gap-2">
-                      <Banknote className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" />
-                      <div>
-                        <p className="text-xs text-muted-foreground uppercase tracking-wide mb-1">
-                          Budsjett
-                        </p>
-                        <p className="text-sm text-foreground">
+                {/* Location */}
+                <ReviewSection title="Sted" onEdit={() => setStep(3)}>
+                  <div className="flex items-center gap-2 text-sm text-foreground">
+                    <MapPin className="size-4 text-muted-foreground shrink-0" />
+                    {city} {postalCode}
+                    {address && `, ${address}`}
+                  </div>
+                </ReviewSection>
+
+                {/* Budget + deadline */}
+                {(budgetMin || budgetMax || deadline) && (
+                  <ReviewSection title="Budsjett og frist" onEdit={() => setStep(4)}>
+                    <div className="space-y-2 text-sm text-foreground">
+                      {(budgetMin || budgetMax) && (
+                        <div className="flex items-center gap-2">
+                          <Banknote className="size-4 text-muted-foreground shrink-0" />
                           {budgetMin && budgetMax
                             ? `${Number(budgetMin).toLocaleString("nb-NO")} – ${Number(budgetMax).toLocaleString("nb-NO")} kr`
                             : budgetMin
                               ? `Fra ${Number(budgetMin).toLocaleString("nb-NO")} kr`
                               : `Opp til ${Number(budgetMax).toLocaleString("nb-NO")} kr`}
-                        </p>
-                      </div>
-                    </div>
-                  )}
-
-                  {/* Deadline */}
-                  {deadline && (
-                    <div className="flex items-start gap-2">
-                      <CalendarDays className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" />
-                      <div>
-                        <p className="text-xs text-muted-foreground uppercase tracking-wide mb-1">
-                          Frist
-                        </p>
-                        <p className="text-sm text-foreground">
+                        </div>
+                      )}
+                      {deadline && (
+                        <div className="flex items-center gap-2">
+                          <CalendarDays className="size-4 text-muted-foreground shrink-0" />
                           {new Date(deadline).toLocaleDateString("nb-NO", {
                             day: "numeric",
                             month: "long",
                             year: "numeric",
                           })}
-                        </p>
-                      </div>
+                        </div>
+                      )}
                     </div>
-                  )}
+                  </ReviewSection>
+                )}
 
-                  {/* Images */}
-                  {images.length > 0 && (
-                    <div>
-                      <div className="flex items-center gap-2 mb-2">
-                        <ImageIcon className="h-4 w-4 text-muted-foreground" />
-                        <p className="text-xs text-muted-foreground uppercase tracking-wide">
-                          Bilder ({images.length})
-                        </p>
-                      </div>
-                      <div className="grid grid-cols-3 gap-2 sm:grid-cols-5">
-                        {images.map((img, index) => (
-                          <div
-                            key={img.storagePath}
-                            className="relative aspect-square overflow-hidden rounded-lg border border-sand-200"
-                          >
-                            <Image
-                              src={img.previewUrl}
-                              alt={`Bilde ${index + 1}`}
-                              fill
-                              className="object-cover"
-                              sizes="(max-width: 640px) 33vw, 20vw"
-                            />
-                          </div>
-                        ))}
-                      </div>
+                {/* Images */}
+                {images.length > 0 && (
+                  <ReviewSection title={`Bilder (${images.length})`} onEdit={() => setStep(5)}>
+                    <div className="grid grid-cols-4 gap-2 sm:grid-cols-5">
+                      {images.map((img, index) => (
+                        <div
+                          key={img.storagePath}
+                          className="relative aspect-square overflow-hidden rounded-lg border border-sand-200"
+                        >
+                          <Image
+                            src={img.previewUrl}
+                            alt={`Bilde ${index + 1}`}
+                            fill
+                            className="object-cover"
+                            sizes="(max-width: 640px) 25vw, 20vw"
+                          />
+                        </div>
+                      ))}
                     </div>
-                  )}
-                </div>
+                  </ReviewSection>
+                )}
               </div>
 
-              {/* Action buttons */}
-              <div className="flex items-center gap-3 pt-2">
-                <Button variant="outline" size="lg" onClick={handleBack}>
-                  <ChevronLeft className="mr-1 h-4 w-4" />
-                  Tilbake
-                </Button>
-                <Button
-                  variant="cta"
-                  size="lg"
-                  onClick={handleSubmit}
-                  disabled={isPending}
-                >
-                  {isPending ? (
-                    <>
-                      <Loader2 className="mr-1 h-4 w-4 animate-spin" />
-                      Publiserer...
-                    </>
-                  ) : (
-                    "Publiser jobb"
-                  )}
-                </Button>
+              {/* Submit */}
+              <div className="mt-8 flex flex-col gap-4">
+                <div className="flex items-center gap-3">
+                  <Button variant="outline" size="lg" onClick={handleBack}>
+                    <ChevronLeft className="size-4" />
+                    Tilbake
+                  </Button>
+                  <Button
+                    variant="cta"
+                    size="lg"
+                    onClick={handleSubmit}
+                    disabled={isPending}
+                    className="flex-1"
+                  >
+                    {isPending ? (
+                      <>
+                        <Loader2 className="size-4 animate-spin" />
+                        Publiserer...
+                      </>
+                    ) : (
+                      "Publiser jobb"
+                    )}
+                  </Button>
+                </div>
+                <p className="text-center text-xs text-muted-foreground flex items-center justify-center gap-1.5">
+                  <CheckCircle className="size-3.5 text-primary" />
+                  Gratis og uforpliktende — du velger selv hvem du jobber med.
+                </p>
               </div>
             </div>
           )}
         </div>
-
-        {/* Tips Sidebar */}
-        <div className="hidden lg:block">
-          <div className="rounded-xl border border-sand-200 overflow-hidden">
-            <div className="bg-sand-100 px-5 py-3">
-              <h3 className="text-sm font-semibold text-foreground">
-                Tips til oppdraget
-              </h3>
-            </div>
-            <div className="bg-white p-5 space-y-4">
-              {tips.map((tip) => (
-                <div key={tip} className="flex gap-3">
-                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
-                  <p className="text-sm text-muted-foreground leading-relaxed">
-                    {tip}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
       </div>
+    </div>
+  );
+}
+
+/* ─── Sub-components ─── */
+
+function StepNav({
+  onBack,
+  onNext,
+  nextDisabled = false,
+  skipLabel,
+}: {
+  onBack: () => void;
+  onNext: () => void;
+  nextDisabled?: boolean;
+  skipLabel?: string;
+}) {
+  return (
+    <div className="mt-8 flex items-center justify-between">
+      <button
+        onClick={onBack}
+        className="flex items-center gap-1 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+      >
+        <ChevronLeft className="size-4" />
+        Tilbake
+      </button>
+      <div className="flex items-center gap-3">
+        {skipLabel && (
+          <button
+            onClick={onNext}
+            className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+          >
+            {skipLabel}
+          </button>
+        )}
+        <Button
+          variant="cta"
+          size="lg"
+          onClick={onNext}
+          disabled={nextDisabled}
+        >
+          Neste
+          <ChevronRight className="size-4" />
+        </Button>
+      </div>
+    </div>
+  );
+}
+
+function ReviewSection({
+  title,
+  onEdit,
+  children,
+}: {
+  title: string;
+  onEdit: () => void;
+  children: React.ReactNode;
+}) {
+  return (
+    <div className="rounded-xl border border-sand-200 bg-white overflow-hidden">
+      <div className="flex items-center justify-between bg-sand-50 px-5 py-3 border-b border-sand-200">
+        <h3 className="text-sm font-semibold text-foreground">{title}</h3>
+        <button
+          onClick={onEdit}
+          className="flex items-center gap-1 text-xs text-primary hover:underline cursor-pointer"
+        >
+          <Pencil className="size-3" />
+          Endre
+        </button>
+      </div>
+      <div className="px-5 py-4">{children}</div>
     </div>
   );
 }

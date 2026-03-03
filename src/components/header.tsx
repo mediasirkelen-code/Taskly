@@ -51,7 +51,7 @@ export async function Header() {
             Tjenester
           </Link>
           <Link
-            href="#slik-fungerer-det"
+            href="/slik-fungerer-det"
             className="text-sm font-medium text-foreground hover:text-primary transition-colors"
           >
             Slik fungerer det

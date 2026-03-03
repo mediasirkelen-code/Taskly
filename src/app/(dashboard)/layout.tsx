@@ -1,6 +1,7 @@
 import { redirect } from "next/navigation";
 import { createDashboardClient } from "@/lib/supabase/server";
 import { DashboardSidebar } from "@/components/dashboard/dashboard-sidebar";
+import { ConsumerSidebar } from "@/components/dashboard/consumer-sidebar";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
 import { Menu } from "lucide-react";
@@ -32,82 +33,102 @@ export default async function DashboardLayout({
     redirect("/admin");
   }
 
-  if (profile.role !== "business") {
+  if (profile.role !== "business" && profile.role !== "consumer") {
     redirect("/");
   }
 
-  // Fetch business (simple query — no nested joins with .single())
-  const { data: business } = await supabase
-    .from("businesses")
-    .select("id, company_name, description, city, postal_code, avg_rating, total_reviews")
-    .eq("profile_id", user.id)
-    .maybeSingle();
+  let sidebarContent: React.ReactNode;
 
-  if (!business) {
-    redirect("/registrer-bedrift");
-  }
+  if (profile.role === "business") {
+    // Fetch business (simple query — no nested joins with .single())
+    const { data: business } = await supabase
+      .from("businesses")
+      .select("id, company_name, description, city, postal_code, avg_rating, total_reviews")
+      .eq("profile_id", user.id)
+      .maybeSingle();
 
-  // Fetch categories separately
-  const { data: bizCatRows } = await supabase
-    .from("business_categories")
-    .select("categories(name)")
-    .eq("business_id", business.id);
+    if (!business) {
+      redirect("/registrer-bedrift");
+    }
 
-  const categories = (bizCatRows ?? [])
-    .map((row) => (row.categories as unknown as { name: string }))
-    .filter(Boolean);
+    // Fetch categories separately
+    const { data: bizCatRows } = await supabase
+      .from("business_categories")
+      .select("categories(name)")
+      .eq("business_id", business.id);
 
-  const businessProfile = {
-    company_name: business.company_name,
-    avatar_url: profile.avatar_url ?? null,
-    avg_rating: business.avg_rating,
-    total_reviews: business.total_reviews,
-    categories,
-  };
+    const categories = (bizCatRows ?? [])
+      .map((row) => (row.categories as unknown as { name: string }))
+      .filter(Boolean);
 
-  // Fetch recent activity (last 5 bids with consumer info)
-  const { data: recentBids } = await supabase
-    .from("bids")
-    .select(
+    const businessProfile = {
+      company_name: business.company_name,
+      avatar_url: profile.avatar_url ?? null,
+      avg_rating: business.avg_rating,
+      total_reviews: business.total_reviews,
+      categories,
+    };
+
+    // Fetch recent activity (last 5 bids with consumer info)
+    const { data: recentBids } = await supabase
+      .from("bids")
+      .select(
+        `
+        id, created_at, status,
+        jobs!inner(consumer_id, title, profiles!consumer_id(full_name, avatar_url))
       `
-      id, created_at, status,
-      jobs!inner(consumer_id, title, profiles!inner(full_name, avatar_url))
-    `
-    )
-    .eq("business_id", business.id)
-    .order("created_at", { ascending: false })
-    .limit(5);
+      )
+      .eq("business_id", business.id)
+      .order("created_at", { ascending: false })
+      .limit(5);
 
-  const recentActivity = ((recentBids ?? []) as Array<{
-    id: string;
-    created_at: string;
-    status: string;
-    jobs: unknown;
-  }>).map((bid) => {
-    const jobs = bid.jobs as {
-      consumer_id: string;
-      title: string;
-      profiles: { full_name: string | null; avatar_url: string | null };
-    };
-    return {
-      id: bid.id,
-      consumer_name: jobs.profiles.full_name,
-      consumer_avatar: jobs.profiles.avatar_url,
-      action:
-        bid.status === "accepted"
-          ? "Aksepterte anbudet"
-          : bid.status === "rejected"
-            ? "Avslo anbudet"
-            : "Sendte anbud",
-    };
-  });
+    const recentActivity = ((recentBids ?? []) as Array<{
+      id: string;
+      created_at: string;
+      status: string;
+      jobs: unknown;
+    }>).map((bid) => {
+      const jobs = bid.jobs as {
+        consumer_id: string;
+        title: string;
+        profiles: { full_name: string | null; avatar_url: string | null };
+      };
+      return {
+        id: bid.id,
+        consumer_name: jobs.profiles.full_name,
+        consumer_avatar: jobs.profiles.avatar_url,
+        action:
+          bid.status === "accepted"
+            ? "Aksepterte anbudet"
+            : bid.status === "rejected"
+              ? "Avslo anbudet"
+              : "Sendte anbud",
+      };
+    });
 
-  const sidebarContent = (
-    <DashboardSidebar
-      business={businessProfile}
-      recentActivity={recentActivity}
-    />
-  );
+    sidebarContent = (
+      <DashboardSidebar
+        business={businessProfile}
+        recentActivity={recentActivity}
+      />
+    );
+  } else {
+    // Consumer flow — fetch job count
+    const { count: jobCount } = await supabase
+      .from("jobs")
+      .select("*", { count: "exact", head: true })
+      .eq("consumer_id", user.id);
+
+    sidebarContent = (
+      <ConsumerSidebar
+        profile={{
+          full_name: profile.full_name,
+          avatar_url: profile.avatar_url ?? null,
+          job_count: jobCount ?? 0,
+        }}
+      />
+    );
+  }
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
@@ -118,7 +139,7 @@ export default async function DashboardLayout({
             <SheetTrigger asChild>
               <Button variant="outline" size="sm">
                 <Menu className="mr-2 h-4 w-4" />
-                Profil
+                Meny
               </Button>
             </SheetTrigger>
             <SheetContent side="left" className="w-80 p-4">

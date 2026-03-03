@@ -20,6 +20,104 @@ export const REGION_OPTIONS = [
   { slug: "sandnes", label: "Sandnes" },
 ] as const;
 
+export type Fylke = {
+  slug: string;
+  name: string;
+  kommuner: string[];
+};
+
+export const FYLKER: Fylke[] = [
+  { slug: "oslo", name: "Oslo", kommuner: ["Oslo"] },
+  {
+    slug: "viken",
+    name: "Viken",
+    kommuner: [
+      "Drammen", "Fredrikstad", "Sarpsborg", "Bærum", "Asker",
+      "Lillestrøm", "Moss", "Halden", "Kongsberg", "Ringerike",
+      "Ski", "Ås", "Nesodden", "Lørenskog", "Rælingen",
+    ],
+  },
+  {
+    slug: "innlandet",
+    name: "Innlandet",
+    kommuner: [
+      "Hamar", "Lillehammer", "Gjøvik", "Elverum", "Kongsvinger",
+      "Ringsaker", "Stange", "Gran", "Østre Toten",
+    ],
+  },
+  {
+    slug: "vestfold-telemark",
+    name: "Vestfold og Telemark",
+    kommuner: [
+      "Tønsberg", "Sandefjord", "Larvik", "Skien", "Porsgrunn",
+      "Horten", "Holmestrand", "Bamble", "Notodden",
+    ],
+  },
+  {
+    slug: "agder",
+    name: "Agder",
+    kommuner: [
+      "Kristiansand", "Arendal", "Grimstad", "Mandal", "Lillesand",
+      "Vennesla", "Lindesnes", "Farsund", "Flekkefjord",
+    ],
+  },
+  {
+    slug: "rogaland",
+    name: "Rogaland",
+    kommuner: [
+      "Stavanger", "Sandnes", "Haugesund", "Sola", "Randaberg",
+      "Klepp", "Time", "Karmøy", "Eigersund",
+    ],
+  },
+  {
+    slug: "vestland",
+    name: "Vestland",
+    kommuner: [
+      "Bergen", "Askøy", "Øygarden", "Stord", "Bømlo",
+      "Os", "Voss", "Odda", "Førde", "Florø",
+    ],
+  },
+  {
+    slug: "more-romsdal",
+    name: "Møre og Romsdal",
+    kommuner: [
+      "Ålesund", "Molde", "Kristiansund", "Volda", "Ulstein",
+      "Herøy", "Sula",
+    ],
+  },
+  {
+    slug: "trondelag",
+    name: "Trøndelag",
+    kommuner: [
+      "Trondheim", "Steinkjer", "Stjørdal", "Levanger", "Namsos",
+      "Malvik", "Melhus", "Skaun", "Orkland",
+    ],
+  },
+  {
+    slug: "nordland",
+    name: "Nordland",
+    kommuner: [
+      "Bodø", "Narvik", "Mo i Rana", "Mosjøen", "Sortland",
+      "Svolvær", "Leknes", "Fauske",
+    ],
+  },
+  {
+    slug: "troms",
+    name: "Troms",
+    kommuner: [
+      "Tromsø", "Harstad", "Finnsnes", "Bardufoss", "Sjøvegan",
+    ],
+  },
+  {
+    slug: "finnmark",
+    name: "Finnmark",
+    kommuner: [
+      "Alta", "Hammerfest", "Kirkenes", "Vadsø", "Vardø",
+      "Honningsvåg", "Tana",
+    ],
+  },
+];
+
 export const BUDGET_OPTIONS = [
   { slug: "alle", label: "Alle", min: null, max: null },
   { slug: "under-10k", label: "Under 10 000 kr", min: null, max: 10000 },
@@ -36,13 +134,19 @@ export function matchesRegion(city: string | null, regionSlug: string): boolean 
   if (regionSlug === "alle") return true;
   if (!city) return false;
   const normalized = city.toLowerCase().trim();
-  const region = REGION_OPTIONS.find((r) => r.slug === regionSlug);
-  if (!region) return false;
-  // Match slug against city name (handles "Tromsø" vs "tromso" etc.)
-  return (
-    normalized.includes(region.slug) ||
-    normalized.includes(region.label.toLowerCase())
-  );
+
+  // Check if it's a fylke slug — match against any kommune in that fylke
+  const fylke = FYLKER.find((f) => f.slug === regionSlug);
+  if (fylke) {
+    return fylke.kommuner.some(
+      (k) =>
+        normalized.includes(k.toLowerCase()) ||
+        k.toLowerCase().includes(normalized)
+    );
+  }
+
+  // Check if it's a specific kommune slug (city name used directly)
+  return normalized.includes(regionSlug.replace(/-/g, " "));
 }
 
 export const jobFilterParsers = {

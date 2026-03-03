@@ -70,7 +70,7 @@ export default async function JobDetailPage({
       budget_min, budget_max, deadline, status, created_at,
       category_id,
       categories(name, slug),
-      profiles!inner(id, full_name, avatar_url, created_at),
+      profiles!consumer_id(id, full_name, avatar_url, created_at),
       bids(count)
     `
     )

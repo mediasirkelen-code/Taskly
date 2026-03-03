@@ -3,50 +3,14 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Search } from "lucide-react";
+import { Search, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-
-const categoryGroups = [
-  {
-    title: "Oppussing",
-    items: [
-      { name: "Baderom", icon: "/icons/categories/baderom.png", slug: "baderom" },
-      { name: "Kjøkken", icon: "/icons/categories/kjokken.png", slug: "kjokken" },
-      { name: "Gulvlegging", icon: "/icons/categories/gulvlegging.png", slug: "gulvlegging" },
-    ],
-  },
-  {
-    title: "Utendørs",
-    items: [
-      { name: "Takarbeid", icon: "/icons/categories/takarbeid.png", slug: "takarbeid" },
-      { name: "Fasade", icon: "/icons/categories/fasade.png", slug: "fasade" },
-      { name: "Hagearbeid", icon: "/icons/categories/hagearbeid.png", slug: "hagearbeid" },
-    ],
-  },
-  {
-    title: "Installasjon",
-    items: [
-      { name: "Elektriker", icon: "/icons/categories/elektriker.png", slug: "elektriker" },
-      { name: "Rørlegger", icon: "/icons/categories/rorlegger.png", slug: "rorlegger" },
-      { name: "Varmesystemer", icon: "/icons/categories/varmesystemer.png", slug: "varmesystemer" },
-    ],
-  },
-  {
-    title: "Vedlikehold",
-    items: [
-      { name: "Maling", icon: "/icons/categories/maling.png", slug: "maling" },
-      { name: "Renhold", icon: "/icons/categories/renhold.png", slug: "renhold" },
-      { name: "Snekker", icon: "/icons/categories/snekker.png", slug: "snekker" },
-    ],
-  },
-  {
-    title: "Annet",
-    items: [
-      { name: "Flytting & Transport", icon: "/icons/categories/flytting.png", slug: "flytting" },
-      { name: "Annet", icon: "/icons/categories/annet.png", slug: "annet" },
-    ],
-  },
-];
+import { categoryGroups } from "@/data/categories";
+import { RevealOnScroll } from "@/components/animations/RevealOnScroll";
+import {
+  StaggerChildren,
+  StaggerChild,
+} from "@/components/animations/StaggerChildren";
 
 export default function TjenesterPage() {
   const [searchQuery, setSearchQuery] = useState("");
@@ -60,23 +24,28 @@ export default function TjenesterPage() {
     }))
     .filter((group) => group.items.length > 0);
 
+  const totalCount = filteredGroups.reduce(
+    (sum, g) => sum + g.items.length,
+    0
+  );
+
   return (
     <>
-      {/* Sand header area */}
+      {/* Header */}
       <div className="bg-sand-100">
         <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
-          <div className="text-center">
+          <RevealOnScroll>
             <h1 className="text-3xl font-bold text-foreground sm:text-4xl">
-              Alle kategorier
+              Alle tjenester
             </h1>
-            <p className="mt-3 text-muted-foreground">
-              Utforsk alle tjenestene vi tilbyr. Finn håndverkere til ditt neste prosjekt.
+            <p className="mt-2 text-muted-foreground">
+              {totalCount} kategorier — finn riktig fagperson til jobben.
             </p>
-          </div>
+          </RevealOnScroll>
 
-          {/* Search/Filter Bar */}
-          <div className="mt-8 mx-auto max-w-2xl flex flex-col gap-3 sm:flex-row">
-            <div className="relative flex-1">
+          {/* Search */}
+          <div className="mt-6 max-w-md">
+            <div className="relative">
               <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
               <input
                 type="text"
@@ -86,42 +55,76 @@ export default function TjenesterPage() {
                 className="h-11 w-full rounded-lg border border-sand-200 bg-white pl-10 pr-4 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
               />
             </div>
-            <Button className="h-11">Søk</Button>
           </div>
         </div>
       </div>
 
-      {/* Category Groups */}
+      {/* Category groups */}
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-        <div className="space-y-10">
+        {filteredGroups.length === 0 && (
+          <p className="text-center text-muted-foreground py-12">
+            Ingen kategorier funnet for &laquo;{searchQuery}&raquo;
+          </p>
+        )}
+
+        <div className="space-y-14">
           {filteredGroups.map((group) => (
-            <div key={group.title}>
-              <h2 className="text-lg font-semibold text-primary mb-4">
-                {group.title}
-              </h2>
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+            <section key={group.title}>
+              <div className="flex items-baseline gap-3 mb-5">
+                <h2 className="text-lg font-bold text-foreground">
+                  {group.title}
+                </h2>
+                <span className="text-xs text-muted-foreground">
+                  {group.items.length} kategorier
+                </span>
+              </div>
+
+              <StaggerChildren className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {group.items.map((item) => (
+                  <StaggerChild key={item.slug}>
                   <Link
-                    key={item.slug}
-                    href={`/opprett-jobb?kategori=${item.slug}`}
-                    className="group flex items-center gap-3 rounded-xl border border-sand-200 bg-white px-4 py-3 transition-all hover:border-primary/40 hover:shadow-md"
+                    href={`/tjenester/${item.slug}`}
+                    className="group flex gap-4 rounded-xl border border-sand-200 bg-white p-4 transition-all hover:border-primary/30 hover:shadow-md cursor-pointer h-full"
                   >
                     <Image
                       src={item.icon}
                       alt={item.name}
-                      width={56}
-                      height={56}
-                      className="h-14 w-14 shrink-0"
+                      width={64}
+                      height={64}
+                      className="h-16 w-16 shrink-0"
                     />
-                    <span className="text-sm font-medium text-foreground group-hover:text-primary transition-colors">
-                      {item.name}
-                    </span>
+                    <div className="min-w-0 flex flex-col">
+                      <span className="text-sm font-semibold text-foreground group-hover:text-primary transition-colors">
+                        {item.name}
+                      </span>
+                      <p className="mt-1 text-xs text-muted-foreground line-clamp-2 leading-relaxed">
+                        {item.description}
+                      </p>
+                      <span className="mt-auto pt-2 inline-flex items-center gap-1 text-xs font-medium text-primary opacity-0 group-hover:opacity-100 transition-opacity">
+                        Se mer <ArrowRight className="size-3" />
+                      </span>
+                    </div>
                   </Link>
+                  </StaggerChild>
                 ))}
-              </div>
-              <div className="mt-4 border-b border-sand-200" />
-            </div>
+              </StaggerChildren>
+            </section>
           ))}
+        </div>
+
+        {/* Bottom CTA — just a nudge, not a billboard */}
+        <div className="mt-16 rounded-xl border border-sand-200 bg-sand-50 p-8 sm:p-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+          <div>
+            <h3 className="text-lg font-bold text-foreground">
+              Vet du allerede hva du trenger?
+            </h3>
+            <p className="mt-1 text-sm text-muted-foreground">
+              Hopp rett til å beskrive jobben — du får anbud innen timer.
+            </p>
+          </div>
+          <Button variant="cta" size="lg" asChild className="shrink-0">
+            <Link href="/opprett-jobb">Legg ut jobb</Link>
+          </Button>
         </div>
       </div>
     </>

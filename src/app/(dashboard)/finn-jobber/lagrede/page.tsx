@@ -36,7 +36,7 @@ export default async function SavedJobsPage() {
         id, title, description, city, postal_code, budget_min, budget_max,
         deadline, created_at, status, category_id,
         categories(name, slug),
-        profiles!inner(full_name, avatar_url),
+        profiles!consumer_id(full_name, avatar_url),
         bids(count)
       )
     `

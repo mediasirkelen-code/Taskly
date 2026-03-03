@@ -132,3 +132,88 @@ export async function withdrawBid(bidId: string) {
   revalidatePath("/dashboard");
   return { success: true };
 }
+
+export async function acceptBid(bidId: string) {
+  const supabase = await createClient();
+  if (!supabase) return { error: "Ikke autentisert" };
+
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user) return { error: "Ikke autentisert" };
+
+  // Fetch bid with job info to verify ownership
+  const { data: bid } = await supabase
+    .from("bids")
+    .select("id, job_id, status, jobs!inner(consumer_id, status)")
+    .eq("id", bidId)
+    .single();
+
+  if (!bid) return { error: "Anbud ikke funnet" };
+
+  const job = bid.jobs as unknown as { consumer_id: string; status: string };
+  if (job.consumer_id !== user.id) return { error: "Ingen tilgang" };
+  if (bid.status !== "pending") return { error: "Anbudet kan ikke aksepteres" };
+  if (job.status !== "open") return { error: "Jobben er ikke lenger åpen" };
+
+  // Accept this bid
+  const { error: acceptError } = await supabase
+    .from("bids")
+    .update({ status: "accepted" })
+    .eq("id", bidId);
+
+  if (acceptError) return { error: "Kunne ikke akseptere anbudet" };
+
+  // Reject all other pending bids on same job
+  await supabase
+    .from("bids")
+    .update({ status: "rejected" })
+    .eq("job_id", bid.job_id)
+    .eq("status", "pending")
+    .neq("id", bidId);
+
+  // Set job to in_progress
+  await supabase
+    .from("jobs")
+    .update({ status: "in_progress" })
+    .eq("id", bid.job_id);
+
+  revalidatePath(`/mine-jobber/${bid.job_id}`);
+  revalidatePath("/mine-jobber");
+  revalidatePath("/dashboard");
+  return { success: true };
+}
+
+export async function rejectBid(bidId: string) {
+  const supabase = await createClient();
+  if (!supabase) return { error: "Ikke autentisert" };
+
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user) return { error: "Ikke autentisert" };
+
+  const { data: bid } = await supabase
+    .from("bids")
+    .select("id, job_id, status, jobs!inner(consumer_id)")
+    .eq("id", bidId)
+    .single();
+
+  if (!bid) return { error: "Anbud ikke funnet" };
+
+  const job = bid.jobs as unknown as { consumer_id: string };
+  if (job.consumer_id !== user.id) return { error: "Ingen tilgang" };
+  if (bid.status !== "pending") return { error: "Anbudet kan ikke avslås" };
+
+  const { error } = await supabase
+    .from("bids")
+    .update({ status: "rejected" })
+    .eq("id", bidId);
+
+  if (error) return { error: "Kunne ikke avslå anbudet" };
+
+  revalidatePath(`/mine-jobber/${bid.job_id}`);
+  revalidatePath("/mine-jobber");
+  revalidatePath("/dashboard");
+  return { success: true };
+}

@@ -4,7 +4,12 @@ import Link from "next/link";
 import { StatCard } from "@/components/dashboard/stat-card";
 import { JobGrid } from "@/components/jobs/job-grid";
 import { Button } from "@/components/ui/button";
-import { Gavel, FileText, CheckCircle, Clock, ArrowRight, Sparkles } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
+import { Card, CardContent } from "@/components/ui/card";
+import {
+  Gavel, FileText, CheckCircle, Clock, ArrowRight, Sparkles,
+  Briefcase, PlusCircle, MapPin, MessageSquare,
+} from "lucide-react";
 import type { JobCardData } from "@/components/jobs/job-card";
 
 export const metadata = {
@@ -18,6 +23,17 @@ export default async function DashboardPage() {
     data: { user },
   } = await supabase.auth.getUser();
   if (!user) redirect("/logg-inn");
+
+  // Check role — consumers get a different dashboard
+  const { data: profile } = await supabase
+    .from("profiles")
+    .select("role")
+    .eq("id", user.id)
+    .single();
+
+  if (profile?.role === "consumer") {
+    return <ConsumerDashboard userId={user.id} />;
+  }
 
   const { data: businessRow } = await supabase
     .from("businesses")
@@ -67,7 +83,7 @@ export default async function DashboardPage() {
         `id, title, description, city, postal_code, budget_min, budget_max,
          deadline, created_at, status,
          categories!inner(name, slug),
-         profiles!inner(full_name, avatar_url),
+         profiles!consumer_id(full_name, avatar_url),
          bids(count)`
       )
       .eq("status", "open")
@@ -216,6 +232,138 @@ export default async function DashboardPage() {
           </p>
           <Button asChild className="mt-4">
             <Link href="/finn-jobber">Utforsk alle oppdrag</Link>
+          </Button>
+        </div>
+      )}
+    </div>
+  );
+}
+
+/* ─────────────────────────────────────────────
+   Consumer Dashboard
+   ───────────────────────────────────────────── */
+
+async function ConsumerDashboard({ userId }: { userId: string }) {
+  const supabase = await createDashboardClient();
+
+  // Fetch stats in parallel
+  const [activeJobsResult, completedJobsResult, newBidsResult, myJobs] =
+    await Promise.all([
+      supabase
+        .from("jobs")
+        .select("*", { count: "exact", head: true })
+        .eq("consumer_id", userId)
+        .in("status", ["open", "in_progress"]),
+      supabase
+        .from("jobs")
+        .select("*", { count: "exact", head: true })
+        .eq("consumer_id", userId)
+        .eq("status", "completed"),
+      supabase
+        .from("bids")
+        .select("*, jobs!inner(consumer_id)", { count: "exact", head: true })
+        .eq("jobs.consumer_id", userId)
+        .eq("status", "pending"),
+      supabase
+        .from("jobs")
+        .select(`
+          id, title, status, city, created_at, budget_min, budget_max,
+          categories(name),
+          bids(count)
+        `)
+        .eq("consumer_id", userId)
+        .in("status", ["open", "in_progress"])
+        .order("created_at", { ascending: false })
+        .limit(5),
+    ]);
+
+  const activeJobs = (myJobs.data ?? []) as Array<{
+    id: string; title: string; status: string; city: string | null;
+    created_at: string; budget_min: number | null; budget_max: number | null;
+    categories: unknown; bids: unknown;
+  }>;
+
+  return (
+    <div className="space-y-8">
+      <div className="flex items-center justify-between">
+        <div>
+          <h1 className="text-2xl font-bold">Oversikt</h1>
+          <p className="text-muted-foreground">Dine oppdrag og anbud</p>
+        </div>
+        <Button asChild>
+          <Link href="/opprett-jobb">
+            <PlusCircle className="mr-2 h-4 w-4" />
+            Legg ut jobb
+          </Link>
+        </Button>
+      </div>
+
+      {/* Stats */}
+      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <StatCard icon={Briefcase} value={activeJobsResult.count ?? 0} label="Aktive jobber" />
+        <StatCard icon={Gavel} value={newBidsResult.count ?? 0} label="Nye anbud" />
+        <StatCard icon={MessageSquare} value={0} label="Uleste meldinger" />
+        <StatCard icon={CheckCircle} value={completedJobsResult.count ?? 0} label="Fullførte" />
+      </div>
+
+      {/* Active jobs */}
+      {activeJobs.length > 0 ? (
+        <section>
+          <div className="flex items-center justify-between mb-4">
+            <h2 className="text-lg font-semibold">Aktive jobber</h2>
+            <Button variant="ghost" size="sm" asChild>
+              <Link href="/mine-jobber">
+                Se alle <ArrowRight className="ml-1 h-4 w-4" />
+              </Link>
+            </Button>
+          </div>
+          <div className="space-y-3">
+            {activeJobs.map((job) => {
+              const cats = job.categories as unknown as { name: string } | null;
+              const bids = job.bids as unknown as { count: number }[];
+              const bidCount = bids?.[0]?.count ?? 0;
+              return (
+                <Link key={job.id} href={`/mine-jobber/${job.id}`}>
+                  <Card className="p-0 transition-shadow hover:shadow-md">
+                    <CardContent className="flex items-center justify-between p-4">
+                      <div className="min-w-0 flex-1">
+                        <p className="font-semibold truncate">{job.title}</p>
+                        <div className="mt-1 flex items-center gap-2 text-xs text-muted-foreground">
+                          {cats?.name && <Badge variant="secondary" className="text-xs">{cats.name}</Badge>}
+                          {job.city && (
+                            <span className="flex items-center gap-1">
+                              <MapPin className="h-3 w-3" />{job.city}
+                            </span>
+                          )}
+                        </div>
+                      </div>
+                      <div className="flex items-center gap-3 shrink-0">
+                        <Badge variant={job.status === "open" ? "default" : "secondary"}>
+                          {job.status === "open" ? "Åpen" : "I gang"}
+                        </Badge>
+                        {bidCount > 0 && (
+                          <span className="flex items-center gap-1 text-sm font-medium text-primary">
+                            <Gavel className="h-3.5 w-3.5" />
+                            {bidCount}
+                          </span>
+                        )}
+                      </div>
+                    </CardContent>
+                  </Card>
+                </Link>
+              );
+            })}
+          </div>
+        </section>
+      ) : (
+        <div className="rounded-2xl border border-dashed p-12 text-center">
+          <Briefcase className="mx-auto h-12 w-12 text-muted-foreground/50" />
+          <h3 className="mt-4 text-lg font-semibold">Ingen aktive jobber</h3>
+          <p className="mt-1 text-sm text-muted-foreground">
+            Legg ut en jobb for å få tilbud fra håndverkere.
+          </p>
+          <Button asChild className="mt-4">
+            <Link href="/opprett-jobb">Legg ut jobb</Link>
           </Button>
         </div>
       )}

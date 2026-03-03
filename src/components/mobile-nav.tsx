@@ -36,7 +36,7 @@ export function MobileNav({ isLoggedIn }: { isLoggedIn: boolean }) {
             Tjenester
           </Link>
           <Link
-            href="#slik-fungerer-det"
+            href="/slik-fungerer-det"
             onClick={() => setOpen(false)}
             className="rounded-lg px-3 py-2.5 text-base font-medium text-foreground hover:bg-sand-100 transition-colors"
           >

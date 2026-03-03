@@ -43,22 +43,22 @@ export function Footer() {
             </h4>
             <ul className="space-y-3 text-sm text-white/60">
               <li>
-                <Link href="/tjenester" className="hover:text-white transition-colors">
+                <Link href="/tjenester/baderom" className="hover:text-white transition-colors">
                   Baderomsrenovering
                 </Link>
               </li>
               <li>
-                <Link href="/tjenester" className="hover:text-white transition-colors">
+                <Link href="/tjenester/maling" className="hover:text-white transition-colors">
                   Maling
                 </Link>
               </li>
               <li>
-                <Link href="/tjenester" className="hover:text-white transition-colors">
+                <Link href="/tjenester/elektriker" className="hover:text-white transition-colors">
                   Elektriker
                 </Link>
               </li>
               <li>
-                <Link href="/tjenester" className="hover:text-white transition-colors">
+                <Link href="/tjenester/snekker" className="hover:text-white transition-colors">
                   Snekker
                 </Link>
               </li>
@@ -77,12 +77,12 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="#slik-fungerer-det" className="hover:text-white transition-colors">
+                <Link href="/slik-fungerer-det" className="hover:text-white transition-colors">
                   Slik fungerer det
                 </Link>
               </li>
               <li>
-                <Link href="/tjenester" className="hover:text-white transition-colors">
+                <Link href="/finn-handverker" className="hover:text-white transition-colors">
                   Finn håndverker
                 </Link>
               </li>
@@ -101,12 +101,12 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/tjenester" className="hover:text-white transition-colors">
+                <Link href="/finn-oppdrag" className="hover:text-white transition-colors">
                   Finn oppdrag
                 </Link>
               </li>
               <li>
-                <Link href="/om-oss" className="hover:text-white transition-colors">
+                <Link href="/for-bedrifter" className="hover:text-white transition-colors">
                   Om Taskly for bedrifter
                 </Link>
               </li>

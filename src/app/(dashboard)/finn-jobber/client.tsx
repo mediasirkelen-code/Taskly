@@ -8,14 +8,10 @@ import {
   matchesRegion,
 } from "@/lib/hooks/use-job-filters";
 import { JobGrid } from "@/components/jobs/job-grid";
-import {
-  CategoryFilterPills,
-  type CategoryOption,
-} from "@/components/jobs/category-filter-pills";
-import { RegionFilterPills } from "@/components/jobs/region-filter-pills";
-import { CompactFilterBar } from "@/components/jobs/compact-filter-bar";
+import type { CategoryOption } from "@/components/jobs/category-filter-pills";
+import { FilterBar } from "@/components/jobs/filter-bar";
 import { Button } from "@/components/ui/button";
-import { Bookmark, ChevronLeft, ChevronRight, X } from "lucide-react";
+import { Bookmark, ChevronLeft, ChevronRight } from "lucide-react";
 import type { JobCardData } from "@/components/jobs/job-card";
 
 const ITEMS_PER_PAGE = 12;
@@ -174,35 +170,20 @@ export function FinnJobberClient({
         </Button>
       </div>
 
-      {/* Row 1: Category tabs */}
-      <CategoryFilterPills
+      {/* Compact filter bar */}
+      <FilterBar
         categories={categories}
         activeCategories={activeCategories}
-        onToggleCategory={handleToggleCategory}
-        onClearAll={handleClearCategories}
-      />
-
-      {/* Row 2: Region pills */}
-      <RegionFilterPills
         activeRegion={region}
-        onRegionChange={handleRegionChange}
-      />
-
-      {/* Row 3: Sort + Budget chips */}
-      <CompactFilterBar
-        sort={sorter}
         activeBudget={budsjett}
-        onSortChange={handleSortChange}
+        sort={sorter}
+        onToggleCategory={handleToggleCategory}
+        onClearCategories={handleClearCategories}
+        onRegionChange={handleRegionChange}
         onBudgetChange={handleBudgetChange}
+        onSortChange={handleSortChange}
+        onResetAll={handleReset}
       />
-
-      {/* Reset button */}
-      {hasFilters && (
-        <Button variant="ghost" size="sm" onClick={handleReset}>
-          <X className="mr-1.5 h-4 w-4" />
-          Nullstill filtre
-        </Button>
-      )}
 
       {/* Featured section */}
       {showFeatured && featured.length > 0 && (
