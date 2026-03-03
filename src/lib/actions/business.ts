@@ -40,7 +40,22 @@ export async function registerBusiness(formData: FormData) {
     return { error: result.error.issues[0].message };
   }
 
-  // Insert business profile
+  // Resolve category slugs to UUIDs
+  let categoryUuids: string[] = [];
+  if (result.data.category_ids.length > 0) {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const { data: catRows, error: catLookupError } = await (supabase as any)
+      .from("categories")
+      .select("id")
+      .in("slug", result.data.category_ids);
+
+    if (catLookupError) {
+      return { error: catLookupError.message };
+    }
+    categoryUuids = (catRows as { id: string }[]).map((r) => r.id);
+  }
+
+  // Upsert business profile (handles retry after partial failure)
   const insertData: BusinessInsert = {
     profile_id: user.id,
     company_name: result.data.company_name,
@@ -54,7 +69,7 @@ export async function registerBusiness(formData: FormData) {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const { data: business, error: bizError } = await (supabase as any)
     .from("businesses")
-    .insert(insertData)
+    .upsert(insertData, { onConflict: "profile_id" })
     .select("id")
     .single();
 
@@ -63,10 +78,19 @@ export async function registerBusiness(formData: FormData) {
   }
 
   // Insert business categories
-  if (result.data.category_ids.length > 0 && business) {
-    const categoryRows: BusinessCategoryInsert[] = result.data.category_ids.map(
+  if (categoryUuids.length > 0 && business) {
+    const businessId = (business as { id: string }).id;
+
+    // Clear existing categories (in case of retry)
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    await (supabase as any)
+      .from("business_categories")
+      .delete()
+      .eq("business_id", businessId);
+
+    const categoryRows: BusinessCategoryInsert[] = categoryUuids.map(
       (categoryId) => ({
-        business_id: (business as { id: string }).id,
+        business_id: businessId,
         category_id: categoryId,
       })
     );
