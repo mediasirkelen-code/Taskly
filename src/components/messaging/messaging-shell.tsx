@@ -43,9 +43,11 @@ export function MessagingShell({
 
       {/* Center column: chat thread (rendered by children/page) */}
       <div
+        key={activeId ?? "empty"}
         className={cn(
           "flex-1 min-w-0",
-          !isConversationOpen && "hidden lg:block"
+          !isConversationOpen && "hidden lg:block",
+          isConversationOpen && "animate-in fade-in slide-in-from-right-4 duration-200"
         )}
       >
         {children}

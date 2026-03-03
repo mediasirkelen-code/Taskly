@@ -91,9 +91,12 @@ export function MessageThread({
     };
   }, [conversationId, initialMessages, setActiveConversation]);
 
-  // Auto-scroll to bottom
+  // Auto-scroll to bottom (scoped to container, not the whole page)
   useEffect(() => {
-    bottomRef.current?.scrollIntoView({ behavior: "smooth" });
+    const container = containerRef.current;
+    if (container) {
+      container.scrollTop = container.scrollHeight;
+    }
   }, [activeMessages]);
 
   const messages = activeMessages.length > 0 ? activeMessages : initialMessages;
