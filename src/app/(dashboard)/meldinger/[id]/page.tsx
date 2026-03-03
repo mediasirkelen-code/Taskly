@@ -29,7 +29,7 @@ export default async function ConversationPage({
       id, job_id, consumer_id, business_id,
       jobs(id, title, description, city, budget_min, budget_max, status, category_id, categories(name)),
       profiles!conversations_consumer_id_fkey(id, full_name, avatar_url, created_at),
-      businesses!conversations_business_id_fkey(id, profile_id, company_name, avg_rating, total_reviews, is_verified, profiles(id, full_name, avatar_url))
+      businesses!conversations_business_id_fkey(id, profile_id, company_name, avg_rating, total_reviews, is_verified, profiles!businesses_profile_id_fkey(id, full_name, avatar_url))
     `
     )
     .eq("id", conversationId)
