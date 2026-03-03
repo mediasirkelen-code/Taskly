@@ -106,6 +106,16 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/priser" className="hover:text-white transition-colors">
+                  Priser
+                </Link>
+              </li>
+              <li>
+                <Link href="/grunnlegger" className="hover:text-white transition-colors">
+                  Bli grunnlegger
+                </Link>
+              </li>
+              <li>
                 <Link href="/for-bedrifter" className="hover:text-white transition-colors">
                   Om Taskly for bedrifter
                 </Link>

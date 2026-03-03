@@ -76,6 +76,12 @@ export async function Header() {
             Slik fungerer det
           </Link>
           <Link
+            href="/priser"
+            className="text-sm font-medium text-foreground hover:text-primary transition-colors"
+          >
+            Priser
+          </Link>
+          <Link
             href={forBedrifterHref}
             className="text-sm font-medium text-foreground hover:text-primary transition-colors"
           >

@@ -95,6 +95,8 @@ export type Database = {
           avg_rating: number;
           total_reviews: number;
           availability: AvailabilityStatus;
+          is_founding_member: boolean;
+          founding_member_at: string | null;
           embedding_updated_at: string | null;
           created_at: string;
           updated_at: string;
@@ -122,6 +124,8 @@ export type Database = {
           avg_rating?: number;
           total_reviews?: number;
           availability?: AvailabilityStatus;
+          is_founding_member?: boolean;
+          founding_member_at?: string | null;
           created_at?: string;
           updated_at?: string;
         };
@@ -150,6 +154,8 @@ export type Database = {
           avg_rating?: number;
           total_reviews?: number;
           availability?: AvailabilityStatus;
+          is_founding_member?: boolean;
+          founding_member_at?: string | null;
           embedding_updated_at?: string | null;
           updated_at?: string;
         };
@@ -162,6 +168,46 @@ export type Database = {
             referencedColumns: ["id"];
           },
         ];
+      };
+      founding_members: {
+        Row: {
+          id: string;
+          email: string;
+          full_name: string;
+          company_name: string | null;
+          phone: string | null;
+          city: string | null;
+          trade_categories: string[] | null;
+          referral_source: string | null;
+          status: "pending" | "approved" | "rejected";
+          notes: string | null;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          email: string;
+          full_name: string;
+          company_name?: string | null;
+          phone?: string | null;
+          city?: string | null;
+          trade_categories?: string[] | null;
+          referral_source?: string | null;
+          status?: "pending" | "approved" | "rejected";
+          notes?: string | null;
+          created_at?: string;
+        };
+        Update: {
+          email?: string;
+          full_name?: string;
+          company_name?: string | null;
+          phone?: string | null;
+          city?: string | null;
+          trade_categories?: string[] | null;
+          referral_source?: string | null;
+          status?: "pending" | "approved" | "rejected";
+          notes?: string | null;
+        };
+        Relationships: [];
       };
       categories: {
         Row: {

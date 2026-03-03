@@ -73,3 +73,15 @@ export type BidInput = z.infer<typeof bidSchema>;
 export type ReviewInput = z.infer<typeof reviewSchema>;
 export type ProfileUpdateInput = z.infer<typeof profileUpdateSchema>;
 export type PasswordUpdateInput = z.infer<typeof passwordUpdateSchema>;
+
+export const foundingMemberSchema = z.object({
+  full_name: z.string().min(2, "Navn må være minst 2 tegn"),
+  email: z.string().email("Ugyldig e-postadresse"),
+  company_name: z.string().optional().or(z.literal("")),
+  phone: z.string().optional().or(z.literal("")),
+  city: z.string().optional().or(z.literal("")),
+  trade_categories: z.array(z.string()).default([]),
+  referral_source: z.string().optional().or(z.literal("")),
+});
+
+export type FoundingMemberInput = z.infer<typeof foundingMemberSchema>;

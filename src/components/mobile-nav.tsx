@@ -49,6 +49,13 @@ export function MobileNav({
             Slik fungerer det
           </Link>
           <Link
+            href="/priser"
+            onClick={() => setOpen(false)}
+            className="rounded-lg px-3 py-2.5 text-base font-medium text-foreground hover:bg-secondary transition-colors"
+          >
+            Priser
+          </Link>
+          <Link
             href={forBedrifterHref}
             onClick={() => setOpen(false)}
             className="rounded-lg px-3 py-2.5 text-base font-medium text-foreground hover:bg-secondary transition-colors"
