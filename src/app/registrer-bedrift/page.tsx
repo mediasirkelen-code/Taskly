@@ -14,6 +14,8 @@ import {
 } from "@/lib/actions/verify-business";
 import { categoryGroups, type CategoryGroup } from "@/data/categories";
 import { CategoryIcon } from "@/components/ui/category-icon";
+import { PostalCodeInput } from "@/components/ui/postal-code-input";
+import { ServiceAreaSelector } from "@/components/ui/service-area-selector";
 import {
   Loader2,
   Check,
@@ -70,6 +72,14 @@ export default function RegistrerBedriftPage() {
   const [city, setCity] = useState("");
   const [postalCode, setPostalCode] = useState("");
   const [address, setAddress] = useState("");
+
+  // Visit address (besøksadresse) state
+  const [visitPostalCode, setVisitPostalCode] = useState("");
+  const [visitCity, setVisitCity] = useState("");
+  const [visitAddress, setVisitAddress] = useState("");
+
+  // Service area state
+  const [serviceAreaPostalCodes, setServiceAreaPostalCodes] = useState<string[]>([]);
 
   // Brreg state
   const [brregLooking, setBrregLooking] = useState(false);
@@ -391,7 +401,7 @@ export default function RegistrerBedriftPage() {
       case 3:
         return selectedCategories.length > 0;
       case 4:
-        return city.trim().length > 0 && /^\d{4}$/.test(postalCode);
+        return city.trim().length > 0 && /^\d{4}$/.test(postalCode) && serviceAreaPostalCodes.length > 0;
       default:
         return true;
     }
@@ -418,6 +428,14 @@ export default function RegistrerBedriftPage() {
     formData.set("postal_code", postalCode);
     formData.set("address", address);
     formData.set("category_ids", JSON.stringify(selectedCategories));
+    formData.set("service_area_postal_codes", JSON.stringify(serviceAreaPostalCodes));
+
+    // Add visit address if provided
+    if (visitPostalCode && visitCity) {
+      formData.set("visit_postal_code", visitPostalCode);
+      formData.set("visit_city", visitCity);
+      formData.set("visit_address", visitAddress);
+    }
 
     // Add verification data if verified
     if (verificationResult?.verified) {
@@ -918,84 +936,173 @@ export default function RegistrerBedriftPage() {
             <StepHeader
               icon={MapPin}
               title="Hvor holder dere til?"
-              subtitle="Så vi kan koble dere med oppdrag i nærheten."
+              subtitle="Adresse, besøksadresse og dekningsområde."
             />
 
-            <div className="rounded-xl border border-sand-200 bg-white p-5 space-y-5">
-              <div className="grid grid-cols-2 gap-4">
-                <div className="space-y-2">
-                  <Label htmlFor="city">
-                    By / Sted <span className="text-destructive">*</span>
-                  </Label>
-                  <div className="relative">
-                    <Input
-                      id="city"
-                      value={city}
-                      onChange={(e) => setCity(e.target.value)}
-                      placeholder="F.eks. Oslo"
-                      readOnly={brregLocked}
-                      className={brregLocked ? "opacity-70" : ""}
-                      autoFocus={!brregLocked}
-                    />
-                    {brregLocked && (
-                      <div className="absolute right-3 top-1/2 -translate-y-1/2">
-                        <Lock className="size-4 text-muted-foreground" />
-                      </div>
-                    )}
+            <div className="space-y-5">
+              {/* Section 1: Offisiell adresse (fra Brønnøysundregistrene) */}
+              {brregLocked && (
+                <div className="rounded-xl border border-sand-200 bg-white p-5 space-y-4">
+                  <div className="flex items-center gap-2">
+                    <Lock className="size-4 text-muted-foreground" />
+                    <h3 className="text-sm font-semibold text-foreground">
+                      Offisiell adresse
+                    </h3>
+                    <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 border border-emerald-200 px-2 py-0.5 text-[11px] font-medium text-emerald-700">
+                      <ShieldCheck className="size-3" />
+                      Brønnøysundregistrene
+                    </span>
                   </div>
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor="postal_code">
-                    Postnummer <span className="text-destructive">*</span>
-                  </Label>
-                  <div className="relative">
-                    <Input
-                      id="postal_code"
-                      value={postalCode}
-                      onChange={(e) => setPostalCode(e.target.value)}
-                      placeholder="0000"
-                      maxLength={4}
-                      inputMode="numeric"
-                      readOnly={brregLocked}
-                      className={brregLocked ? "opacity-70" : ""}
-                    />
-                    {brregLocked && (
-                      <div className="absolute right-3 top-1/2 -translate-y-1/2">
-                        <Lock className="size-4 text-muted-foreground" />
+                  <div className="grid grid-cols-2 gap-4">
+                    <div className="space-y-1">
+                      <Label className="text-xs text-muted-foreground">Poststed</Label>
+                      <div className="relative">
+                        <Input
+                          value={city}
+                          readOnly
+                          className="opacity-70 bg-muted"
+                          tabIndex={-1}
+                        />
+                        <Lock className="absolute right-3 top-1/2 -translate-y-1/2 size-3.5 text-muted-foreground" />
                       </div>
-                    )}
+                    </div>
+                    <div className="space-y-1">
+                      <Label className="text-xs text-muted-foreground">Postnummer</Label>
+                      <div className="relative">
+                        <Input
+                          value={postalCode}
+                          readOnly
+                          className="opacity-70 bg-muted"
+                          tabIndex={-1}
+                        />
+                        <Lock className="absolute right-3 top-1/2 -translate-y-1/2 size-3.5 text-muted-foreground" />
+                      </div>
+                    </div>
                   </div>
-                </div>
-              </div>
-              <div className="space-y-2">
-                <Label htmlFor="address">
-                  Adresse{" "}
-                  <span className="text-muted-foreground font-normal">
-                    (valgfritt)
-                  </span>
-                </Label>
-                <div className="relative">
-                  <Input
-                    id="address"
-                    value={address}
-                    onChange={(e) => setAddress(e.target.value)}
-                    placeholder="F.eks. Storgata 1"
-                    readOnly={brregLocked}
-                    className={brregLocked ? "opacity-70" : ""}
-                  />
-                  {brregLocked && (
-                    <div className="absolute right-3 top-1/2 -translate-y-1/2">
-                      <Lock className="size-4 text-muted-foreground" />
+                  {address && (
+                    <div className="space-y-1">
+                      <Label className="text-xs text-muted-foreground">Adresse</Label>
+                      <div className="relative">
+                        <Input
+                          value={address}
+                          readOnly
+                          className="opacity-70 bg-muted"
+                          tabIndex={-1}
+                        />
+                        <Lock className="absolute right-3 top-1/2 -translate-y-1/2 size-3.5 text-muted-foreground" />
+                      </div>
                     </div>
                   )}
                 </div>
-              </div>
-              {brregLocked && (
-                <p className="flex items-center gap-1.5 text-xs text-emerald-600">
-                  <ShieldCheck className="size-3.5" />
-                  Hentet fra Brønnøysundregistrene
-                </p>
               )}
+
+              {/* Section 2: Besøksadresse (valgfritt) */}
+              <div className="rounded-xl border border-sand-200 bg-white p-5 space-y-4">
+                <div>
+                  <h3 className="text-sm font-semibold text-foreground">
+                    Besøksadresse{" "}
+                    <span className="text-muted-foreground font-normal">(valgfritt)</span>
+                  </h3>
+                  {brregLocked && (
+                    <p className="text-xs text-muted-foreground mt-1">
+                      Oppgi besøksadresse hvis den er forskjellig fra den offisielle adressen
+                    </p>
+                  )}
+                </div>
+                {!brregLocked ? (
+                  <>
+                    {/* No Brreg data — primary address input */}
+                    <div className="grid grid-cols-2 gap-4">
+                      <div className="space-y-2">
+                        <Label htmlFor="city">
+                          By / Sted <span className="text-destructive">*</span>
+                        </Label>
+                        <Input
+                          id="city"
+                          value={city}
+                          onChange={(e) => setCity(e.target.value)}
+                          placeholder="F.eks. Oslo"
+                          autoFocus
+                        />
+                      </div>
+                      <div className="space-y-2">
+                        <Label htmlFor="postal_code">
+                          Postnummer <span className="text-destructive">*</span>
+                        </Label>
+                        <Input
+                          id="postal_code"
+                          value={postalCode}
+                          onChange={(e) => setPostalCode(e.target.value)}
+                          placeholder="0000"
+                          maxLength={4}
+                          inputMode="numeric"
+                        />
+                      </div>
+                    </div>
+                    <div className="space-y-2">
+                      <Label htmlFor="address">
+                        Adresse{" "}
+                        <span className="text-muted-foreground font-normal">
+                          (valgfritt)
+                        </span>
+                      </Label>
+                      <Input
+                        id="address"
+                        value={address}
+                        onChange={(e) => setAddress(e.target.value)}
+                        placeholder="F.eks. Storgata 1"
+                      />
+                    </div>
+                  </>
+                ) : (
+                  <>
+                    <PostalCodeInput
+                      postalCode={visitPostalCode}
+                      cityName={visitCity}
+                      onPostalCodeChange={(pc, cn) => {
+                        setVisitPostalCode(pc);
+                        setVisitCity(cn);
+                      }}
+                    />
+                    <div className="space-y-2">
+                      <Label htmlFor="visit_address">
+                        Adresse{" "}
+                        <span className="text-muted-foreground font-normal">
+                          (valgfritt)
+                        </span>
+                      </Label>
+                      <Input
+                        id="visit_address"
+                        value={visitAddress}
+                        onChange={(e) => setVisitAddress(e.target.value)}
+                        placeholder="F.eks. Storgata 1"
+                      />
+                    </div>
+                  </>
+                )}
+              </div>
+
+              {/* Section 3: Dekningsområde */}
+              <div className="rounded-xl border border-sand-200 bg-white p-5 space-y-4">
+                <div>
+                  <h3 className="text-sm font-semibold text-foreground">
+                    Dekningsområde <span className="text-destructive">*</span>
+                  </h3>
+                  <p className="text-xs text-muted-foreground mt-1">
+                    Velg hvilke områder du tilbyr tjenester i
+                  </p>
+                </div>
+                <ServiceAreaSelector
+                  selectedPostalCodes={serviceAreaPostalCodes}
+                  onChange={setServiceAreaPostalCodes}
+                  defaultMunicipality={brregLocked ? city : undefined}
+                />
+                {serviceAreaPostalCodes.length === 0 && (
+                  <p className="text-xs text-muted-foreground">
+                    Velg minst ett område for å fortsette
+                  </p>
+                )}
+              </div>
             </div>
 
             <StepNav
@@ -1092,10 +1199,42 @@ export default function RegistrerBedriftPage() {
               </ReviewSection>
 
               <ReviewSection title="Sted" onEdit={() => setStep(4)}>
-                <div className="flex items-center gap-2 text-sm text-foreground">
-                  <MapPin className="size-4 text-muted-foreground shrink-0" />
-                  {city} {postalCode}
-                  {address && `, ${address}`}
+                <div className="space-y-3 text-sm">
+                  {brregLocked && (
+                    <div>
+                      <p className="text-xs font-medium text-muted-foreground mb-1">Offisiell adresse</p>
+                      <div className="flex items-center gap-2 text-foreground">
+                        <MapPin className="size-4 text-muted-foreground shrink-0" />
+                        {city} {postalCode}
+                        {address && `, ${address}`}
+                      </div>
+                    </div>
+                  )}
+                  {!brregLocked && (
+                    <div className="flex items-center gap-2 text-foreground">
+                      <MapPin className="size-4 text-muted-foreground shrink-0" />
+                      {city} {postalCode}
+                      {address && `, ${address}`}
+                    </div>
+                  )}
+                  {visitPostalCode && visitCity && (
+                    <div>
+                      <p className="text-xs font-medium text-muted-foreground mb-1">Besøksadresse</p>
+                      <div className="flex items-center gap-2 text-foreground">
+                        <MapPin className="size-4 text-muted-foreground shrink-0" />
+                        {visitCity} {visitPostalCode}
+                        {visitAddress && `, ${visitAddress}`}
+                      </div>
+                    </div>
+                  )}
+                  {serviceAreaPostalCodes.length > 0 && (
+                    <div>
+                      <p className="text-xs font-medium text-muted-foreground mb-1">Dekningsområde</p>
+                      <p className="text-foreground">
+                        {serviceAreaPostalCodes.length} postnumre valgt
+                      </p>
+                    </div>
+                  )}
                 </div>
               </ReviewSection>
             </div>

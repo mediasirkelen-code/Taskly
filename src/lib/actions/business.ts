@@ -201,5 +201,37 @@ export async function registerBusiness(formData: FormData) {
     }
   }
 
+  // Insert service areas
+  const serviceAreaCodes = JSON.parse(
+    (formData.get("service_area_postal_codes") as string) || "[]"
+  ) as string[];
+
+  if (serviceAreaCodes.length > 0 && business) {
+    const businessId = (business as { id: string }).id;
+
+    // Clear existing service areas (in case of retry/upsert)
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    await (supabase as any)
+      .from("business_service_areas")
+      .delete()
+      .eq("business_id", businessId);
+
+    // Insert in batches of 500 (municipalities can have many postal codes)
+    for (let i = 0; i < serviceAreaCodes.length; i += 500) {
+      const batch = serviceAreaCodes.slice(i, i + 500).map((pc: string) => ({
+        business_id: businessId,
+        postal_code: pc,
+      }));
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      const { error: saError } = await (supabase as any)
+        .from("business_service_areas")
+        .insert(batch);
+
+      if (saError) {
+        return { error: saError.message };
+      }
+    }
+  }
+
   redirect("/dashboard");
 }
