@@ -222,6 +222,42 @@ export type Database = {
           },
         ];
       };
+      business_service_areas: {
+        Row: {
+          id: string;
+          business_id: string;
+          postal_code: string;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          business_id: string;
+          postal_code: string;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          business_id?: string;
+          postal_code?: string;
+          created_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "business_service_areas_business_id_fkey";
+            columns: ["business_id"];
+            isOneToOne: false;
+            referencedRelation: "businesses";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "business_service_areas_postal_code_fkey";
+            columns: ["postal_code"];
+            isOneToOne: false;
+            referencedRelation: "postal_codes";
+            referencedColumns: ["postal_code"];
+          },
+        ];
+      };
       job_categories: {
         Row: {
           job_id: string;
@@ -632,6 +668,30 @@ export type Database = {
             referencedColumns: ["id"];
           },
         ];
+      };
+      postal_codes: {
+        Row: {
+          postal_code: string;
+          city_name: string;
+          municipality_code: string;
+          municipality: string;
+          category: string;
+        };
+        Insert: {
+          postal_code: string;
+          city_name: string;
+          municipality_code: string;
+          municipality: string;
+          category: string;
+        };
+        Update: {
+          postal_code?: string;
+          city_name?: string;
+          municipality_code?: string;
+          municipality?: string;
+          category?: string;
+        };
+        Relationships: [];
       };
       job_bookmarks: {
         Row: {
