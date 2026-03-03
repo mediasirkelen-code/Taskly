@@ -12,6 +12,7 @@ export type Message = {
   content: string;
   is_read: boolean;
   created_at: string;
+  message_type?: string;
 };
 
 function formatTime(dateStr: string): string {
@@ -154,6 +155,20 @@ export function MessageThread({
           {/* Messages for this day */}
           {dayMessages.map((msg) => {
             const isOwn = msg.sender_id === currentUserId;
+
+            // System message
+            if (msg.message_type === "system") {
+              return (
+                <div key={msg.id} className="mb-3 flex justify-center">
+                  <div className="rounded-lg bg-muted/60 px-4 py-2 text-center">
+                    <p className="text-xs text-muted-foreground">{msg.content}</p>
+                    <p className="mt-0.5 text-[10px] text-muted-foreground/70">
+                      {formatTime(msg.created_at)}
+                    </p>
+                  </div>
+                </div>
+              );
+            }
 
             return (
               <div

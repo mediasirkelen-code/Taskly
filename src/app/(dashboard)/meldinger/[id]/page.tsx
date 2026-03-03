@@ -1,22 +1,11 @@
 import { createDashboardClient } from "@/lib/supabase/server";
 import { redirect, notFound } from "next/navigation";
 import Link from "next/link";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { MessageThread } from "@/components/messaging/message-thread";
 import { MessageInput } from "@/components/messaging/message-input";
-import { ArrowLeft } from "lucide-react";
+import { ConversationContextPanel } from "@/components/messaging/conversation-context-panel";
 import type { Message } from "@/components/messaging/message-thread";
-
-function getInitials(name: string): string {
-  return name
-    .split(" ")
-    .filter(Boolean)
-    .map((part) => part[0])
-    .join("")
-    .toUpperCase()
-    .slice(0, 2) || "?";
-}
 
 export default async function ConversationPage({
   params,
@@ -37,9 +26,9 @@ export default async function ConversationPage({
     .select(
       `
       id, job_id, consumer_id, business_id,
-      jobs(id, title),
-      profiles!conversations_consumer_id_fkey(id, full_name, avatar_url),
-      businesses!conversations_business_id_fkey(id, profile_id, company_name, profiles(id, full_name, avatar_url))
+      jobs(id, title, description, city, budget_min, budget_max, status, category_id, categories(name)),
+      profiles!conversations_consumer_id_fkey(id, full_name, avatar_url, created_at),
+      businesses!conversations_business_id_fkey(id, profile_id, company_name, avg_rating, total_reviews, is_verified, profiles(id, full_name, avatar_url))
     `
     )
     .eq("id", conversationId)
@@ -47,21 +36,32 @@ export default async function ConversationPage({
 
   if (!conversation) notFound();
 
-  const jobs = conversation.jobs as unknown as {
+  const job = conversation.jobs as unknown as {
     id: string;
     title: string;
+    description: string | null;
+    city: string | null;
+    budget_min: number | null;
+    budget_max: number | null;
+    status: string;
+    category_id: string | null;
+    categories: { name: string } | null;
   } | null;
 
   const consumerProfile = conversation.profiles as unknown as {
     id: string;
     full_name: string | null;
     avatar_url: string | null;
+    created_at: string;
   } | null;
 
   const businessData = conversation.businesses as unknown as {
     id: string;
     profile_id: string;
     company_name: string;
+    avg_rating: number;
+    total_reviews: number;
+    is_verified: boolean;
     profiles: {
       id: string;
       full_name: string | null;
@@ -69,7 +69,6 @@ export default async function ConversationPage({
     } | null;
   } | null;
 
-  // Determine if current user is the business or consumer
   const isBusiness = businessData?.profile_id === user.id;
   const isConsumer = conversation.consumer_id === user.id;
 
@@ -77,22 +76,27 @@ export default async function ConversationPage({
     redirect("/meldinger");
   }
 
-  // Determine other party
-  let otherName: string;
-  let otherAvatar: string | null;
+  const otherName = isBusiness
+    ? (consumerProfile?.full_name ?? "Ukjent bruker")
+    : (businessData?.company_name ?? "Ukjent bedrift");
+  const otherAvatar = isBusiness
+    ? (consumerProfile?.avatar_url ?? null)
+    : (businessData?.profiles?.avatar_url ?? null);
 
-  if (isBusiness) {
-    otherName = consumerProfile?.full_name ?? "Ukjent bruker";
-    otherAvatar = consumerProfile?.avatar_url ?? null;
-  } else {
-    otherName = businessData?.company_name ?? "Ukjent bedrift";
-    otherAvatar = businessData?.profiles?.avatar_url ?? null;
-  }
+  // Fetch bid for this conversation
+  const { data: bid } = businessData
+    ? await supabase
+        .from("bids")
+        .select("id, amount, description, estimated_days, status")
+        .eq("job_id", conversation.job_id)
+        .eq("business_id", businessData.id)
+        .maybeSingle()
+    : { data: null };
 
-  // Fetch all messages
+  // Fetch messages including message_type
   const { data: messagesData } = await supabase
     .from("messages")
-    .select("id, sender_id, content, is_read, created_at")
+    .select("id, sender_id, content, is_read, created_at, message_type")
     .eq("conversation_id", conversationId)
     .order("created_at", { ascending: true });
 
@@ -102,53 +106,84 @@ export default async function ConversationPage({
     content: m.content,
     is_read: m.is_read,
     created_at: m.created_at,
+    message_type: (m as Record<string, unknown>).message_type as string ?? "text",
   }));
 
+  const contextData = {
+    job: job
+      ? {
+          id: job.id,
+          title: job.title,
+          description: job.description,
+          city: job.city,
+          budgetMin: job.budget_min,
+          budgetMax: job.budget_max,
+          status: job.status,
+          categoryName: job.categories?.name ?? null,
+        }
+      : null,
+    bid: bid
+      ? {
+          amount: Number(bid.amount),
+          estimatedDays: bid.estimated_days,
+          description: bid.description,
+          status: bid.status,
+        }
+      : null,
+    otherParty: {
+      name: otherName,
+      avatar: otherAvatar,
+      isBusiness: !isBusiness,
+      rating: !isBusiness ? (businessData?.avg_rating ?? 0) : 0,
+      totalReviews: !isBusiness ? (businessData?.total_reviews ?? 0) : 0,
+      isVerified: !isBusiness ? (businessData?.is_verified ?? false) : false,
+      profileUrl: !isBusiness && businessData
+        ? `/bedrift/${businessData.id}`
+        : null,
+    },
+  };
+
   return (
-    <div className="flex h-[calc(100vh-12rem)] flex-col rounded-xl border">
-      {/* Header */}
-      <div className="flex items-center gap-3 border-b px-4 py-3">
-        <Button
-          variant="ghost"
-          size="icon-sm"
-          asChild
-          className="shrink-0 lg:hidden"
-        >
-          <Link href="/meldinger">
-            <ArrowLeft className="h-4 w-4" />
-            <span className="sr-only">Tilbake</span>
-          </Link>
-        </Button>
-
-        <Avatar size="default" className="shrink-0">
-          <AvatarImage src={otherAvatar ?? undefined} alt={otherName} />
-          <AvatarFallback>{getInitials(otherName)}</AvatarFallback>
-        </Avatar>
-
-        <div className="min-w-0 flex-1">
-          <p className="truncate text-sm font-semibold">{otherName}</p>
-          {jobs && (
-            <Link
-              href={`/finn-jobber/${jobs.id}`}
-              className="truncate text-xs text-muted-foreground hover:text-primary transition-colors"
-            >
-              {jobs.title}
-            </Link>
-          )}
+    <div className="flex h-full">
+      {/* Chat column */}
+      <div className="flex flex-1 min-w-0 flex-col">
+        {/* Chat header */}
+        <div className="flex items-center gap-3 border-b px-4 py-3">
+          <Button
+            variant="ghost"
+            size="sm"
+            asChild
+            className="shrink-0 lg:hidden"
+          >
+            <Link href="/meldinger">Tilbake</Link>
+          </Button>
+          <div className="min-w-0 flex-1">
+            <p className="truncate text-sm font-semibold">{otherName}</p>
+            {job && (
+              <p className="truncate text-xs text-muted-foreground">
+                {job.title}
+              </p>
+            )}
+          </div>
         </div>
+
+        {/* Messages */}
+        <MessageThread
+          conversationId={conversationId}
+          initialMessages={messages}
+          currentUserId={user.id}
+          otherName={otherName}
+          otherAvatar={otherAvatar}
+        />
+
+        {/* Input */}
+        <MessageInput conversationId={conversationId} />
       </div>
 
-      {/* Message thread */}
-      <MessageThread
-        conversationId={conversationId}
-        initialMessages={messages}
-        currentUserId={user.id}
-        otherName={otherName}
-        otherAvatar={otherAvatar}
-      />
-
-      {/* Message input */}
-      <MessageInput conversationId={conversationId} />
+      {/* Context panel (desktop only) */}
+      <div className="hidden w-72 shrink-0 border-l overflow-y-auto xl:block xl:w-80">
+        <ConversationContextPanel {...contextData} />
+      </div>
     </div>
   );
 }

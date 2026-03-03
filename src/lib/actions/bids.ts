@@ -197,6 +197,35 @@ export async function acceptBid(bidId: string) {
     .update({ status: "in_progress" })
     .eq("id", bid.job_id);
 
+  // Send system message about acceptance
+  try {
+    const { data: bidForConv } = await supabase
+      .from("bids")
+      .select("business_id")
+      .eq("id", bidId)
+      .single();
+
+    if (bidForConv) {
+      const { data: conv } = await supabase
+        .from("conversations")
+        .select("id")
+        .eq("job_id", bid.job_id)
+        .eq("business_id", bidForConv.business_id)
+        .maybeSingle();
+
+      if (conv) {
+        await supabase.from("messages").insert({
+          conversation_id: conv.id,
+          sender_id: user.id,
+          content: "Anbud akseptert",
+          message_type: "system",
+        });
+      }
+    }
+  } catch (sysErr) {
+    console.error("System message error:", sysErr);
+  }
+
   revalidatePath(`/mine-jobber/${bid.job_id}`);
   revalidatePath("/mine-jobber");
   revalidatePath("/dashboard");
