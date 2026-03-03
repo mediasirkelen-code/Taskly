@@ -20,6 +20,7 @@ import { Input } from "@/components/ui/input";
 import {
   BUDGET_OPTIONS,
   FYLKER,
+  matchesRegion,
 } from "@/lib/hooks/use-job-filters";
 import {
   ChevronDown,
@@ -32,8 +33,9 @@ import {
   ArrowUpDown,
 } from "lucide-react";
 import type { CategoryOption } from "@/components/jobs/category-filter-pills";
+import { categoryGroups } from "@/data/categories";
 
-/* ─── Category Popover (searchable, multi-select) ─── */
+/* ─── Category Popover (grouped, searchable, multi-select) ─── */
 
 function CategoryPopover({
   categories,
@@ -48,9 +50,25 @@ function CategoryPopover({
 }) {
   const [open, setOpen] = useState(false);
   const [search, setSearch] = useState("");
+  const [expanded, setExpanded] = useState<string | null>(null);
 
-  const filtered = useMemo(() => {
-    if (!search.trim()) return categories;
+  // Build grouped structure from categoryGroups, filtered to only DB-known slugs
+  const dbSlugs = useMemo(() => new Set(categories.map((c) => c.slug)), [categories]);
+
+  const groups = useMemo(
+    () =>
+      categoryGroups
+        .map((g) => ({
+          title: g.title,
+          items: g.items.filter((item) => dbSlugs.has(item.slug)),
+        }))
+        .filter((g) => g.items.length > 0),
+    [dbSlugs]
+  );
+
+  // Flat search results (across all groups)
+  const searchResults = useMemo(() => {
+    if (!search.trim()) return null;
     const q = search.toLowerCase();
     return categories.filter((c) => c.name.toLowerCase().includes(q));
   }, [categories, search]);
@@ -64,7 +82,7 @@ function CategoryPopover({
         : `${activeCategories.length} kategorier`;
 
   return (
-    <Popover open={open} onOpenChange={(v) => { setOpen(v); if (!v) setSearch(""); }}>
+    <Popover open={open} onOpenChange={(v) => { setOpen(v); if (!v) { setSearch(""); setExpanded(null); } }}>
       <PopoverTrigger asChild>
         <Button
           variant="outline"
@@ -85,7 +103,7 @@ function CategoryPopover({
           <ChevronDown className="h-4 w-4 opacity-50 shrink-0" />
         </Button>
       </PopoverTrigger>
-      <PopoverContent align="start" className="w-72 p-0">
+      <PopoverContent align="start" className="w-80 p-0">
         {/* Search */}
         <div className="border-b p-3">
           <div className="relative">
@@ -100,8 +118,9 @@ function CategoryPopover({
         </div>
 
         {/* List */}
-        <div className="max-h-72 overflow-y-auto p-1.5">
-          {!search.trim() && (
+        <div className="max-h-96 overflow-y-auto p-1.5">
+          {/* "Alle kategorier" reset — only when not searching */}
+          {!searchResults && (
             <button
               onClick={onClearAll}
               className={cn(
@@ -113,26 +132,97 @@ function CategoryPopover({
               Alle kategorier
             </button>
           )}
-          {filtered.map((cat) => {
-            const isActive = activeCategories.includes(cat.slug);
-            return (
-              <button
-                key={cat.slug}
-                onClick={() => onToggleCategory(cat.slug)}
-                className={cn(
-                  "flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm transition-colors hover:bg-accent touch-manipulation",
-                  isActive && "font-medium text-primary"
-                )}
-              >
-                <FilterCheckbox checked={isActive} />
-                {cat.name}
-              </button>
-            );
-          })}
-          {filtered.length === 0 && (
-            <p className="px-3 py-6 text-center text-sm text-muted-foreground">
-              Ingen treff for &ldquo;{search}&rdquo;
-            </p>
+
+          {/* Search mode: flat results */}
+          {searchResults && (
+            <>
+              {searchResults.map((cat) => {
+                const isActive = activeCategories.includes(cat.slug);
+                return (
+                  <button
+                    key={cat.slug}
+                    onClick={() => onToggleCategory(cat.slug)}
+                    className={cn(
+                      "flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm transition-colors hover:bg-accent touch-manipulation",
+                      isActive && "font-medium text-primary"
+                    )}
+                  >
+                    <FilterCheckbox checked={isActive} />
+                    {cat.name}
+                  </button>
+                );
+              })}
+              {searchResults.length === 0 && (
+                <p className="px-3 py-6 text-center text-sm text-muted-foreground">
+                  Ingen treff for &ldquo;{search}&rdquo;
+                </p>
+              )}
+            </>
+          )}
+
+          {/* Browse mode: grouped + collapsible */}
+          {!searchResults && (
+            <>
+              <div className="mx-3 my-1.5 h-px bg-border" />
+
+              {groups.map((group) => {
+                const isExpanded = expanded === group.title;
+                const selectedInGroup = group.items.filter((item) =>
+                  activeCategories.includes(item.slug)
+                ).length;
+
+                return (
+                  <div key={group.title}>
+                    <button
+                      onClick={() =>
+                        setExpanded(isExpanded ? null : group.title)
+                      }
+                      className={cn(
+                        "flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors hover:bg-accent touch-manipulation",
+                        selectedInGroup > 0 && "text-primary"
+                      )}
+                    >
+                      {isExpanded ? (
+                        <ChevronDown className="h-4 w-4 shrink-0 text-muted-foreground" />
+                      ) : (
+                        <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" />
+                      )}
+                      <span className="flex-1 text-left">{group.title}</span>
+                      {selectedInGroup > 0 && (
+                        <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-primary/15 px-1.5 text-[11px] font-semibold text-primary">
+                          {selectedInGroup}
+                        </span>
+                      )}
+                      <span className="text-[11px] text-muted-foreground">
+                        {group.items.length}
+                      </span>
+                    </button>
+
+                    {/* Expanded category items */}
+                    {isExpanded && (
+                      <div className="ml-5 border-l-2 border-border/60 pl-3 mb-1">
+                        {group.items.map((item) => {
+                          const isActive = activeCategories.includes(item.slug);
+                          return (
+                            <button
+                              key={item.slug}
+                              onClick={() => onToggleCategory(item.slug)}
+                              className={cn(
+                                "flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm transition-colors hover:bg-accent touch-manipulation",
+                                isActive && "font-medium text-primary"
+                              )}
+                            >
+                              <FilterCheckbox checked={isActive} />
+                              {item.name}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </>
           )}
         </div>
 
@@ -155,17 +245,46 @@ function CategoryPopover({
   );
 }
 
-/* ─── Region Popover (hierarchical fylke → kommuner) ─── */
+/* ─── Region Popover (hierarchical fylke → kommuner, with job counts) ─── */
 
 function RegionPopover({
   activeRegion,
   onRegionChange,
+  jobs,
 }: {
   activeRegion: string;
   onRegionChange: (slug: string) => void;
+  jobs: { city: string | null }[];
 }) {
   const [open, setOpen] = useState(false);
   const [expanded, setExpanded] = useState<string | null>(null);
+
+  // Compute job counts per fylke and per kommune
+  const { fylkeCounts, kommuneCounts, totalJobs } = useMemo(() => {
+    const fCounts: Record<string, number> = {};
+    const kCounts: Record<string, number> = {};
+    for (const fylke of FYLKER) {
+      fCounts[fylke.slug] = 0;
+      for (const kommune of fylke.kommuner) {
+        const kSlug = kommune.toLowerCase().replace(/\s+/g, "-");
+        kCounts[kSlug] = 0;
+      }
+    }
+    for (const job of jobs) {
+      for (const fylke of FYLKER) {
+        if (matchesRegion(job.city, fylke.slug)) {
+          fCounts[fylke.slug]++;
+        }
+        for (const kommune of fylke.kommuner) {
+          const kSlug = kommune.toLowerCase().replace(/\s+/g, "-");
+          if (matchesRegion(job.city, kSlug)) {
+            kCounts[kSlug]++;
+          }
+        }
+      }
+    }
+    return { fylkeCounts: fCounts, kommuneCounts: kCounts, totalJobs: jobs.length };
+  }, [jobs]);
 
   const currentFylke = FYLKER.find((f) => f.slug === activeRegion);
   const currentKommune = !currentFylke
@@ -215,8 +334,8 @@ function RegionPopover({
           <ChevronDown className="h-4 w-4 opacity-50 shrink-0" />
         </Button>
       </PopoverTrigger>
-      <PopoverContent align="start" className="w-72 p-0">
-        <div className="max-h-80 overflow-y-auto p-1.5">
+      <PopoverContent align="start" className="w-80 p-0">
+        <div className="max-h-96 overflow-y-auto p-1.5">
           {/* Hele Norge */}
           <button
             onClick={() => {
@@ -229,7 +348,10 @@ function RegionPopover({
             )}
           >
             <FilterCheckbox checked={activeRegion === "alle"} />
-            Hele Norge
+            <span className="flex-1 text-left">Hele Norge</span>
+            <span className="text-[11px] text-muted-foreground">
+              {totalJobs}
+            </span>
           </button>
 
           <div className="mx-3 my-1.5 h-px bg-border" />
@@ -238,6 +360,7 @@ function RegionPopover({
           {FYLKER.map((fylke) => {
             const isExpanded = expanded === fylke.slug;
             const isFylkeActive = activeRegion === fylke.slug;
+            const fylkeJobCount = fylkeCounts[fylke.slug] ?? 0;
             // Check if any kommune in this fylke is active
             const hasActiveKommune = fylke.kommuner.some(
               (k) => activeRegion === k.toLowerCase().replace(/\s+/g, "-")
@@ -254,7 +377,12 @@ function RegionPopover({
                     )}
                   >
                     <FilterCheckbox checked={isFylkeActive} />
-                    {fylke.name}
+                    <span className="flex-1 text-left">{fylke.name}</span>
+                    {fylkeJobCount > 0 && (
+                      <span className="text-[11px] text-muted-foreground">
+                        {fylkeJobCount}
+                      </span>
+                    )}
                   </button>
                   <button
                     onClick={() =>
@@ -279,6 +407,7 @@ function RegionPopover({
                         .toLowerCase()
                         .replace(/\s+/g, "-");
                       const isKActive = activeRegion === kSlug;
+                      const kJobCount = kommuneCounts[kSlug] ?? 0;
                       return (
                         <button
                           key={kommune}
@@ -289,7 +418,12 @@ function RegionPopover({
                           )}
                         >
                           <FilterCheckbox checked={isKActive} />
-                          {kommune}
+                          <span className="flex-1 text-left">{kommune}</span>
+                          {kJobCount > 0 && (
+                            <span className="text-[11px] text-muted-foreground">
+                              {kJobCount}
+                            </span>
+                          )}
                         </button>
                       );
                     })}
@@ -329,24 +463,28 @@ export function FilterBar({
   activeRegion,
   activeBudget,
   sort,
+  allJobs,
   onToggleCategory,
   onClearCategories,
   onRegionChange,
   onBudgetChange,
   onSortChange,
   onResetAll,
+  isRecommendedView,
 }: {
   categories: CategoryOption[];
   activeCategories: string[];
   activeRegion: string;
   activeBudget: string;
   sort: string;
+  allJobs: { city: string | null }[];
   onToggleCategory: (slug: string) => void;
   onClearCategories: () => void;
   onRegionChange: (slug: string) => void;
   onBudgetChange: (slug: string) => void;
   onSortChange: (v: string) => void;
   onResetAll: () => void;
+  isRecommendedView?: boolean;
 }) {
   const hasFilters =
     activeCategories.length > 0 ||
@@ -404,6 +542,9 @@ export function FilterBar({
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
+            {isRecommendedView && (
+              <SelectItem value="match">Beste treff</SelectItem>
+            )}
             <SelectItem value="newest">Nyeste først</SelectItem>
             <SelectItem value="budget_desc">Høyeste budsjett</SelectItem>
             <SelectItem value="budget_asc">Laveste budsjett</SelectItem>
@@ -425,6 +566,7 @@ export function FilterBar({
         <RegionPopover
           activeRegion={activeRegion}
           onRegionChange={onRegionChange}
+          jobs={allJobs}
         />
 
         <div className="h-6 w-px bg-border hidden sm:block" />

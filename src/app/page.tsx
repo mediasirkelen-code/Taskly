@@ -22,6 +22,7 @@ import {
 } from "@/components/animations/StaggerChildren";
 
 import { allCategories } from "@/data/categories";
+import { CategoryIcon } from "@/components/ui/category-icon";
 
 const popularCategories = allCategories.filter((c) =>
   ["baderom", "kjokken", "maling", "elektriker", "rorlegger", "snekker", "gulvlegging", "hagearbeid"].includes(c.slug)
@@ -195,11 +196,10 @@ export default function Home() {
                   href={`/opprett-jobb?kategori=${cat.slug}`}
                   className="group flex flex-col items-center gap-3 rounded-xl border border-sand-200 bg-white p-6 transition-all hover:border-primary/40 hover:shadow-md h-full"
                 >
-                  <Image
-                    src={cat.icon}
-                    alt={cat.name}
-                    width={96}
-                    height={96}
+                  <CategoryIcon
+                    slug={cat.slug}
+                    name={cat.name}
+                    size={96}
                     className="h-24 w-24"
                   />
                   <span className="text-sm font-medium text-foreground group-hover:text-primary transition-colors">

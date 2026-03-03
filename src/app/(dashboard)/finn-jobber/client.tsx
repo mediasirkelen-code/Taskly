@@ -11,27 +11,35 @@ import { JobGrid } from "@/components/jobs/job-grid";
 import type { CategoryOption } from "@/components/jobs/category-filter-pills";
 import { FilterBar } from "@/components/jobs/filter-bar";
 import { Button } from "@/components/ui/button";
-import { Bookmark, ChevronLeft, ChevronRight } from "lucide-react";
+import { Bookmark, ChevronLeft, ChevronRight, Sparkles } from "lucide-react";
 import type { JobCardData } from "@/components/jobs/job-card";
+import { cn } from "@/lib/utils";
 
 const ITEMS_PER_PAGE = 12;
 
 export function FinnJobberClient({
   allJobs,
+  recommendedJobs,
   categories,
 }: {
   allJobs: JobCardData[];
+  recommendedJobs: JobCardData[];
   categories: CategoryOption[];
 }) {
   const [filters, setFilters] = useJobFilters();
-  const { kategori, region, budsjett, sorter, side } = filters;
+  const { kategori, region, budsjett, sorter, side, visning } = filters;
+
+  const isRecommendedView = visning === "anbefalt";
 
   const activeCategories =
     kategori === "alle" ? [] : kategori.split(",").filter(Boolean);
 
+  // Source data depends on active tab
+  const sourceJobs = isRecommendedView ? recommendedJobs : allJobs;
+
   // Client-side filter + sort chain
   const filteredJobs = useMemo(() => {
-    let result = allJobs;
+    let result = sourceJobs;
 
     // Category filter
     if (activeCategories.length > 0) {
@@ -58,7 +66,11 @@ export function FinnJobberClient({
     }
 
     // Sort
-    if (sorter !== "newest") {
+    if (sorter === "match" && isRecommendedView) {
+      result = [...result].sort(
+        (a, b) => (b.match_score ?? 0) - (a.match_score ?? 0)
+      );
+    } else if (sorter !== "newest") {
       result = [...result].sort((a, b) => {
         switch (sorter) {
           case "budget_desc":
@@ -77,11 +89,11 @@ export function FinnJobberClient({
     }
 
     return result;
-  }, [allJobs, activeCategories, region, budsjett, sorter]);
+  }, [sourceJobs, activeCategories, region, budsjett, sorter, isRecommendedView]);
 
   const hasFilters =
     activeCategories.length > 0 || region !== "alle" || budsjett !== "alle";
-  const showFeatured = !hasFilters && sorter === "newest" && side === 1;
+  const showFeatured = !hasFilters && sorter === "newest" && side === 1 && !isRecommendedView;
 
   // Featured = top 3 by budget on first page with no filters
   const featured = useMemo(() => {
@@ -132,7 +144,7 @@ export function FinnJobberClient({
 
   const handleSortChange = (v: string) => {
     setFilters({
-      sorter: v as "newest" | "budget_desc" | "budget_asc" | "deadline",
+      sorter: v as "newest" | "budget_desc" | "budget_asc" | "deadline" | "match",
       side: 1,
     });
   };
@@ -150,6 +162,14 @@ export function FinnJobberClient({
   const handlePageChange = (page: number) => {
     setFilters({ side: page });
     window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const handleVisningChange = (v: "alle" | "anbefalt") => {
+    setFilters({
+      visning: v,
+      sorter: v === "anbefalt" ? "match" : "newest",
+      side: 1,
+    });
   };
 
   return (
@@ -170,6 +190,33 @@ export function FinnJobberClient({
         </Button>
       </div>
 
+      {/* Tab switcher */}
+      <div className="flex items-center gap-1 rounded-lg bg-muted p-1 w-fit">
+        <button
+          onClick={() => handleVisningChange("anbefalt")}
+          className={cn(
+            "inline-flex items-center gap-2 rounded-md px-4 py-2 text-sm font-medium transition-colors",
+            isRecommendedView
+              ? "bg-background text-foreground shadow-sm"
+              : "text-muted-foreground hover:text-foreground"
+          )}
+        >
+          <Sparkles className="h-4 w-4" />
+          Anbefalt for deg
+        </button>
+        <button
+          onClick={() => handleVisningChange("alle")}
+          className={cn(
+            "inline-flex items-center gap-2 rounded-md px-4 py-2 text-sm font-medium transition-colors",
+            !isRecommendedView
+              ? "bg-background text-foreground shadow-sm"
+              : "text-muted-foreground hover:text-foreground"
+          )}
+        >
+          Alle oppdrag
+        </button>
+      </div>
+
       {/* Compact filter bar */}
       <FilterBar
         categories={categories}
@@ -177,12 +224,14 @@ export function FinnJobberClient({
         activeRegion={region}
         activeBudget={budsjett}
         sort={sorter}
+        allJobs={sourceJobs}
         onToggleCategory={handleToggleCategory}
         onClearCategories={handleClearCategories}
         onRegionChange={handleRegionChange}
         onBudgetChange={handleBudgetChange}
         onSortChange={handleSortChange}
         onResetAll={handleReset}
+        isRecommendedView={isRecommendedView}
       />
 
       {/* Featured section */}
@@ -195,7 +244,9 @@ export function FinnJobberClient({
 
       {/* All jobs */}
       <section>
-        <h2 className="mb-3 text-lg font-semibold">Alle oppdrag</h2>
+        <h2 className="mb-3 text-lg font-semibold">
+          {isRecommendedView ? "Anbefalt for deg" : "Alle oppdrag"}
+        </h2>
         {paginatedJobs.length > 0 ? (
           <JobGrid jobs={paginatedJobs} />
         ) : (

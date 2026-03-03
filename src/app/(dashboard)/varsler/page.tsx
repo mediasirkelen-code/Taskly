@@ -1,9 +1,10 @@
 import { createDashboardClient } from "@/lib/supabase/server";
 import { redirect } from "next/navigation";
-import { Bell } from "lucide-react";
+import { NotificationList } from "./notification-list";
+import { MarkAllReadButton } from "./mark-all-read-button";
 
 export const metadata = {
-  title: "Varsler — Taskly",
+  title: "Varsler \u2014 Taskly",
 };
 
 export default async function VarslerPage() {
@@ -14,22 +15,37 @@ export default async function VarslerPage() {
   } = await supabase.auth.getUser();
   if (!user) redirect("/logg-inn");
 
+  // Fetch last 50 notifications
+  const { data: notifications } = await supabase
+    .from("notifications")
+    .select("*")
+    .eq("user_id", user.id)
+    .order("created_at", { ascending: false })
+    .limit(50);
+
+  // Fetch unread count
+  const { count: unreadCount } = await supabase
+    .from("notifications")
+    .select("*", { count: "exact", head: true })
+    .eq("user_id", user.id)
+    .eq("is_read", false);
+
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-bold">Varsler</h1>
-        <p className="text-sm text-muted-foreground">
-          Dine varsler og oppdateringer
-        </p>
+      <div className="flex items-center justify-between">
+        <div>
+          <h1 className="text-2xl font-bold">Varsler</h1>
+          <p className="text-sm text-muted-foreground">
+            Dine varsler og oppdateringer
+          </p>
+        </div>
+        {(unreadCount ?? 0) > 0 && <MarkAllReadButton />}
       </div>
 
-      <div className="rounded-2xl border border-dashed p-12 text-center">
-        <Bell className="mx-auto h-12 w-12 text-muted-foreground/50" />
-        <h3 className="mt-4 text-lg font-semibold">Ingen varsler</h3>
-        <p className="mt-1 text-sm text-muted-foreground">
-          Du har ingen varsler akkurat nå.
-        </p>
-      </div>
+      <NotificationList
+        initialNotifications={notifications ?? []}
+        userId={user.id}
+      />
     </div>
   );
 }

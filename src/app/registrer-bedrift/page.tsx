@@ -1,12 +1,13 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useState, useMemo, useCallback, useEffect, useRef } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { registerBusiness } from "@/lib/actions/business";
+import { lookupBrreg, type BrregResult } from "@/lib/actions/brreg";
 import { categoryGroups, type CategoryGroup } from "@/data/categories";
 import { CategoryIcon } from "@/components/ui/category-icon";
 import {
@@ -22,6 +23,8 @@ import {
   Briefcase,
   Search,
   X,
+  Lock,
+  ShieldCheck,
 } from "lucide-react";
 
 const TOTAL_STEPS = 4;
@@ -47,9 +50,64 @@ export default function RegistrerBedriftPage() {
   const [postalCode, setPostalCode] = useState("");
   const [address, setAddress] = useState("");
 
+  // Brreg state
+  const [brregLooking, setBrregLooking] = useState(false);
+  const [brregLocked, setBrregLocked] = useState(false);
+  const [brregError, setBrregError] = useState<string | null>(null);
+  const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
   // Category UX state
   const [expandedGroups, setExpandedGroups] = useState<Set<string>>(new Set());
   const [categorySearch, setCategorySearch] = useState("");
+
+  // Brreg auto-lookup on 9-digit input
+  const handleOrgNumberChange = useCallback(
+    (value: string) => {
+      const cleaned = value.replace(/\D/g, "").slice(0, 9);
+      setOrgNumber(cleaned);
+      setBrregError(null);
+
+      if (brregLocked) return; // Don't re-lookup if locked
+
+      if (debounceRef.current) clearTimeout(debounceRef.current);
+
+      if (cleaned.length === 9) {
+        debounceRef.current = setTimeout(async () => {
+          setBrregLooking(true);
+          setBrregError(null);
+          const result: BrregResult = await lookupBrreg(cleaned);
+          setBrregLooking(false);
+
+          if (result.success) {
+            setCompanyName(result.data.company_name);
+            setCity(result.data.city);
+            setPostalCode(result.data.postal_code);
+            setAddress(result.data.address);
+            setBrregLocked(true);
+          } else {
+            setBrregError(result.error);
+          }
+        }, 300);
+      }
+    },
+    [brregLocked]
+  );
+
+  const handleClearBrreg = useCallback(() => {
+    setBrregLocked(false);
+    setBrregError(null);
+    setCompanyName("");
+    setCity("");
+    setPostalCode("");
+    setAddress("");
+  }, []);
+
+  // Cleanup debounce on unmount
+  useEffect(() => {
+    return () => {
+      if (debounceRef.current) clearTimeout(debounceRef.current);
+    };
+  }, []);
 
   function toggleCategory(slug: string) {
     setSelectedCategories((prev) =>
@@ -205,40 +263,82 @@ export default function RegistrerBedriftPage() {
             />
 
             <div className="space-y-5">
-              <div className="rounded-xl border border-sand-200 bg-white p-5">
-                <div className="space-y-2">
-                  <Label htmlFor="company_name">
-                    Bedriftsnavn <span className="text-destructive">*</span>
-                  </Label>
-                  <Input
-                    id="company_name"
-                    value={companyName}
-                    onChange={(e) => setCompanyName(e.target.value)}
-                    placeholder="F.eks. Johansen Rør & Varme AS"
-                    autoFocus
-                  />
-                </div>
-              </div>
-
+              {/* Org number — moved to TOP with brreg auto-lookup */}
               <div className="rounded-xl border border-sand-200 bg-white p-5">
                 <div className="space-y-2">
                   <Label htmlFor="org_number">
                     Organisasjonsnummer{" "}
                     <span className="text-muted-foreground font-normal">
-                      (valgfritt)
+                      (anbefalt)
                     </span>
                   </Label>
-                  <Input
-                    id="org_number"
-                    value={orgNumber}
-                    onChange={(e) => setOrgNumber(e.target.value)}
-                    placeholder="9 siffer"
-                    maxLength={9}
-                    inputMode="numeric"
-                  />
-                  <p className="text-xs text-muted-foreground">
-                    Anbefalt for å øke tilliten hos kundene.
-                  </p>
+                  <div className="relative">
+                    <Input
+                      id="org_number"
+                      value={orgNumber}
+                      onChange={(e) => handleOrgNumberChange(e.target.value)}
+                      placeholder="9 siffer — slår opp automatisk"
+                      maxLength={9}
+                      inputMode="numeric"
+                      disabled={brregLocked}
+                      autoFocus
+                    />
+                    {brregLooking && (
+                      <div className="absolute right-3 top-1/2 -translate-y-1/2">
+                        <Loader2 className="size-4 animate-spin text-muted-foreground" />
+                      </div>
+                    )}
+                    {brregLocked && (
+                      <div className="absolute right-3 top-1/2 -translate-y-1/2">
+                        <Lock className="size-4 text-primary" />
+                      </div>
+                    )}
+                  </div>
+                  {brregError && (
+                    <p className="text-xs text-destructive">{brregError}</p>
+                  )}
+                  {brregLocked && (
+                    <div className="flex items-center justify-between">
+                      <p className="flex items-center gap-1.5 text-xs text-emerald-600">
+                        <ShieldCheck className="size-3.5" />
+                        Funnet i Brønnøysundregistrene
+                      </p>
+                      <button
+                        onClick={handleClearBrreg}
+                        className="text-xs text-primary hover:underline cursor-pointer"
+                      >
+                        Endre
+                      </button>
+                    </div>
+                  )}
+                  {!brregLocked && !brregError && (
+                    <p className="text-xs text-muted-foreground">
+                      Fylles inn automatisk fra Brønnøysundregistrene.
+                    </p>
+                  )}
+                </div>
+              </div>
+
+              <div className="rounded-xl border border-sand-200 bg-white p-5">
+                <div className="space-y-2">
+                  <Label htmlFor="company_name">
+                    Bedriftsnavn <span className="text-destructive">*</span>
+                  </Label>
+                  <div className="relative">
+                    <Input
+                      id="company_name"
+                      value={companyName}
+                      onChange={(e) => setCompanyName(e.target.value)}
+                      placeholder="F.eks. Johansen Rør & Varme AS"
+                      readOnly={brregLocked}
+                      className={brregLocked ? "opacity-70" : ""}
+                    />
+                    {brregLocked && (
+                      <div className="absolute right-3 top-1/2 -translate-y-1/2">
+                        <Lock className="size-4 text-muted-foreground" />
+                      </div>
+                    )}
+                  </div>
                 </div>
               </div>
 
@@ -437,26 +537,44 @@ export default function RegistrerBedriftPage() {
                   <Label htmlFor="city">
                     By / Sted <span className="text-destructive">*</span>
                   </Label>
-                  <Input
-                    id="city"
-                    value={city}
-                    onChange={(e) => setCity(e.target.value)}
-                    placeholder="F.eks. Oslo"
-                    autoFocus
-                  />
+                  <div className="relative">
+                    <Input
+                      id="city"
+                      value={city}
+                      onChange={(e) => setCity(e.target.value)}
+                      placeholder="F.eks. Oslo"
+                      readOnly={brregLocked}
+                      className={brregLocked ? "opacity-70" : ""}
+                      autoFocus={!brregLocked}
+                    />
+                    {brregLocked && (
+                      <div className="absolute right-3 top-1/2 -translate-y-1/2">
+                        <Lock className="size-4 text-muted-foreground" />
+                      </div>
+                    )}
+                  </div>
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="postal_code">
                     Postnummer <span className="text-destructive">*</span>
                   </Label>
-                  <Input
-                    id="postal_code"
-                    value={postalCode}
-                    onChange={(e) => setPostalCode(e.target.value)}
-                    placeholder="0000"
-                    maxLength={4}
-                    inputMode="numeric"
-                  />
+                  <div className="relative">
+                    <Input
+                      id="postal_code"
+                      value={postalCode}
+                      onChange={(e) => setPostalCode(e.target.value)}
+                      placeholder="0000"
+                      maxLength={4}
+                      inputMode="numeric"
+                      readOnly={brregLocked}
+                      className={brregLocked ? "opacity-70" : ""}
+                    />
+                    {brregLocked && (
+                      <div className="absolute right-3 top-1/2 -translate-y-1/2">
+                        <Lock className="size-4 text-muted-foreground" />
+                      </div>
+                    )}
+                  </div>
                 </div>
               </div>
               <div className="space-y-2">
@@ -466,13 +584,28 @@ export default function RegistrerBedriftPage() {
                     (valgfritt)
                   </span>
                 </Label>
-                <Input
-                  id="address"
-                  value={address}
-                  onChange={(e) => setAddress(e.target.value)}
-                  placeholder="F.eks. Storgata 1"
-                />
+                <div className="relative">
+                  <Input
+                    id="address"
+                    value={address}
+                    onChange={(e) => setAddress(e.target.value)}
+                    placeholder="F.eks. Storgata 1"
+                    readOnly={brregLocked}
+                    className={brregLocked ? "opacity-70" : ""}
+                  />
+                  {brregLocked && (
+                    <div className="absolute right-3 top-1/2 -translate-y-1/2">
+                      <Lock className="size-4 text-muted-foreground" />
+                    </div>
+                  )}
+                </div>
               </div>
+              {brregLocked && (
+                <p className="flex items-center gap-1.5 text-xs text-emerald-600">
+                  <ShieldCheck className="size-3.5" />
+                  Hentet fra Brønnøysundregistrene
+                </p>
+              )}
             </div>
 
             <StepNav
@@ -502,9 +635,17 @@ export default function RegistrerBedriftPage() {
                     </span>
                   </div>
                   {orgNumber && (
-                    <p className="text-muted-foreground pl-6">
-                      Org.nr: {orgNumber}
-                    </p>
+                    <div className="flex items-center gap-2 pl-6">
+                      <p className="text-muted-foreground">
+                        Org.nr: {orgNumber}
+                      </p>
+                      {brregLocked && (
+                        <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 border border-emerald-200 px-2 py-0.5 text-[11px] font-medium text-emerald-700">
+                          <ShieldCheck className="size-3" />
+                          Bekreftet i Brønnøysundregistrene
+                        </span>
+                      )}
+                    </div>
                   )}
                   {description && (
                     <p className="text-muted-foreground pl-6 line-clamp-2">

@@ -1,9 +1,9 @@
 import { createDashboardClient } from "@/lib/supabase/server";
 import { redirect } from "next/navigation";
-import { Settings } from "lucide-react";
+import { ProfileForm } from "./profile-form";
 
 export const metadata = {
-  title: "Innstillinger — Taskly",
+  title: "Profil — Taskly",
 };
 
 export default async function ProfilPage() {
@@ -16,26 +16,52 @@ export default async function ProfilPage() {
 
   const { data: profile } = await supabase
     .from("profiles")
-    .select("full_name, email, phone, avatar_url, role")
+    .select("id, full_name, phone, avatar_url, role")
     .eq("id", user.id)
     .single();
+
+  if (!profile) redirect("/logg-inn");
+
+  let business = null;
+  let businessCategorySlugs: string[] = [];
+
+  if (profile.role === "business") {
+    // Fetch business record
+    const { data: biz } = await supabase
+      .from("businesses")
+      .select("id, company_name, org_number, description, city, postal_code, verification_status, rejection_reason")
+      .eq("profile_id", profile.id)
+      .maybeSingle();
+
+    if (biz) {
+      business = biz;
+
+      // Fetch business categories (get slugs via join)
+      const { data: bizCatRows } = await supabase
+        .from("business_categories")
+        .select("categories(slug)")
+        .eq("business_id", biz.id);
+
+      businessCategorySlugs = (bizCatRows ?? [])
+        .map((row) => (row.categories as unknown as { slug: string })?.slug)
+        .filter(Boolean);
+    }
+  }
 
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold">Innstillinger</h1>
+        <h1 className="text-2xl font-bold">Profilinnstillinger</h1>
         <p className="text-sm text-muted-foreground">
           Administrer profilen din og kontoinnstillinger
         </p>
       </div>
 
-      <div className="rounded-2xl border border-dashed p-12 text-center">
-        <Settings className="mx-auto h-12 w-12 text-muted-foreground/50" />
-        <h3 className="mt-4 text-lg font-semibold">Kommer snart</h3>
-        <p className="mt-1 text-sm text-muted-foreground">
-          Profilinnstillinger er under utvikling.
-        </p>
-      </div>
+      <ProfileForm
+        profile={{ ...profile, email: user.email ?? null }}
+        business={business}
+        businessCategories={businessCategorySlugs}
+      />
     </div>
   );
 }

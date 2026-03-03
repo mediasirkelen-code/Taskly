@@ -158,8 +158,10 @@ export const jobFilterParsers = {
     "budget_desc",
     "budget_asc",
     "deadline",
+    "match",
   ] as const).withDefault("newest"),
   side: parseAsInteger.withDefault(1),
+  visning: parseAsStringLiteral(["alle", "anbefalt"] as const).withDefault("alle"),
 };
 
 export function useJobFilters() {

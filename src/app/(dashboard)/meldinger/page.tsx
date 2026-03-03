@@ -72,9 +72,7 @@ export default async function MeldingerPage() {
         </p>
       </div>
 
-      <div className="rounded-xl border">
-        <ConversationList conversations={conversations} />
-      </div>
+      <ConversationList conversations={conversations} />
     </div>
   );
 }

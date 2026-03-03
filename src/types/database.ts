@@ -2,7 +2,8 @@ export type UserRole = "consumer" | "business" | "admin";
 export type JobStatus = "draft" | "open" | "in_progress" | "completed" | "cancelled";
 export type BidStatus = "pending" | "accepted" | "rejected" | "withdrawn";
 export type PaymentStatus = "pending" | "completed" | "failed" | "refunded";
-export type NotificationType = "new_bid" | "message" | "bid_accepted" | "review" | "payment" | "job_match";
+export type NotificationType = "new_bid" | "message" | "bid_accepted" | "review" | "payment" | "job_match" | "verification";
+export type VerificationStatus = "none" | "pending" | "verified" | "rejected";
 export type AvailabilityStatus = "available" | "busy" | "unavailable";
 export type ModerationStatus = "pending" | "approved" | "rejected" | "flagged";
 export type DisputeStatus = "open" | "under_review" | "resolved" | "dismissed";
@@ -77,9 +78,20 @@ export type Database = {
           city: string | null;
           postal_code: string | null;
           address: string | null;
+          slug: string | null;
           stripe_account_id: string | null;
           stripe_onboarded: boolean;
           is_verified: boolean;
+          verification_status: VerificationStatus;
+          brreg_company_name: string | null;
+          brreg_address: string | null;
+          brreg_postal_code: string | null;
+          brreg_city: string | null;
+          brreg_org_form: string | null;
+          brreg_fetched_at: string | null;
+          verified_at: string | null;
+          verified_by: string | null;
+          rejection_reason: string | null;
           avg_rating: number;
           total_reviews: number;
           availability: AvailabilityStatus;
@@ -96,9 +108,17 @@ export type Database = {
           city?: string | null;
           postal_code?: string | null;
           address?: string | null;
+          slug?: string | null;
           stripe_account_id?: string | null;
           stripe_onboarded?: boolean;
           is_verified?: boolean;
+          verification_status?: VerificationStatus;
+          brreg_company_name?: string | null;
+          brreg_address?: string | null;
+          brreg_postal_code?: string | null;
+          brreg_city?: string | null;
+          brreg_org_form?: string | null;
+          brreg_fetched_at?: string | null;
           avg_rating?: number;
           total_reviews?: number;
           availability?: AvailabilityStatus;
@@ -113,9 +133,20 @@ export type Database = {
           city?: string | null;
           postal_code?: string | null;
           address?: string | null;
+          slug?: string | null;
           stripe_account_id?: string | null;
           stripe_onboarded?: boolean;
           is_verified?: boolean;
+          verification_status?: VerificationStatus;
+          brreg_company_name?: string | null;
+          brreg_address?: string | null;
+          brreg_postal_code?: string | null;
+          brreg_city?: string | null;
+          brreg_org_form?: string | null;
+          brreg_fetched_at?: string | null;
+          verified_at?: string | null;
+          verified_by?: string | null;
+          rejection_reason?: string | null;
           avg_rating?: number;
           total_reviews?: number;
           availability?: AvailabilityStatus;
@@ -774,6 +805,15 @@ export type Database = {
           total_score: number;
         }[];
       };
+      get_business_stats: {
+        Args: {
+          p_business_id: string;
+        };
+        Returns: {
+          jobs_completed: number;
+          avg_response_hours: number;
+        }[];
+      };
       match_businesses_to_job: {
         Args: {
           p_job_id: string;
@@ -799,6 +839,7 @@ export type Database = {
       embedding_target: EmbeddingTarget;
       moderation_status: ModerationStatus;
       dispute_status: DisputeStatus;
+      verification_status: VerificationStatus;
     };
     CompositeTypes: {
       [_ in never]: never;

@@ -9,6 +9,7 @@ import { MapPin, Calendar, Clock, Gavel, ArrowLeft, Star } from "lucide-react";
 import Link from "next/link";
 import { BidActions } from "./bid-actions";
 import { JobStatusActions } from "./job-status-actions";
+import { ReviewSection } from "./review-section";
 import type { BidStatus } from "@/types/database";
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }) {
@@ -55,6 +56,36 @@ export default async function MineJobberDetailPage({
     `)
     .eq("job_id", id)
     .order("created_at", { ascending: false });
+
+  // Fetch review data if job is completed
+  let existingReview: { rating: number; comment: string | null; created_at: string } | undefined;
+  let acceptedBusiness: { id: string; company_name: string } | undefined;
+
+  if (job.status === "completed") {
+    const { data: review } = await supabase
+      .from("reviews")
+      .select("rating, comment, created_at")
+      .eq("job_id", id)
+      .eq("reviewer_id", user.id)
+      .maybeSingle();
+
+    if (review) {
+      existingReview = review;
+    }
+
+    // Find accepted bid to get business info
+    const { data: acceptedBid } = await supabase
+      .from("bids")
+      .select("businesses!inner(id, company_name)")
+      .eq("job_id", id)
+      .eq("status", "accepted")
+      .single();
+
+    if (acceptedBid) {
+      const biz = acceptedBid.businesses as unknown as { id: string; company_name: string };
+      acceptedBusiness = biz;
+    }
+  }
 
   const categories = job.categories as unknown as { name: string; slug: string } | null;
 
@@ -225,6 +256,17 @@ export default async function MineJobberDetailPage({
               );
             })}
           </div>
+        </section>
+      )}
+
+      {/* Review section for completed jobs */}
+      {job.status === "completed" && acceptedBusiness && (
+        <section>
+          <ReviewSection
+            jobId={job.id}
+            businessName={acceptedBusiness.company_name}
+            existingReview={existingReview}
+          />
         </section>
       )}
     </div>

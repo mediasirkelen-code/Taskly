@@ -3,6 +3,8 @@
 import { createRequiredClient } from "@/lib/supabase/server";
 import { businessProfileSchema } from "@/lib/validations";
 import { redirect } from "next/navigation";
+import { slugify } from "@/lib/utils/slugify";
+import { lookupBrreg } from "@/lib/actions/brreg";
 import type { Database } from "@/types/database";
 
 type BusinessInsert = Database["public"]["Tables"]["businesses"]["Insert"];
@@ -10,6 +12,35 @@ type BusinessCategoryInsert = Database["public"]["Tables"]["business_categories"
 
 const NOT_CONFIGURED_MSG =
   "Tjenesten er ikke tilgjengelig for øyeblikket. Prøv igjen senere.";
+
+/**
+ * Generate a unique slug with collision handling (-2, -3, etc.)
+ */
+async function generateUniqueSlug(
+  supabase: Awaited<ReturnType<typeof createRequiredClient>>,
+  companyName: string
+): Promise<string> {
+  const base = slugify(companyName);
+  if (!base) return `bedrift-${Date.now()}`;
+
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const { data: existing } = await (supabase as any)
+    .from("businesses")
+    .select("slug")
+    .like("slug", `${base}%`);
+
+  const existingSlugs = new Set(
+    ((existing ?? []) as { slug: string | null }[]).map((r) => r.slug)
+  );
+
+  if (!existingSlugs.has(base)) return base;
+
+  let counter = 2;
+  while (existingSlugs.has(`${base}-${counter}`)) {
+    counter++;
+  }
+  return `${base}-${counter}`;
+}
 
 export async function registerBusiness(formData: FormData) {
   const supabase = await createRequiredClient();
@@ -40,6 +71,43 @@ export async function registerBusiness(formData: FormData) {
     return { error: result.error.issues[0].message };
   }
 
+  const orgNumber = result.data.org_number?.trim() || null;
+
+  // Check org_number uniqueness if provided
+  if (orgNumber) {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const { data: existingBiz } = await (supabase as any)
+      .from("businesses")
+      .select("id, profile_id")
+      .eq("org_number", orgNumber)
+      .maybeSingle();
+
+    if (existingBiz && existingBiz.profile_id !== user.id) {
+      return {
+        error: "Dette organisasjonsnummeret er allerede registrert av en annen bedrift.",
+      };
+    }
+  }
+
+  // Server-side brreg re-validation if org number provided
+  let brregData: {
+    company_name: string;
+    org_form: string;
+    address: string;
+    postal_code: string;
+    city: string;
+  } | null = null;
+  let verificationStatus: "none" | "pending" = "none";
+
+  if (orgNumber && /^\d{9}$/.test(orgNumber)) {
+    const brregResult = await lookupBrreg(orgNumber);
+    if (brregResult.success) {
+      brregData = brregResult.data;
+      verificationStatus = "pending";
+    }
+    // If brreg lookup fails, we still allow registration but without verification
+  }
+
   // Resolve category slugs to UUIDs
   let categoryUuids: string[] = [];
   if (result.data.category_ids.length > 0) {
@@ -55,15 +123,28 @@ export async function registerBusiness(formData: FormData) {
     categoryUuids = (catRows as { id: string }[]).map((r) => r.id);
   }
 
+  // Generate unique slug
+  const slug = await generateUniqueSlug(supabase, result.data.company_name);
+
   // Upsert business profile (handles retry after partial failure)
   const insertData: BusinessInsert = {
     profile_id: user.id,
     company_name: result.data.company_name,
-    org_number: result.data.org_number || null,
+    org_number: orgNumber,
     description: result.data.description || null,
     city: result.data.city,
     postal_code: result.data.postal_code,
     address: result.data.address || null,
+    slug,
+    verification_status: verificationStatus,
+    ...(brregData && {
+      brreg_company_name: brregData.company_name,
+      brreg_address: brregData.address,
+      brreg_postal_code: brregData.postal_code,
+      brreg_city: brregData.city,
+      brreg_org_form: brregData.org_form,
+      brreg_fetched_at: new Date().toISOString(),
+    }),
   };
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any

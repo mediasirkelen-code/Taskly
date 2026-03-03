@@ -16,6 +16,7 @@ import {
   ImageIcon,
   CheckCircle,
 } from "lucide-react";
+import { CategoryIcon } from "@/components/ui/category-icon";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -39,12 +40,6 @@ interface OpprettJobbClientProps {
 }
 
 const TOTAL_STEPS = 6;
-
-function getCategoryIcon(category: Category): string | null {
-  // Map slug to local PNG if the DB icon isn't a valid path
-  if (category.icon?.startsWith("/")) return category.icon;
-  return `/icons/categories/${category.slug}.png`;
-}
 
 export function OpprettJobbClient({ categories }: OpprettJobbClientProps) {
   const router = useRouter();
@@ -198,7 +193,6 @@ export function OpprettJobbClient({ categories }: OpprettJobbClientProps) {
               <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3">
                 {categories.map((category) => {
                   const isSelected = selectedCategoryId === category.id;
-                  const iconSrc = getCategoryIcon(category);
                   return (
                     <button
                       key={category.id}
@@ -209,21 +203,11 @@ export function OpprettJobbClient({ categories }: OpprettJobbClientProps) {
                           : "border-sand-200 bg-white hover:border-primary/30 hover:shadow-sm"
                       }`}
                     >
-                      {iconSrc ? (
-                        <Image
-                          src={iconSrc}
-                          alt={category.name}
-                          width={64}
-                          height={64}
-                          className="h-16 w-16"
-                        />
-                      ) : (
-                        <div className="flex h-16 w-16 items-center justify-center rounded-full bg-sand-100">
-                          <span className="text-2xl text-muted-foreground">
-                            ?
-                          </span>
-                        </div>
-                      )}
+                      <CategoryIcon
+                        slug={category.slug}
+                        name={category.name}
+                        size={64}
+                      />
                       <span
                         className={`text-sm font-medium transition-colors ${
                           isSelected
@@ -441,12 +425,10 @@ export function OpprettJobbClient({ categories }: OpprettJobbClientProps) {
                 <ReviewSection title="Kategori" onEdit={() => setStep(1)}>
                   <div className="flex items-center gap-3">
                     {selectedCategory && (
-                      <Image
-                        src={getCategoryIcon(selectedCategory)!}
-                        alt={selectedCategory.name}
-                        width={40}
-                        height={40}
-                        className="h-10 w-10"
+                      <CategoryIcon
+                        slug={selectedCategory.slug}
+                        name={selectedCategory.name}
+                        size={40}
                       />
                     )}
                     <span className="font-medium text-foreground">

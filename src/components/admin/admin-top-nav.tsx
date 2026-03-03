@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 import { createClient } from "@/lib/supabase/client";
 import {
-  BarChart3, Users, Briefcase, CreditCard, Scale,
+  BarChart3, Users, Briefcase, CreditCard, Scale, ShieldCheck,
   ClipboardList, Sparkles, Settings, Bell, ChevronDown,
   Menu, ArrowLeft,
 } from "lucide-react";
@@ -16,6 +16,7 @@ const PRIMARY_NAV = [
   { href: "/admin", label: "Oversikt", icon: BarChart3 },
   { href: "/admin/brukere", label: "Brukere", icon: Users },
   { href: "/admin/oppdrag", label: "Oppdrag", icon: Briefcase },
+  { href: "/admin/verifiseringer", label: "Verifiseringer", icon: ShieldCheck, badgeKey: "pendingVerifications" as const },
   { href: "/admin/betalinger", label: "Betalinger", icon: CreditCard },
   { href: "/admin/tvister", label: "Tvister", icon: Scale },
 ];
@@ -31,6 +32,7 @@ export function AdminTopNav() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
   const [userName, setUserName] = useState<string | null>(null);
+  const [pendingVerifications, setPendingVerifications] = useState(0);
   const moreRef = useRef<HTMLDivElement>(null);
 
   function isActive(href: string) {
@@ -54,6 +56,22 @@ export function AdminTopNav() {
     }
     fetchUser();
   }, []);
+
+  // Fetch pending verification count
+  useEffect(() => {
+    async function fetchPendingCount() {
+      try {
+        const res = await fetch("/api/admin/verifications?status=pending");
+        if (res.ok) {
+          const data = await res.json();
+          setPendingVerifications(Array.isArray(data) ? data.length : 0);
+        }
+      } catch {
+        // Silently ignore — badge just won't show
+      }
+    }
+    fetchPendingCount();
+  }, [pathname]);
 
   // Close "Mer" dropdown on outside click
   useEffect(() => {
@@ -103,18 +121,27 @@ export function AdminTopNav() {
           <div className="hidden items-center gap-1 md:flex">
             {PRIMARY_NAV.map((item) => {
               const active = isActive(item.href);
+              const badgeCount =
+                "badgeKey" in item && item.badgeKey === "pendingVerifications"
+                  ? pendingVerifications
+                  : 0;
               return (
                 <Link
                   key={item.href}
                   href={item.href}
                   className={cn(
-                    "rounded-md px-3.5 py-1.5 text-[13px] font-medium transition-all",
+                    "relative rounded-md px-3.5 py-1.5 text-[13px] font-medium transition-all",
                     active
                       ? "bg-white/12 text-white"
                       : "text-white/55 hover:bg-white/6 hover:text-white/85"
                   )}
                 >
                   {item.label}
+                  {badgeCount > 0 && (
+                    <span className="ml-1.5 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-terracotta-600 px-1 text-[10px] font-bold text-white">
+                      {badgeCount}
+                    </span>
+                  )}
                 </Link>
               );
             })}
@@ -209,6 +236,10 @@ export function AdminTopNav() {
                 {PRIMARY_NAV.map((item) => {
                   const Icon = item.icon;
                   const active = isActive(item.href);
+                  const badgeCount =
+                    "badgeKey" in item && item.badgeKey === "pendingVerifications"
+                      ? pendingVerifications
+                      : 0;
                   return (
                     <Link
                       key={item.href}
@@ -221,7 +252,12 @@ export function AdminTopNav() {
                       )}
                     >
                       <Icon className="h-4 w-4" />
-                      {item.label}
+                      <span className="flex-1">{item.label}</span>
+                      {badgeCount > 0 && (
+                        <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-terracotta-600 px-1.5 text-[10px] font-bold text-white">
+                          {badgeCount}
+                        </span>
+                      )}
                     </Link>
                   );
                 })}

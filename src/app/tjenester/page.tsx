@@ -1,11 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { Search, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { categoryGroups } from "@/data/categories";
+import { CategoryIcon } from "@/components/ui/category-icon";
 import { RevealOnScroll } from "@/components/animations/RevealOnScroll";
 import {
   StaggerChildren,
@@ -86,12 +86,11 @@ export default function TjenesterPage() {
                     href={`/tjenester/${item.slug}`}
                     className="group flex gap-4 rounded-xl border border-sand-200 bg-white p-4 transition-all hover:border-primary/30 hover:shadow-md cursor-pointer h-full"
                   >
-                    <Image
-                      src={item.icon}
-                      alt={item.name}
-                      width={64}
-                      height={64}
-                      className="h-16 w-16 shrink-0"
+                    <CategoryIcon
+                      slug={item.slug}
+                      name={item.name}
+                      size={64}
+                      className="shrink-0"
                     />
                     <div className="min-w-0 flex flex-col">
                       <span className="text-sm font-semibold text-foreground group-hover:text-primary transition-colors">

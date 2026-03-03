@@ -12,7 +12,13 @@ import {
 } from "@/components/ui/sheet";
 import { useState } from "react";
 
-export function MobileNav({ isLoggedIn }: { isLoggedIn: boolean }) {
+export function MobileNav({
+  isLoggedIn,
+  forBedrifterHref = "/for-bedrifter",
+}: {
+  isLoggedIn: boolean;
+  forBedrifterHref?: string;
+}) {
   const [open, setOpen] = useState(false);
 
   return (
@@ -43,7 +49,7 @@ export function MobileNav({ isLoggedIn }: { isLoggedIn: boolean }) {
             Slik fungerer det
           </Link>
           <Link
-            href="/registrer-bedrift"
+            href={forBedrifterHref}
             onClick={() => setOpen(false)}
             className="rounded-lg px-3 py-2.5 text-base font-medium text-foreground hover:bg-sand-100 transition-colors"
           >

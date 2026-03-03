@@ -13,6 +13,7 @@ export async function Header() {
 
   let user = null;
   let profile: Profile | null = null;
+  let hasBusiness = false;
 
   if (supabase) {
     const { data } = await supabase.auth.getUser();
@@ -25,8 +26,25 @@ export async function Header() {
         .eq("id", user.id)
         .single();
       profile = profileData as Profile | null;
+
+      if (profile?.role === "business") {
+        const { data: biz } = await supabase
+          .from("businesses")
+          .select("id")
+          .eq("profile_id", user.id)
+          .maybeSingle();
+        hasBusiness = !!biz;
+      }
     }
   }
+
+  // Determine "For bedrifter" link destination
+  const forBedrifterHref =
+    profile?.role === "business" && hasBusiness
+      ? "/dashboard"
+      : profile?.role === "business"
+        ? "/registrer-bedrift"
+        : "/for-bedrifter";
 
   return (
     <header className="sticky top-0 z-50 border-b border-sand-200 bg-white/95 backdrop-blur-md">
@@ -57,7 +75,7 @@ export async function Header() {
             Slik fungerer det
           </Link>
           <Link
-            href="/registrer-bedrift"
+            href={forBedrifterHref}
             className="text-sm font-medium text-foreground hover:text-primary transition-colors"
           >
             For bedrifter
@@ -83,7 +101,7 @@ export async function Header() {
           )}
 
           {/* Mobile menu */}
-          <MobileNav isLoggedIn={!!user} />
+          <MobileNav isLoggedIn={!!user} forBedrifterHref={forBedrifterHref} />
         </div>
       </div>
     </header>

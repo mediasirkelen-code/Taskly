@@ -22,6 +22,7 @@ export type JobCardData = {
   consumer_avatar: string | null;
   bid_count: number;
   is_bookmarked?: boolean;
+  match_score?: number;
 };
 
 function getDeadlineBadge(deadline: string | null) {
@@ -125,6 +126,11 @@ export function JobCard({
 
         {/* Badges row */}
         <div className="mt-3 flex flex-wrap items-center gap-2">
+          {job.match_score != null && job.match_score > 0 && (
+            <Badge className="bg-teal-100 text-teal-800 dark:bg-teal-900/40 dark:text-teal-300 border-teal-200 dark:border-teal-800 text-xs">
+              {Math.round(job.match_score * 100)}% treff
+            </Badge>
+          )}
           <Badge variant="secondary" className="text-xs">
             {job.category_name}
           </Badge>

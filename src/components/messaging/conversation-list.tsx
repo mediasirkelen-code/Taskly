@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
+import { Card } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 
 export type ConversationItem = {
@@ -62,7 +63,7 @@ export function ConversationList({
   }
 
   return (
-    <div className="divide-y">
+    <Card className="divide-y p-0">
       {conversations.map((conv) => {
         const isActive = activeId === conv.id;
         const hasUnread = conv.unreadCount > 0;
@@ -72,8 +73,8 @@ export function ConversationList({
             key={conv.id}
             href={`/meldinger/${conv.id}`}
             className={cn(
-              "flex items-start gap-3 px-4 py-3 transition-colors hover:bg-muted/50",
-              isActive && "bg-muted/50"
+              "flex items-start gap-3 px-4 py-5 transition-colors hover:bg-sand-50",
+              isActive && "bg-sand-50"
             )}
           >
             <Avatar size="lg" className="mt-0.5 shrink-0">
@@ -121,6 +122,6 @@ export function ConversationList({
           </Link>
         );
       })}
-    </div>
+    </Card>
   );
 }

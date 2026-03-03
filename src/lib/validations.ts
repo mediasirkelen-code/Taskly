@@ -42,7 +42,7 @@ export const bidSchema = z.object({
 });
 
 export const reviewSchema = z.object({
-  rating: z.coerce.number().min(1).max(5, "Rating må være mellom 1 og 5"),
+  rating: z.coerce.number().min(1, "Rating må være mellom 1 og 5").max(5, "Rating må være mellom 1 og 5"),
   comment: z.string().max(1000, "Kommentar kan ikke være lengre enn 1000 tegn").optional(),
 });
 
@@ -52,9 +52,24 @@ export const messageSchema = z.object({
 
 export type MessageInput = z.infer<typeof messageSchema>;
 
+export const profileUpdateSchema = z.object({
+  full_name: z.string().min(2, "Navn må være minst 2 tegn").max(100, "Navn kan ikke være mer enn 100 tegn"),
+  phone: z.string().optional().or(z.literal("")),
+})
+
+export const passwordUpdateSchema = z.object({
+  password: z.string().min(8, "Passord må være minst 8 tegn"),
+  confirmPassword: z.string(),
+}).refine((data) => data.password === data.confirmPassword, {
+  message: "Passordene stemmer ikke overens",
+  path: ["confirmPassword"],
+})
+
 export type RegisterInput = z.infer<typeof registerSchema>;
 export type LoginInput = z.infer<typeof loginSchema>;
 export type BusinessProfileInput = z.infer<typeof businessProfileSchema>;
 export type JobInput = z.infer<typeof jobSchema>;
 export type BidInput = z.infer<typeof bidSchema>;
 export type ReviewInput = z.infer<typeof reviewSchema>;
+export type ProfileUpdateInput = z.infer<typeof profileUpdateSchema>;
+export type PasswordUpdateInput = z.infer<typeof passwordUpdateSchema>;

@@ -106,9 +106,40 @@ export default async function FinnJobberPage() {
     };
   });
 
+  // Fetch recommended jobs via RPC
+  const { data: matchedData } = await supabase.rpc("match_jobs_to_business", {
+    p_business_id: business.id,
+    p_limit: 50,
+  });
+
+  const recommendedJobs: JobCardData[] = (matchedData ?? []).map(
+    (row: Record<string, unknown>) => ({
+      id: row.job_id as string,
+      title: row.title as string,
+      description: row.description as string,
+      city: (row.city as string) ?? null,
+      postal_code: (row.postal_code as string) ?? null,
+      budget_min: (row.budget_min as number) ?? null,
+      budget_max: (row.budget_max as number) ?? null,
+      deadline: (row.deadline as string) ?? null,
+      created_at: row.created_at as string,
+      category_name: (row.category_name as string) ?? "Ukjent",
+      category_slug: (row.category_slug as string) ?? "",
+      consumer_name: (row.consumer_name as string) ?? null,
+      consumer_avatar: (row.consumer_avatar as string) ?? null,
+      bid_count: Number(row.bid_count ?? 0),
+      is_bookmarked: row.is_bookmarked as boolean | undefined,
+      match_score: row.total_score as number,
+    })
+  );
+
   return (
     <Suspense fallback={<JobGridSkeleton count={12} />}>
-      <FinnJobberClient allJobs={allJobs} categories={categories} />
+      <FinnJobberClient
+        allJobs={allJobs}
+        recommendedJobs={recommendedJobs}
+        categories={categories}
+      />
     </Suspense>
   );
 }

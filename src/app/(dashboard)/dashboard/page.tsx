@@ -141,6 +141,7 @@ export default async function DashboardPage() {
     consumer_avatar: row.consumer_avatar ?? null,
     bid_count: Number(row.bid_count ?? 0),
     is_bookmarked: row.is_bookmarked,
+    match_score: row.total_score,
   }));
 
   // Count new jobs in business categories from last 7 days

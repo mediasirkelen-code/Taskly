@@ -37,13 +37,20 @@ export default async function DashboardLayout({
     redirect("/");
   }
 
+  // Fetch unread notification count
+  const { count: unreadCount } = await supabase
+    .from("notifications")
+    .select("*", { count: "exact", head: true })
+    .eq("user_id", user.id)
+    .eq("is_read", false);
+
   let sidebarContent: React.ReactNode;
 
   if (profile.role === "business") {
     // Fetch business (simple query — no nested joins with .single())
     const { data: business } = await supabase
       .from("businesses")
-      .select("id, company_name, description, city, postal_code, avg_rating, total_reviews")
+      .select("id, company_name, description, city, postal_code, avg_rating, total_reviews, availability, slug, is_verified, org_number, verification_status")
       .eq("profile_id", user.id)
       .maybeSingle();
 
@@ -61,12 +68,38 @@ export default async function DashboardLayout({
       .map((row) => (row.categories as unknown as { name: string }))
       .filter(Boolean);
 
+    // Fetch business stats via RPC
+    const { data: statsData } = await supabase
+      .rpc("get_business_stats", { p_business_id: business.id });
+    const stats = (statsData as { jobs_completed: number; avg_response_hours: number }[] | null)?.[0] ?? {
+      jobs_completed: 0,
+      avg_response_hours: 0,
+    };
+
+    // Compute profile completeness
+    const { computeProfileCompleteness } = await import("@/lib/utils/profile-completeness");
+    const completeness = computeProfileCompleteness({
+      company_name: business.company_name,
+      description: business.description ?? null,
+      org_number: business.org_number ?? null,
+      city: business.city ?? null,
+      postal_code: business.postal_code ?? null,
+      avatar_url: profile.avatar_url ?? null,
+      category_count: categories.length,
+    });
+
     const businessProfile = {
       company_name: business.company_name,
       avatar_url: profile.avatar_url ?? null,
       avg_rating: business.avg_rating,
       total_reviews: business.total_reviews,
       categories,
+      availability: (business.availability as string) ?? "available",
+      slug: business.slug ?? null,
+      verification_status: (business.verification_status as string) ?? "none",
+      jobs_completed: stats.jobs_completed,
+      avg_response_hours: stats.avg_response_hours,
+      completeness,
     };
 
     // Fetch recent activity (last 5 bids with consumer info)
@@ -110,6 +143,7 @@ export default async function DashboardLayout({
       <DashboardSidebar
         business={businessProfile}
         recentActivity={recentActivity}
+        unreadCount={unreadCount ?? 0}
       />
     );
   } else {
@@ -126,12 +160,13 @@ export default async function DashboardLayout({
           avatar_url: profile.avatar_url ?? null,
           job_count: jobCount ?? 0,
         }}
+        unreadCount={unreadCount ?? 0}
       />
     );
   }
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+    <div className="px-4 py-6 sm:px-6 lg:px-8">
       <div className="flex gap-6 flex-col lg:flex-row">
         {/* Mobile sidebar trigger */}
         <div className="lg:hidden">
