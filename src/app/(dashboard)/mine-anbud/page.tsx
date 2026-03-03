@@ -72,6 +72,17 @@ export default async function MineAnbudPage({
     rejected: bidsList.filter((b) => b.status === "rejected").length,
   };
 
+  // Fetch conversations for this business
+  const { data: bizConversations } = await supabase
+    .from("conversations")
+    .select("id, job_id")
+    .eq("business_id", business.id);
+
+  const convByJob = new Map<string, string>();
+  (bizConversations ?? []).forEach((c) => {
+    convByJob.set(c.job_id, c.id);
+  });
+
   function formatTimeAgo(dateStr: string) {
     const now = new Date();
     const date = new Date(dateStr);
@@ -153,6 +164,17 @@ export default async function MineAnbudPage({
                       {bid.status === "pending" && (
                         <WithdrawButton bidId={bid.id} />
                       )}
+                      {(() => {
+                        const convId = convByJob.get(jobs.id);
+                        return convId ? (
+                          <Link
+                            href={`/meldinger/${convId}`}
+                            className="text-xs text-primary hover:underline"
+                          >
+                            Gaa til samtale
+                          </Link>
+                        ) : null;
+                      })()}
                     </div>
                   </div>
                 </CardContent>
