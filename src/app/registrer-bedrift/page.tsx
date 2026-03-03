@@ -1,32 +1,37 @@
 "use client";
 
-import { useState } from "react";
-import Image from "next/image";
+import { useState, useMemo } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { registerBusiness } from "@/lib/actions/business";
-import { allCategories } from "@/data/categories";
+import { categoryGroups, type CategoryGroup } from "@/data/categories";
+import { CategoryIcon } from "@/components/ui/category-icon";
 import {
   Loader2,
   Check,
   ChevronLeft,
   ChevronRight,
+  ChevronDown,
   Pencil,
   MapPin,
   Building2,
   CheckCircle,
+  Briefcase,
+  Search,
+  X,
 } from "lucide-react";
 
-const TOTAL_STEPS = 6;
+const TOTAL_STEPS = 4;
 
-const availableCategories = allCategories.map((c) => ({
-  id: c.slug,
-  name: c.name,
-  icon: c.icon,
-}));
+const STEP_META = [
+  { label: "Bedrift", icon: Building2 },
+  { label: "Tjenester", icon: Briefcase },
+  { label: "Sted", icon: MapPin },
+  { label: "Bekreft", icon: CheckCircle },
+];
 
 export default function RegistrerBedriftPage() {
   const [step, setStep] = useState(1);
@@ -42,10 +47,50 @@ export default function RegistrerBedriftPage() {
   const [postalCode, setPostalCode] = useState("");
   const [address, setAddress] = useState("");
 
-  function toggleCategory(id: string) {
+  // Category UX state
+  const [expandedGroups, setExpandedGroups] = useState<Set<string>>(new Set());
+  const [categorySearch, setCategorySearch] = useState("");
+
+  function toggleCategory(slug: string) {
     setSelectedCategories((prev) =>
-      prev.includes(id) ? prev.filter((c) => c !== id) : [...prev, id]
+      prev.includes(slug) ? prev.filter((c) => c !== slug) : [...prev, slug]
     );
+  }
+
+  function toggleGroup(title: string) {
+    setExpandedGroups((prev) => {
+      const next = new Set(prev);
+      if (next.has(title)) next.delete(title);
+      else next.add(title);
+      return next;
+    });
+  }
+
+  const filteredGroups = useMemo(() => {
+    if (!categorySearch.trim()) return categoryGroups;
+    const q = categorySearch.toLowerCase();
+    return categoryGroups
+      .map((group) => ({
+        ...group,
+        items: group.items.filter(
+          (item) =>
+            item.name.toLowerCase().includes(q) ||
+            group.title.toLowerCase().includes(q)
+        ),
+      }))
+      .filter((group) => group.items.length > 0);
+  }, [categorySearch]);
+
+  const visibleGroups = useMemo(() => {
+    if (categorySearch.trim()) {
+      return new Set(filteredGroups.map((g) => g.title));
+    }
+    return expandedGroups;
+  }, [categorySearch, filteredGroups, expandedGroups]);
+
+  function selectedCountInGroup(group: CategoryGroup) {
+    return group.items.filter((i) => selectedCategories.includes(i.slug))
+      .length;
   }
 
   function canProceed(): boolean {
@@ -53,12 +98,8 @@ export default function RegistrerBedriftPage() {
       case 1:
         return companyName.trim().length >= 2;
       case 2:
-        return true; // optional
-      case 3:
-        return true; // optional, but nice to have
-      case 4:
         return selectedCategories.length > 0;
-      case 5:
+      case 3:
         return city.trim().length > 0 && /^\d{4}$/.test(postalCode);
       default:
         return true;
@@ -66,15 +107,8 @@ export default function RegistrerBedriftPage() {
   }
 
   function handleNext() {
-    if (step === 4 && selectedCategories.length === 0) {
-      return; // enforce at least 1 category
-    }
-    if (step === 5 && !canProceed()) {
-      return;
-    }
-    if (step < TOTAL_STEPS) {
-      setStep((s) => s + 1);
-    }
+    if (!canProceed()) return;
+    if (step < TOTAL_STEPS) setStep((s) => s + 1);
   }
 
   function handleBack() {
@@ -101,45 +135,77 @@ export default function RegistrerBedriftPage() {
     setLoading(false);
   }
 
-  const progress = (step / TOTAL_STEPS) * 100;
-
   return (
-    <div className="min-h-[80vh] flex flex-col">
-      {/* Progress bar */}
-      <div className="bg-sand-100">
-        <div className="mx-auto max-w-2xl px-4 pt-8 sm:px-6">
-          <div className="h-1 w-full rounded-full bg-sand-200 overflow-hidden">
-            <div
-              className="h-full rounded-full bg-primary transition-all duration-300 ease-out"
-              style={{ width: `${progress}%` }}
-            />
-          </div>
-          <p className="mt-3 text-xs text-muted-foreground">
-            Steg {step} av {TOTAL_STEPS}
-          </p>
+    <div className="min-h-[80vh] bg-sand-100">
+      {/* ── Step indicator ── */}
+      <div className="border-b border-sand-200 bg-white">
+        <div className="mx-auto flex max-w-2xl items-center justify-between px-6 py-5">
+          {STEP_META.map((s, i) => {
+            const stepNum = i + 1;
+            const isActive = step === stepNum;
+            const isCompleted = step > stepNum;
+            return (
+              <div key={s.label} className="flex items-center gap-2 sm:gap-3">
+                {i > 0 && (
+                  <div
+                    className={`hidden h-px w-6 sm:block sm:w-8 md:w-12 ${
+                      step > i ? "bg-primary" : "bg-sand-200"
+                    }`}
+                  />
+                )}
+                <button
+                  onClick={() => {
+                    if (isCompleted) setStep(stepNum);
+                  }}
+                  disabled={!isCompleted}
+                  className={`flex items-center gap-2 rounded-full px-2.5 py-1.5 text-sm font-medium transition-all ${
+                    isActive
+                      ? "bg-primary/10 text-primary"
+                      : isCompleted
+                        ? "text-primary cursor-pointer hover:bg-primary/5"
+                        : "text-muted-foreground"
+                  }`}
+                >
+                  <span
+                    className={`flex size-7 items-center justify-center rounded-full text-xs font-bold transition-colors ${
+                      isActive || isCompleted
+                        ? "bg-primary text-white"
+                        : "bg-sand-200 text-muted-foreground"
+                    }`}
+                  >
+                    {isCompleted ? (
+                      <Check className="size-3.5" strokeWidth={3} />
+                    ) : (
+                      stepNum
+                    )}
+                  </span>
+                  <span className="hidden sm:inline">{s.label}</span>
+                </button>
+              </div>
+            );
+          })}
         </div>
       </div>
 
-      {/* Content */}
-      <div className="flex-1 bg-sand-100">
-        <div className="mx-auto max-w-2xl px-4 py-8 sm:px-6 sm:py-12">
-          {error && (
-            <div className="bg-destructive/10 text-destructive text-sm p-3 rounded-md mb-6">
-              {error}
-            </div>
-          )}
+      {/* ── Content ── */}
+      <div className="mx-auto max-w-2xl px-4 py-10 sm:px-6 sm:py-14">
+        {error && (
+          <div className="mb-6 rounded-lg border border-destructive/20 bg-destructive/10 p-3 text-sm text-destructive">
+            {error}
+          </div>
+        )}
 
-          {/* ── Step 1: Company name ── */}
-          {step === 1 && (
-            <div>
-              <h1 className="text-2xl font-bold text-foreground sm:text-3xl">
-                Hva heter bedriften din?
-              </h1>
-              <p className="mt-2 text-muted-foreground">
-                Navnet som kundene vil se.
-              </p>
+        {/* ═══════════ Step 1: About the business ═══════════ */}
+        {step === 1 && (
+          <div className="animate-in fade-in slide-in-from-right-4 duration-300">
+            <StepHeader
+              icon={Building2}
+              title="Fortell oss om bedriften"
+              subtitle="Grunnleggende info som vises på profilen din."
+            />
 
-              <div className="mt-8 rounded-xl border border-sand-200 bg-white p-5">
+            <div className="space-y-5">
+              <div className="rounded-xl border border-sand-200 bg-white p-5">
                 <div className="space-y-2">
                   <Label htmlFor="company_name">
                     Bedriftsnavn <span className="text-destructive">*</span>
@@ -154,28 +220,14 @@ export default function RegistrerBedriftPage() {
                 </div>
               </div>
 
-              <StepNav
-                onBack={handleBack}
-                onNext={handleNext}
-                nextDisabled={!canProceed()}
-                isFirst
-              />
-            </div>
-          )}
-
-          {/* ── Step 2: Org number (optional) ── */}
-          {step === 2 && (
-            <div>
-              <h1 className="text-2xl font-bold text-foreground sm:text-3xl">
-                Har du et organisasjonsnummer?
-              </h1>
-              <p className="mt-2 text-muted-foreground">
-                Valgfritt, men anbefalt for å øke tilliten hos kundene.
-              </p>
-
-              <div className="mt-8 rounded-xl border border-sand-200 bg-white p-5">
+              <div className="rounded-xl border border-sand-200 bg-white p-5">
                 <div className="space-y-2">
-                  <Label htmlFor="org_number">Organisasjonsnummer</Label>
+                  <Label htmlFor="org_number">
+                    Organisasjonsnummer{" "}
+                    <span className="text-muted-foreground font-normal">
+                      (valgfritt)
+                    </span>
+                  </Label>
                   <Input
                     id="org_number"
                     value={orgNumber}
@@ -183,261 +235,349 @@ export default function RegistrerBedriftPage() {
                     placeholder="9 siffer"
                     maxLength={9}
                     inputMode="numeric"
-                    autoFocus
                   />
+                  <p className="text-xs text-muted-foreground">
+                    Anbefalt for å øke tilliten hos kundene.
+                  </p>
                 </div>
               </div>
 
-              <StepNav
-                onBack={handleBack}
-                onNext={handleNext}
-                skipLabel="Hopp over"
-              />
-            </div>
-          )}
-
-          {/* ── Step 3: Description (optional) ── */}
-          {step === 3 && (
-            <div>
-              <h1 className="text-2xl font-bold text-foreground sm:text-3xl">
-                Fortell kort om bedriften
-              </h1>
-              <p className="mt-2 text-muted-foreground">
-                Hva slags tjenester tilbyr dere? Dette vises på profilen din.
-              </p>
-
-              <div className="mt-8 rounded-xl border border-sand-200 bg-white p-5">
+              <div className="rounded-xl border border-sand-200 bg-white p-5">
                 <div className="space-y-2">
-                  <Label htmlFor="description">Kort beskrivelse</Label>
+                  <Label htmlFor="description">
+                    Kort beskrivelse{" "}
+                    <span className="text-muted-foreground font-normal">
+                      (valgfritt)
+                    </span>
+                  </Label>
                   <Textarea
                     id="description"
                     value={description}
                     onChange={(e) => setDescription(e.target.value)}
                     placeholder="F.eks. Vi er et familiedrevet rørleggerfirma med 15 års erfaring i Oslo-området..."
-                    className="min-h-32"
-                    autoFocus
+                    className="min-h-24 resize-none"
                   />
                 </div>
               </div>
-
-              <StepNav
-                onBack={handleBack}
-                onNext={handleNext}
-                skipLabel="Hopp over"
-              />
             </div>
-          )}
 
-          {/* ── Step 4: Categories ── */}
-          {step === 4 && (
-            <div>
-              <h1 className="text-2xl font-bold text-foreground sm:text-3xl">
-                Hvilke tjenester tilbyr dere?
-              </h1>
-              <p className="mt-2 text-muted-foreground">
-                Velg alle som passer. Du kan endre dette senere.
-              </p>
+            <StepNav
+              onBack={handleBack}
+              onNext={handleNext}
+              nextDisabled={!canProceed()}
+              isFirst
+            />
+          </div>
+        )}
 
-              <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3">
-                {availableCategories.map((cat) => {
-                  const isSelected = selectedCategories.includes(cat.id);
+        {/* ═══════════ Step 2: Services ═══════════ */}
+        {step === 2 && (
+          <div className="animate-in fade-in slide-in-from-right-4 duration-300">
+            <StepHeader
+              icon={Briefcase}
+              title="Hvilke tjenester tilbyr dere?"
+              subtitle="Velg alle som passer. Du kan endre dette senere."
+            />
+
+            {/* Search */}
+            <div className="relative">
+              <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+              <Input
+                value={categorySearch}
+                onChange={(e) => setCategorySearch(e.target.value)}
+                placeholder="Søk etter tjeneste..."
+                className="pl-9 pr-9"
+                autoFocus
+              />
+              {categorySearch && (
+                <button
+                  onClick={() => setCategorySearch("")}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground cursor-pointer"
+                >
+                  <X className="size-4" />
+                </button>
+              )}
+            </div>
+
+            {/* Selected pills */}
+            {selectedCategories.length > 0 && (
+              <div className="mt-3 flex flex-wrap gap-2">
+                {selectedCategories.map((slug) => {
+                  const cat = categoryGroups
+                    .flatMap((g) => g.items)
+                    .find((c) => c.slug === slug);
                   return (
                     <button
-                      key={cat.id}
-                      onClick={() => toggleCategory(cat.id)}
-                      className={`group flex items-center gap-3 rounded-xl border-2 p-3 text-left transition-all cursor-pointer ${
-                        isSelected
-                          ? "border-primary bg-teal-50"
-                          : "border-sand-200 bg-white hover:border-primary/30"
-                      }`}
+                      key={slug}
+                      onClick={() => toggleCategory(slug)}
+                      className="inline-flex items-center gap-1 rounded-full bg-primary/10 px-2.5 py-1 text-xs font-medium text-primary transition-colors hover:bg-primary/20 cursor-pointer"
                     >
-                      <Image
-                        src={cat.icon}
-                        alt={cat.name}
-                        width={40}
-                        height={40}
-                        className="h-10 w-10 shrink-0"
-                      />
-                      <span
-                        className={`text-sm font-medium ${
-                          isSelected ? "text-primary" : "text-foreground"
-                        }`}
-                      >
-                        {cat.name}
-                      </span>
-                      {isSelected && (
-                        <Check className="ml-auto size-4 text-primary shrink-0" />
-                      )}
+                      {cat?.name}
+                      <X className="size-3" />
                     </button>
                   );
                 })}
               </div>
+            )}
 
-              <p className="mt-4 text-xs text-muted-foreground">
-                {selectedCategories.length} kategori(er) valgt
-              </p>
+            {/* Expandable groups */}
+            <div className="mt-4 space-y-2">
+              {filteredGroups.map((group) => {
+                const isExpanded = visibleGroups.has(group.title);
+                const selectedCount = selectedCountInGroup(group);
+                return (
+                  <div
+                    key={group.title}
+                    className="overflow-hidden rounded-xl border border-sand-200 bg-white transition-shadow hover:shadow-sm"
+                  >
+                    <button
+                      onClick={() => toggleGroup(group.title)}
+                      className="flex w-full items-center justify-between px-4 py-3 text-left transition-colors hover:bg-sand-50 cursor-pointer"
+                    >
+                      <div className="flex items-center gap-3">
+                        <span className="text-sm font-semibold text-foreground">
+                          {group.title}
+                        </span>
+                        {selectedCount > 0 && (
+                          <span className="flex size-5 items-center justify-center rounded-full bg-primary text-[10px] font-bold text-white">
+                            {selectedCount}
+                          </span>
+                        )}
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <span className="text-xs text-muted-foreground">
+                          {group.items.length}
+                        </span>
+                        <ChevronDown
+                          className={`size-4 text-muted-foreground transition-transform duration-200 ${
+                            isExpanded ? "rotate-180" : ""
+                          }`}
+                        />
+                      </div>
+                    </button>
 
-              <StepNav
-                onBack={handleBack}
-                onNext={handleNext}
-                nextDisabled={!canProceed()}
-              />
+                    {isExpanded && (
+                      <div className="border-t border-sand-200 bg-sand-50/50 px-3 py-3">
+                        <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+                          {group.items.map((cat) => {
+                            const isSelected = selectedCategories.includes(
+                              cat.slug
+                            );
+                            return (
+                              <button
+                                key={cat.slug}
+                                onClick={() => toggleCategory(cat.slug)}
+                                className={`group flex items-center gap-2.5 rounded-lg border-2 p-2.5 text-left transition-all cursor-pointer ${
+                                  isSelected
+                                    ? "border-primary bg-teal-50 shadow-sm"
+                                    : "border-transparent bg-white hover:border-sand-200 hover:shadow-sm"
+                                }`}
+                              >
+                                <CategoryIcon
+                                  slug={cat.slug}
+                                  name={cat.name}
+                                  size={32}
+                                  className="shrink-0"
+                                />
+                                <span
+                                  className={`text-xs font-medium leading-tight ${
+                                    isSelected
+                                      ? "text-primary"
+                                      : "text-foreground"
+                                  }`}
+                                >
+                                  {cat.name}
+                                </span>
+                                {isSelected && (
+                                  <Check className="ml-auto size-3.5 shrink-0 text-primary" />
+                                )}
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
             </div>
-          )}
 
-          {/* ── Step 5: Location ── */}
-          {step === 5 && (
-            <div>
-              <h1 className="text-2xl font-bold text-foreground sm:text-3xl">
-                Hvor holder dere til?
-              </h1>
-              <p className="mt-2 text-muted-foreground">
-                Så vi kan koble dere med oppdrag i nærheten.
+            {filteredGroups.length === 0 && (
+              <p className="mt-6 text-center text-sm text-muted-foreground">
+                Ingen tjenester matcher &ldquo;{categorySearch}&rdquo;
               </p>
+            )}
 
-              <div className="mt-8 rounded-xl border border-sand-200 bg-white p-5 space-y-5">
-                <div className="grid grid-cols-2 gap-4">
-                  <div className="space-y-2">
-                    <Label htmlFor="city">
-                      By / Sted <span className="text-destructive">*</span>
-                    </Label>
-                    <Input
-                      id="city"
-                      value={city}
-                      onChange={(e) => setCity(e.target.value)}
-                      placeholder="F.eks. Oslo"
-                      autoFocus
-                    />
-                  </div>
-                  <div className="space-y-2">
-                    <Label htmlFor="postal_code">
-                      Postnummer <span className="text-destructive">*</span>
-                    </Label>
-                    <Input
-                      id="postal_code"
-                      value={postalCode}
-                      onChange={(e) => setPostalCode(e.target.value)}
-                      placeholder="0000"
-                      maxLength={4}
-                      inputMode="numeric"
-                    />
-                  </div>
+            <p className="mt-3 text-xs text-muted-foreground">
+              {selectedCategories.length === 0
+                ? "Velg minst 1 tjeneste for å fortsette"
+                : `${selectedCategories.length} tjeneste(r) valgt`}
+            </p>
+
+            <StepNav
+              onBack={handleBack}
+              onNext={handleNext}
+              nextDisabled={!canProceed()}
+            />
+          </div>
+        )}
+
+        {/* ═══════════ Step 3: Location ═══════════ */}
+        {step === 3 && (
+          <div className="animate-in fade-in slide-in-from-right-4 duration-300">
+            <StepHeader
+              icon={MapPin}
+              title="Hvor holder dere til?"
+              subtitle="Så vi kan koble dere med oppdrag i nærheten."
+            />
+
+            <div className="rounded-xl border border-sand-200 bg-white p-5 space-y-5">
+              <div className="grid grid-cols-2 gap-4">
+                <div className="space-y-2">
+                  <Label htmlFor="city">
+                    By / Sted <span className="text-destructive">*</span>
+                  </Label>
+                  <Input
+                    id="city"
+                    value={city}
+                    onChange={(e) => setCity(e.target.value)}
+                    placeholder="F.eks. Oslo"
+                    autoFocus
+                  />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="address">Adresse (valgfritt)</Label>
+                  <Label htmlFor="postal_code">
+                    Postnummer <span className="text-destructive">*</span>
+                  </Label>
                   <Input
-                    id="address"
-                    value={address}
-                    onChange={(e) => setAddress(e.target.value)}
-                    placeholder="F.eks. Storgata 1"
+                    id="postal_code"
+                    value={postalCode}
+                    onChange={(e) => setPostalCode(e.target.value)}
+                    placeholder="0000"
+                    maxLength={4}
+                    inputMode="numeric"
                   />
                 </div>
               </div>
-
-              <StepNav
-                onBack={handleBack}
-                onNext={handleNext}
-                nextDisabled={!canProceed()}
-              />
-            </div>
-          )}
-
-          {/* ── Step 6: Review ── */}
-          {step === 6 && (
-            <div>
-              <h1 className="text-2xl font-bold text-foreground sm:text-3xl">
-                Ser alt riktig ut?
-              </h1>
-              <p className="mt-2 text-muted-foreground">
-                Gå gjennom informasjonen før du registrerer.
-              </p>
-
-              <div className="mt-8 space-y-4">
-                <ReviewSection title="Bedrift" onEdit={() => setStep(1)}>
-                  <div className="space-y-2 text-sm">
-                    <div className="flex items-center gap-2">
-                      <Building2 className="size-4 text-muted-foreground shrink-0" />
-                      <span className="font-medium text-foreground">
-                        {companyName}
-                      </span>
-                    </div>
-                    {orgNumber && (
-                      <p className="text-muted-foreground pl-6">
-                        Org.nr: {orgNumber}
-                      </p>
-                    )}
-                    {description && (
-                      <p className="text-muted-foreground pl-6">
-                        {description}
-                      </p>
-                    )}
-                  </div>
-                </ReviewSection>
-
-                <ReviewSection title="Tjenester" onEdit={() => setStep(4)}>
-                  <div className="flex flex-wrap gap-2">
-                    {selectedCategories.map((id) => {
-                      const cat = availableCategories.find((c) => c.id === id);
-                      return (
-                        <span
-                          key={id}
-                          className="inline-flex items-center gap-1.5 rounded-full bg-teal-50 border border-primary/20 px-3 py-1 text-xs font-medium text-primary"
-                        >
-                          <Image
-                            src={cat?.icon ?? ""}
-                            alt={cat?.name ?? ""}
-                            width={16}
-                            height={16}
-                            className="h-4 w-4"
-                          />
-                          {cat?.name}
-                        </span>
-                      );
-                    })}
-                  </div>
-                </ReviewSection>
-
-                <ReviewSection title="Sted" onEdit={() => setStep(5)}>
-                  <div className="flex items-center gap-2 text-sm text-foreground">
-                    <MapPin className="size-4 text-muted-foreground shrink-0" />
-                    {city} {postalCode}
-                    {address && `, ${address}`}
-                  </div>
-                </ReviewSection>
+              <div className="space-y-2">
+                <Label htmlFor="address">
+                  Adresse{" "}
+                  <span className="text-muted-foreground font-normal">
+                    (valgfritt)
+                  </span>
+                </Label>
+                <Input
+                  id="address"
+                  value={address}
+                  onChange={(e) => setAddress(e.target.value)}
+                  placeholder="F.eks. Storgata 1"
+                />
               </div>
+            </div>
 
-              {/* Submit */}
-              <div className="mt-8 flex flex-col gap-4">
-                <div className="flex items-center gap-3">
-                  <Button variant="outline" size="lg" onClick={handleBack}>
-                    <ChevronLeft className="size-4" />
-                    Tilbake
-                  </Button>
-                  <Button
-                    variant="cta"
-                    size="lg"
-                    onClick={handleSubmit}
-                    disabled={loading}
-                    className="flex-1"
-                  >
-                    {loading ? (
-                      <>
-                        <Loader2 className="size-4 animate-spin" />
-                        Registrerer...
-                      </>
-                    ) : (
-                      "Registrer bedrift"
-                    )}
-                  </Button>
+            <StepNav
+              onBack={handleBack}
+              onNext={handleNext}
+              nextDisabled={!canProceed()}
+            />
+          </div>
+        )}
+
+        {/* ═══════════ Step 4: Review & submit ═══════════ */}
+        {step === 4 && (
+          <div className="animate-in fade-in slide-in-from-right-4 duration-300">
+            <StepHeader
+              icon={CheckCircle}
+              title="Ser alt riktig ut?"
+              subtitle="Gå gjennom informasjonen før du registrerer."
+            />
+
+            <div className="space-y-4">
+              <ReviewSection title="Bedrift" onEdit={() => setStep(1)}>
+                <div className="space-y-2 text-sm">
+                  <div className="flex items-center gap-2">
+                    <Building2 className="size-4 text-muted-foreground shrink-0" />
+                    <span className="font-medium text-foreground">
+                      {companyName}
+                    </span>
+                  </div>
+                  {orgNumber && (
+                    <p className="text-muted-foreground pl-6">
+                      Org.nr: {orgNumber}
+                    </p>
+                  )}
+                  {description && (
+                    <p className="text-muted-foreground pl-6 line-clamp-2">
+                      {description}
+                    </p>
+                  )}
                 </div>
-                <p className="text-center text-xs text-muted-foreground flex items-center justify-center gap-1.5">
-                  <CheckCircle className="size-3.5 text-primary" />
-                  Gratis å registrere — du betaler kun for leads du velger.
-                </p>
-              </div>
+              </ReviewSection>
+
+              <ReviewSection title="Tjenester" onEdit={() => setStep(2)}>
+                <div className="flex flex-wrap gap-2">
+                  {selectedCategories.map((slug) => {
+                    const cat = categoryGroups
+                      .flatMap((g) => g.items)
+                      .find((c) => c.slug === slug);
+                    return (
+                      <span
+                        key={slug}
+                        className="inline-flex items-center gap-1.5 rounded-full bg-teal-50 border border-primary/20 px-3 py-1 text-xs font-medium text-primary"
+                      >
+                        <CategoryIcon
+                          slug={cat?.slug ?? ""}
+                          name={cat?.name ?? ""}
+                          size={16}
+                          className="h-4 w-4"
+                        />
+                        {cat?.name}
+                      </span>
+                    );
+                  })}
+                </div>
+              </ReviewSection>
+
+              <ReviewSection title="Sted" onEdit={() => setStep(3)}>
+                <div className="flex items-center gap-2 text-sm text-foreground">
+                  <MapPin className="size-4 text-muted-foreground shrink-0" />
+                  {city} {postalCode}
+                  {address && `, ${address}`}
+                </div>
+              </ReviewSection>
             </div>
-          )}
-        </div>
+
+            {/* Submit */}
+            <div className="mt-10 flex flex-col gap-4">
+              <div className="flex items-center gap-3">
+                <Button variant="outline" size="lg" onClick={handleBack}>
+                  <ChevronLeft className="size-4" />
+                  Tilbake
+                </Button>
+                <Button
+                  variant="cta"
+                  size="xl"
+                  onClick={handleSubmit}
+                  disabled={loading}
+                  className="flex-1"
+                >
+                  {loading ? (
+                    <>
+                      <Loader2 className="size-4 animate-spin" />
+                      Registrerer...
+                    </>
+                  ) : (
+                    "Registrer bedrift"
+                  )}
+                </Button>
+              </div>
+              <p className="text-center text-xs text-muted-foreground flex items-center justify-center gap-1.5">
+                <CheckCircle className="size-3.5 text-primary" />
+                Gratis å registrere — du betaler kun for leads du velger.
+              </p>
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );
@@ -445,21 +585,41 @@ export default function RegistrerBedriftPage() {
 
 /* ─── Sub-components ─── */
 
+function StepHeader({
+  icon: Icon,
+  title,
+  subtitle,
+}: {
+  icon: React.ComponentType<{ className?: string }>;
+  title: string;
+  subtitle: string;
+}) {
+  return (
+    <div className="mb-8">
+      <div className="mb-4 flex size-12 items-center justify-center rounded-2xl bg-primary/10">
+        <Icon className="size-6 text-primary" />
+      </div>
+      <h1 className="text-2xl font-bold text-foreground sm:text-3xl">
+        {title}
+      </h1>
+      <p className="mt-2 text-muted-foreground">{subtitle}</p>
+    </div>
+  );
+}
+
 function StepNav({
   onBack,
   onNext,
   nextDisabled = false,
-  skipLabel,
   isFirst = false,
 }: {
   onBack: () => void;
   onNext: () => void;
   nextDisabled?: boolean;
-  skipLabel?: string;
   isFirst?: boolean;
 }) {
   return (
-    <div className="mt-8 flex items-center justify-between">
+    <div className="mt-10 flex items-center justify-between">
       {isFirst ? (
         <Link
           href="/"
@@ -477,25 +637,10 @@ function StepNav({
           Tilbake
         </button>
       )}
-      <div className="flex items-center gap-3">
-        {skipLabel && (
-          <button
-            onClick={onNext}
-            className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
-          >
-            {skipLabel}
-          </button>
-        )}
-        <Button
-          variant="cta"
-          size="lg"
-          onClick={onNext}
-          disabled={nextDisabled}
-        >
-          Neste
-          <ChevronRight className="size-4" />
-        </Button>
-      </div>
+      <Button variant="cta" size="lg" onClick={onNext} disabled={nextDisabled}>
+        Neste
+        <ChevronRight className="size-4" />
+      </Button>
     </div>
   );
 }
