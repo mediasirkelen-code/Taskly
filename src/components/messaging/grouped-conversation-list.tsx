@@ -42,8 +42,10 @@ const ACTIVE_STATUSES = ["open", "in_progress"];
 
 export function GroupedConversationList({
   activeId,
+  onSelect,
 }: {
   activeId?: string;
+  onSelect?: () => void;
 }) {
   const { grouped } = useRealtimeMessenger();
   const activeJobs = grouped.filter((g) => ACTIVE_STATUSES.includes(g.jobStatus));
@@ -60,10 +62,10 @@ export function GroupedConversationList({
   return (
     <div>
       {activeJobs.map((group) => (
-        <JobGroup key={group.jobId} group={group} activeId={activeId} defaultOpen />
+        <JobGroup key={group.jobId} group={group} activeId={activeId} onSelect={onSelect} defaultOpen />
       ))}
       {finishedJobs.map((group) => (
-        <JobGroup key={group.jobId} group={group} activeId={activeId} defaultOpen={false} />
+        <JobGroup key={group.jobId} group={group} activeId={activeId} onSelect={onSelect} defaultOpen={false} />
       ))}
     </div>
   );
@@ -72,10 +74,12 @@ export function GroupedConversationList({
 function JobGroup({
   group,
   activeId,
+  onSelect,
   defaultOpen,
 }: {
   group: GroupedConversations;
   activeId?: string;
+  onSelect?: () => void;
   defaultOpen: boolean;
 }) {
   const [open, setOpen] = useState(defaultOpen);
@@ -116,6 +120,7 @@ function JobGroup({
               <Link
                 key={conv.id}
                 href={`/meldinger/${conv.id}`}
+                onClick={() => onSelect?.()}
                 className={cn(
                   "flex min-h-14 items-center gap-3 border-l-[3px] border-transparent px-4 py-3 pl-8 transition-colors hover:bg-sand-50",
                   isActive && "border-primary bg-sand-50"
