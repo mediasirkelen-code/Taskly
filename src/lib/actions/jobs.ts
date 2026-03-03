@@ -111,10 +111,18 @@ export async function createJob(formData: FormData) {
   if (!user) return { error: "Ikke autentisert" };
 
   // Validate input
+  const categoryIdsRaw = formData.get("category_ids");
+  let categoryIds: string[] = [];
+  try {
+    categoryIds = JSON.parse(categoryIdsRaw as string);
+  } catch {
+    return { error: "Ugyldig kategori-data" };
+  }
+
   const raw = {
     title: formData.get("title"),
     description: formData.get("description"),
-    category_id: formData.get("category_id"),
+    category_ids: categoryIds,
     city: formData.get("city"),
     postal_code: formData.get("postal_code"),
     address: formData.get("address") || undefined,
@@ -128,12 +136,12 @@ export async function createJob(formData: FormData) {
     return { error: result.error.issues[0].message };
   }
 
-  // Insert job
+  // Insert job (primary category = first selected)
   const { data: job, error: jobError } = await supabase
     .from("jobs")
     .insert({
       consumer_id: user.id,
-      category_id: result.data.category_id,
+      category_id: result.data.category_ids[0],
       title: result.data.title,
       description: result.data.description,
       city: result.data.city,
@@ -152,6 +160,20 @@ export async function createJob(formData: FormData) {
     return { error: "Kunne ikke opprette oppdraget. Prøv igjen." };
   }
 
+  // Insert all categories into junction table
+  const catRows = result.data.category_ids.map((catId) => ({
+    job_id: job.id,
+    category_id: catId,
+  }));
+
+  const { error: catError } = await supabase
+    .from("job_categories")
+    .insert(catRows);
+
+  if (catError) {
+    console.error("createJob category insert error:", catError);
+  }
+
   // Insert images if any
   const imagePaths = formData.getAll("image_paths") as string[];
   if (imagePaths.length > 0) {
@@ -167,7 +189,6 @@ export async function createJob(formData: FormData) {
 
     if (imgError) {
       console.error("createJob image insert error:", imgError);
-      // Job was created successfully, so we don't fail the whole operation
     }
   }
 

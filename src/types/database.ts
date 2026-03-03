@@ -222,6 +222,36 @@ export type Database = {
           },
         ];
       };
+      job_categories: {
+        Row: {
+          job_id: string;
+          category_id: string;
+        };
+        Insert: {
+          job_id: string;
+          category_id: string;
+        };
+        Update: {
+          job_id?: string;
+          category_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "job_categories_job_id_fkey";
+            columns: ["job_id"];
+            isOneToOne: false;
+            referencedRelation: "jobs";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "job_categories_category_id_fkey";
+            columns: ["category_id"];
+            isOneToOne: false;
+            referencedRelation: "categories";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       jobs: {
         Row: {
           id: string;

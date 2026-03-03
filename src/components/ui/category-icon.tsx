@@ -47,8 +47,8 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-/** Slugs that have custom PNG illustrations in /public/icons/categories/ */
-const SLUGS_WITH_PNG = new Set([
+/** Slugs that have SVG illustrations in /public/icons/categories/ */
+const SLUGS_WITH_SVG = new Set([
   "annet",
   "baderom",
   "elektriker",
@@ -75,23 +75,28 @@ const LUCIDE_MAP: Record<string, LucideIcon> = {
   baderomsdesign: Palette,
   vatromstetting: ShieldAlert,
   // Kjøkken & Garderobe
+  kjokken: LayoutGrid,
   benkeplater: Layers,
   garderobelosninger: DoorOpen,
   innredningssnekker: Ruler,
   hvitevarer: Plug,
   // Gulv & Overflater
+  gulvlegging: Layers,
   parkett: Layers,
   laminat: LayoutGrid,
   vinylgulv: Droplet,
   epoxygulv: Box,
   gulvsliping: Sparkles,
   // Tak & Fasade
+  takarbeid: Building2,
+  fasade: Building2,
   takrenner: ArrowDownCircle,
   etterisolering: Thermometer,
   balkongrenovering: Columns3,
   taktetting: Umbrella,
   takvindu: Sun,
   // Hage & Utendørs
+  hagearbeid: Flower2,
   hagedesign: Flower2,
   terrasse: Fence,
   gjerde: Fence,
@@ -100,6 +105,7 @@ const LUCIDE_MAP: Record<string, LucideIcon> = {
   trefelling: Axe,
   utemiljo: Footprints,
   // Elektro & Teknikk
+  elektriker: Lightbulb,
   "elbil-lader": BatteryCharging,
   solceller: Sun,
   "smart-hjem": Smartphone,
@@ -107,18 +113,22 @@ const LUCIDE_MAP: Record<string, LucideIcon> = {
   belysning: Lightbulb,
   sikringsskap: CircuitBoard,
   // Rør & VVS
+  rorlegger: Droplets,
+  varmesystemer: Flame,
   vannlekkasje: Droplet,
   avlop: ArrowDownCircle,
   varmtvannsbereder: Flame,
   sentralvarme: ThermometerSun,
   gulvvarme: ThermometerSun,
   // Maling & Overflatebehandling
+  maling: PaintBucket,
   tapetsering: Brush,
   "beis-lakk": Brush,
   sparkling: Eraser,
   fasademaling: PaintBucket,
   dekorasjonsmaling: Palette,
   // Snekker & Bygg
+  snekker: Ruler,
   tilbygg: Building2,
   verandabygging: GlassWater,
   "bod-loft": Package,
@@ -127,6 +137,8 @@ const LUCIDE_MAP: Record<string, LucideIcon> = {
   murerarbeid: Boxes,
   betongarbeid: Box,
   // Service & Annet
+  renhold: Sparkles,
+  flytting: Package,
   lasesmed: KeyRound,
   skadedyrkontroll: Bug,
   glassmaker: GlassWater,
@@ -161,11 +173,11 @@ export function CategoryIcon({
 }) {
   const { container, icon, rounded } = getSizeClasses(size);
 
-  // Use custom PNG if available
-  if (SLUGS_WITH_PNG.has(slug)) {
+  // Use SVG if available
+  if (SLUGS_WITH_SVG.has(slug)) {
     return (
       <Image
-        src={`/icons/categories/${slug}.png`}
+        src={`/icons/categories/${slug}.svg`}
         alt={name}
         width={size}
         height={size}

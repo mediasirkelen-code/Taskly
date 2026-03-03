@@ -26,7 +26,7 @@ export const businessProfileSchema = z.object({
 export const jobSchema = z.object({
   title: z.string().min(5, "Tittel må være minst 5 tegn").max(100, "Tittel kan ikke være lengre enn 100 tegn"),
   description: z.string().min(20, "Beskrivelse må være minst 20 tegn").max(2000, "Beskrivelse kan ikke være lengre enn 2000 tegn"),
-  category_id: z.string().uuid("Velg en kategori"),
+  category_ids: z.array(z.string().uuid()).min(1, "Velg minst én kategori"),
   city: z.string().min(1, "By er påkrevd"),
   postal_code: z.string().regex(/^\d{4}$/, "Postnummer må være 4 siffer"),
   address: z.string().optional(),

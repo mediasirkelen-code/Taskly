@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { OpprettJobbClient } from "./client";
@@ -29,5 +30,9 @@ export default async function OpprettJobbPage() {
     .eq("is_active", true)
     .order("sort_order");
 
-  return <OpprettJobbClient categories={categories ?? []} />;
+  return (
+    <Suspense fallback={<div className="min-h-[80vh]" />}>
+      <OpprettJobbClient categories={categories ?? []} />
+    </Suspense>
+  );
 }

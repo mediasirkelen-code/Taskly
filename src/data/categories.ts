@@ -608,6 +608,20 @@ export function getCategoryBySlug(slug: string): CategoryItem | undefined {
   return allCategories.find((c) => c.slug === slug);
 }
 
+export function findGroupBySlug(
+  slug: string
+): { groupTitle: string; slugs: string[] } | null {
+  for (const group of categoryGroups) {
+    if (group.items.some((item) => item.slug === slug)) {
+      return {
+        groupTitle: group.title,
+        slugs: group.items.map((item) => item.slug),
+      };
+    }
+  }
+  return null;
+}
+
 export function getRelatedCategories(slug: string): CategoryItem[] {
   const category = getCategoryBySlug(slug);
   if (!category) return [];
