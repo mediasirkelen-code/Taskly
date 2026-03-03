@@ -17,6 +17,7 @@ import {
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { JobDetailBidSection } from "./bid-section";
+import { AskQuestionButton } from "./ask-question-button";
 import type { BidStatus } from "@/types/database";
 
 export async function generateMetadata({
@@ -90,6 +91,14 @@ export default async function JobDetailPage({
   const { data: existingBid } = await supabase
     .from("bids")
     .select("id, amount, description, estimated_days, status, created_at")
+    .eq("job_id", id)
+    .eq("business_id", business.id)
+    .maybeSingle();
+
+  // Fetch existing conversation for this job+business
+  const { data: existingConversation } = await supabase
+    .from("conversations")
+    .select("id")
     .eq("job_id", id)
     .eq("business_id", business.id)
     .maybeSingle();
@@ -275,7 +284,7 @@ export default async function JobDetailPage({
                   </div>
                   <div className="rounded-lg bg-muted/50 p-3 text-sm space-y-1">
                     <p>
-                      <span className="font-medium">Beløp:</span>{" "}
+                      <span className="font-medium">Belop:</span>{" "}
                       {Number(existingBid.amount).toLocaleString("nb-NO")} kr
                     </p>
                     {existingBid.estimated_days && (
@@ -290,12 +299,22 @@ export default async function JobDetailPage({
                       </p>
                     )}
                   </div>
+                  {existingConversation && (
+                    <Button variant="outline" asChild className="w-full">
+                      <Link href={`/meldinger/${existingConversation.id}`}>
+                        Gaa til samtale
+                      </Link>
+                    </Button>
+                  )}
                 </div>
               ) : (
-                <JobDetailBidSection
-                  jobId={job.id}
-                  jobTitle={job.title}
-                />
+                <div className="space-y-2">
+                  <JobDetailBidSection
+                    jobId={job.id}
+                    jobTitle={job.title}
+                  />
+                  <AskQuestionButton jobId={job.id} />
+                </div>
               )}
             </CardContent>
           </Card>

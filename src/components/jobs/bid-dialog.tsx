@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useTransition } from "react";
+import { useRouter } from "next/navigation";
 import {
   Dialog,
   DialogContent,
@@ -30,6 +31,7 @@ export function BidDialog({
 }) {
   const [isPending, startTransition] = useTransition();
   const [error, setError] = useState<string | null>(null);
+  const router = useRouter();
 
   function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -43,10 +45,11 @@ export function BidDialog({
         setError(result.error);
         return;
       }
-      toast.success("Anbud sendt!", {
-        description: `Ditt anbud på "${jobTitle}" er sendt.`,
-      });
+      toast.success("Anbud sendt!");
       onOpenChange(false);
+      if (result.conversationId) {
+        router.push(`/meldinger/${result.conversationId}`);
+      }
     });
   }
 
