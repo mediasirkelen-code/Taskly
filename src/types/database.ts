@@ -4,6 +4,8 @@ export type BidStatus = "pending" | "accepted" | "rejected" | "withdrawn";
 export type PaymentStatus = "pending" | "completed" | "failed" | "refunded";
 export type NotificationType = "new_bid" | "message" | "bid_accepted" | "review" | "payment" | "job_match";
 export type AvailabilityStatus = "available" | "busy" | "unavailable";
+export type ModerationStatus = "pending" | "approved" | "rejected" | "flagged";
+export type DisputeStatus = "open" | "under_review" | "resolved" | "dismissed";
 export type EmbeddingTarget = "job" | "business";
 
 export type Database = {
@@ -16,6 +18,10 @@ export type Database = {
           full_name: string | null;
           phone: string | null;
           avatar_url: string | null;
+          is_suspended: boolean;
+          suspended_at: string | null;
+          suspended_by: string | null;
+          suspension_reason: string | null;
           created_at: string;
           updated_at: string;
         };
@@ -25,6 +31,10 @@ export type Database = {
           full_name?: string | null;
           phone?: string | null;
           avatar_url?: string | null;
+          is_suspended?: boolean;
+          suspended_at?: string | null;
+          suspended_by?: string | null;
+          suspension_reason?: string | null;
           created_at?: string;
           updated_at?: string;
         };
@@ -34,6 +44,10 @@ export type Database = {
           full_name?: string | null;
           phone?: string | null;
           avatar_url?: string | null;
+          is_suspended?: boolean;
+          suspended_at?: string | null;
+          suspended_by?: string | null;
+          suspension_reason?: string | null;
           updated_at?: string;
         };
         Relationships: [
@@ -191,6 +205,10 @@ export type Database = {
           budget_max: number | null;
           status: JobStatus;
           deadline: string | null;
+          moderation_status: ModerationStatus;
+          moderation_note: string | null;
+          moderated_by: string | null;
+          moderated_at: string | null;
           embedding_updated_at: string | null;
           created_at: string;
           updated_at: string;
@@ -208,6 +226,10 @@ export type Database = {
           budget_max?: number | null;
           status?: JobStatus;
           deadline?: string | null;
+          moderation_status?: ModerationStatus;
+          moderation_note?: string | null;
+          moderated_by?: string | null;
+          moderated_at?: string | null;
           created_at?: string;
           updated_at?: string;
         };
@@ -223,6 +245,10 @@ export type Database = {
           budget_max?: number | null;
           status?: JobStatus;
           deadline?: string | null;
+          moderation_status?: ModerationStatus;
+          moderation_note?: string | null;
+          moderated_by?: string | null;
+          moderated_at?: string | null;
           embedding_updated_at?: string | null;
           updated_at?: string;
         };
@@ -606,6 +632,114 @@ export type Database = {
         };
         Relationships: [];
       };
+      admin_audit_log: {
+        Row: {
+          id: string;
+          admin_id: string | null;
+          action: string;
+          entity_type: string | null;
+          entity_id: string | null;
+          details: Record<string, unknown>;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          admin_id?: string | null;
+          action: string;
+          entity_type?: string | null;
+          entity_id?: string | null;
+          details?: Record<string, unknown>;
+          created_at?: string;
+        };
+        Update: {
+          admin_id?: string | null;
+          action?: string;
+          entity_type?: string | null;
+          entity_id?: string | null;
+          details?: Record<string, unknown>;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "admin_audit_log_admin_id_fkey";
+            columns: ["admin_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      disputes: {
+        Row: {
+          id: string;
+          job_id: string | null;
+          payment_id: string | null;
+          opened_by: string | null;
+          reason: string;
+          description: string | null;
+          status: DisputeStatus;
+          resolution: string | null;
+          resolution_amount: number | null;
+          resolved_by: string | null;
+          resolved_at: string | null;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          job_id?: string | null;
+          payment_id?: string | null;
+          opened_by?: string | null;
+          reason: string;
+          description?: string | null;
+          status?: DisputeStatus;
+          resolution?: string | null;
+          resolution_amount?: number | null;
+          resolved_by?: string | null;
+          resolved_at?: string | null;
+          created_at?: string;
+        };
+        Update: {
+          job_id?: string | null;
+          payment_id?: string | null;
+          opened_by?: string | null;
+          reason?: string;
+          description?: string | null;
+          status?: DisputeStatus;
+          resolution?: string | null;
+          resolution_amount?: number | null;
+          resolved_by?: string | null;
+          resolved_at?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "disputes_job_id_fkey";
+            columns: ["job_id"];
+            isOneToOne: false;
+            referencedRelation: "jobs";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "disputes_payment_id_fkey";
+            columns: ["payment_id"];
+            isOneToOne: false;
+            referencedRelation: "payments";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "disputes_opened_by_fkey";
+            columns: ["opened_by"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "disputes_resolved_by_fkey";
+            columns: ["resolved_by"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
     };
     Views: {
       [_ in never]: never;
@@ -663,6 +797,8 @@ export type Database = {
       notification_type: NotificationType;
       availability_status: AvailabilityStatus;
       embedding_target: EmbeddingTarget;
+      moderation_status: ModerationStatus;
+      dispute_status: DisputeStatus;
     };
     CompositeTypes: {
       [_ in never]: never;
