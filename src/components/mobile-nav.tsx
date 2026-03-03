@@ -37,33 +37,33 @@ export function MobileNav({
           <Link
             href="/tjenester"
             onClick={() => setOpen(false)}
-            className="rounded-lg px-3 py-2.5 text-base font-medium text-foreground hover:bg-sand-100 transition-colors"
+            className="rounded-lg px-3 py-2.5 text-base font-medium text-foreground hover:bg-secondary transition-colors"
           >
             Tjenester
           </Link>
           <Link
             href="/slik-fungerer-det"
             onClick={() => setOpen(false)}
-            className="rounded-lg px-3 py-2.5 text-base font-medium text-foreground hover:bg-sand-100 transition-colors"
+            className="rounded-lg px-3 py-2.5 text-base font-medium text-foreground hover:bg-secondary transition-colors"
           >
             Slik fungerer det
           </Link>
           <Link
             href={forBedrifterHref}
             onClick={() => setOpen(false)}
-            className="rounded-lg px-3 py-2.5 text-base font-medium text-foreground hover:bg-sand-100 transition-colors"
+            className="rounded-lg px-3 py-2.5 text-base font-medium text-foreground hover:bg-secondary transition-colors"
           >
             For bedrifter
           </Link>
 
-          <div className="my-3 h-px bg-sand-200" />
+          <div className="my-3 h-px bg-muted" />
 
           {!isLoggedIn && (
             <>
               <Link
                 href="/logg-inn"
                 onClick={() => setOpen(false)}
-                className="rounded-lg px-3 py-2.5 text-base font-medium text-foreground hover:bg-sand-100 transition-colors"
+                className="rounded-lg px-3 py-2.5 text-base font-medium text-foreground hover:bg-secondary transition-colors"
               >
                 Logg inn
               </Link>

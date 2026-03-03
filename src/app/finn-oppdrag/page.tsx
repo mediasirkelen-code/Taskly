@@ -105,7 +105,7 @@ export default function FinnOppdragPage() {
             {stats.map((stat) => (
               <StaggerChild
                 key={stat.label}
-                className="rounded-xl border border-sand-200 bg-sand-50 p-6 text-center"
+                className="rounded-xl border border-muted bg-background p-6 text-center"
               >
                 <p className="text-3xl font-extrabold text-primary">
                   {stat.value}
@@ -120,7 +120,7 @@ export default function FinnOppdragPage() {
       </section>
 
       {/* How it works for businesses */}
-      <section className="bg-sand-100">
+      <section className="bg-secondary">
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
           <RevealOnScroll className="text-center mb-12">
             <h2 className="text-2xl font-bold sm:text-3xl">
@@ -157,7 +157,7 @@ export default function FinnOppdragPage() {
             {benefits.map((benefit) => (
               <StaggerChild
                 key={benefit.title}
-                className="rounded-xl border border-sand-200 bg-white p-6"
+                className="rounded-xl border border-muted bg-white p-6"
               >
                 <benefit.icon className="h-8 w-8 text-primary" />
                 <h3 className="mt-4 text-lg font-semibold text-foreground">
@@ -173,7 +173,7 @@ export default function FinnOppdragPage() {
       </section>
 
       {/* Pricing placeholder */}
-      <section className="bg-sand-100">
+      <section className="bg-secondary">
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
           <RevealOnScroll className="mx-auto max-w-2xl text-center">
             <h2 className="text-2xl font-bold sm:text-3xl">

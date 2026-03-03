@@ -56,7 +56,7 @@ export default function SlikFungererDetPage() {
   return (
     <>
       {/* ─── Hero ─── */}
-      <section className="bg-sand-100 pt-12 pb-14 px-4 sm:px-6">
+      <section className="bg-secondary pt-12 pb-14 px-4 sm:px-6">
         <div className="max-w-7xl mx-auto">
           <RevealOnScroll className="max-w-2xl">
             <h1 className="text-4xl font-extrabold text-foreground sm:text-5xl leading-tight">
@@ -109,7 +109,7 @@ export default function SlikFungererDetPage() {
       </section>
 
       {/* ─── Consumer: Step 2 — Motta anbud ─── */}
-      <section className="py-20 md:py-28 px-4 sm:px-6 bg-sand-100">
+      <section className="py-20 md:py-28 px-4 sm:px-6 bg-secondary">
         <div className="max-w-6xl mx-auto">
           <div className="grid md:grid-cols-2 gap-12 lg:gap-20 items-center">
             <RevealOnScroll direction="left" className="md:order-1">
@@ -183,7 +183,7 @@ export default function SlikFungererDetPage() {
       </section>
 
       {/* ─── Consumer: Step 4 — Jobben utføres ─── */}
-      <section className="py-20 md:py-28 px-4 sm:px-6 bg-sand-100">
+      <section className="py-20 md:py-28 px-4 sm:px-6 bg-secondary">
         <div className="max-w-6xl mx-auto">
           <div className="grid md:grid-cols-2 gap-12 lg:gap-20 items-center">
             <RevealOnScroll direction="left" className="md:order-1">
@@ -237,7 +237,7 @@ export default function SlikFungererDetPage() {
       </section>
 
       {/* ─── Business Flow Header ─── */}
-      <section className="py-20 md:py-28 px-4 sm:px-6 bg-sand-100">
+      <section className="py-20 md:py-28 px-4 sm:px-6 bg-secondary">
         <div className="max-w-6xl mx-auto">
           <RevealOnScroll className="text-center mb-16">
             <p className="text-sm font-semibold text-primary mb-2">
@@ -249,7 +249,7 @@ export default function SlikFungererDetPage() {
           </RevealOnScroll>
 
           <StaggerChildren className="grid md:grid-cols-3 gap-8 md:gap-12 relative">
-            <div className="hidden md:block absolute top-[7rem] left-[20%] right-[20%] h-0.5 bg-sand-200" />
+            <div className="hidden md:block absolute top-[7rem] left-[20%] right-[20%] h-0.5 bg-muted" />
 
             <StaggerChild className="text-center relative">
               <Image
@@ -333,7 +333,7 @@ export default function SlikFungererDetPage() {
       </section>
 
       {/* ─── Trust Section ─── */}
-      <section className="py-20 md:py-24 px-4 sm:px-6 bg-sand-100">
+      <section className="py-20 md:py-24 px-4 sm:px-6 bg-secondary">
         <div className="max-w-6xl mx-auto">
           <RevealOnScroll className="text-center mb-14">
             <h2 className="font-bold text-3xl md:text-4xl text-foreground mb-4">
@@ -345,7 +345,7 @@ export default function SlikFungererDetPage() {
           </RevealOnScroll>
           <StaggerChildren className="grid md:grid-cols-3 gap-8">
             <StaggerChild>
-              <div className="bg-white rounded-xl p-8 text-center border border-sand-200 h-full">
+              <div className="bg-white rounded-xl p-8 text-center border border-muted h-full">
                 <Image
                   src="/illustrations/trust-verified.png"
                   alt="Verifiserte fagfolk"
@@ -363,7 +363,7 @@ export default function SlikFungererDetPage() {
               </div>
             </StaggerChild>
             <StaggerChild>
-              <div className="bg-white rounded-xl p-8 text-center border border-sand-200 h-full">
+              <div className="bg-white rounded-xl p-8 text-center border border-muted h-full">
                 <Image
                   src="/illustrations/trust-quality.png"
                   alt="Kvalitetsgaranti"
@@ -381,7 +381,7 @@ export default function SlikFungererDetPage() {
               </div>
             </StaggerChild>
             <StaggerChild>
-              <div className="bg-white rounded-xl p-8 text-center border border-sand-200 h-full">
+              <div className="bg-white rounded-xl p-8 text-center border border-muted h-full">
                 <Image
                   src="/illustrations/trust-communication.png"
                   alt="Direkte kommunikasjon"
@@ -418,7 +418,7 @@ export default function SlikFungererDetPage() {
               {faqItems.map((item) => (
                 <details
                   key={item.question}
-                  className="group rounded-xl border border-sand-200 bg-white"
+                  className="group rounded-xl border border-muted bg-white"
                 >
                   <summary className="flex cursor-pointer items-center justify-between px-6 py-4 text-base font-semibold text-foreground transition-colors hover:text-primary [&::-webkit-details-marker]:hidden">
                     {item.question}
@@ -437,9 +437,9 @@ export default function SlikFungererDetPage() {
       </section>
 
       {/* ─── Dark CTA ─── */}
-      <section className="py-20 md:py-28 px-4 sm:px-6 bg-teal-950 relative overflow-hidden">
-        <div className="absolute top-0 left-1/4 w-96 h-96 bg-teal-800/30 rounded-full blur-3xl" />
-        <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-terracotta-600/10 rounded-full blur-3xl" />
+      <section className="py-20 md:py-28 px-4 sm:px-6 bg-blue-900 relative overflow-hidden">
+        <div className="absolute top-0 left-1/4 w-96 h-96 bg-blue-800/30 rounded-full blur-3xl" />
+        <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-plum-600/10 rounded-full blur-3xl" />
         <div className="max-w-3xl mx-auto text-center relative z-10">
           <RevealOnScroll>
             <h2 className="font-bold text-3xl md:text-4xl lg:text-5xl text-white mb-5 leading-tight">

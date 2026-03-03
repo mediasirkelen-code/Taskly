@@ -39,10 +39,10 @@ function AdminGate({ children }: { children: React.ReactNode }) {
 
   if (loading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-sand-50">
+      <div className="flex min-h-screen items-center justify-center bg-background">
         <div className="space-y-4 text-center">
-          <div className="mx-auto h-8 w-48 animate-pulse rounded bg-sand-200" />
-          <div className="mx-auto h-4 w-32 animate-pulse rounded bg-sand-200" />
+          <div className="mx-auto h-8 w-48 animate-pulse rounded bg-muted" />
+          <div className="mx-auto h-4 w-32 animate-pulse rounded bg-muted" />
         </div>
       </div>
     );
@@ -51,7 +51,7 @@ function AdminGate({ children }: { children: React.ReactNode }) {
   if (!isAdmin) return null;
 
   return (
-    <div className="min-h-screen bg-sand-50">
+    <div className="min-h-screen bg-background">
       <AdminTopNav />
       <main>
         <div className="mx-auto max-w-screen-2xl px-4 py-6 sm:px-6 lg:px-8">

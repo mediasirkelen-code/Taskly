@@ -147,7 +147,7 @@ export default async function MineJobberPage({
               <Link
                 key={job.id}
                 href={`/mine-jobber/${job.id}`}
-                className="group flex items-center gap-4 px-4 py-5 transition-colors hover:bg-sand-50 sm:px-5"
+                className="group flex items-center gap-4 px-4 py-5 transition-colors hover:bg-background sm:px-5"
               >
                 {/* Status accent bar */}
                 <div className={`h-10 w-1 shrink-0 rounded-full ${accent}`} />

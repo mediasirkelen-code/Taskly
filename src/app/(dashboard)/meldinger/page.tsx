@@ -7,7 +7,7 @@ export const metadata = {
 export default function MeldingerPage() {
   return (
     <div className="hidden lg:flex h-full flex-col items-center justify-center gap-3 text-muted-foreground">
-      <div className="flex h-16 w-16 items-center justify-center rounded-full bg-sand-100">
+      <div className="flex h-16 w-16 items-center justify-center rounded-full bg-secondary">
         <MessageSquare className="h-7 w-7 text-muted-foreground/60" />
       </div>
       <div className="text-center">

@@ -76,13 +76,13 @@ export function MessagingShell({
         {showFullPanel && (
           <div
             className={cn(
-              "shrink-0 border-r overflow-y-auto bg-sand-100 motion-safe:animate-in motion-safe:slide-in-from-left motion-safe:duration-300",
+              "shrink-0 border-r overflow-y-auto bg-secondary motion-safe:animate-in motion-safe:slide-in-from-left motion-safe:duration-300",
               isConversationOpen
                 ? "hidden lg:block lg:w-72 xl:w-80"
                 : "w-full lg:w-72 xl:w-80"
             )}
           >
-            <div className="sticky top-0 z-10 flex items-center justify-between border-b bg-sand-100 px-4 py-3">
+            <div className="sticky top-0 z-10 flex items-center justify-between border-b bg-secondary px-4 py-3">
               <h2 className="text-lg font-semibold">Meldinger</h2>
               {isConversationOpen && (
                 <button
@@ -134,12 +134,12 @@ function CollapsedPanel({
   const allConversations = grouped.flatMap((g) => g.conversations);
 
   return (
-    <div className="hidden lg:flex w-[68px] shrink-0 flex-col border-r bg-sand-50/60 motion-safe:animate-in motion-safe:fade-in motion-safe:duration-200">
+    <div className="hidden lg:flex w-[68px] shrink-0 flex-col border-r bg-background/60 motion-safe:animate-in motion-safe:fade-in motion-safe:duration-200">
       {/* Expand button */}
       <div className="flex items-center justify-center border-b py-3">
         <button
           onClick={onExpand}
-          className="flex h-8 w-8 items-center justify-center rounded-md text-muted-foreground hover:bg-sand-200 transition-colors"
+          className="flex h-8 w-8 items-center justify-center rounded-md text-muted-foreground hover:bg-muted transition-colors"
           aria-label="Utvid samtaler"
         >
           <ChevronsRight className="h-4 w-4" />
@@ -157,8 +157,8 @@ function CollapsedPanel({
               className={cn(
                 "relative flex h-11 w-11 items-center justify-center rounded-full transition-all",
                 isActive
-                  ? "ring-2 ring-primary ring-offset-2 ring-offset-sand-50"
-                  : "hover:bg-sand-200"
+                  ? "ring-2 ring-primary ring-offset-2 ring-offset-background"
+                  : "hover:bg-muted"
               )}
               title={conv.otherName}
             >
@@ -172,7 +172,7 @@ function CollapsedPanel({
                 </AvatarFallback>
               </Avatar>
               {conv.unreadCount > 0 && (
-                <span className="absolute -top-0.5 -right-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-primary text-[9px] font-bold text-primary-foreground ring-2 ring-sand-50">
+                <span className="absolute -top-0.5 -right-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-primary text-[9px] font-bold text-primary-foreground ring-2 ring-background">
                   {conv.unreadCount}
                 </span>
               )}

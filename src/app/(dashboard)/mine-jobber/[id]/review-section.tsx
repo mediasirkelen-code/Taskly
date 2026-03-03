@@ -85,7 +85,7 @@ export function ReviewSection({
   }
 
   return (
-    <Card className="p-0 border-teal-200 bg-teal-50">
+    <Card className="p-0 border-blue-200 bg-blue-50">
       <CardContent className="p-5 space-y-4">
         <div>
           <h3 className="text-lg font-semibold">Gi en vurdering</h3>

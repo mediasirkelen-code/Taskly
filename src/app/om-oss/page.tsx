@@ -82,7 +82,7 @@ export default function OmOssPage() {
       </section>
 
       {/* ─── Values ─── */}
-      <section className="bg-sand-100">
+      <section className="bg-secondary">
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
           <RevealOnScroll className="text-center mb-12">
             <h2 className="text-2xl font-bold sm:text-3xl">
@@ -93,7 +93,7 @@ export default function OmOssPage() {
             {values.map((value) => (
               <StaggerChild
                 key={value.title}
-                className="rounded-xl border border-sand-200 bg-white p-6 text-center"
+                className="rounded-xl border border-muted bg-white p-6 text-center"
               >
                 <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 text-primary">
                   <value.icon className="size-6" />
@@ -120,7 +120,7 @@ export default function OmOssPage() {
             {team.map((member) => (
               <StaggerChild
                 key={member.name}
-                className="rounded-xl border border-sand-200 bg-white p-6 text-center"
+                className="rounded-xl border border-muted bg-white p-6 text-center"
               >
                 <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-primary/10 text-xl font-bold text-primary">
                   {member.initials}
@@ -136,10 +136,10 @@ export default function OmOssPage() {
       </section>
 
       {/* ─── Dual CTA ─── */}
-      <section className="bg-sand-100">
+      <section className="bg-secondary">
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
           <StaggerChildren className="grid gap-8 md:grid-cols-2">
-            <StaggerChild className="rounded-xl border border-sand-200 bg-white p-8 text-center">
+            <StaggerChild className="rounded-xl border border-muted bg-white p-8 text-center">
               <h3 className="text-xl font-bold">Trenger du hjelp?</h3>
               <p className="mt-2 text-muted-foreground">
                 Beskriv jobben du trenger gjort og motta anbud fra kvalifiserte
@@ -151,7 +151,7 @@ export default function OmOssPage() {
                 </Button>
               </div>
             </StaggerChild>
-            <StaggerChild className="rounded-xl border border-sand-200 bg-white p-8 text-center">
+            <StaggerChild className="rounded-xl border border-muted bg-white p-8 text-center">
               <h3 className="text-xl font-bold">Er du håndverker?</h3>
               <p className="mt-2 text-muted-foreground">
                 Registrer bedriften din på Taskly og få tilgang til tusenvis av

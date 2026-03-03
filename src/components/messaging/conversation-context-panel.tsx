@@ -43,14 +43,14 @@ const statusLabel: Record<string, string> = {
 };
 
 const statusColors: Record<string, string> = {
-  open: "bg-teal-100 text-teal-800",
+  open: "bg-blue-100 text-blue-800",
   in_progress: "bg-amber-100 text-amber-800",
-  completed: "bg-sand-200 text-foreground",
+  completed: "bg-muted text-foreground",
   cancelled: "bg-red-100 text-red-800",
-  accepted: "bg-teal-100 text-teal-800",
+  accepted: "bg-blue-100 text-blue-800",
   rejected: "bg-red-100 text-red-800",
   pending: "bg-amber-100 text-amber-800",
-  withdrawn: "bg-sand-200 text-muted-foreground",
+  withdrawn: "bg-muted text-muted-foreground",
 };
 
 function StatusBadge({ status }: { status: string }) {
@@ -99,7 +99,7 @@ export function ConversationContextPanel({ job, bid, otherParty }: ContextProps)
           </div>
           <p className="font-semibold text-sm">{job.title}</p>
           {job.categoryName && (
-            <span className="inline-flex rounded-md bg-sand-100 px-2 py-0.5 text-xs text-muted-foreground">
+            <span className="inline-flex rounded-md bg-secondary px-2 py-0.5 text-xs text-muted-foreground">
               {job.categoryName}
             </span>
           )}
@@ -183,7 +183,7 @@ export function ConversationContextPanel({ job, bid, otherParty }: ContextProps)
           </div>
         </div>
         {otherParty.isBusiness && otherParty.isVerified && (
-          <div className="flex items-center gap-1.5 text-sm text-teal-700">
+          <div className="flex items-center gap-1.5 text-sm text-blue-700">
             <ShieldCheck className="h-4 w-4" />
             <span className="font-medium">Verifisert</span>
           </div>

@@ -117,7 +117,7 @@ export default function OppdragDetailPage() {
   if (loading) {
     return (
       <div className="flex items-center justify-center py-24">
-        <div className="h-8 w-8 animate-spin rounded-full border-4 border-gray-200 border-t-teal-600" />
+        <div className="h-8 w-8 animate-spin rounded-full border-4 border-gray-200 border-t-blue-600" />
       </div>
     );
   }
@@ -237,7 +237,7 @@ export default function OppdragDetailPage() {
           <Card className="border-gray-200">
             <CardHeader>
               <CardTitle className="flex items-center gap-2 text-lg text-gray-900">
-                <Briefcase className="h-5 w-5 text-teal-600" />
+                <Briefcase className="h-5 w-5 text-blue-600" />
                 Tilbud ({bids.length})
               </CardTitle>
             </CardHeader>
@@ -302,7 +302,7 @@ export default function OppdragDetailPage() {
             </CardHeader>
             <CardContent>
               <div className="flex items-center gap-3">
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-teal-100 text-lg font-bold text-teal-700">
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-blue-100 text-lg font-bold text-blue-700">
                   {getInitials(job.profiles?.full_name || null)}
                 </div>
                 <div className="min-w-0">
@@ -311,7 +311,7 @@ export default function OppdragDetailPage() {
                   </p>
                   <button
                     onClick={() => router.push(`/admin/brukere/${job.consumer_id}`)}
-                    className="text-sm text-teal-600 hover:text-teal-700 hover:underline"
+                    className="text-sm text-blue-600 hover:text-blue-700 hover:underline"
                   >
                     Se brukerprofil
                   </button>

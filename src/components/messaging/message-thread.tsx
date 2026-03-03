@@ -144,13 +144,13 @@ function MessageBubble({
       <button
         onClick={handleCopy}
         className={cn(
-          "flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white shadow-md border border-sand-200 text-muted-foreground opacity-0 transition-all duration-150 hover:text-foreground hover:scale-110 group-hover:opacity-100 focus:opacity-100",
+          "flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white shadow-md border border-muted text-muted-foreground opacity-0 transition-all duration-150 hover:text-foreground hover:scale-110 group-hover:opacity-100 focus:opacity-100",
           isOwn ? "order-first" : "order-last"
         )}
         aria-label="Kopier melding"
       >
         {copied ? (
-          <Check className="h-3 w-3 text-teal-600" />
+          <Check className="h-3 w-3 text-blue-600" />
         ) : (
           <Copy className="h-3 w-3" />
         )}
@@ -162,11 +162,11 @@ function MessageBubble({
           "max-w-[70%] rounded-2xl px-3.5 py-2.5 transition-shadow duration-150",
           isOwn
             ? cn(
-                "bg-teal-700 text-white shadow-md shadow-teal-900/10",
+                "bg-blue-700 text-white shadow-md shadow-blue-900/10",
                 isLast ? "rounded-br-sm" : ""
               )
             : cn(
-                "bg-sand-100 text-foreground shadow-sm",
+                "bg-secondary text-foreground shadow-sm",
                 isLast ? "rounded-bl-sm" : ""
               ),
           "group-hover:shadow-lg"
@@ -222,7 +222,7 @@ export function MessageThread({
     >
       {messages.length === 0 && (
         <div className="flex h-full flex-col items-center justify-center gap-2">
-          <div className="flex h-12 w-12 items-center justify-center rounded-full bg-sand-200/60">
+          <div className="flex h-12 w-12 items-center justify-center rounded-full bg-muted/60">
             <svg className="h-5 w-5 text-muted-foreground/50" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
               <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
             </svg>
@@ -240,7 +240,7 @@ export function MessageThread({
           <div key={dateKey}>
             {/* Date separator — pill badge style */}
             <div className="my-6 flex items-center justify-center">
-              <span className="rounded-full bg-sand-200/80 px-3.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground shadow-sm">
+              <span className="rounded-full bg-muted/80 px-3.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground shadow-sm">
                 {formatDateLabel(dayMessages[0].created_at)}
               </span>
             </div>
@@ -256,7 +256,7 @@ export function MessageThread({
                     key={msg.id}
                     className="mb-6 flex justify-center motion-safe:animate-in motion-safe:fade-in motion-safe:duration-200"
                   >
-                    <div className="rounded-lg bg-sand-200/50 px-4 py-2 text-center shadow-sm">
+                    <div className="rounded-lg bg-muted/50 px-4 py-2 text-center shadow-sm">
                       <p className="text-xs font-medium text-muted-foreground">{msg.content}</p>
                       <p className="mt-0.5 text-[10px] text-muted-foreground/70">
                         {formatTime(msg.created_at)}
@@ -315,7 +315,7 @@ export function MessageThread({
                     {/* Read receipt for own messages */}
                     {cluster.isOwn && (
                       lastMsgInCluster.is_read ? (
-                        <CheckCheck className="h-3.5 w-3.5 text-teal-500" />
+                        <CheckCheck className="h-3.5 w-3.5 text-blue-500" />
                       ) : (
                         <Check className="h-3.5 w-3.5 text-muted-foreground/50" />
                       )

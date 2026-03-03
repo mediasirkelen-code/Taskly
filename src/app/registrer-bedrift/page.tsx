@@ -453,9 +453,9 @@ export default function RegistrerBedriftPage() {
   }
 
   return (
-    <div className="min-h-[80vh] bg-sand-100">
+    <div className="min-h-[80vh] bg-secondary">
       {/* ── Step indicator ── */}
-      <div className="border-b border-sand-200 bg-white">
+      <div className="border-b border-muted bg-white">
         <div className="mx-auto flex max-w-2xl items-center justify-between px-6 py-5">
           {STEP_META.map((s, i) => {
             const stepNum = i + 1;
@@ -466,7 +466,7 @@ export default function RegistrerBedriftPage() {
                 {i > 0 && (
                   <div
                     className={`hidden h-px w-6 sm:block sm:w-8 md:w-12 ${
-                      step > i ? "bg-primary" : "bg-sand-200"
+                      step > i ? "bg-primary" : "bg-muted"
                     }`}
                   />
                 )}
@@ -487,7 +487,7 @@ export default function RegistrerBedriftPage() {
                     className={`flex size-7 items-center justify-center rounded-full text-xs font-bold transition-colors ${
                       isActive || isCompleted
                         ? "bg-primary text-white"
-                        : "bg-sand-200 text-muted-foreground"
+                        : "bg-muted text-muted-foreground"
                     }`}
                   >
                     {isCompleted ? (
@@ -523,7 +523,7 @@ export default function RegistrerBedriftPage() {
 
             <div className="space-y-5">
               {/* Org number — moved to TOP with brreg auto-lookup */}
-              <div className="rounded-xl border border-sand-200 bg-white p-5">
+              <div className="rounded-xl border border-muted bg-white p-5">
                 <div className="space-y-2">
                   <Label htmlFor="org_number">
                     Organisasjonsnummer{" "}
@@ -576,7 +576,7 @@ export default function RegistrerBedriftPage() {
                 </div>
               </div>
 
-              <div className="rounded-xl border border-sand-200 bg-white p-5">
+              <div className="rounded-xl border border-muted bg-white p-5">
                 <div className="space-y-2">
                   <Label htmlFor="company_name">
                     Bedriftsnavn <span className="text-destructive">*</span>
@@ -599,7 +599,7 @@ export default function RegistrerBedriftPage() {
                 </div>
               </div>
 
-              <div className="rounded-xl border border-sand-200 bg-white p-5">
+              <div className="rounded-xl border border-muted bg-white p-5">
                 <div className="space-y-2">
                   <Label htmlFor="description">
                     Kort beskrivelse{" "}
@@ -639,7 +639,7 @@ export default function RegistrerBedriftPage() {
             <div className="space-y-4">
               {/* Verification buttons */}
               {!verificationResult?.verified && (
-                <div className="rounded-xl border border-sand-200 bg-white p-6 space-y-3">
+                <div className="rounded-xl border border-muted bg-white p-6 space-y-3">
                   <p className="text-sm text-muted-foreground mb-4">
                     Velg hvordan du vil verifisere identiteten din. Vi sjekker
                     deretter om du har en registrert rolle i{" "}
@@ -654,7 +654,7 @@ export default function RegistrerBedriftPage() {
                       startCriiptoAuth("urn:grn:authn:no:bankid:substantial")
                     }
                     disabled={verificationLoading}
-                    className="flex w-full items-center gap-4 rounded-lg border-2 border-sand-200 bg-white p-4 text-left transition-all hover:border-primary hover:shadow-sm disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+                    className="flex w-full items-center gap-4 rounded-lg border-2 border-muted bg-white p-4 text-left transition-all hover:border-primary hover:shadow-sm disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
                   >
                     <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#00315C]">
                       <span className="text-lg font-bold text-white">B</span>
@@ -677,7 +677,7 @@ export default function RegistrerBedriftPage() {
                       startCriiptoAuth("urn:grn:authn:no:vipps")
                     }
                     disabled={verificationLoading}
-                    className="flex w-full items-center gap-4 rounded-lg border-2 border-sand-200 bg-white p-4 text-left transition-all hover:border-primary hover:shadow-sm disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+                    className="flex w-full items-center gap-4 rounded-lg border-2 border-muted bg-white p-4 text-left transition-all hover:border-primary hover:shadow-sm disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
                   >
                     <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#FF5B24]">
                       <span className="text-lg font-bold text-white">V</span>
@@ -757,7 +757,7 @@ export default function RegistrerBedriftPage() {
               )}
 
               {/* Info box */}
-              <div className="rounded-xl border border-sand-200 bg-sand-50 p-4">
+              <div className="rounded-xl border border-muted bg-background p-4">
                 <p className="text-xs text-muted-foreground leading-relaxed">
                   Vi sjekker om din identitet matcher en person med en offisiell
                   rolle (daglig leder, styreleder, styremedlem, o.l.) i{" "}
@@ -836,11 +836,11 @@ export default function RegistrerBedriftPage() {
                 return (
                   <div
                     key={group.title}
-                    className="overflow-hidden rounded-xl border border-sand-200 bg-white transition-shadow hover:shadow-sm"
+                    className="overflow-hidden rounded-xl border border-muted bg-white transition-shadow hover:shadow-sm"
                   >
                     <button
                       onClick={() => toggleGroup(group.title)}
-                      className="flex w-full items-center justify-between px-4 py-3 text-left transition-colors hover:bg-sand-50 cursor-pointer"
+                      className="flex w-full items-center justify-between px-4 py-3 text-left transition-colors hover:bg-background cursor-pointer"
                     >
                       <div className="flex items-center gap-3">
                         <span className="text-sm font-semibold text-foreground">
@@ -865,7 +865,7 @@ export default function RegistrerBedriftPage() {
                     </button>
 
                     {isExpanded && (
-                      <div className="border-t border-sand-200 bg-sand-50/50 px-3 py-3">
+                      <div className="border-t border-muted bg-background/50 px-3 py-3">
                         <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
                           {group.items.map((cat) => {
                             const isSelected = selectedCategories.includes(
@@ -877,8 +877,8 @@ export default function RegistrerBedriftPage() {
                                 onClick={() => toggleCategory(cat.slug)}
                                 className={`group flex items-center gap-2.5 rounded-lg border-2 p-2.5 text-left transition-all cursor-pointer ${
                                   isSelected
-                                    ? "border-primary bg-teal-50 shadow-sm"
-                                    : "border-transparent bg-white hover:border-sand-200 hover:shadow-sm"
+                                    ? "border-primary bg-blue-50 shadow-sm"
+                                    : "border-transparent bg-white hover:border-muted hover:shadow-sm"
                                 }`}
                               >
                                 <CategoryIcon
@@ -942,7 +942,7 @@ export default function RegistrerBedriftPage() {
             <div className="space-y-5">
               {/* Section 1: Offisiell adresse (fra Brønnøysundregistrene) */}
               {brregLocked && (
-                <div className="rounded-xl border border-sand-200 bg-white p-5 space-y-4">
+                <div className="rounded-xl border border-muted bg-white p-5 space-y-4">
                   <div className="flex items-center gap-2">
                     <Lock className="size-4 text-muted-foreground" />
                     <h3 className="text-sm font-semibold text-foreground">
@@ -997,7 +997,7 @@ export default function RegistrerBedriftPage() {
               )}
 
               {/* Section 2: Besøksadresse (valgfritt) */}
-              <div className="rounded-xl border border-sand-200 bg-white p-5 space-y-4">
+              <div className="rounded-xl border border-muted bg-white p-5 space-y-4">
                 <div>
                   <h3 className="text-sm font-semibold text-foreground">
                     Besøksadresse{" "}
@@ -1083,7 +1083,7 @@ export default function RegistrerBedriftPage() {
               </div>
 
               {/* Section 3: Dekningsområde */}
-              <div className="rounded-xl border border-sand-200 bg-white p-5 space-y-4">
+              <div className="rounded-xl border border-muted bg-white p-5 space-y-4">
                 <div>
                   <h3 className="text-sm font-semibold text-foreground">
                     Dekningsområde <span className="text-destructive">*</span>
@@ -1183,7 +1183,7 @@ export default function RegistrerBedriftPage() {
                     return (
                       <span
                         key={slug}
-                        className="inline-flex items-center gap-1.5 rounded-full bg-teal-50 border border-primary/20 px-3 py-1 text-xs font-medium text-primary"
+                        className="inline-flex items-center gap-1.5 rounded-full bg-blue-50 border border-primary/20 px-3 py-1 text-xs font-medium text-primary"
                       >
                         <CategoryIcon
                           slug={cat?.slug ?? ""}
@@ -1347,8 +1347,8 @@ function ReviewSection({
   children: React.ReactNode;
 }) {
   return (
-    <div className="rounded-xl border border-sand-200 bg-white overflow-hidden">
-      <div className="flex items-center justify-between bg-sand-50 px-5 py-3 border-b border-sand-200">
+    <div className="rounded-xl border border-muted bg-white overflow-hidden">
+      <div className="flex items-center justify-between bg-background px-5 py-3 border-b border-muted">
         <h3 className="text-sm font-semibold text-foreground">{title}</h3>
         <button
           onClick={onEdit}

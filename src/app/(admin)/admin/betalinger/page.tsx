@@ -207,7 +207,7 @@ export default function BetalingerPage() {
               className={cn(
                 "rounded-full px-3 py-1 text-sm font-medium transition-colors",
                 period === f.value
-                  ? "bg-teal-700 text-white"
+                  ? "bg-blue-700 text-white"
                   : "text-gray-600 hover:bg-gray-100"
               )}
             >
@@ -220,7 +220,7 @@ export default function BetalingerPage() {
       {/* Data table */}
       {loading ? (
         <div className="flex items-center justify-center py-12">
-          <div className="h-8 w-8 animate-spin rounded-full border-4 border-gray-200 border-t-teal-600" />
+          <div className="h-8 w-8 animate-spin rounded-full border-4 border-gray-200 border-t-blue-600" />
         </div>
       ) : (
         <AdminDataTable

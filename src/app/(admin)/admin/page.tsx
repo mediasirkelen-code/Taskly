@@ -124,16 +124,16 @@ const actionLabelMap: Record<string, string> = {
 function DashboardSkeleton() {
   return (
     <div className="space-y-6 animate-pulse">
-      <div className="h-8 w-64 rounded bg-sand-200" />
+      <div className="h-8 w-64 rounded bg-muted" />
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {Array.from({ length: 4 }).map((_, i) => (
-          <div key={i} className="h-28 rounded-xl bg-sand-200" />
+          <div key={i} className="h-28 rounded-xl bg-muted" />
         ))}
       </div>
-      <div className="h-48 rounded-xl bg-sand-200" />
+      <div className="h-48 rounded-xl bg-muted" />
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
-        <div className="h-72 rounded-xl bg-sand-200 lg:col-span-2" />
-        <div className="h-72 rounded-xl bg-sand-200" />
+        <div className="h-72 rounded-xl bg-muted lg:col-span-2" />
+        <div className="h-72 rounded-xl bg-muted" />
       </div>
     </div>
   );
@@ -181,8 +181,8 @@ export default function AdminDashboardPage() {
   return (
     <div className="space-y-6">
       {/* ---- Greeting ---- */}
-      <h1 className="text-2xl font-bold text-teal-950">
-        {greeting()} <span className="text-teal-700">&#x1f44b;</span>
+      <h1 className="text-2xl font-bold text-blue-900">
+        {greeting()} <span className="text-blue-700">&#x1f44b;</span>
       </h1>
 
       {/* ---- KPI cards ---- */}
@@ -216,14 +216,14 @@ export default function AdminDashboardPage() {
       </div>
 
       {/* ---- Revenue projection card ---- */}
-      <div className="rounded-xl border border-teal-900/6 bg-white p-6 shadow-sm">
-        <h2 className="mb-4 text-lg font-semibold text-teal-950">
+      <div className="rounded-xl border border-blue-900/6 bg-white p-6 shadow-sm">
+        <h2 className="mb-4 text-lg font-semibold text-blue-900">
           Inntektsprognose
         </h2>
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-3">
           <div>
             <p className="text-xs text-gray-500">Åpne oppdrag (budsjett)</p>
-            <p className="mt-1 text-xl font-bold text-teal-950">
+            <p className="mt-1 text-xl font-bold text-blue-900">
               {formatNOK(data.projection.openJobsBudgetTotal)}
             </p>
             <p className="text-xs text-gray-400">
@@ -232,14 +232,14 @@ export default function AdminDashboardPage() {
           </div>
           <div>
             <p className="text-xs text-gray-500">Estimert provisjon (12 %)</p>
-            <p className="mt-1 text-xl font-bold text-terracotta-600">
+            <p className="mt-1 text-xl font-bold text-plum-600">
               {formatNOK(data.projection.openJobsCommission)}
             </p>
             <p className="text-xs text-gray-400">fra åpne oppdrag</p>
           </div>
           <div>
             <p className="text-xs text-gray-500">I escrow (ventende)</p>
-            <p className="mt-1 text-xl font-bold text-teal-950">
+            <p className="mt-1 text-xl font-bold text-blue-900">
               {formatNOK(data.projection.escrowPending)}
             </p>
             <p className="text-xs text-gray-400">
@@ -252,8 +252,8 @@ export default function AdminDashboardPage() {
       {/* ---- Chart + Moderation sidebar ---- */}
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
         {/* Chart */}
-        <div className="rounded-xl border border-teal-900/6 bg-white p-6 shadow-sm lg:col-span-2">
-          <h2 className="mb-4 text-lg font-semibold text-teal-950">
+        <div className="rounded-xl border border-blue-900/6 bg-white p-6 shadow-sm lg:col-span-2">
+          <h2 className="mb-4 text-lg font-semibold text-blue-900">
             Inntekter siste 7 dager
           </h2>
           <div className="h-64">
@@ -285,7 +285,7 @@ export default function AdminDashboardPage() {
                 />
                 <Bar
                   dataKey="inntekt"
-                  fill="#0D6B6E"
+                  fill="#2E6BB5"
                   radius={[4, 4, 0, 0]}
                   maxBarSize={48}
                 />
@@ -296,8 +296,8 @@ export default function AdminDashboardPage() {
 
         {/* Moderation + AI panel */}
         <div className="space-y-4">
-          <div className="rounded-xl border border-teal-900/6 bg-white p-6 shadow-sm">
-            <h2 className="mb-4 text-lg font-semibold text-teal-950">
+          <div className="rounded-xl border border-blue-900/6 bg-white p-6 shadow-sm">
+            <h2 className="mb-4 text-lg font-semibold text-blue-900">
               Moderering
             </h2>
             <div className="space-y-3">
@@ -332,10 +332,10 @@ export default function AdminDashboardPage() {
             </div>
           </div>
 
-          <div className="rounded-xl border border-teal-900/6 bg-white p-6 shadow-sm">
+          <div className="rounded-xl border border-blue-900/6 bg-white p-6 shadow-sm">
             <div className="flex items-center gap-2">
-              <Sparkles className="h-4 w-4 text-teal-700" />
-              <h2 className="text-lg font-semibold text-teal-950">AI-innsikt</h2>
+              <Sparkles className="h-4 w-4 text-blue-700" />
+              <h2 className="text-lg font-semibold text-blue-900">AI-innsikt</h2>
             </div>
             <p className="mt-2 text-sm text-gray-500">
               AI-drevet analyse og anbefalinger kommer snart. Denne modulen vil
@@ -348,14 +348,14 @@ export default function AdminDashboardPage() {
       {/* ---- Recent registrations + Activity feed ---- */}
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-5">
         {/* Recent registrations */}
-        <div className="rounded-xl border border-teal-900/6 bg-white p-6 shadow-sm lg:col-span-3">
+        <div className="rounded-xl border border-blue-900/6 bg-white p-6 shadow-sm lg:col-span-3">
           <div className="mb-4 flex items-center justify-between">
-            <h2 className="text-lg font-semibold text-teal-950">
+            <h2 className="text-lg font-semibold text-blue-900">
               Siste registreringer
             </h2>
             <Link
               href="/admin/brukere"
-              className="text-sm font-medium text-teal-700 hover:underline"
+              className="text-sm font-medium text-blue-700 hover:underline"
             >
               Se alle
             </Link>
@@ -377,7 +377,7 @@ export default function AdminDashboardPage() {
                   >
                     <td className="py-3">
                       <div className="flex items-center gap-3">
-                        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-teal-700/10 text-xs font-semibold text-teal-700">
+                        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-blue-700/10 text-xs font-semibold text-blue-700">
                           {user.full_name
                             ? user.full_name
                                 .split(" ")
@@ -389,7 +389,7 @@ export default function AdminDashboardPage() {
                         </div>
                         <Link
                           href={`/admin/brukere/${user.id}`}
-                          className="font-medium text-teal-950 hover:underline"
+                          className="font-medium text-blue-900 hover:underline"
                         >
                           {user.full_name || "Uten navn"}
                         </Link>
@@ -421,8 +421,8 @@ export default function AdminDashboardPage() {
         </div>
 
         {/* Activity feed */}
-        <div className="rounded-xl border border-teal-900/6 bg-white p-6 shadow-sm lg:col-span-2">
-          <h2 className="mb-4 text-lg font-semibold text-teal-950">
+        <div className="rounded-xl border border-blue-900/6 bg-white p-6 shadow-sm lg:col-span-2">
+          <h2 className="mb-4 text-lg font-semibold text-blue-900">
             Aktivitetslogg
           </h2>
           <div className="space-y-3">
@@ -431,11 +431,11 @@ export default function AdminDashboardPage() {
                 key={entry.id}
                 className="flex items-start gap-3 border-b border-gray-50 pb-3 last:border-0 last:pb-0"
               >
-                <div className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-teal-700/10">
-                  <div className="h-1.5 w-1.5 rounded-full bg-teal-700" />
+                <div className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-blue-700/10">
+                  <div className="h-1.5 w-1.5 rounded-full bg-blue-700" />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <p className="text-sm text-teal-950">
+                  <p className="text-sm text-blue-900">
                     {actionLabelMap[entry.action] || entry.action}
                   </p>
                   <p className="truncate text-xs text-gray-400">

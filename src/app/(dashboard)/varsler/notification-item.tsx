@@ -32,8 +32,8 @@ const ICON_MAP: Record<
 > = {
   new_bid: {
     icon: Gavel,
-    bgClass: "bg-teal-50",
-    textClass: "text-teal-600",
+    bgClass: "bg-blue-50",
+    textClass: "text-blue-600",
   },
   message: {
     icon: MessageSquare,
@@ -141,7 +141,7 @@ export function NotificationItem({
         "group flex w-full items-start gap-3.5 rounded-lg px-4 py-3.5 text-left transition-colors",
         isUnread
           ? "bg-primary/[0.04] hover:bg-primary/[0.07]"
-          : "hover:bg-sand-50"
+          : "hover:bg-background"
       )}
     >
       {/* Icon */}

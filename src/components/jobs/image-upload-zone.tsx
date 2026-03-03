@@ -172,8 +172,8 @@ export function ImageUploadZone({
           className={cn(
             "flex flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed p-6 text-center transition-colors cursor-pointer",
             isDragging
-              ? "border-primary bg-teal-50"
-              : "border-sand-200 bg-sand-50 hover:border-primary/40 hover:bg-teal-50/50",
+              ? "border-primary bg-blue-50"
+              : "border-muted bg-background hover:border-primary/40 hover:bg-blue-50/50",
             isUploading && "pointer-events-none opacity-60"
           )}
         >
@@ -218,7 +218,7 @@ export function ImageUploadZone({
           {images.map((img, index) => (
             <div
               key={img.storagePath}
-              className="group relative aspect-square overflow-hidden rounded-lg border border-sand-200 bg-sand-50"
+              className="group relative aspect-square overflow-hidden rounded-lg border border-muted bg-background"
             >
               <Image
                 src={img.previewUrl}
@@ -245,9 +245,9 @@ export function ImageUploadZone({
             Array.from({ length: maxImages - images.length }).map((_, i) => (
               <div
                 key={`placeholder-${i}`}
-                className="flex aspect-square items-center justify-center rounded-lg border border-dashed border-sand-200 bg-sand-50/50"
+                className="flex aspect-square items-center justify-center rounded-lg border border-dashed border-muted bg-background/50"
               >
-                <ImageIcon className="h-5 w-5 text-sand-200" />
+                <ImageIcon className="h-5 w-5 text-muted" />
               </div>
             ))}
         </div>

@@ -106,7 +106,7 @@ export default function Home() {
   return (
     <>
       {/* ─── Section 1: Hero ─── */}
-      <section className="bg-sand-100">
+      <section className="bg-secondary">
         <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-32">
           <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
             <RevealOnScroll direction="left">
@@ -120,14 +120,14 @@ export default function Home() {
               </p>
 
               {/* Composite search bar */}
-              <div className="mt-8 rounded-2xl bg-white p-2 shadow-xl border border-sand-200">
+              <div className="mt-8 rounded-2xl bg-white p-2 shadow-xl border border-muted">
                 <div className="flex flex-col gap-2 sm:flex-row">
                   <div className="relative flex-1">
                     <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
                     <input
                       type="text"
                       placeholder="Hva trenger du hjelp med?"
-                      className="h-12 w-full rounded-xl bg-sand-50 pl-10 pr-4 text-sm outline-none placeholder:text-muted-foreground focus:ring-2 focus:ring-primary/20"
+                      className="h-12 w-full rounded-xl bg-background pl-10 pr-4 text-sm outline-none placeholder:text-muted-foreground focus:ring-2 focus:ring-primary/20"
                     />
                   </div>
                   <div className="relative flex-1 sm:max-w-[200px]">
@@ -135,7 +135,7 @@ export default function Home() {
                     <input
                       type="text"
                       placeholder="Postnr / Sted"
-                      className="h-12 w-full rounded-xl bg-sand-50 pl-10 pr-4 text-sm outline-none placeholder:text-muted-foreground focus:ring-2 focus:ring-primary/20"
+                      className="h-12 w-full rounded-xl bg-background pl-10 pr-4 text-sm outline-none placeholder:text-muted-foreground focus:ring-2 focus:ring-primary/20"
                     />
                   </div>
                   <Button variant="cta" size="lg" className="h-12 rounded-xl px-8">
@@ -151,7 +151,7 @@ export default function Home() {
                   <Link
                     key={pill}
                     href={`/opprett-jobb?kategori=${pill.toLowerCase()}`}
-                    className="rounded-full border border-sand-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-muted-foreground hover:border-primary/40 hover:text-primary transition-colors"
+                    className="rounded-full border border-muted bg-white px-3.5 py-1.5 text-xs font-semibold text-muted-foreground hover:border-primary/40 hover:text-primary transition-colors"
                   >
                     {pill}
                   </Link>
@@ -175,7 +175,7 @@ export default function Home() {
       </section>
 
       {/* ─── Section 2: Stats Bar ─── */}
-      <section className="bg-teal-950 text-white">
+      <section className="bg-blue-900 text-white">
         <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
           <div className="grid grid-cols-2 gap-0 divide-x divide-white/10 md:grid-cols-4">
             {[
@@ -224,7 +224,7 @@ export default function Home() {
               <StaggerChild key={cat.slug}>
                 <Link
                   href={`/opprett-jobb?kategori=${cat.slug}`}
-                  className="group flex flex-col items-center gap-3 rounded-xl border border-sand-200 bg-white p-4 pt-5 transition-all hover:border-primary/40 hover:shadow-md hover:bg-primary/[0.03] h-full"
+                  className="group flex flex-col items-center gap-3 rounded-xl border border-muted bg-white p-4 pt-5 transition-all hover:border-primary/40 hover:shadow-md hover:bg-primary/[0.03] h-full"
                 >
                   <CategoryIcon
                     slug={cat.slug}
@@ -285,15 +285,15 @@ export default function Home() {
               <StaggerChild key={step.title} className="relative flex flex-col items-center text-center px-4 md:px-8">
                 {/* Connecting line between steps (desktop only) */}
                 {i < 2 && (
-                  <div className="hidden md:block absolute top-8 left-[calc(50%+2rem)] w-[calc(100%-4rem)] border-t border-sand-300" />
+                  <div className="hidden md:block absolute top-8 left-[calc(50%+2rem)] w-[calc(100%-4rem)] border-t border-muted" />
                 )}
 
                 {/* Icon circle with number badge */}
                 <div className="relative mb-5">
-                  <div className="flex h-16 w-16 items-center justify-center rounded-full bg-teal-50 border-2 border-teal-100">
+                  <div className="flex h-16 w-16 items-center justify-center rounded-full bg-blue-50 border-2 border-blue-100">
                     <step.Icon className="size-7 text-primary" />
                   </div>
-                  <div className="absolute -top-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full bg-terracotta-500 text-[10px] font-bold text-white">
+                  <div className="absolute -top-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full bg-plum-500 text-[10px] font-bold text-white">
                     {i + 1}
                   </div>
                 </div>
@@ -315,7 +315,7 @@ export default function Home() {
       </section>
 
       {/* ─── Section 5: Trust Cards ─── */}
-      <section className="bg-sand-100">
+      <section className="bg-secondary">
         <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
           <RevealOnScroll className="text-center mb-12">
             <p className="text-sm font-semibold text-primary mb-2">
@@ -329,8 +329,8 @@ export default function Home() {
           <StaggerChildren className="grid gap-6 md:grid-cols-3">
             {trustCards.map((card) => (
               <StaggerChild key={card.title}>
-                <div className="rounded-2xl border border-sand-200 bg-white p-8 text-center transition-shadow hover:shadow-md">
-                  <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-teal-50">
+                <div className="rounded-2xl border border-muted bg-white p-8 text-center transition-shadow hover:shadow-md">
+                  <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-blue-50">
                     <card.Icon className="size-7 text-primary" />
                   </div>
                   <h3 className="text-lg font-bold text-foreground">{card.title}</h3>
@@ -359,7 +359,7 @@ export default function Home() {
                 {Array.from({ length: 5 }).map((_, i) => (
                   <Star
                     key={i}
-                    className="size-5 fill-terracotta-500 text-terracotta-500"
+                    className="size-5 fill-plum-500 text-plum-500"
                   />
                 ))}
               </div>
@@ -372,7 +372,7 @@ export default function Home() {
           <StaggerChildren className="grid gap-6 md:grid-cols-3">
             {reviews.map((review) => (
               <StaggerChild key={review.name}>
-                <div className="rounded-2xl border border-sand-200 bg-sand-50 p-7">
+                <div className="rounded-2xl border border-muted bg-background p-7">
                   <span className="block text-5xl font-serif text-primary/10 leading-none select-none">
                     &ldquo;
                   </span>
@@ -382,8 +382,8 @@ export default function Home() {
                         key={i}
                         className={`size-4 ${
                           i < review.rating
-                            ? "fill-terracotta-500 text-terracotta-500"
-                            : "fill-sand-200 text-sand-200"
+                            ? "fill-plum-500 text-plum-500"
+                            : "fill-muted text-muted"
                         }`}
                       />
                     ))}
@@ -393,7 +393,7 @@ export default function Home() {
                   </p>
                   <div className="mt-5 flex items-center justify-between">
                     <div className="flex items-center gap-3">
-                      <div className="flex h-9 w-9 items-center justify-center rounded-full bg-teal-100 text-xs font-bold text-primary">
+                      <div className="flex h-9 w-9 items-center justify-center rounded-full bg-blue-100 text-xs font-bold text-primary">
                         {review.name.split(" ").map(n => n[0]).join("")}
                       </div>
                       <div>
@@ -401,7 +401,7 @@ export default function Home() {
                         <p className="text-xs text-muted-foreground">{review.location}</p>
                       </div>
                     </div>
-                    <span className="rounded-full bg-white border border-sand-200 px-3 py-1 text-xs font-medium text-muted-foreground">
+                    <span className="rounded-full bg-white border border-muted px-3 py-1 text-xs font-medium text-muted-foreground">
                       {review.service}
                     </span>
                   </div>
@@ -413,7 +413,7 @@ export default function Home() {
       </section>
 
       {/* ─── Section 7: Mid-page Search CTA ─── */}
-      <section className="bg-teal-50 border-y border-teal-100">
+      <section className="bg-blue-50 border-y border-blue-100">
         <div className="mx-auto max-w-3xl px-4 py-14 sm:px-6 lg:px-8 text-center">
           <RevealOnScroll>
             <h2 className="text-2xl font-bold text-foreground sm:text-3xl">
@@ -429,7 +429,7 @@ export default function Home() {
                 <input
                   type="text"
                   placeholder="Hva trenger du hjelp med?"
-                  className="h-12 w-full rounded-xl border border-teal-200 bg-white pl-10 pr-4 text-sm outline-none placeholder:text-muted-foreground focus:ring-2 focus:ring-primary/20"
+                  className="h-12 w-full rounded-xl border border-blue-200 bg-white pl-10 pr-4 text-sm outline-none placeholder:text-muted-foreground focus:ring-2 focus:ring-primary/20"
                 />
               </div>
               <Button variant="cta" size="lg" className="h-12 rounded-xl px-8">
@@ -445,7 +445,7 @@ export default function Home() {
       </section>
 
       {/* ─── Section 8: Blog / Inspiration ─── */}
-      <section className="bg-sand-100">
+      <section className="bg-secondary">
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
           <RevealOnScroll>
             <div className="flex items-end justify-between mb-10">
@@ -472,13 +472,13 @@ export default function Home() {
           <StaggerChildren className="grid gap-6 md:grid-cols-3">
             {blogPosts.map((post, i) => {
               const pillStyles = [
-                "bg-terracotta-50 text-terracotta-600",
-                "bg-teal-50 text-teal-700",
-                "bg-sand-200 text-foreground",
+                "bg-plum-50 text-plum-600",
+                "bg-blue-50 text-blue-700",
+                "bg-muted text-foreground",
               ];
               return (
                 <StaggerChild key={post.title}>
-                  <article className="group overflow-hidden rounded-2xl border border-sand-200 bg-white transition-shadow hover:shadow-lg cursor-pointer flex flex-col h-full">
+                  <article className="group overflow-hidden rounded-2xl border border-muted bg-white transition-shadow hover:shadow-lg cursor-pointer flex flex-col h-full">
                     <div className="relative h-48 overflow-hidden">
                       <Image
                         src={post.image}
@@ -510,11 +510,11 @@ export default function Home() {
       </section>
 
       {/* ─── Section 9: Business CTA ─── */}
-      <section className="bg-teal-950 text-white">
+      <section className="bg-blue-900 text-white">
         <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
           <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
             <RevealOnScroll direction="left">
-              <p className="text-sm font-semibold text-terracotta-400 mb-3">
+              <p className="text-sm font-semibold text-plum-400 mb-3">
                 For fagfolk
               </p>
               <h2 className="text-3xl font-bold sm:text-4xl lg:text-5xl lg:leading-[1.1]">
@@ -546,7 +546,7 @@ export default function Home() {
               ].map((stat) => (
                 <StaggerChild key={stat.label}>
                   <div className="rounded-2xl border border-white/10 bg-white/[0.06] p-6 backdrop-blur-sm">
-                    <stat.icon className="size-5 text-terracotta-400 mb-3" />
+                    <stat.icon className="size-5 text-plum-400 mb-3" />
                     <p className="text-3xl font-extrabold tracking-tight">{stat.value}</p>
                     <p className="mt-1 text-sm text-white/50">{stat.label}</p>
                   </div>

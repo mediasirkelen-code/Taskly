@@ -49,7 +49,7 @@ export default function ForgotPasswordPage() {
         </div>
       )}
       {success && (
-        <div className="bg-teal-50 text-teal-700 text-sm p-3 rounded-md mb-4">
+        <div className="bg-blue-50 text-blue-700 text-sm p-3 rounded-md mb-4">
           {success}
         </div>
       )}

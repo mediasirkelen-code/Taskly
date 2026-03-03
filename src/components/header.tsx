@@ -48,7 +48,7 @@ export async function Header() {
         : "/for-bedrifter";
 
   return (
-    <header className="sticky top-0 z-50 border-b border-sand-200 bg-white/95 backdrop-blur-md">
+    <header className="sticky top-0 z-50 border-b border-muted bg-white/95 backdrop-blur-md">
       <HeaderContainer>
         {/* Left: Logo */}
         <Link href="/" className="flex items-center gap-2 shrink-0">

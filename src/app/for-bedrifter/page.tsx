@@ -61,7 +61,7 @@ const testimonials = [
     name: "Lars Hansen",
     company: "Hansen Bygg AS",
     initials: "LH",
-    color: "bg-teal-600",
+    color: "bg-blue-600",
   },
   {
     quote:
@@ -85,10 +85,10 @@ export default function ForBedrifterPage() {
   return (
     <>
       {/* ─── Hero ─── */}
-      <section className="pt-12 pb-20 px-4 sm:px-6 bg-teal-950 relative overflow-hidden">
+      <section className="pt-12 pb-20 px-4 sm:px-6 bg-blue-900 relative overflow-hidden">
         <div className="absolute inset-0">
-          <div className="absolute top-0 left-1/4 w-96 h-96 bg-teal-800/30 rounded-full blur-3xl" />
-          <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-terracotta-600/10 rounded-full blur-3xl" />
+          <div className="absolute top-0 left-1/4 w-96 h-96 bg-blue-800/30 rounded-full blur-3xl" />
+          <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-plum-600/10 rounded-full blur-3xl" />
         </div>
         <div className="max-w-7xl mx-auto relative z-10">
           <div className="grid md:grid-cols-2 gap-12 items-center">
@@ -139,7 +139,7 @@ export default function ForBedrifterPage() {
       </section>
 
       {/* ─── Stats ─── */}
-      <section className="py-16 px-4 sm:px-6 bg-sand-100">
+      <section className="py-16 px-4 sm:px-6 bg-secondary">
         <div className="max-w-6xl mx-auto">
           <StaggerChildren className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-8 text-center">
             <StaggerChild>
@@ -157,7 +157,7 @@ export default function ForBedrifterPage() {
               </p>
             </StaggerChild>
             <StaggerChild>
-              <div className="font-extrabold text-2xl sm:text-3xl md:text-4xl text-terracotta-600 tabular-nums">
+              <div className="font-extrabold text-2xl sm:text-3xl md:text-4xl text-plum-600 tabular-nums">
                 95%
               </div>
               <p className="text-muted-foreground text-sm mt-1">
@@ -165,7 +165,7 @@ export default function ForBedrifterPage() {
               </p>
             </StaggerChild>
             <StaggerChild>
-              <div className="font-extrabold text-2xl sm:text-3xl md:text-4xl text-terracotta-600 tabular-nums">
+              <div className="font-extrabold text-2xl sm:text-3xl md:text-4xl text-plum-600 tabular-nums">
                 4.8
               </div>
               <p className="text-muted-foreground text-sm mt-1">
@@ -190,7 +190,7 @@ export default function ForBedrifterPage() {
             {benefits.map((benefit) => (
               <StaggerChild
                 key={benefit.title}
-                className="bg-white rounded-xl p-8 border border-sand-200"
+                className="bg-white rounded-xl p-8 border border-muted"
               >
                 <benefit.icon className="w-10 h-10 text-primary mb-5" />
                 <h3 className="font-semibold text-lg text-foreground mb-3">
@@ -206,12 +206,12 @@ export default function ForBedrifterPage() {
       </section>
 
       {/* ─── Dashboard Preview ─── */}
-      <section className="py-24 px-4 sm:px-6 bg-sand-100">
+      <section className="py-24 px-4 sm:px-6 bg-secondary">
         <div className="max-w-6xl mx-auto">
           <div className="grid md:grid-cols-2 gap-16 items-center">
             <RevealOnScroll>
-              <div className="bg-teal-950 rounded-xl p-8 text-white relative overflow-hidden">
-                <div className="absolute top-0 right-0 w-40 h-40 bg-teal-800 rounded-full -translate-y-1/2 translate-x-1/2 opacity-30" />
+              <div className="bg-blue-900 rounded-xl p-8 text-white relative overflow-hidden">
+                <div className="absolute top-0 right-0 w-40 h-40 bg-blue-800 rounded-full -translate-y-1/2 translate-x-1/2 opacity-30" />
                 <div className="relative z-10">
                   <h3 className="font-bold text-2xl mb-2">
                     Bedrifts-dashboard
@@ -225,7 +225,7 @@ export default function ForBedrifterPage() {
                         <p className="text-sm font-medium">Nye forespørsler</p>
                         <p className="text-xs text-white/50">Denne uken</p>
                       </div>
-                      <span className="font-bold text-2xl text-terracotta-400 tabular-nums">
+                      <span className="font-bold text-2xl text-plum-400 tabular-nums">
                         12
                       </span>
                     </div>
@@ -248,10 +248,10 @@ export default function ForBedrifterPage() {
                         </p>
                       </div>
                       <div className="flex items-center gap-1">
-                        <span className="font-bold text-2xl text-terracotta-400 tabular-nums">
+                        <span className="font-bold text-2xl text-plum-400 tabular-nums">
                           4.8
                         </span>
-                        <Star className="w-4 h-4 text-terracotta-400 fill-terracotta-400" />
+                        <Star className="w-4 h-4 text-plum-400 fill-plum-400" />
                       </div>
                     </div>
                   </div>
@@ -304,7 +304,7 @@ export default function ForBedrifterPage() {
           <StaggerChildren className="grid md:grid-cols-3 gap-8">
             {testimonials.map((testimonial) => (
               <StaggerChild key={testimonial.name}>
-                <div className="rounded-xl border border-sand-200 bg-white p-6 h-full">
+                <div className="rounded-xl border border-muted bg-white p-6 h-full">
                   <p className="text-sm leading-relaxed text-muted-foreground">
                     &ldquo;{testimonial.quote}&rdquo;
                   </p>
@@ -331,7 +331,7 @@ export default function ForBedrifterPage() {
       </section>
 
       {/* ─── How to get started ─── */}
-      <section className="py-24 px-4 sm:px-6 bg-sand-100">
+      <section className="py-24 px-4 sm:px-6 bg-secondary">
         <div className="max-w-6xl mx-auto">
           <RevealOnScroll className="text-center mb-16">
             <p className="text-sm font-semibold text-primary mb-2">
@@ -343,7 +343,7 @@ export default function ForBedrifterPage() {
           </RevealOnScroll>
 
           <StaggerChildren className="grid md:grid-cols-3 gap-8 md:gap-12 relative">
-            <div className="hidden md:block absolute top-[7rem] left-[20%] right-[20%] h-0.5 bg-sand-200" />
+            <div className="hidden md:block absolute top-[7rem] left-[20%] right-[20%] h-0.5 bg-muted" />
 
             <StaggerChild className="text-center relative">
               <div className="w-14 h-14 mx-auto rounded-full bg-primary text-white flex items-center justify-center font-bold text-lg mb-6 relative z-10">
@@ -388,10 +388,10 @@ export default function ForBedrifterPage() {
       </section>
 
       {/* ─── Dark CTA ─── */}
-      <section className="py-24 px-4 sm:px-6 bg-teal-950 relative overflow-hidden">
+      <section className="py-24 px-4 sm:px-6 bg-blue-900 relative overflow-hidden">
         <div className="absolute inset-0">
-          <div className="absolute top-0 left-1/4 w-96 h-96 bg-teal-800/30 rounded-full blur-3xl" />
-          <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-terracotta-600/10 rounded-full blur-3xl" />
+          <div className="absolute top-0 left-1/4 w-96 h-96 bg-blue-800/30 rounded-full blur-3xl" />
+          <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-plum-600/10 rounded-full blur-3xl" />
         </div>
         <div className="max-w-3xl mx-auto text-center relative z-10">
           <RevealOnScroll>

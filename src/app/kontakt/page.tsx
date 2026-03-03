@@ -79,7 +79,7 @@ export default function KontaktPage() {
                 {contactCards.map((card) => (
                   <StaggerChild
                     key={card.title}
-                    className="rounded-xl border border-sand-200 bg-sand-50 p-6"
+                    className="rounded-xl border border-muted bg-background p-6"
                   >
                     <div className="flex items-start gap-4">
                       <div className="rounded-lg bg-primary/10 p-2.5 text-primary">
@@ -103,7 +103,7 @@ export default function KontaktPage() {
       </section>
 
       {/* ─── FAQ ─── */}
-      <section className="bg-sand-100">
+      <section className="bg-secondary">
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
           <RevealOnScroll className="text-center mb-12">
             <h2 className="text-2xl font-bold text-foreground sm:text-3xl">
@@ -114,7 +114,7 @@ export default function KontaktPage() {
           <StaggerChildren className="mx-auto max-w-3xl space-y-4">
             {faqItems.map((item) => (
               <StaggerChild key={item.question}>
-                <details className="group rounded-xl border border-sand-200 bg-white">
+                <details className="group rounded-xl border border-muted bg-white">
                   <summary className="flex cursor-pointer items-center justify-between px-6 py-4 font-medium text-foreground">
                     {item.question}
                     <span className="ml-4 text-muted-foreground transition-transform group-open:rotate-45">

@@ -261,7 +261,7 @@ export function EditJobForm({ job, categories }: EditJobFormProps) {
                 return (
                   <span
                     key={id}
-                    className="inline-flex items-center gap-1.5 rounded-full bg-teal-50 border border-primary/20 px-3 py-1 text-xs font-medium text-primary"
+                    className="inline-flex items-center gap-1.5 rounded-full bg-blue-50 border border-primary/20 px-3 py-1 text-xs font-medium text-primary"
                   >
                     <CategoryIcon
                       slug={cat.slug}
@@ -330,11 +330,11 @@ export function EditJobForm({ job, categories }: EditJobFormProps) {
                   return (
                     <div
                       key={group.title}
-                      className="overflow-hidden rounded-xl border border-sand-200 bg-white transition-shadow hover:shadow-sm"
+                      className="overflow-hidden rounded-xl border border-muted bg-white transition-shadow hover:shadow-sm"
                     >
                       <button
                         onClick={() => toggleGroup(group.title)}
-                        className="flex w-full items-center justify-between px-4 py-3 text-left transition-colors hover:bg-sand-50 cursor-pointer"
+                        className="flex w-full items-center justify-between px-4 py-3 text-left transition-colors hover:bg-background cursor-pointer"
                       >
                         <div className="flex items-center gap-3">
                           <span className="text-sm font-semibold text-foreground">
@@ -359,7 +359,7 @@ export function EditJobForm({ job, categories }: EditJobFormProps) {
                       </button>
 
                       {isExpanded && (
-                        <div className="border-t border-sand-200 bg-sand-50/50 px-3 py-3">
+                        <div className="border-t border-muted bg-background/50 px-3 py-3">
                           <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
                             {group.items.map((cat) => {
                               const catId = slugToId.get(cat.slug);
@@ -372,8 +372,8 @@ export function EditJobForm({ job, categories }: EditJobFormProps) {
                                   onClick={() => toggleCategory(cat.slug)}
                                   className={`group flex items-center gap-2.5 rounded-lg border-2 p-2.5 text-left transition-all cursor-pointer ${
                                     isSelected
-                                      ? "border-primary bg-teal-50 shadow-sm"
-                                      : "border-transparent bg-white hover:border-sand-200 hover:shadow-sm"
+                                      ? "border-primary bg-blue-50 shadow-sm"
+                                      : "border-transparent bg-white hover:border-muted hover:shadow-sm"
                                   }`}
                                 >
                                   <CategoryIcon
@@ -561,7 +561,7 @@ export function EditJobForm({ job, categories }: EditJobFormProps) {
                 {existingImages.map((img, index) => (
                   <div
                     key={img.id}
-                    className="group relative aspect-square overflow-hidden rounded-lg border border-sand-200 bg-sand-50"
+                    className="group relative aspect-square overflow-hidden rounded-lg border border-muted bg-background"
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img

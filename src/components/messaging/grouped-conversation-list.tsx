@@ -122,8 +122,8 @@ function JobGroup({
                 href={`/meldinger/${conv.id}`}
                 onClick={() => onSelect?.()}
                 className={cn(
-                  "flex min-h-14 items-center gap-3 border-l-[3px] border-transparent px-4 py-3 pl-8 transition-colors hover:bg-sand-50",
-                  isActive && "border-primary bg-sand-50"
+                  "flex min-h-14 items-center gap-3 border-l-[3px] border-transparent px-4 py-3 pl-8 transition-colors hover:bg-background",
+                  isActive && "border-primary bg-background"
                 )}
               >
                 <Avatar size="sm" className="shrink-0">

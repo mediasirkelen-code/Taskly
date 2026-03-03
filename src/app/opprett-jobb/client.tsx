@@ -256,9 +256,9 @@ export function OpprettJobbClient({ categories, repostData }: OpprettJobbClientP
   );
 
   return (
-    <div className="min-h-[80vh] bg-sand-100">
+    <div className="min-h-[80vh] bg-secondary">
       {/* ── Step indicator ── */}
-      <div className="border-b border-sand-200 bg-white">
+      <div className="border-b border-muted bg-white">
         <div className="mx-auto flex max-w-2xl items-center justify-between px-6 py-5">
           {STEP_META.map((s, i) => {
             const stepNum = i + 1;
@@ -269,7 +269,7 @@ export function OpprettJobbClient({ categories, repostData }: OpprettJobbClientP
                 {i > 0 && (
                   <div
                     className={`hidden h-px w-6 sm:block sm:w-10 md:w-16 ${
-                      step > i ? "bg-primary" : "bg-sand-200"
+                      step > i ? "bg-primary" : "bg-muted"
                     }`}
                   />
                 )}
@@ -290,7 +290,7 @@ export function OpprettJobbClient({ categories, repostData }: OpprettJobbClientP
                     className={`flex size-7 items-center justify-center rounded-full text-xs font-bold transition-colors ${
                       isActive || isCompleted
                         ? "bg-primary text-white"
-                        : "bg-sand-200 text-muted-foreground"
+                        : "bg-muted text-muted-foreground"
                     }`}
                   >
                     {isCompleted ? (
@@ -369,11 +369,11 @@ export function OpprettJobbClient({ categories, repostData }: OpprettJobbClientP
                 return (
                   <div
                     key={group.title}
-                    className="overflow-hidden rounded-xl border border-sand-200 bg-white transition-shadow hover:shadow-sm"
+                    className="overflow-hidden rounded-xl border border-muted bg-white transition-shadow hover:shadow-sm"
                   >
                     <button
                       onClick={() => toggleGroup(group.title)}
-                      className="flex w-full items-center justify-between px-4 py-3 text-left transition-colors hover:bg-sand-50 cursor-pointer"
+                      className="flex w-full items-center justify-between px-4 py-3 text-left transition-colors hover:bg-background cursor-pointer"
                     >
                       <div className="flex items-center gap-3">
                         <span className="text-sm font-semibold text-foreground">
@@ -398,7 +398,7 @@ export function OpprettJobbClient({ categories, repostData }: OpprettJobbClientP
                     </button>
 
                     {isExpanded && (
-                      <div className="border-t border-sand-200 bg-sand-50/50 px-3 py-3">
+                      <div className="border-t border-muted bg-background/50 px-3 py-3">
                         <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
                           {group.items.map((cat) => {
                             const catId = slugToId.get(cat.slug);
@@ -414,10 +414,10 @@ export function OpprettJobbClient({ categories, repostData }: OpprettJobbClientP
                                 onClick={() => toggleCategory(cat.slug)}
                                 className={`group flex items-center gap-2.5 rounded-lg border-2 p-2.5 text-left transition-all cursor-pointer ${
                                   isSelected
-                                    ? "border-primary bg-teal-50 shadow-sm"
+                                    ? "border-primary bg-blue-50 shadow-sm"
                                     : isPreHighlighted
-                                      ? "border-primary/50 bg-teal-50/50 shadow-sm"
-                                      : "border-transparent bg-white hover:border-sand-200 hover:shadow-sm"
+                                      ? "border-primary/50 bg-blue-50/50 shadow-sm"
+                                      : "border-transparent bg-white hover:border-muted hover:shadow-sm"
                                 }`}
                               >
                                 <CategoryIcon
@@ -480,7 +480,7 @@ export function OpprettJobbClient({ categories, repostData }: OpprettJobbClientP
             />
 
             <div className="space-y-4">
-              <div className="rounded-xl border border-sand-200 bg-white p-5 space-y-5">
+              <div className="rounded-xl border border-muted bg-white p-5 space-y-5">
                 <div className="space-y-2">
                   <Label htmlFor="title">
                     Tittel <span className="text-destructive">*</span>
@@ -516,7 +516,7 @@ export function OpprettJobbClient({ categories, repostData }: OpprettJobbClientP
                 </div>
               </div>
 
-              <div className="rounded-xl border border-sand-200 bg-white p-5">
+              <div className="rounded-xl border border-muted bg-white p-5">
                 <Label className="mb-3 block">
                   Bilder{" "}
                   <span className="text-muted-foreground font-normal">
@@ -549,7 +549,7 @@ export function OpprettJobbClient({ categories, repostData }: OpprettJobbClientP
             />
 
             <div className="space-y-4">
-              <div className="rounded-xl border border-sand-200 bg-white p-5 space-y-5">
+              <div className="rounded-xl border border-muted bg-white p-5 space-y-5">
                 <PostalCodeInput
                   postalCode={postalCode}
                   cityName={city}
@@ -570,7 +570,7 @@ export function OpprettJobbClient({ categories, repostData }: OpprettJobbClientP
                 </div>
               </div>
 
-              <div className="rounded-xl border border-sand-200 bg-white p-5 space-y-5">
+              <div className="rounded-xl border border-muted bg-white p-5 space-y-5">
                 <div className="grid grid-cols-2 gap-4">
                   <div className="space-y-2">
                     <Label htmlFor="budget_min">Budsjett fra (kr)</Label>
@@ -631,7 +631,7 @@ export function OpprettJobbClient({ categories, repostData }: OpprettJobbClientP
                   {selectedCats.map((cat) => (
                     <span
                       key={cat.id}
-                      className="inline-flex items-center gap-1.5 rounded-full bg-teal-50 border border-primary/20 px-3 py-1 text-xs font-medium text-primary"
+                      className="inline-flex items-center gap-1.5 rounded-full bg-blue-50 border border-primary/20 px-3 py-1 text-xs font-medium text-primary"
                     >
                       <CategoryIcon
                         slug={cat.slug}
@@ -675,7 +675,7 @@ export function OpprettJobbClient({ categories, repostData }: OpprettJobbClientP
                     {images.map((img, index) => (
                       <div
                         key={img.storagePath}
-                        className="relative aspect-square overflow-hidden rounded-lg border border-sand-200"
+                        className="relative aspect-square overflow-hidden rounded-lg border border-muted"
                       >
                         <Image
                           src={img.previewUrl}
@@ -856,8 +856,8 @@ function ReviewSection({
   children: React.ReactNode;
 }) {
   return (
-    <div className="rounded-xl border border-sand-200 bg-white overflow-hidden">
-      <div className="flex items-center justify-between bg-sand-50 px-5 py-3 border-b border-sand-200">
+    <div className="rounded-xl border border-muted bg-white overflow-hidden">
+      <div className="flex items-center justify-between bg-background px-5 py-3 border-b border-muted">
         <h3 className="text-sm font-semibold text-foreground">{title}</h3>
         <button
           onClick={onEdit}

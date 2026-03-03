@@ -32,7 +32,7 @@ export default function TjenesterPage() {
   return (
     <>
       {/* Header */}
-      <div className="bg-sand-100">
+      <div className="bg-secondary">
         <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
           <RevealOnScroll>
             <h1 className="text-3xl font-bold text-foreground sm:text-4xl">
@@ -52,7 +52,7 @@ export default function TjenesterPage() {
                 placeholder="Søk etter kategori..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="h-11 w-full rounded-lg border border-sand-200 bg-white pl-10 pr-4 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
+                className="h-11 w-full rounded-lg border border-muted bg-white pl-10 pr-4 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
               />
             </div>
           </div>
@@ -84,7 +84,7 @@ export default function TjenesterPage() {
                   <StaggerChild key={item.slug}>
                   <Link
                     href={`/tjenester/${item.slug}`}
-                    className="group flex gap-4 rounded-xl border border-sand-200 bg-white p-4 transition-all hover:border-primary/30 hover:shadow-md cursor-pointer h-full"
+                    className="group flex gap-4 rounded-xl border border-muted bg-white p-4 transition-all hover:border-primary/30 hover:shadow-md cursor-pointer h-full"
                   >
                     <CategoryIcon
                       slug={item.slug}
@@ -112,7 +112,7 @@ export default function TjenesterPage() {
         </div>
 
         {/* Bottom CTA — just a nudge, not a billboard */}
-        <div className="mt-16 rounded-xl border border-sand-200 bg-sand-50 p-8 sm:p-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+        <div className="mt-16 rounded-xl border border-muted bg-background p-8 sm:p-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
           <div>
             <h3 className="text-lg font-bold text-foreground">
               Vet du allerede hva du trenger?

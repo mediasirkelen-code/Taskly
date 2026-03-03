@@ -47,8 +47,8 @@ export function MessageInput({
   }
 
   return (
-    <div className="border-t border-sand-200/60 bg-white px-4 pb-4 pt-3">
-      <div className="flex items-end gap-2 rounded-2xl border border-sand-200 bg-sand-50/80 px-3 py-2 transition-colors focus-within:border-teal-300 focus-within:ring-2 focus-within:ring-teal-100">
+    <div className="border-t border-muted/60 bg-white px-4 pb-4 pt-3">
+      <div className="flex items-end gap-2 rounded-2xl border border-muted bg-background/80 px-3 py-2 transition-colors focus-within:border-blue-300 focus-within:ring-2 focus-within:ring-blue-100">
         <Textarea
           value={content}
           onChange={(e) => {
@@ -69,8 +69,8 @@ export function MessageInput({
           className={cn(
             "flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition-all duration-200",
             content.trim() && !isOverLimit
-              ? "bg-teal-700 text-white shadow-md shadow-teal-900/20 hover:bg-teal-600 hover:scale-105 active:scale-95"
-              : "bg-sand-200 text-muted-foreground/50"
+              ? "bg-blue-700 text-white shadow-md shadow-blue-900/20 hover:bg-blue-600 hover:scale-105 active:scale-95"
+              : "bg-muted text-muted-foreground/50"
           )}
           aria-label="Send melding"
         >

@@ -100,7 +100,7 @@ export function BusinessProfileCard({
                 Fullfør
               </Link>
             </div>
-            <div className="mt-1.5 h-1.5 rounded-full bg-sand-200">
+            <div className="mt-1.5 h-1.5 rounded-full bg-muted">
               <div
                 className="h-full rounded-full bg-primary transition-all"
                 style={{ width: `${completeness}%` }}

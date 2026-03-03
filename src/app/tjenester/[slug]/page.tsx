@@ -127,7 +127,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
   return (
     <>
       {/* ─── Hero — Split layout with decorative icon ─── */}
-      <section className="bg-sand-100 overflow-hidden">
+      <section className="bg-secondary overflow-hidden">
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
           <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
             {/* Content */}
@@ -182,7 +182,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
               <div className="relative">
                 {/* Glow ring */}
                 <div className="absolute inset-0 rounded-[2rem] bg-primary/5 blur-3xl scale-110" />
-                <div className="relative rounded-[2rem] border border-sand-200 bg-white p-12 shadow-xl">
+                <div className="relative rounded-[2rem] border border-muted bg-white p-12 shadow-xl">
                   <CategoryIcon
                     slug={slug}
                     name={category.name}
@@ -199,16 +199,16 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
                   </div>
 
                   {/* Floating badges */}
-                  <div className="absolute -top-3 -right-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-terracotta-500 text-white shadow-lg">
+                  <div className="absolute -top-3 -right-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-plum-500 text-white shadow-lg">
                     <Users className="size-6" />
                   </div>
-                  <div className="absolute -bottom-3 -left-3 rounded-full bg-white border border-sand-200 shadow-lg px-4 py-2 text-sm font-semibold text-foreground">
+                  <div className="absolute -bottom-3 -left-3 rounded-full bg-white border border-muted shadow-lg px-4 py-2 text-sm font-semibold text-foreground">
                     <span className="flex items-center gap-1.5">
                       <span className="flex">
                         {[...Array(5)].map((_, i) => (
                           <Star
                             key={i}
-                            className="size-3.5 fill-terracotta-500 text-terracotta-500"
+                            className="size-3.5 fill-plum-500 text-plum-500"
                           />
                         ))}
                       </span>
@@ -223,7 +223,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
       </section>
 
       {/* ─── Stats bar ─── */}
-      <section className="bg-white border-b border-sand-200">
+      <section className="bg-white border-b border-muted">
         <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
           <StaggerChildren className="grid grid-cols-2 gap-6 lg:grid-cols-4">
             {[
@@ -270,7 +270,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
                 title: "Motta anbud",
                 description:
                   "Kvalifiserte fagfolk sender deg anbud med pris og tidsestimat. Du mottar vanligvis 2–5 tilbud.",
-                accent: "bg-terracotta-500",
+                accent: "bg-plum-500",
               },
               {
                 num: "03",
@@ -285,7 +285,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
                 className="relative flex flex-col items-center text-center px-4 md:px-8"
               >
                 {i < 2 && (
-                  <div className="hidden md:block absolute top-12 left-[calc(50%+2rem)] w-[calc(100%-4rem)] border-t-2 border-dashed border-sand-200" />
+                  <div className="hidden md:block absolute top-12 left-[calc(50%+2rem)] w-[calc(100%-4rem)] border-t-2 border-dashed border-muted" />
                 )}
                 <span className="text-[5rem] font-extrabold leading-none text-primary/[0.06] select-none">
                   {step.num}
@@ -316,7 +316,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
       </section>
 
       {/* ─── Benefits — 2x2 grid with icons and accent borders ─── */}
-      <section className="bg-sand-100">
+      <section className="bg-secondary">
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
           <RevealOnScroll className="text-center mb-14">
             <p className="text-sm font-semibold text-primary mb-2">
@@ -332,18 +332,18 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
             {benefits.map((benefit, i) => (
               <StaggerChild
                 key={benefit.title}
-                className="group relative overflow-hidden rounded-xl border border-sand-200 bg-white p-6 transition-all hover:shadow-lg hover:border-primary/30"
+                className="group relative overflow-hidden rounded-xl border border-muted bg-white p-6 transition-all hover:shadow-lg hover:border-primary/30"
               >
                 {/* Accent top border */}
                 <div
-                  className={`absolute top-0 left-0 right-0 h-1 ${i % 2 === 0 ? "bg-primary" : "bg-terracotta-500"}`}
+                  className={`absolute top-0 left-0 right-0 h-1 ${i % 2 === 0 ? "bg-primary" : "bg-plum-500"}`}
                 />
                 <div className="flex items-start gap-4">
                   <div
-                    className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl ${i % 2 === 0 ? "bg-teal-50" : "bg-terracotta-50"}`}
+                    className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl ${i % 2 === 0 ? "bg-blue-50" : "bg-plum-50"}`}
                   >
                     <benefit.icon
-                      className={`size-6 ${i % 2 === 0 ? "text-primary" : "text-terracotta-600"}`}
+                      className={`size-6 ${i % 2 === 0 ? "text-primary" : "text-plum-600"}`}
                     />
                   </div>
                   <div>
@@ -377,7 +377,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
             {testimonials.map((review) => (
               <StaggerChild
                 key={review.name}
-                className="rounded-xl border border-sand-200 bg-sand-50 p-6 flex flex-col"
+                className="rounded-xl border border-muted bg-background p-6 flex flex-col"
               >
                 <div className="flex gap-0.5 mb-4">
                   {[...Array(5)].map((_, i) => (
@@ -385,8 +385,8 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
                       key={i}
                       className={`size-4 ${
                         i < review.rating
-                          ? "fill-terracotta-500 text-terracotta-500"
-                          : "fill-sand-200 text-sand-200"
+                          ? "fill-plum-500 text-plum-500"
+                          : "fill-muted text-muted"
                       }`}
                     />
                   ))}
@@ -394,7 +394,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
                 <p className="text-sm text-foreground leading-relaxed flex-1">
                   &ldquo;{review.text}&rdquo;
                 </p>
-                <div className="mt-4 flex items-center gap-3 pt-4 border-t border-sand-200">
+                <div className="mt-4 flex items-center gap-3 pt-4 border-t border-muted">
                   <div className="flex h-9 w-9 items-center justify-center rounded-full bg-primary/10 text-xs font-bold text-primary">
                     {review.name
                       .split(" ")
@@ -426,7 +426,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
       </section>
 
       {/* ─── FAQ — Accordion ─── */}
-      <section className="bg-sand-100">
+      <section className="bg-secondary">
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
           <div className="mx-auto max-w-3xl">
             <RevealOnScroll className="text-center mb-12">
@@ -442,7 +442,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
             <StaggerChildren className="space-y-3">
               {faqs.map((faq) => (
                 <StaggerChild key={faq.q}>
-                <details className="group rounded-xl border border-sand-200 bg-white">
+                <details className="group rounded-xl border border-muted bg-white">
                   <summary className="flex cursor-pointer items-center justify-between px-6 py-4 text-sm font-semibold text-foreground [&::-webkit-details-marker]:hidden">
                     {faq.q}
                     <span className="ml-4 shrink-0 text-lg text-muted-foreground transition-transform group-open:rotate-45">
@@ -461,12 +461,12 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
       </section>
 
       {/* ─── Dark CTA ─── */}
-      <section className="bg-teal-950 text-white">
+      <section className="bg-blue-900 text-white">
         <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
           <RevealOnScroll className="mx-auto max-w-2xl text-center">
             <h2 className="text-3xl font-bold sm:text-4xl">
               Klar for å starte ditt{" "}
-              <span className="text-terracotta-400">
+              <span className="text-plum-400">
                 {category.name.toLowerCase()}
               </span>
               -prosjekt?
@@ -491,15 +491,15 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
 
             <div className="mt-10 flex flex-wrap justify-center gap-6 text-sm text-white/50">
               <span className="flex items-center gap-2">
-                <CheckCircle className="size-4 text-terracotta-400" />
+                <CheckCircle className="size-4 text-plum-400" />
                 Gratis og uforpliktende
               </span>
               <span className="flex items-center gap-2">
-                <ThumbsUp className="size-4 text-terracotta-400" />
+                <ThumbsUp className="size-4 text-plum-400" />
                 2–5 anbud innen 24 timer
               </span>
               <span className="flex items-center gap-2">
-                <ShieldCheck className="size-4 text-terracotta-400" />
+                <ShieldCheck className="size-4 text-plum-400" />
                 Verifiserte bedrifter
               </span>
             </div>
@@ -508,7 +508,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
       </section>
 
       {/* ─── Related categories ─── */}
-      <section className="bg-sand-100">
+      <section className="bg-secondary">
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
           <RevealOnScroll className="flex items-end justify-between mb-10">
             <div>
@@ -532,7 +532,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
               <StaggerChild key={related.slug}>
               <Link
                 href={`/tjenester/${related.slug}`}
-                className="group flex items-center gap-4 rounded-xl border border-sand-200 bg-white p-5 transition-all hover:border-primary/40 hover:shadow-md cursor-pointer"
+                className="group flex items-center gap-4 rounded-xl border border-muted bg-white p-5 transition-all hover:border-primary/40 hover:shadow-md cursor-pointer"
               >
                 <CategoryIcon
                   slug={related.slug}
@@ -548,7 +548,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
                     {related.description}
                   </p>
                 </div>
-                <ArrowRight className="size-4 shrink-0 text-sand-300 group-hover:text-primary transition-colors ml-auto" />
+                <ArrowRight className="size-4 shrink-0 text-muted group-hover:text-primary transition-colors ml-auto" />
               </Link>
               </StaggerChild>
             ))}

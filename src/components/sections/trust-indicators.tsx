@@ -30,7 +30,7 @@ const indicators = [
 
 export function TrustIndicators() {
   return (
-    <section className="bg-sand-100">
+    <section className="bg-secondary">
       <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
         <RevealOnScroll className="text-center mb-12">
           <h2 className="text-2xl font-bold text-foreground sm:text-3xl">
@@ -41,8 +41,8 @@ export function TrustIndicators() {
         <StaggerChildren className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {indicators.map((item) => (
             <StaggerChild key={item.title}>
-              <div className="flex flex-col items-center text-center rounded-xl border border-sand-200 bg-white p-6 h-full">
-                <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-teal-50 mb-4">
+              <div className="flex flex-col items-center text-center rounded-xl border border-muted bg-white p-6 h-full">
+                <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-blue-50 mb-4">
                   <item.icon className="size-6 text-primary" />
                 </div>
                 <h3 className="text-sm font-semibold text-foreground">

@@ -23,14 +23,14 @@ export default function FinnHandverkerPage() {
         highlight="håndverkeren"
         description="Søk blant tusenvis av kvalifiserte fagfolk i hele Norge. Sammenlign priser, les anmeldelser og velg den beste for jobben."
       >
-        <div className="mt-8 rounded-2xl bg-white p-2 shadow-lg border border-sand-200">
+        <div className="mt-8 rounded-2xl bg-white p-2 shadow-lg border border-muted">
           <Link
             href="/opprett-jobb"
             className="flex items-center gap-3"
           >
             <div className="relative flex-1">
               <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-              <div className="h-12 w-full rounded-xl bg-sand-50 pl-10 pr-4 text-sm text-muted-foreground flex items-center">
+              <div className="h-12 w-full rounded-xl bg-background pl-10 pr-4 text-sm text-muted-foreground flex items-center">
                 Hva trenger du hjelp med?
               </div>
             </div>

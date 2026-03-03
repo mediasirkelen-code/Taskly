@@ -60,7 +60,7 @@ export function AvailabilityToggle({
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
-        className="flex items-center gap-2 rounded-md px-3 py-1.5 text-sm hover:bg-sand-100 transition-colors outline-none w-full"
+        className="flex items-center gap-2 rounded-md px-3 py-1.5 text-sm hover:bg-secondary transition-colors outline-none w-full"
         disabled={isPending}
       >
         <span className={`h-2 w-2 rounded-full ${current.color}`} />

@@ -31,7 +31,7 @@ export function SidebarNav({ items }: { items: NavItem[] }) {
               "flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium transition-colors",
               isActive
                 ? "bg-primary/8 text-primary"
-                : "text-muted-foreground hover:bg-sand-100 hover:text-foreground"
+                : "text-muted-foreground hover:bg-secondary hover:text-foreground"
             )}
           >
             <Icon className="h-4 w-4 shrink-0" />
