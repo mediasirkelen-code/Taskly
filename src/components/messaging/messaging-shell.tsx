@@ -3,14 +3,11 @@
 import { usePathname } from "next/navigation";
 import { GroupedConversationList } from "./grouped-conversation-list";
 import { cn } from "@/lib/utils";
-import type { GroupedConversations } from "@/lib/actions/messages";
 
 export function MessagingShell({
-  grouped,
   error,
   children,
 }: {
-  grouped: GroupedConversations[];
   error: string | null;
   children: React.ReactNode;
 }) {
@@ -41,7 +38,7 @@ export function MessagingShell({
         <div className="sticky top-0 z-10 border-b bg-background px-4 py-3">
           <h2 className="text-lg font-semibold">Meldinger</h2>
         </div>
-        <GroupedConversationList grouped={grouped} activeId={activeId} />
+        <GroupedConversationList activeId={activeId} />
       </div>
 
       {/* Center column: chat thread (rendered by children/page) */}

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
+import { useRealtimeMessenger } from "./realtime-messenger-provider";
 import type { GroupedConversations } from "@/lib/actions/messages";
 
 function formatTimeAgo(dateStr: string | null): string {
@@ -40,12 +41,11 @@ function getInitials(name: string): string {
 const ACTIVE_STATUSES = ["open", "in_progress"];
 
 export function GroupedConversationList({
-  grouped,
   activeId,
 }: {
-  grouped: GroupedConversations[];
   activeId?: string;
 }) {
+  const { grouped } = useRealtimeMessenger();
   const activeJobs = grouped.filter((g) => ACTIVE_STATUSES.includes(g.jobStatus));
   const finishedJobs = grouped.filter((g) => !ACTIVE_STATUSES.includes(g.jobStatus));
 
