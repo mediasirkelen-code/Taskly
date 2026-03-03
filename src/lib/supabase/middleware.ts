@@ -44,7 +44,7 @@ export async function updateSession(request: NextRequest) {
 
   // Auth pages - redirect to dashboard if already logged in
   const authPages = ["/logg-inn", "/registrer", "/glemt-passord"];
-  if (user && authPages.some((page) => pathname.startsWith(page))) {
+  if (user && authPages.some((page) => pathname === page || pathname.startsWith(page + "/"))) {
     const url = request.nextUrl.clone();
     url.pathname = "/dashboard";
     return NextResponse.redirect(url);
@@ -59,6 +59,7 @@ export async function updateSession(request: NextRequest) {
     "/opprett-jobb",
     "/meldinger",
     "/profil",
+    "/varsler",
     "/admin",
   ];
   if (

@@ -36,35 +36,33 @@ export default async function DashboardLayout({
     redirect("/");
   }
 
-  // Fetch business with categories
+  // Fetch business (simple query — no nested joins with .single())
   const { data: business } = await supabase
     .from("businesses")
-    .select(
-      `
-      id, company_name, description, city, postal_code,
-      avg_rating, total_reviews,
-      profiles(avatar_url),
-      business_categories(categories(name))
-    `
-    )
+    .select("id, company_name, description, city, postal_code, avg_rating, total_reviews")
     .eq("profile_id", user.id)
-    .single();
+    .maybeSingle();
 
   if (!business) {
     redirect("/registrer-bedrift");
   }
 
-  const profiles = business.profiles as unknown as { avatar_url: string | null } | null;
-  const bizCats = business.business_categories as unknown as {
-    categories: { name: string };
-  }[];
+  // Fetch categories separately
+  const { data: bizCatRows } = await supabase
+    .from("business_categories")
+    .select("categories(name)")
+    .eq("business_id", business.id);
+
+  const categories = (bizCatRows ?? [])
+    .map((row) => (row.categories as unknown as { name: string }))
+    .filter(Boolean);
 
   const businessProfile = {
     company_name: business.company_name,
-    avatar_url: profiles?.avatar_url ?? null,
+    avatar_url: profile.avatar_url ?? null,
     avg_rating: business.avg_rating,
     total_reviews: business.total_reviews,
-    categories: bizCats?.map((bc) => bc.categories) ?? [],
+    categories,
   };
 
   // Fetch recent activity (last 5 bids with consumer info)

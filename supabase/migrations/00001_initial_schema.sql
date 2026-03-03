@@ -333,10 +333,10 @@ CREATE POLICY "payments_select" ON payments FOR SELECT USING (
 CREATE OR REPLACE FUNCTION handle_new_user()
 RETURNS TRIGGER AS $$
 BEGIN
-  INSERT INTO profiles (id, role, full_name)
+  INSERT INTO public.profiles (id, role, full_name)
   VALUES (
     NEW.id,
-    COALESCE((NEW.raw_user_meta_data->>'role')::user_role, 'consumer'),
+    COALESCE((NEW.raw_user_meta_data->>'role')::public.user_role, 'consumer'),
     COALESCE(NEW.raw_user_meta_data->>'full_name', '')
   );
   RETURN NEW;
