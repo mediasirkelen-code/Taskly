@@ -111,6 +111,7 @@ export default async function JobDetailPage({
   };
   const bids = job.bids as unknown as { count: number }[];
   const bidCount = bids?.[0]?.count ?? 0;
+  const isOwnJob = user.id === consumer.id;
 
   const consumerInitials = consumer.full_name
     ? consumer.full_name
@@ -262,7 +263,11 @@ export default async function JobDetailPage({
 
               <Separator />
 
-              {existingBid ? (
+              {isOwnJob ? (
+                <p className="text-sm text-muted-foreground text-center py-2">
+                  Dette er ditt eget oppdrag
+                </p>
+              ) : existingBid ? (
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
                     <p className="text-sm font-medium">Ditt anbud</p>

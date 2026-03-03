@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { OpprettJobbClient } from "./client";
+import { getJobForRepost } from "@/lib/actions/jobs";
 
 export const metadata = {
   title: "Legg ut jobb — Taskly",
@@ -9,7 +10,11 @@ export const metadata = {
     "Legg ut en jobb og motta anbud fra kvalifiserte håndverkere i ditt område.",
 };
 
-export default async function OpprettJobbPage() {
+export default async function OpprettJobbPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ from?: string }>;
+}) {
   const supabase = await createClient();
 
   if (!supabase) {
@@ -30,9 +35,12 @@ export default async function OpprettJobbPage() {
     .eq("is_active", true)
     .order("sort_order");
 
+  const { from } = await searchParams;
+  const repostData = from ? await getJobForRepost(from) : null;
+
   return (
     <Suspense fallback={<div className="min-h-[80vh]" />}>
-      <OpprettJobbClient categories={categories ?? []} />
+      <OpprettJobbClient categories={categories ?? []} repostData={repostData} />
     </Suspense>
   );
 }

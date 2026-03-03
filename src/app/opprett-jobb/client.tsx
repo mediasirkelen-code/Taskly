@@ -44,8 +44,22 @@ type Category = {
   icon: string | null;
 };
 
+type RepostData = {
+  title: string;
+  description: string;
+  city: string | null;
+  postal_code: string | null;
+  address: string | null;
+  budget_min: number | null;
+  budget_max: number | null;
+  deadline: string | null;
+  category_ids: string[];
+  image_paths: string[];
+};
+
 interface OpprettJobbClientProps {
   categories: Category[];
+  repostData?: RepostData | null;
 }
 
 const TOTAL_STEPS = 4;
@@ -57,7 +71,7 @@ const STEP_META = [
   { label: "Bekreft", icon: CheckCircle },
 ];
 
-export function OpprettJobbClient({ categories }: OpprettJobbClientProps) {
+export function OpprettJobbClient({ categories, repostData }: OpprettJobbClientProps) {
   const router = useRouter();
   const searchParams = useSearchParams();
   const [isPending, startTransition] = useTransition();
@@ -69,26 +83,39 @@ export function OpprettJobbClient({ categories }: OpprettJobbClientProps) {
     [kategoriParam]
   );
 
+  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+
   const [step, setStep] = useState(1);
 
   // Step 1: Categories (multi-select)
-  const [selectedCategoryIds, setSelectedCategoryIds] = useState<string[]>([]);
+  const [selectedCategoryIds, setSelectedCategoryIds] = useState<string[]>(
+    () => repostData?.category_ids ?? []
+  );
   const [expandedGroups, setExpandedGroups] = useState<Set<string>>(
     () => new Set(groupInfo ? [groupInfo.groupTitle] : [])
   );
   const [categorySearch, setCategorySearch] = useState("");
 
   // Step 2: Title + Description + Images
-  const [title, setTitle] = useState("");
-  const [description, setDescription] = useState("");
-  const [images, setImages] = useState<UploadedImage[]>([]);
+  const [title, setTitle] = useState(() => repostData?.title ?? "");
+  const [description, setDescription] = useState(() => repostData?.description ?? "");
+  const [images, setImages] = useState<UploadedImage[]>(() =>
+    repostData?.image_paths.map((path) => ({
+      storagePath: path,
+      previewUrl: `${supabaseUrl}/storage/v1/object/public/job-images/${path}`,
+    })) ?? []
+  );
 
   // Step 3: Location + Budget + Deadline
-  const [city, setCity] = useState("");
-  const [postalCode, setPostalCode] = useState("");
-  const [address, setAddress] = useState("");
-  const [budgetMin, setBudgetMin] = useState("");
-  const [budgetMax, setBudgetMax] = useState("");
+  const [city, setCity] = useState(() => repostData?.city ?? "");
+  const [postalCode, setPostalCode] = useState(() => repostData?.postal_code ?? "");
+  const [address, setAddress] = useState(() => repostData?.address ?? "");
+  const [budgetMin, setBudgetMin] = useState(() =>
+    repostData?.budget_min != null ? String(repostData.budget_min) : ""
+  );
+  const [budgetMax, setBudgetMax] = useState(() =>
+    repostData?.budget_max != null ? String(repostData.budget_max) : ""
+  );
   const [deadline, setDeadline] = useState("");
 
   // Build a slug→id lookup from DB categories

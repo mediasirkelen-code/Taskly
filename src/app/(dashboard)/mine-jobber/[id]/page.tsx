@@ -5,7 +5,8 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { BidStatusBadge } from "@/components/jobs/bid-status-badge";
-import { MapPin, Calendar, Clock, Gavel, ArrowLeft, Star } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { MapPin, Calendar, Clock, Gavel, ArrowLeft, Star, RefreshCw } from "lucide-react";
 import Link from "next/link";
 import { BidActions } from "./bid-actions";
 import { JobStatusActions } from "./job-status-actions";
@@ -132,7 +133,17 @@ export default async function MineJobberDetailPage({
             </span>
           </div>
         </div>
-        <JobStatusActions jobId={job.id} status={job.status} />
+        <div className="flex gap-2">
+          <JobStatusActions jobId={job.id} status={job.status} />
+          {job.status === "cancelled" && (
+            <Button asChild>
+              <Link href={`/opprett-jobb?from=${job.id}`}>
+                <RefreshCw className="mr-2 h-4 w-4" />
+                Publiser på nytt
+              </Link>
+            </Button>
+          )}
+        </div>
       </div>
 
       {/* Description + budget */}

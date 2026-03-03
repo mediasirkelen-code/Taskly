@@ -197,6 +197,50 @@ export async function createJob(formData: FormData) {
   return { success: true, jobId: job.id };
 }
 
+export async function getJobForRepost(jobId: string) {
+  const supabase = await createClient();
+  if (!supabase) return null;
+
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user) return null;
+
+  const { data: job } = await supabase
+    .from("jobs")
+    .select("id, title, description, city, postal_code, address, budget_min, budget_max, deadline, status, consumer_id")
+    .eq("id", jobId)
+    .single();
+
+  if (!job || job.consumer_id !== user.id || job.status !== "cancelled") return null;
+
+  // Fetch categories
+  const { data: jobCategories } = await supabase
+    .from("job_categories")
+    .select("category_id")
+    .eq("job_id", jobId);
+
+  // Fetch images
+  const { data: jobImages } = await supabase
+    .from("job_images")
+    .select("storage_path, sort_order")
+    .eq("job_id", jobId)
+    .order("sort_order");
+
+  return {
+    title: job.title,
+    description: job.description,
+    city: job.city,
+    postal_code: job.postal_code,
+    address: job.address,
+    budget_min: job.budget_min,
+    budget_max: job.budget_max,
+    deadline: job.deadline,
+    category_ids: jobCategories?.map((c) => c.category_id) ?? [],
+    image_paths: jobImages?.map((i) => i.storage_path) ?? [],
+  };
+}
+
 export async function deleteJobImage(imageId: string) {
   const supabase = await createClient();
   if (!supabase) return { error: "Ikke autentisert" };
