@@ -80,7 +80,7 @@ All Zod schemas with Norwegian error messages. Key schemas: `registerSchema`, `l
 
 ### Styling
 
-- Brand colors: Blue primary (`#2E6BB5`), Plum accent (`#C4577A`), Blue-900 dark (`#1E3A5F`)
+- Brand colors: Slate primary (`#3D5A73`), Rose accent (`#B5606A`), Slate-900 dark (`#1E2E3B`), Cream warm-accent (`#F5F0E8`)
 - CSS variables defined in `src/app/globals.css`
 - `cn()` utility in `src/lib/utils.ts` (clsx + tailwind-merge)
 - Fonts: Plus Jakarta Sans (body), Outfit (headings via `font-heading`)
