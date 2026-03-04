@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import {
   CheckCircle,
   ShieldCheck,
-  Users,
   Star,
-  Clock,
   ArrowRight,
   BadgeCheck,
   Banknote,
@@ -127,16 +126,11 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
   return (
     <>
       {/* ─── Hero — Split layout with decorative icon ─── */}
-      <section className="bg-secondary overflow-hidden">
+      <section className="overflow-hidden">
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
           <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
             {/* Content */}
             <RevealOnScroll direction="left">
-              <div className="inline-flex items-center gap-2 rounded-full bg-primary/10 px-4 py-1.5 text-sm font-medium text-primary mb-6">
-                <Star className="size-3.5 fill-primary" />
-                Populær kategori
-              </div>
-
               <h1 className="text-4xl font-extrabold tracking-tight text-foreground sm:text-5xl lg:text-[3.5rem] lg:leading-[1.1]">
                 Finn den beste{" "}
                 <span className="text-primary">
@@ -160,63 +154,18 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
                 </span>
               </div>
 
-              {/* Trust strip */}
-              <div className="mt-8 flex flex-wrap gap-5 text-sm text-muted-foreground">
-                <span className="flex items-center gap-2">
-                  <CheckCircle className="size-4 text-primary" />
-                  Gratis og uforpliktende
-                </span>
-                <span className="flex items-center gap-2">
-                  <Clock className="size-4 text-primary" />
-                  Svar innen 24 timer
-                </span>
-                <span className="flex items-center gap-2">
-                  <ShieldCheck className="size-4 text-primary" />
-                  Verifiserte fagfolk
-                </span>
-              </div>
             </RevealOnScroll>
 
-            {/* Decorative icon card */}
+            {/* Hero illustration */}
             <RevealOnScroll direction="right" className="hidden lg:flex items-center justify-center">
-              <div className="relative">
-                {/* Glow ring */}
-                <div className="absolute inset-0 rounded-[2rem] bg-primary/5 blur-3xl scale-110" />
-                <div className="relative rounded-[2rem] border border-muted bg-white p-12 shadow-xl">
-                  <CategoryIcon
-                    slug={slug}
-                    name={category.name}
-                    size={200}
-                    className="h-48 w-48 drop-shadow-lg"
-                  />
-                  <div className="mt-6 text-center">
-                    <p className="text-xl font-bold text-foreground">
-                      {category.name}
-                    </p>
-                    <p className="mt-1 text-sm text-muted-foreground">
-                      på Taskly
-                    </p>
-                  </div>
-
-                  {/* Floating badges */}
-                  <div className="absolute -top-3 -right-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-plum-500 text-white shadow-lg">
-                    <Users className="size-6" />
-                  </div>
-                  <div className="absolute -bottom-3 -left-3 rounded-full bg-white border border-muted shadow-lg px-4 py-2 text-sm font-semibold text-foreground">
-                    <span className="flex items-center gap-1.5">
-                      <span className="flex">
-                        {[...Array(5)].map((_, i) => (
-                          <Star
-                            key={i}
-                            className="size-3.5 fill-plum-500 text-plum-500"
-                          />
-                        ))}
-                      </span>
-                      4.8
-                    </span>
-                  </div>
-                </div>
-              </div>
+              <Image
+                src="/illustrations/hero-tools-papercraft.png"
+                alt="Håndverkerverktøy rundt et hus"
+                width={600}
+                height={450}
+                className="w-full max-w-lg"
+                priority
+              />
             </RevealOnScroll>
           </div>
         </div>
@@ -340,7 +289,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
                 />
                 <div className="flex items-start gap-4">
                   <div
-                    className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl ${i % 2 === 0 ? "bg-blue-50" : "bg-plum-50"}`}
+                    className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl ${i % 2 === 0 ? "bg-slate-50" : "bg-plum-50"}`}
                   >
                     <benefit.icon
                       className={`size-6 ${i % 2 === 0 ? "text-primary" : "text-plum-600"}`}
@@ -461,7 +410,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
       </section>
 
       {/* ─── Dark CTA ─── */}
-      <section className="bg-blue-900 text-white">
+      <section className="bg-slate-900 text-white">
         <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
           <RevealOnScroll className="mx-auto max-w-2xl text-center">
             <h2 className="text-3xl font-bold sm:text-4xl">

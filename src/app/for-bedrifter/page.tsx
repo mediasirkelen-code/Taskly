@@ -61,7 +61,7 @@ const testimonials = [
     name: "Lars Hansen",
     company: "Hansen Bygg AS",
     initials: "LH",
-    color: "bg-blue-600",
+    color: "bg-slate-600",
   },
   {
     quote:
@@ -85,9 +85,9 @@ export default function ForBedrifterPage() {
   return (
     <>
       {/* ─── Hero ─── */}
-      <section className="pt-12 pb-20 px-4 sm:px-6 bg-blue-900 relative overflow-hidden">
+      <section className="pt-12 pb-20 px-4 sm:px-6 bg-slate-900 relative overflow-hidden">
         <div className="absolute inset-0">
-          <div className="absolute top-0 left-1/4 w-96 h-96 bg-blue-800/30 rounded-full blur-3xl" />
+          <div className="absolute top-0 left-1/4 w-96 h-96 bg-slate-800/30 rounded-full blur-3xl" />
           <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-plum-600/10 rounded-full blur-3xl" />
         </div>
         <div className="max-w-7xl mx-auto relative z-10">
@@ -210,8 +210,8 @@ export default function ForBedrifterPage() {
         <div className="max-w-6xl mx-auto">
           <div className="grid md:grid-cols-2 gap-16 items-center">
             <RevealOnScroll>
-              <div className="bg-blue-900 rounded-xl p-8 text-white relative overflow-hidden">
-                <div className="absolute top-0 right-0 w-40 h-40 bg-blue-800 rounded-full -translate-y-1/2 translate-x-1/2 opacity-30" />
+              <div className="bg-slate-900 rounded-xl p-8 text-white relative overflow-hidden">
+                <div className="absolute top-0 right-0 w-40 h-40 bg-slate-800 rounded-full -translate-y-1/2 translate-x-1/2 opacity-30" />
                 <div className="relative z-10">
                   <h3 className="font-bold text-2xl mb-2">
                     Bedrifts-dashboard
@@ -388,9 +388,9 @@ export default function ForBedrifterPage() {
       </section>
 
       {/* ─── Dark CTA ─── */}
-      <section className="py-24 px-4 sm:px-6 bg-blue-900 relative overflow-hidden">
+      <section className="py-24 px-4 sm:px-6 bg-slate-900 relative overflow-hidden">
         <div className="absolute inset-0">
-          <div className="absolute top-0 left-1/4 w-96 h-96 bg-blue-800/30 rounded-full blur-3xl" />
+          <div className="absolute top-0 left-1/4 w-96 h-96 bg-slate-800/30 rounded-full blur-3xl" />
           <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-plum-600/10 rounded-full blur-3xl" />
         </div>
         <div className="max-w-3xl mx-auto text-center relative z-10">

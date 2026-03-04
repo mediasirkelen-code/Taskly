@@ -118,7 +118,7 @@ export default function InnstillingerPage() {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-lg">
-            <Settings className="h-5 w-5 text-blue-700" />
+            <Settings className="h-5 w-5 text-slate-700" />
             Plattformkonfigurasjon
           </CardTitle>
         </CardHeader>
@@ -126,25 +126,25 @@ export default function InnstillingerPage() {
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
             <div className="rounded-lg border border-gray-200 bg-gray-50/50 p-4">
               <div className="mb-1 flex items-center gap-2">
-                <Percent className="h-4 w-4 text-blue-700" />
+                <Percent className="h-4 w-4 text-slate-700" />
                 <span className="text-sm font-medium text-gray-500">Provisjonssats</span>
               </div>
-              <p className="text-2xl font-bold text-blue-900">12%</p>
+              <p className="text-2xl font-bold text-slate-900">12%</p>
             </div>
             <div className="rounded-lg border border-gray-200 bg-gray-50/50 p-4">
               <div className="mb-1 flex items-center gap-2">
-                <Users className="h-4 w-4 text-blue-700" />
+                <Users className="h-4 w-4 text-slate-700" />
                 <span className="text-sm font-medium text-gray-500">Forbruker</span>
               </div>
-              <p className="text-2xl font-bold text-blue-900">Gratis</p>
+              <p className="text-2xl font-bold text-slate-900">Gratis</p>
               <p className="text-xs text-gray-500">Ingen gebyr for oppdragsgivere</p>
             </div>
             <div className="rounded-lg border border-gray-200 bg-gray-50/50 p-4">
               <div className="mb-1 flex items-center gap-2">
-                <ShieldCheck className="h-4 w-4 text-blue-700" />
+                <ShieldCheck className="h-4 w-4 text-slate-700" />
                 <span className="text-sm font-medium text-gray-500">Bedrift</span>
               </div>
-              <p className="text-2xl font-bold text-blue-900">Gratis</p>
+              <p className="text-2xl font-bold text-slate-900">Gratis</p>
               <p className="text-xs text-gray-500">Ingen abonnement</p>
             </div>
           </div>
@@ -155,14 +155,14 @@ export default function InnstillingerPage() {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-lg">
-            <ShieldCheck className="h-5 w-5 text-blue-700" />
+            <ShieldCheck className="h-5 w-5 text-slate-700" />
             Admin-brukere
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
           {loading ? (
             <div className="flex items-center justify-center py-8">
-              <div className="h-8 w-8 animate-spin rounded-full border-4 border-gray-200 border-t-blue-600" />
+              <div className="h-8 w-8 animate-spin rounded-full border-4 border-gray-200 border-t-slate-600" />
             </div>
           ) : (
             <>
@@ -208,7 +208,7 @@ export default function InnstillingerPage() {
                     placeholder="E-postadresse..."
                     value={promoteEmail}
                     onChange={(e) => setPromoteEmail(e.target.value)}
-                    className="flex-1 rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm text-gray-900 placeholder:text-gray-400 focus:border-blue-600 focus:outline-none focus:ring-1 focus:ring-blue-600"
+                    className="flex-1 rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm text-gray-900 placeholder:text-gray-400 focus:border-slate-600 focus:outline-none focus:ring-1 focus:ring-slate-600"
                     required
                   />
                   <Button type="submit" size="sm" disabled={promoting}>

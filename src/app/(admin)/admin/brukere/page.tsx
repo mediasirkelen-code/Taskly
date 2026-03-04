@@ -119,7 +119,7 @@ export default function BrukerePage() {
               "flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-sm font-semibold",
               row.role === "business"
                 ? "bg-purple-100 text-purple-700"
-                : "bg-blue-100 text-blue-700"
+                : "bg-slate-100 text-slate-700"
             )}
           >
             {getInitials(row.full_name)}
@@ -140,7 +140,7 @@ export default function BrukerePage() {
         <Badge
           className={cn(
             "text-xs",
-            row.role === "consumer" && "bg-blue-100 text-blue-700",
+            row.role === "consumer" && "bg-slate-100 text-slate-700",
             row.role === "business" && "bg-purple-100 text-purple-700",
             row.role === "admin" && "bg-yellow-100 text-yellow-700"
           )}
@@ -187,7 +187,7 @@ export default function BrukerePage() {
           placeholder="Sok etter navn eller e-post..."
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          className="w-full rounded-lg border border-gray-200 bg-white py-2 pl-10 pr-4 text-sm text-gray-900 placeholder:text-gray-400 focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
+          className="w-full rounded-lg border border-gray-200 bg-white py-2 pl-10 pr-4 text-sm text-gray-900 placeholder:text-gray-400 focus:border-slate-500 focus:outline-none focus:ring-1 focus:ring-slate-500"
         />
       </div>
 
@@ -203,7 +203,7 @@ export default function BrukerePage() {
                 className={cn(
                   "rounded-full px-3 py-1 text-sm font-medium transition-colors",
                   roleFilter === f.value
-                    ? "bg-blue-700 text-white"
+                    ? "bg-slate-700 text-white"
                     : "text-gray-600 hover:bg-gray-100"
                 )}
               >
@@ -223,7 +223,7 @@ export default function BrukerePage() {
                 className={cn(
                   "rounded-full px-3 py-1 text-sm font-medium transition-colors",
                   statusFilter === f.value
-                    ? "bg-blue-700 text-white"
+                    ? "bg-slate-700 text-white"
                     : "text-gray-600 hover:bg-gray-100"
                 )}
               >
@@ -237,7 +237,7 @@ export default function BrukerePage() {
       {/* Table */}
       {loading ? (
         <div className="flex items-center justify-center py-12">
-          <div className="h-8 w-8 animate-spin rounded-full border-4 border-gray-200 border-t-blue-600" />
+          <div className="h-8 w-8 animate-spin rounded-full border-4 border-gray-200 border-t-slate-600" />
         </div>
       ) : (
         <AdminDataTable

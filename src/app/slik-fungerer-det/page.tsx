@@ -77,7 +77,7 @@ export default function SlikFungererDetPage() {
           <div className="grid md:grid-cols-2 gap-12 lg:gap-20 items-center">
             <RevealOnScroll direction="left" className="flex items-center justify-center">
               <Image
-                src="/illustrations/opprett-jobb.svg"
+                src="/illustrations/opprett-jobb.png"
                 alt="Beskriv jobben din"
                 width={520}
                 height={520}
@@ -134,7 +134,7 @@ export default function SlikFungererDetPage() {
             </RevealOnScroll>
             <RevealOnScroll direction="right" className="md:order-2 flex items-center justify-center">
               <Image
-                src="/illustrations/priser-hero.svg"
+                src="/illustrations/empty-bids.png"
                 alt="Motta anbud fra fagfolk"
                 width={520}
                 height={520}
@@ -151,8 +151,8 @@ export default function SlikFungererDetPage() {
           <div className="grid md:grid-cols-2 gap-12 lg:gap-20 items-center">
             <RevealOnScroll direction="left" className="flex items-center justify-center">
               <Image
-                src="/illustrations/blog-velg-handverker.svg"
-                alt="Sammenlign og velg"
+                src="/illustrations/blog-velg-handverker.png"
+                alt="Sammenlign og velg håndverker"
                 width={520}
                 height={520}
                 className="w-64 h-64 md:w-80 md:h-80"
@@ -208,7 +208,7 @@ export default function SlikFungererDetPage() {
             </RevealOnScroll>
             <RevealOnScroll direction="right" className="md:order-2 flex items-center justify-center">
               <Image
-                src="/illustrations/hero-tools.svg"
+                src="/illustrations/blog-renovering.png"
                 alt="Jobben utføres"
                 width={520}
                 height={520}
@@ -253,7 +253,7 @@ export default function SlikFungererDetPage() {
 
             <StaggerChild className="text-center relative">
               <Image
-                src="/illustrations/bedrift-hero.svg"
+                src="/illustrations/bedrift-hero.png"
                 alt="Registrer bedriften"
                 width={280}
                 height={280}
@@ -273,8 +273,8 @@ export default function SlikFungererDetPage() {
 
             <StaggerChild className="text-center relative">
               <Image
-                src="/illustrations/tjenester-hero.svg"
-                alt="Motta relevante oppdrag"
+                src="/illustrations/tjenester-hero.png"
+                alt="Motta relevante oppdrag og varsler"
                 width={280}
                 height={280}
                 className="w-36 h-36 mx-auto mb-4"
@@ -293,7 +293,7 @@ export default function SlikFungererDetPage() {
 
             <StaggerChild className="text-center relative">
               <Image
-                src="/illustrations/business-growth.svg"
+                src="/illustrations/business-growth.png"
                 alt="Gi anbud og vinn jobber"
                 width={280}
                 height={280}
@@ -347,7 +347,7 @@ export default function SlikFungererDetPage() {
             <StaggerChild>
               <div className="bg-white rounded-xl p-8 text-center border border-muted h-full">
                 <Image
-                  src="/illustrations/trust-shield.svg"
+                  src="/illustrations/trust-shield.png"
                   alt="Verifiserte fagfolk"
                   width={280}
                   height={280}
@@ -365,7 +365,7 @@ export default function SlikFungererDetPage() {
             <StaggerChild>
               <div className="bg-white rounded-xl p-8 text-center border border-muted h-full">
                 <Image
-                  src="/illustrations/blog-velg-handverker.svg"
+                  src="/illustrations/priser-hero.png"
                   alt="Kvalitetsgaranti"
                   width={280}
                   height={280}
@@ -383,7 +383,7 @@ export default function SlikFungererDetPage() {
             <StaggerChild>
               <div className="bg-white rounded-xl p-8 text-center border border-muted h-full">
                 <Image
-                  src="/illustrations/empty-messages.svg"
+                  src="/illustrations/empty-messages.png"
                   alt="Direkte kommunikasjon"
                   width={280}
                   height={280}
@@ -437,8 +437,8 @@ export default function SlikFungererDetPage() {
       </section>
 
       {/* ─── Dark CTA ─── */}
-      <section className="py-20 md:py-28 px-4 sm:px-6 bg-blue-900 relative overflow-hidden">
-        <div className="absolute top-0 left-1/4 w-96 h-96 bg-blue-800/30 rounded-full blur-3xl" />
+      <section className="py-20 md:py-28 px-4 sm:px-6 bg-slate-900 relative overflow-hidden">
+        <div className="absolute top-0 left-1/4 w-96 h-96 bg-slate-800/30 rounded-full blur-3xl" />
         <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-plum-600/10 rounded-full blur-3xl" />
         <div className="max-w-3xl mx-auto text-center relative z-10">
           <RevealOnScroll>

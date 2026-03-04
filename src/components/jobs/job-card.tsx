@@ -127,7 +127,7 @@ export function JobCard({
         {/* Badges row */}
         <div className="mt-3 flex flex-wrap items-center gap-2">
           {job.match_score != null && job.match_score > 0 && (
-            <Badge className="bg-blue-100 text-blue-800 dark:bg-blue-900/40 dark:text-blue-300 border-blue-200 dark:border-blue-800 text-xs">
+            <Badge className="bg-slate-100 text-slate-800 dark:bg-slate-900/40 dark:text-slate-300 border-slate-200 dark:border-slate-800 text-xs">
               {Math.round(job.match_score * 100)}% treff
             </Badge>
           )}

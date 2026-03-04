@@ -43,11 +43,11 @@ const statusLabel: Record<string, string> = {
 };
 
 const statusColors: Record<string, string> = {
-  open: "bg-blue-100 text-blue-800",
+  open: "bg-slate-100 text-slate-800",
   in_progress: "bg-amber-100 text-amber-800",
   completed: "bg-muted text-foreground",
   cancelled: "bg-red-100 text-red-800",
-  accepted: "bg-blue-100 text-blue-800",
+  accepted: "bg-slate-100 text-slate-800",
   rejected: "bg-red-100 text-red-800",
   pending: "bg-amber-100 text-amber-800",
   withdrawn: "bg-muted text-muted-foreground",
@@ -183,7 +183,7 @@ export function ConversationContextPanel({ job, bid, otherParty }: ContextProps)
           </div>
         </div>
         {otherParty.isBusiness && otherParty.isVerified && (
-          <div className="flex items-center gap-1.5 text-sm text-blue-700">
+          <div className="flex items-center gap-1.5 text-sm text-slate-700">
             <ShieldCheck className="h-4 w-4" />
             <span className="font-medium">Verifisert</span>
           </div>

@@ -140,7 +140,7 @@ export default function OppdragPage() {
         <Badge
           className={cn(
             "text-xs",
-            row.status === "open" && "bg-blue-100 text-blue-700",
+            row.status === "open" && "bg-slate-100 text-slate-700",
             row.status === "in_progress" && "bg-yellow-100 text-yellow-700",
             row.status === "completed" && "bg-green-100 text-green-700",
             row.status === "cancelled" && "bg-gray-100 text-gray-600"
@@ -195,7 +195,7 @@ export default function OppdragPage() {
           placeholder="Sok etter tittel..."
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          className="w-full rounded-lg border border-gray-200 bg-white py-2 pl-10 pr-4 text-sm text-gray-900 placeholder:text-gray-400 focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
+          className="w-full rounded-lg border border-gray-200 bg-white py-2 pl-10 pr-4 text-sm text-gray-900 placeholder:text-gray-400 focus:border-slate-500 focus:outline-none focus:ring-1 focus:ring-slate-500"
         />
       </div>
 
@@ -210,7 +210,7 @@ export default function OppdragPage() {
               className={cn(
                 "rounded-full px-3 py-1 text-sm font-medium transition-colors",
                 moderationFilter === f.value
-                  ? "bg-blue-700 text-white"
+                  ? "bg-slate-700 text-white"
                   : "text-gray-600 hover:bg-gray-100"
               )}
             >
@@ -223,7 +223,7 @@ export default function OppdragPage() {
       {/* Table */}
       {loading ? (
         <div className="flex items-center justify-center py-12">
-          <div className="h-8 w-8 animate-spin rounded-full border-4 border-gray-200 border-t-blue-600" />
+          <div className="h-8 w-8 animate-spin rounded-full border-4 border-gray-200 border-t-slate-600" />
         </div>
       ) : (
         <AdminDataTable

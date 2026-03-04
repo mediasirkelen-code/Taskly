@@ -150,7 +150,7 @@ function MessageBubble({
         aria-label="Kopier melding"
       >
         {copied ? (
-          <Check className="h-3 w-3 text-blue-600" />
+          <Check className="h-3 w-3 text-slate-600" />
         ) : (
           <Copy className="h-3 w-3" />
         )}
@@ -162,7 +162,7 @@ function MessageBubble({
           "max-w-[70%] rounded-2xl px-3.5 py-2.5 transition-shadow duration-150",
           isOwn
             ? cn(
-                "bg-blue-700 text-white shadow-md shadow-blue-900/10",
+                "bg-slate-700 text-white shadow-md shadow-slate-900/10",
                 isLast ? "rounded-br-sm" : ""
               )
             : cn(
@@ -330,7 +330,7 @@ export function MessageThread({
                     {/* Read receipt for own messages */}
                     {cluster.isOwn && (
                       lastMsgInCluster.is_read ? (
-                        <CheckCheck className="h-3.5 w-3.5 text-blue-500" />
+                        <CheckCheck className="h-3.5 w-3.5 text-slate-500" />
                       ) : (
                         <Check className="h-3.5 w-3.5 text-muted-foreground/50" />
                       )

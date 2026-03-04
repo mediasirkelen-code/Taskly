@@ -97,7 +97,7 @@ export default function Home() {
       <section className="relative overflow-hidden bg-gradient-to-b from-[#FBF8F4] to-white">
         {/* Subtle decorative shapes */}
         <div className="pointer-events-none absolute inset-0" aria-hidden="true">
-          <div className="absolute -top-20 right-1/3 h-80 w-80 rounded-full bg-blue-100/40 blur-3xl" />
+          <div className="absolute -top-20 right-1/3 h-80 w-80 rounded-full bg-slate-100/40 blur-3xl" />
           <div className="absolute bottom-0 -left-20 h-64 w-64 rounded-full bg-plum-100/30 blur-3xl" />
         </div>
 
@@ -105,37 +105,37 @@ export default function Home() {
           <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
             {/* Left: Content */}
             <RevealOnScroll direction="left">
-              <h1 className="text-5xl font-extrabold tracking-tight text-blue-900 sm:text-6xl lg:text-7xl lg:leading-[1.05]">
+              <h1 className="text-5xl font-extrabold tracking-tight text-slate-900 sm:text-6xl lg:text-7xl lg:leading-[1.05]">
                 Finn den perfekte{" "}
-                <span className="text-blue-700">fagpersonen</span> for jobben
+                <span className="text-slate-700">fagpersonen</span> for jobben
               </h1>
-              <p className="mt-6 max-w-lg text-xl text-foreground/60 leading-relaxed">
+              <p className="mt-3 max-w-lg text-xl text-foreground/80 leading-relaxed">
                 Beskriv jobben du trenger hjelp med og motta anbud fra
                 kvalifiserte håndverkere i ditt nærområde — helt gratis.
               </p>
 
               {/* Search bar */}
-              <form action="/opprett-jobb" method="GET" className="mt-10 flex max-w-lg items-center gap-0 rounded-2xl border border-border bg-white py-2 pl-2 pr-2 shadow-xl shadow-black/8">
+              <form action="/opprett-jobb" method="GET" className="mt-5 flex max-w-lg items-center gap-0 rounded-2xl border border-border bg-white py-2.5 pl-2.5 pr-2.5 shadow-xl shadow-black/8">
                 <div className="flex flex-1 items-center gap-2.5 pl-4">
-                  <Search className="size-4 shrink-0 text-foreground/60" />
+                  <Search className="size-5 shrink-0 text-foreground/60" />
                   <input
                     type="text"
                     name="beskrivelse"
                     placeholder="Hva trenger du hjelp med?"
-                    className="w-full bg-transparent text-sm text-foreground outline-none placeholder:text-foreground/60"
+                    className="w-full bg-transparent text-base text-foreground outline-none placeholder:text-foreground/70"
                   />
                 </div>
                 <div className="hidden sm:flex items-center gap-2.5 border-l border-border pl-4 pr-3">
-                  <MapPin className="size-4 shrink-0 text-foreground/60" />
+                  <MapPin className="size-5 shrink-0 text-foreground/60" />
                   <input
                     type="text"
                     name="sted"
                     placeholder="Postnr / Sted"
-                    className="w-28 bg-transparent text-sm text-foreground outline-none placeholder:text-foreground/60"
+                    className="w-28 bg-transparent text-base text-foreground outline-none placeholder:text-foreground/70"
                   />
                 </div>
-                <Button type="submit" variant="cta" size="sm" className="h-10 shrink-0 rounded-xl px-5 gap-1.5 text-sm">
-                  <Search className="size-3.5" />
+                <Button type="submit" variant="cta" size="sm" className="h-11 shrink-0 rounded-xl px-5 gap-1.5 text-base">
+                  <Search className="size-4" />
                   <span className="hidden sm:inline">Søk</span>
                 </Button>
               </form>
@@ -146,40 +146,25 @@ export default function Home() {
                   <Link
                     key={cat}
                     href={`/opprett-jobb?kategori=${cat.toLowerCase()}`}
-                    className="rounded-full border border-border bg-white px-5 py-2 text-sm font-medium text-foreground/70 transition-colors hover:border-primary hover:text-primary"
+                    className="rounded-full border border-border bg-white px-5 py-2.5 text-base font-medium text-foreground/80 transition-colors hover:border-primary hover:text-primary"
                   >
                     {cat}
                   </Link>
                 ))}
               </div>
 
-              {/* Trust stats */}
-              <div className="mt-10 flex flex-wrap items-center gap-6 text-sm font-medium text-foreground/50">
-                <div className="flex items-center gap-2">
-                  <ShieldCheck className="size-5 text-blue-700" />
-                  <span>1 200+ verifiserte bedrifter</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <Star className="size-5 fill-blue-700 text-blue-700" />
-                  <span>4.8 snittkarakter</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <CheckCircle className="size-5 text-blue-700" />
-                  <span>Gratis å bruke</span>
-                </div>
-              </div>
             </RevealOnScroll>
 
             {/* Right: Illustration */}
             <RevealOnScroll direction="right">
               <div className="hidden lg:flex items-center justify-center">
                 <Image
-                  src="/illustrations/hero-tools.svg"
+                  src="/illustrations/hero-tools-burst.png"
                   alt="Verktøy og hus — hjemmeprosjekt-illustrasjon"
-                  width={520}
-                  height={520}
+                  width={800}
+                  height={600}
                   priority
-                  className="w-full max-w-lg h-auto"
+                  className="w-full max-w-7xl h-auto scale-[1.08] pb-[50px]"
                 />
               </div>
             </RevealOnScroll>
@@ -188,23 +173,24 @@ export default function Home() {
       </section>
 
       {/* ─── Section 2: Trusted Partners ─── */}
-      <section className="bg-blue-900">
+      <section className="bg-slate-900">
         <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-          <div className="flex flex-wrap items-center justify-center gap-x-20 gap-y-8 sm:gap-x-28">
+          <div className="flex flex-wrap items-center justify-between gap-y-8">
             {[
-              { name: "Vipps", letter: "V" },
-              { name: "Gjensidige", letter: "G" },
-              { name: "DNB", letter: "DNB" },
-              { name: "OBOS", letter: "O" },
-              { name: "Norsk Eiendom", letter: "NE" },
+              { name: "Vipps", src: "/logos/partners/vipps.svg", width: 90, height: 30 },
+              { name: "Gjensidige", src: "/logos/partners/gjensidige.svg", width: 140, height: 30 },
+              { name: "DNB", src: "/logos/partners/dnb.svg", width: 80, height: 30 },
+              { name: "OBOS", src: "/logos/partners/obos.svg", width: 95, height: 30 },
+              { name: "Norsk Eiendom", src: "/logos/partners/norsk-eiendom.svg", width: 160, height: 30 },
             ].map((partner) => (
-              <div key={partner.name} className="flex items-center gap-3 opacity-40 transition-all hover:opacity-100">
-                <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-white/10 font-bold text-accent-foreground text-base">
-                  {partner.letter}
-                </div>
-                <span className="text-lg font-semibold tracking-tight text-white/80">
-                  {partner.name}
-                </span>
+              <div key={partner.name} className="opacity-40 transition-opacity hover:opacity-100 text-white">
+                <Image
+                  src={partner.src}
+                  alt={partner.name}
+                  width={partner.width}
+                  height={partner.height}
+                  className="h-7 w-auto [filter:brightness(0)_invert(1)]"
+                />
               </div>
             ))}
           </div>
@@ -244,9 +230,9 @@ export default function Home() {
                     slug={cat.slug}
                     name={cat.name}
                     size={200}
-                    className="h-28 w-28"
+                    className="h-36 w-36"
                   />
-                  <span className="flex items-center gap-1 text-sm font-medium text-foreground group-hover:text-primary transition-colors">
+                  <span className="flex items-center gap-1 text-base font-semibold text-foreground group-hover:text-primary transition-colors">
                     {cat.name}
                     <ArrowRight className="size-3 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all" />
                   </span>
@@ -281,17 +267,17 @@ export default function Home() {
           <StaggerChildren className="grid gap-6 md:grid-cols-3 md:gap-0">
             {[
               {
-                icon: "/icons/how-it-works/step-1-beskriv.png",
+                icon: "/illustrations/step-describe-job.png",
                 title: "Beskriv jobben",
                 description: "Fortell oss hva du trenger hjelp med — det tar bare et par minutter.",
               },
               {
-                icon: "/icons/how-it-works/step-2-anbud.png",
+                icon: "/illustrations/step-receive-offers.png",
                 title: "Motta anbud",
                 description: "Kvalifiserte håndverkere sender deg anbud med pris og tidsestimat.",
               },
               {
-                icon: "/icons/how-it-works/step-3-velg.png",
+                icon: "/illustrations/step-compare-choose.png",
                 title: "Velg og start",
                 description: "Sammenlign tilbudene og velg håndverkeren som passer best.",
               },
@@ -307,10 +293,11 @@ export default function Home() {
                   <Image
                     src={step.icon}
                     alt={step.title}
-                    width={80}
-                    height={80}
+                    width={160}
+                    height={160}
+                    className="h-32 w-32 md:h-40 md:w-40"
                   />
-                  <div className="absolute -top-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full bg-plum-500 text-[10px] font-bold text-white">
+                  <div className="absolute -top-1 -right-1 flex h-7 w-7 items-center justify-center rounded-full bg-plum-500 text-xs font-bold text-white">
                     {i + 1}
                   </div>
                 </div>
@@ -414,7 +401,7 @@ export default function Home() {
                   </p>
                   <div className="mt-5 flex items-center justify-between">
                     <div className="flex items-center gap-3">
-                      <div className="flex h-9 w-9 items-center justify-center rounded-full bg-blue-100 text-xs font-bold text-primary">
+                      <div className="flex h-9 w-9 items-center justify-center rounded-full bg-slate-100 text-xs font-bold text-primary">
                         {review.name.split(" ").map(n => n[0]).join("")}
                       </div>
                       <div>
@@ -434,7 +421,7 @@ export default function Home() {
       </section>
 
       {/* ─── Section 7: Mid-page Search CTA ─── */}
-      <section className="bg-blue-50 border-y border-blue-100">
+      <section className="bg-slate-50 border-y border-slate-100">
         <div className="mx-auto max-w-3xl px-4 py-14 sm:px-6 lg:px-8 text-center">
           <RevealOnScroll>
             <h2 className="text-2xl font-bold text-foreground sm:text-3xl">
@@ -450,7 +437,7 @@ export default function Home() {
                 <input
                   type="text"
                   placeholder="Hva trenger du hjelp med?"
-                  className="h-12 w-full rounded-xl border border-blue-200 bg-white pl-10 pr-4 text-sm outline-none placeholder:text-muted-foreground focus:ring-2 focus:ring-primary/20"
+                  className="h-12 w-full rounded-xl border border-slate-200 bg-white pl-10 pr-4 text-sm outline-none placeholder:text-muted-foreground focus:ring-2 focus:ring-primary/20"
                 />
               </div>
               <Button variant="cta" size="lg" className="h-12 rounded-xl px-8">
@@ -494,7 +481,7 @@ export default function Home() {
             {blogPosts.map((post, i) => {
               const pillStyles = [
                 "bg-plum-50 text-plum-600",
-                "bg-blue-50 text-blue-700",
+                "bg-slate-50 text-slate-700",
                 "bg-muted text-foreground",
               ];
               return (
@@ -531,7 +518,7 @@ export default function Home() {
       </section>
 
       {/* ─── Section 9: Business CTA ─── */}
-      <section className="bg-blue-900 text-white">
+      <section className="bg-slate-900 text-white">
         <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
           <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
             <RevealOnScroll direction="left">

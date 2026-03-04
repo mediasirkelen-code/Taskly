@@ -20,7 +20,7 @@ export function CTASection({
   const isDark = variant === "dark";
 
   return (
-    <section className={isDark ? "bg-blue-900 text-white" : "bg-secondary"}>
+    <section className={isDark ? "bg-slate-900 text-white" : "bg-secondary"}>
       <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
         <RevealOnScroll className="mx-auto max-w-2xl text-center">
           <h2

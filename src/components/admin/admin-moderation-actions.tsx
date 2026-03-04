@@ -80,7 +80,7 @@ export function AdminModerationActions({ jobId, currentStatus, onModerated }: Ad
             value={note}
             onChange={(e) => setNote(e.target.value)}
             placeholder={showNoteForm === "rejected" ? "Grunn for avvisning (pakrevd)..." : "Merknad (valgfritt)..."}
-            className="w-full rounded-lg border border-gray-300 p-2 text-sm outline-none focus:border-blue-600 focus:ring-1 focus:ring-blue-600"
+            className="w-full rounded-lg border border-gray-300 p-2 text-sm outline-none focus:border-slate-600 focus:ring-1 focus:ring-slate-600"
             rows={2}
           />
           <div className="flex gap-2">

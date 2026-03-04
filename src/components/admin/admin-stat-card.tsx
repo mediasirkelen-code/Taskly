@@ -12,13 +12,13 @@ interface AdminStatCardProps {
 }
 
 const variantStyles = {
-  teal: "bg-blue-700/5",
+  teal: "bg-slate-700/5",
   terracotta: "bg-plum-600/8",
   danger: "bg-red-50",
 };
 
 const iconStyles = {
-  teal: "text-blue-700",
+  teal: "text-slate-700",
   terracotta: "text-plum-600",
   danger: "text-red-600",
 };
@@ -38,7 +38,7 @@ export function AdminStatCard({
     <Component
       onClick={onClick}
       className={cn(
-        "rounded-xl border border-blue-900/6 bg-white p-5 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md",
+        "rounded-xl border border-slate-900/6 bg-white p-5 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md",
         onClick && "cursor-pointer text-left w-full",
         className
       )}
@@ -83,7 +83,7 @@ export function AdminStatCard({
       <div
         className={cn(
           "text-2xl font-bold tracking-tight",
-          variant === "danger" ? "text-red-600" : "text-blue-900"
+          variant === "danger" ? "text-red-600" : "text-slate-900"
         )}
         style={{ fontFeatureSettings: "'tnum'" }}
       >

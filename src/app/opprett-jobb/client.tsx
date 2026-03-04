@@ -411,9 +411,9 @@ export function OpprettJobbClient({ categories, repostData }: OpprettJobbClientP
                                 onClick={() => toggleCategory(cat.slug)}
                                 className={`group flex items-center gap-3 rounded-lg border-2 px-3 py-3 text-left transition-all cursor-pointer ${
                                   isSelected
-                                    ? "border-primary bg-blue-50 shadow-sm"
+                                    ? "border-primary bg-slate-50 shadow-sm"
                                     : isPreHighlighted
-                                      ? "border-primary/50 bg-blue-50/50 shadow-sm"
+                                      ? "border-primary/50 bg-slate-50/50 shadow-sm"
                                       : "border-transparent bg-white hover:border-muted hover:shadow-sm"
                                 }`}
                               >
@@ -628,7 +628,7 @@ export function OpprettJobbClient({ categories, repostData }: OpprettJobbClientP
                   {selectedCats.map((cat) => (
                     <span
                       key={cat.id}
-                      className="inline-flex items-center gap-1.5 rounded-full bg-blue-50 border border-primary/20 px-3 py-1 text-xs font-medium text-primary"
+                      className="inline-flex items-center gap-1.5 rounded-full bg-slate-50 border border-primary/20 px-3 py-1 text-xs font-medium text-primary"
                     >
                       <CategoryIcon
                         slug={cat.slug}

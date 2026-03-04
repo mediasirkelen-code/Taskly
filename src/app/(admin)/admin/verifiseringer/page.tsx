@@ -78,7 +78,7 @@ function Initials({ name }: { name: string | null }) {
     : "?";
 
   return (
-    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-blue-700/10 text-xs font-semibold text-blue-700">
+    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-slate-700/10 text-xs font-semibold text-slate-700">
       {initials}
     </div>
   );
@@ -272,7 +272,7 @@ function VerificationCard({
               href={`https://data.brreg.no/enhetsregisteret/oppslag/enheter/${business.org_number}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-4 inline-flex items-center gap-1.5 text-xs font-medium text-blue-700 hover:text-blue-900 hover:underline"
+              className="mt-4 inline-flex items-center gap-1.5 text-xs font-medium text-slate-700 hover:text-slate-900 hover:underline"
             >
               <ExternalLink className="h-3.5 w-3.5" />
               Se i Brreg
@@ -494,8 +494,8 @@ export default function VerifiseringerPage() {
     <div className="space-y-6">
       {/* Page header */}
       <div className="flex items-center gap-3">
-        <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-blue-100">
-          <ShieldCheck className="h-5 w-5 text-blue-700" />
+        <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-slate-100">
+          <ShieldCheck className="h-5 w-5 text-slate-700" />
         </div>
         <div>
           <h1 className="text-2xl font-bold text-gray-900">Verifiseringer</h1>
@@ -514,7 +514,7 @@ export default function VerifiseringerPage() {
             className={cn(
               "rounded-full px-4 py-1.5 text-sm font-medium transition-colors",
               tab === key
-                ? "bg-blue-700 text-white"
+                ? "bg-slate-700 text-white"
                 : "text-gray-600 hover:bg-gray-100"
             )}
           >

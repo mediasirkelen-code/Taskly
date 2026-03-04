@@ -25,7 +25,7 @@ const ENTITY_FILTERS = [
 ];
 
 const ENTITY_BADGE_STYLES: Record<string, string> = {
-  user: "bg-blue-100 text-blue-700",
+  user: "bg-slate-100 text-slate-700",
   job: "bg-purple-100 text-purple-700",
   payment: "bg-yellow-100 text-yellow-700",
   dispute: "bg-red-100 text-red-700",
@@ -163,7 +163,7 @@ export default function AktivitetsloggPage() {
               className={cn(
                 "rounded-full px-3 py-1 text-sm font-medium transition-colors",
                 entityType === f.value
-                  ? "bg-blue-700 text-white"
+                  ? "bg-slate-700 text-white"
                   : "text-gray-600 hover:bg-gray-100"
               )}
             >
@@ -176,7 +176,7 @@ export default function AktivitetsloggPage() {
       {/* Data table */}
       {loading ? (
         <div className="flex items-center justify-center py-12">
-          <div className="h-8 w-8 animate-spin rounded-full border-4 border-gray-200 border-t-blue-600" />
+          <div className="h-8 w-8 animate-spin rounded-full border-4 border-gray-200 border-t-slate-600" />
         </div>
       ) : (
         <AdminDataTable

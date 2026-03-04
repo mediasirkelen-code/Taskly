@@ -172,8 +172,8 @@ export function ImageUploadZone({
           className={cn(
             "flex flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed p-6 text-center transition-colors cursor-pointer",
             isDragging
-              ? "border-primary bg-blue-50"
-              : "border-muted bg-background hover:border-primary/40 hover:bg-blue-50/50",
+              ? "border-primary bg-slate-50"
+              : "border-muted bg-background hover:border-primary/40 hover:bg-slate-50/50",
             isUploading && "pointer-events-none opacity-60"
           )}
         >

@@ -37,7 +37,7 @@ const STATUS_STYLES: Record<string, string> = {
   completed: "bg-green-100 text-green-700",
   pending: "bg-yellow-100 text-yellow-700",
   failed: "bg-red-100 text-red-700",
-  refunded: "bg-blue-100 text-blue-700",
+  refunded: "bg-slate-100 text-slate-700",
 };
 
 const STATUS_LABELS: Record<string, string> = {
@@ -207,7 +207,7 @@ export default function BetalingerPage() {
               className={cn(
                 "rounded-full px-3 py-1 text-sm font-medium transition-colors",
                 period === f.value
-                  ? "bg-blue-700 text-white"
+                  ? "bg-slate-700 text-white"
                   : "text-gray-600 hover:bg-gray-100"
               )}
             >
@@ -220,7 +220,7 @@ export default function BetalingerPage() {
       {/* Data table */}
       {loading ? (
         <div className="flex items-center justify-center py-12">
-          <div className="h-8 w-8 animate-spin rounded-full border-4 border-gray-200 border-t-blue-600" />
+          <div className="h-8 w-8 animate-spin rounded-full border-4 border-gray-200 border-t-slate-600" />
         </div>
       ) : (
         <AdminDataTable

@@ -457,7 +457,7 @@ export function ProfileForm({
                             onClick={() => toggleCategory(cat.slug)}
                             className={`group flex items-center gap-2.5 rounded-lg border-2 p-2.5 text-left transition-all cursor-pointer ${
                               isSelected
-                                ? "border-primary bg-blue-50 shadow-sm"
+                                ? "border-primary bg-slate-50 shadow-sm"
                                 : "border-transparent bg-white hover:border-muted hover:shadow-sm"
                             }`}
                           >

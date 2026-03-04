@@ -261,7 +261,7 @@ export function EditJobForm({ job, categories }: EditJobFormProps) {
                 return (
                   <span
                     key={id}
-                    className="inline-flex items-center gap-1.5 rounded-full bg-blue-50 border border-primary/20 px-3 py-1 text-xs font-medium text-primary"
+                    className="inline-flex items-center gap-1.5 rounded-full bg-slate-50 border border-primary/20 px-3 py-1 text-xs font-medium text-primary"
                   >
                     <CategoryIcon
                       slug={cat.slug}
@@ -372,7 +372,7 @@ export function EditJobForm({ job, categories }: EditJobFormProps) {
                                   onClick={() => toggleCategory(cat.slug)}
                                   className={`group flex items-center gap-2.5 rounded-lg border-2 p-2.5 text-left transition-all cursor-pointer ${
                                     isSelected
-                                      ? "border-primary bg-blue-50 shadow-sm"
+                                      ? "border-primary bg-slate-50 shadow-sm"
                                       : "border-transparent bg-white hover:border-muted hover:shadow-sm"
                                   }`}
                                 >

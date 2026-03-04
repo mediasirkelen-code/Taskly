@@ -117,7 +117,7 @@ export default function OppdragDetailPage() {
   if (loading) {
     return (
       <div className="flex items-center justify-center py-24">
-        <div className="h-8 w-8 animate-spin rounded-full border-4 border-gray-200 border-t-blue-600" />
+        <div className="h-8 w-8 animate-spin rounded-full border-4 border-gray-200 border-t-slate-600" />
       </div>
     );
   }
@@ -162,7 +162,7 @@ export default function OppdragDetailPage() {
                 <Badge
                   className={cn(
                     "text-xs",
-                    job.status === "open" && "bg-blue-100 text-blue-700",
+                    job.status === "open" && "bg-slate-100 text-slate-700",
                     job.status === "in_progress" && "bg-yellow-100 text-yellow-700",
                     job.status === "completed" && "bg-green-100 text-green-700",
                     job.status === "cancelled" && "bg-gray-100 text-gray-600"
@@ -237,7 +237,7 @@ export default function OppdragDetailPage() {
           <Card className="border-gray-200">
             <CardHeader>
               <CardTitle className="flex items-center gap-2 text-lg text-gray-900">
-                <Briefcase className="h-5 w-5 text-blue-600" />
+                <Briefcase className="h-5 w-5 text-slate-600" />
                 Tilbud ({bids.length})
               </CardTitle>
             </CardHeader>
@@ -302,7 +302,7 @@ export default function OppdragDetailPage() {
             </CardHeader>
             <CardContent>
               <div className="flex items-center gap-3">
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-blue-100 text-lg font-bold text-blue-700">
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-slate-100 text-lg font-bold text-slate-700">
                   {getInitials(job.profiles?.full_name || null)}
                 </div>
                 <div className="min-w-0">
@@ -311,7 +311,7 @@ export default function OppdragDetailPage() {
                   </p>
                   <button
                     onClick={() => router.push(`/admin/brukere/${job.consumer_id}`)}
-                    className="text-sm text-blue-600 hover:text-blue-700 hover:underline"
+                    className="text-sm text-slate-600 hover:text-slate-700 hover:underline"
                   >
                     Se brukerprofil
                   </button>

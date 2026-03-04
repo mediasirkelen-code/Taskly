@@ -99,7 +99,7 @@ export function AdminTopNav() {
   const isSecondaryActive = SECONDARY_NAV.some((item) => isActive(item.href));
 
   return (
-    <nav className="sticky top-0 z-40 bg-blue-900">
+    <nav className="sticky top-0 z-40 bg-slate-900">
       <div className="mx-auto flex h-14 max-w-screen-2xl items-center justify-between px-4 sm:px-6 lg:px-8">
         {/* Left: Logo + nav */}
         <div className="flex items-center gap-6">
@@ -167,7 +167,7 @@ export function AdminTopNav() {
               </button>
 
               {moreOpen && (
-                <div className="absolute left-0 top-full z-50 mt-1 w-48 rounded-lg border border-white/10 bg-blue-900 py-1 shadow-xl">
+                <div className="absolute left-0 top-full z-50 mt-1 w-48 rounded-lg border border-white/10 bg-slate-900 py-1 shadow-xl">
                   {SECONDARY_NAV.map((item) => {
                     const Icon = item.icon;
                     const active = isActive(item.href);
@@ -222,7 +222,7 @@ export function AdminTopNav() {
                 <Menu className="h-5 w-5 text-white/60" />
               </button>
             </SheetTrigger>
-            <SheetContent side="left" className="w-64 bg-blue-900 p-0 text-white border-blue-900">
+            <SheetContent side="left" className="w-64 bg-slate-900 p-0 text-white border-slate-900">
               {/* Mobile nav content */}
               <div className="flex h-14 items-center gap-2.5 border-b border-white/10 px-4">
                 <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-white/10">

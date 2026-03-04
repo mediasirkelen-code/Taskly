@@ -47,7 +47,7 @@ export default function RegisterPage() {
         </div>
       )}
       {success && (
-        <div className="bg-blue-50 text-blue-700 text-sm p-3 rounded-md mb-4">
+        <div className="bg-slate-50 text-slate-700 text-sm p-3 rounded-md mb-4">
           {success}
         </div>
       )}
@@ -58,7 +58,7 @@ export default function RegisterPage() {
           <div className="grid grid-cols-2 gap-4">
             <button
               onClick={() => setRole("consumer")}
-              className="flex flex-col items-center gap-3 p-6 border-2 rounded-lg hover:border-primary hover:bg-blue-50/50 transition-colors"
+              className="flex flex-col items-center gap-3 p-6 border-2 rounded-lg hover:border-primary hover:bg-slate-50/50 transition-colors"
             >
               <User className="h-8 w-8" />
               <div className="text-center">
@@ -70,7 +70,7 @@ export default function RegisterPage() {
             </button>
             <button
               onClick={() => setRole("business")}
-              className="flex flex-col items-center gap-3 p-6 border-2 rounded-lg hover:border-primary hover:bg-blue-50/50 transition-colors"
+              className="flex flex-col items-center gap-3 p-6 border-2 rounded-lg hover:border-primary hover:bg-slate-50/50 transition-colors"
             >
               <Building2 className="h-8 w-8" />
               <div className="text-center">

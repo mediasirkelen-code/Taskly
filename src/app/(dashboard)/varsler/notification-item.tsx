@@ -32,13 +32,13 @@ const ICON_MAP: Record<
 > = {
   new_bid: {
     icon: Gavel,
-    bgClass: "bg-blue-50",
-    textClass: "text-blue-600",
+    bgClass: "bg-slate-50",
+    textClass: "text-slate-600",
   },
   message: {
     icon: MessageSquare,
-    bgClass: "bg-blue-50",
-    textClass: "text-blue-600",
+    bgClass: "bg-slate-50",
+    textClass: "text-slate-600",
   },
   bid_accepted: {
     icon: CheckCircle,

@@ -164,7 +164,7 @@ export default function BrukerDetailPage() {
   if (loading) {
     return (
       <div className="flex items-center justify-center py-24">
-        <div className="h-8 w-8 animate-spin rounded-full border-4 border-gray-200 border-t-blue-600" />
+        <div className="h-8 w-8 animate-spin rounded-full border-4 border-gray-200 border-t-slate-600" />
       </div>
     );
   }
@@ -197,7 +197,7 @@ export default function BrukerDetailPage() {
                   "flex h-16 w-16 shrink-0 items-center justify-center rounded-full text-xl font-bold",
                   profile.role === "business"
                     ? "bg-purple-100 text-purple-700"
-                    : "bg-blue-100 text-blue-700"
+                    : "bg-slate-100 text-slate-700"
                 )}
               >
                 {getInitials(profile.full_name)}
@@ -214,7 +214,7 @@ export default function BrukerDetailPage() {
                   <Badge
                     className={cn(
                       "text-xs",
-                      profile.role === "consumer" && "bg-blue-100 text-blue-700",
+                      profile.role === "consumer" && "bg-slate-100 text-slate-700",
                       profile.role === "business" && "bg-purple-100 text-purple-700",
                       profile.role === "admin" && "bg-yellow-100 text-yellow-700"
                     )}
@@ -384,7 +384,7 @@ export default function BrukerDetailPage() {
                       <Badge
                         className={cn(
                           "ml-3 shrink-0 text-xs",
-                          job.status === "open" && "bg-blue-100 text-blue-700",
+                          job.status === "open" && "bg-slate-100 text-slate-700",
                           job.status === "in_progress" &&
                             "bg-yellow-100 text-yellow-700",
                           job.status === "completed" &&
@@ -520,7 +520,7 @@ export default function BrukerDetailPage() {
               value={suspendReason}
               onChange={(e) => setSuspendReason(e.target.value)}
               placeholder="Beskriv grunnen til suspendering..."
-              className="mt-1 w-full rounded-lg border border-gray-200 px-3 py-2 text-sm text-gray-900 placeholder:text-gray-400 focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
+              className="mt-1 w-full rounded-lg border border-gray-200 px-3 py-2 text-sm text-gray-900 placeholder:text-gray-400 focus:border-slate-500 focus:outline-none focus:ring-1 focus:ring-slate-500"
             />
           </div>
 

@@ -54,8 +54,8 @@ export default function TvisterPage() {
     <div className="space-y-6">
       {/* Page header */}
       <div className="flex items-center gap-3">
-        <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-blue-100">
-          <Scale className="h-5 w-5 text-blue-700" />
+        <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-slate-100">
+          <Scale className="h-5 w-5 text-slate-700" />
         </div>
         <div>
           <h1 className="text-2xl font-bold text-gray-900">Tvister</h1>
@@ -72,7 +72,7 @@ export default function TvisterPage() {
           className={cn(
             "rounded-full px-4 py-1.5 text-sm font-medium transition-colors",
             tab === "open"
-              ? "bg-blue-700 text-white"
+              ? "bg-slate-700 text-white"
               : "text-gray-600 hover:bg-gray-100"
           )}
         >
@@ -83,7 +83,7 @@ export default function TvisterPage() {
           className={cn(
             "rounded-full px-4 py-1.5 text-sm font-medium transition-colors",
             tab === "resolved"
-              ? "bg-blue-700 text-white"
+              ? "bg-slate-700 text-white"
               : "text-gray-600 hover:bg-gray-100"
           )}
         >
@@ -94,7 +94,7 @@ export default function TvisterPage() {
       {/* Content */}
       {loading ? (
         <div className="flex items-center justify-center py-12">
-          <div className="h-8 w-8 animate-spin rounded-full border-4 border-gray-200 border-t-blue-600" />
+          <div className="h-8 w-8 animate-spin rounded-full border-4 border-gray-200 border-t-slate-600" />
         </div>
       ) : filtered.length === 0 ? (
         <div className="flex flex-col items-center justify-center py-16 text-center">
