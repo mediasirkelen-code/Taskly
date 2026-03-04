@@ -94,86 +94,63 @@ export default function Home() {
   return (
     <>
       {/* ─── Section 1: Hero ─── */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-[#FBF8F4] to-white">
-        {/* Subtle decorative shapes */}
-        <div className="pointer-events-none absolute inset-0" aria-hidden="true">
-          <div className="absolute -top-20 right-1/3 h-80 w-80 rounded-full bg-slate-100/40 blur-3xl" />
-          <div className="absolute bottom-0 -left-20 h-64 w-64 rounded-full bg-rose-100/30 blur-3xl" />
-        </div>
+      <section className="relative overflow-hidden bg-navy-950 pb-16">
+        <div className="relative mx-auto max-w-4xl px-4 py-20 sm:px-6 sm:py-28 lg:px-8 lg:py-36 text-center">
+          <RevealOnScroll>
+            <h1 className="text-5xl font-extrabold tracking-tight text-white sm:text-6xl lg:text-7xl lg:leading-[1.05]">
+              Finn den rette{" "}
+              <span className="text-coral-600">håndverkeren</span>
+            </h1>
+            <p className="mt-5 mx-auto max-w-2xl text-xl text-navy-200 leading-relaxed">
+              Beskriv jobben du trenger hjelp med og motta anbud fra
+              kvalifiserte håndverkere i ditt nærområde — helt gratis.
+            </p>
 
-        <div className="relative mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-24 lg:px-8 lg:py-32">
-          <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
-            {/* Left: Content */}
-            <RevealOnScroll direction="left">
-              <h1 className="text-5xl font-extrabold tracking-tight text-slate-900 sm:text-6xl lg:text-7xl lg:leading-[1.05]">
-                Finn den perfekte{" "}
-                <span className="text-slate-700">fagpersonen</span> for jobben
-              </h1>
-              <p className="mt-3 max-w-lg text-xl text-foreground/80 leading-relaxed">
-                Beskriv jobben du trenger hjelp med og motta anbud fra
-                kvalifiserte håndverkere i ditt nærområde — helt gratis.
-              </p>
-
-              {/* Search bar */}
-              <form action="/opprett-jobb" method="GET" className="mt-5 flex max-w-lg items-center gap-0 rounded-2xl border border-border bg-white py-2.5 pl-2.5 pr-2.5 shadow-xl shadow-black/8">
-                <div className="flex flex-1 items-center gap-2.5 pl-4">
-                  <Search className="size-5 shrink-0 text-foreground/60" />
-                  <input
-                    type="text"
-                    name="beskrivelse"
-                    placeholder="Hva trenger du hjelp med?"
-                    className="w-full bg-transparent text-base text-foreground outline-none placeholder:text-foreground/70"
-                  />
-                </div>
-                <div className="hidden sm:flex items-center gap-2.5 border-l border-border pl-4 pr-3">
-                  <MapPin className="size-5 shrink-0 text-foreground/60" />
-                  <input
-                    type="text"
-                    name="sted"
-                    placeholder="Postnr / Sted"
-                    className="w-28 bg-transparent text-base text-foreground outline-none placeholder:text-foreground/70"
-                  />
-                </div>
-                <Button type="submit" variant="cta" size="sm" className="h-11 shrink-0 rounded-xl px-5 gap-1.5 text-base">
-                  <Search className="size-4" />
-                  <span className="hidden sm:inline">Søk</span>
-                </Button>
-              </form>
-
-              {/* Popular category pills */}
-              <div className="mt-5 flex flex-wrap gap-2.5">
-                {["Baderom", "Maling", "Elektriker", "Snekker", "Kjøkken", "Rørlegger"].map((cat) => (
-                  <Link
-                    key={cat}
-                    href={`/opprett-jobb?kategori=${cat.toLowerCase()}`}
-                    className="rounded-full border border-border bg-white px-5 py-2.5 text-base font-medium text-foreground/80 transition-colors hover:border-primary hover:text-primary"
-                  >
-                    {cat}
-                  </Link>
-                ))}
-              </div>
-
-            </RevealOnScroll>
-
-            {/* Right: Illustration */}
-            <RevealOnScroll direction="right">
-              <div className="hidden lg:flex items-center justify-center">
-                <Image
-                  src="/illustrations/hero-tools-burst.png"
-                  alt="Verktøy og hus — hjemmeprosjekt-illustrasjon"
-                  width={800}
-                  height={600}
-                  priority
-                  className="w-full max-w-7xl h-auto scale-[1.08] pb-[50px]"
+            {/* Search bar */}
+            <form
+              action="/opprett-jobb"
+              method="GET"
+              className="mt-8 mx-auto flex max-w-xl items-center gap-0 rounded-[14px] bg-white p-2 shadow-2xl shadow-black/20"
+            >
+              <div className="flex flex-1 items-center gap-2.5 pl-4">
+                <Search className="size-5 shrink-0 text-hp-muted" />
+                <input
+                  type="text"
+                  name="beskrivelse"
+                  placeholder="Hva trenger du hjelp med?"
+                  className="w-full bg-transparent text-base text-navy-950 outline-none placeholder:text-hp-muted"
                 />
               </div>
-            </RevealOnScroll>
-          </div>
+              <Button
+                type="submit"
+                className="h-11 shrink-0 rounded-[10px] px-6 bg-coral-600 text-white font-bold hover:bg-coral-500 shadow-[0_4px_14px_rgba(208,90,78,0.25)]"
+              >
+                <Search className="size-4" />
+                <span className="hidden sm:inline">Søk</span>
+              </Button>
+            </form>
+
+            {/* Category pills */}
+            <div className="mt-6 flex flex-wrap justify-center gap-2.5">
+              {["Baderom", "Maling", "Elektriker", "Snekker", "Kjøkken", "Rørlegger"].map((cat) => (
+                <Link
+                  key={cat}
+                  href={`/opprett-jobb?kategori=${cat.toLowerCase()}`}
+                  className="rounded-full border border-white/20 bg-white/10 px-5 py-2.5 text-base font-medium text-navy-200 transition-colors hover:bg-white/20 hover:text-white"
+                >
+                  {cat}
+                </Link>
+              ))}
+            </div>
+          </RevealOnScroll>
         </div>
+
+        {/* Curved cream transition */}
+        <div className="absolute bottom-0 left-0 right-0 h-16 bg-hp-cream rounded-t-[32px]" />
       </section>
 
       {/* ─── Section 2: Trusted Partners ─── */}
-      <section className="bg-slate-900">
+      <section className="bg-white border-b border-sandstone">
         <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
           <div className="flex flex-wrap items-center justify-between gap-y-8">
             {[
@@ -183,13 +160,13 @@ export default function Home() {
               { name: "OBOS", src: "/logos/partners/obos.svg", width: 95, height: 30 },
               { name: "Norsk Eiendom", src: "/logos/partners/norsk-eiendom.svg", width: 160, height: 30 },
             ].map((partner) => (
-              <div key={partner.name} className="opacity-40 transition-opacity hover:opacity-100 text-white">
+              <div key={partner.name} className="opacity-40 transition-opacity hover:opacity-100">
                 <Image
                   src={partner.src}
                   alt={partner.name}
                   width={partner.width}
                   height={partner.height}
-                  className="h-7 w-auto [filter:brightness(0)_invert(1)]"
+                  className="h-7 w-auto"
                 />
               </div>
             ))}
@@ -198,21 +175,21 @@ export default function Home() {
       </section>
 
       {/* ─── Section 3: Popular Categories ─── */}
-      <section className="bg-white">
+      <section className="bg-hp-cream">
         <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
           <RevealOnScroll>
             <div className="flex items-end justify-between mb-10">
               <div>
-                <h2 className="text-2xl font-bold text-foreground sm:text-3xl">
+                <h2 className="text-2xl font-bold text-navy-950 sm:text-3xl">
                   Populære tjenester
                 </h2>
-                <p className="mt-2 text-muted-foreground">
+                <p className="mt-2 text-hp-muted">
                   Utforsk de mest etterspurte kategoriene
                 </p>
               </div>
               <Link
                 href="/tjenester"
-                className="hidden sm:flex items-center gap-1 text-sm font-medium text-primary hover:underline"
+                className="hidden sm:flex items-center gap-1 text-sm font-medium text-coral-600 hover:underline"
               >
                 Se alle <ArrowRight className="size-4" />
               </Link>
@@ -224,7 +201,7 @@ export default function Home() {
               <StaggerChild key={cat.slug}>
                 <Link
                   href={`/opprett-jobb?kategori=${cat.slug}`}
-                  className="group flex flex-col items-center gap-4 rounded-xl border border-muted bg-white p-5 pt-6 pb-5 transition-all hover:border-primary/40 hover:shadow-md hover:bg-primary/[0.03] h-full"
+                  className="group flex flex-col items-center gap-4 rounded-[14px] border border-sandstone bg-white p-5 pt-6 pb-5 transition-all hover:border-coral-600 hover:shadow-md hover:shadow-coral-600/10 h-full"
                 >
                   <CategoryIcon
                     slug={cat.slug}
@@ -232,7 +209,7 @@ export default function Home() {
                     size={200}
                     className="h-36 w-36"
                   />
-                  <span className="flex items-center gap-1 text-base font-semibold text-foreground group-hover:text-primary transition-colors">
+                  <span className="flex items-center gap-1 text-base font-semibold text-navy-950 group-hover:text-coral-600 transition-colors">
                     {cat.name}
                     <ArrowRight className="size-3 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all" />
                   </span>
@@ -244,7 +221,7 @@ export default function Home() {
           <div className="mt-6 text-center sm:hidden">
             <Link
               href="/tjenester"
-              className="inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline"
+              className="inline-flex items-center gap-1 text-sm font-medium text-coral-600 hover:underline"
             >
               Se alle kategorier <ArrowRight className="size-4" />
             </Link>
@@ -253,65 +230,75 @@ export default function Home() {
       </section>
 
       {/* ─── Section 4: How It Works ─── */}
-      <section id="slik-fungerer-det" className="bg-white overflow-hidden">
+      <section id="slik-fungerer-det" className="bg-hp-cream overflow-hidden">
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
           <RevealOnScroll className="text-center mb-16">
-            <p className="text-sm font-semibold text-primary mb-2">
+            <p className="text-sm font-semibold text-coral-600 mb-2">
               Enklere enn du tror
             </p>
-            <h2 className="text-3xl font-bold text-foreground sm:text-4xl">
+            <h2 className="text-3xl font-bold text-navy-950 sm:text-4xl">
               Slik fungerer det
             </h2>
           </RevealOnScroll>
 
-          <StaggerChildren className="grid gap-6 md:grid-cols-3 md:gap-0">
-            {[
-              {
-                icon: "/illustrations/step-describe-job.png",
-                title: "Beskriv jobben",
-                description: "Fortell oss hva du trenger hjelp med — det tar bare et par minutter.",
-              },
-              {
-                icon: "/illustrations/step-receive-offers.png",
-                title: "Motta anbud",
-                description: "Kvalifiserte håndverkere sender deg anbud med pris og tidsestimat.",
-              },
-              {
-                icon: "/illustrations/step-compare-choose.png",
-                title: "Velg og start",
-                description: "Sammenlign tilbudene og velg håndverkeren som passer best.",
-              },
-            ].map((step, i) => (
-              <StaggerChild key={step.title} className="relative flex flex-col items-center text-center px-4 md:px-8">
-                {/* Connecting line between steps (desktop only) */}
-                {i < 2 && (
-                  <div className="hidden md:block absolute top-10 left-[calc(50%+2.5rem)] w-[calc(100%-5rem)] border-t border-muted" />
-                )}
+          <div className="rounded-[18px] bg-white p-8 md:p-12 border border-sandstone">
+            <StaggerChildren className="grid gap-6 md:grid-cols-3 md:gap-0">
+              {[
+                {
+                  icon: "/illustrations/step-describe-job.png",
+                  title: "Beskriv jobben",
+                  description: "Fortell oss hva du trenger hjelp med — det tar bare et par minutter.",
+                  circleBg: "bg-navy-950",
+                },
+                {
+                  icon: "/illustrations/step-receive-offers.png",
+                  title: "Motta anbud",
+                  description: "Kvalifiserte håndverkere sender deg anbud med pris og tidsestimat.",
+                  circleBg: "bg-navy-600",
+                },
+                {
+                  icon: "/illustrations/step-compare-choose.png",
+                  title: "Velg og start",
+                  description: "Sammenlign tilbudene og velg håndverkeren som passer best.",
+                  circleBg: "bg-coral-600",
+                },
+              ].map((step, i) => (
+                <StaggerChild key={step.title} className="relative flex flex-col items-center text-center px-4 md:px-8">
+                  {/* Connecting line between steps (desktop only) */}
+                  {i < 2 && (
+                    <div className="hidden md:block absolute top-10 left-[calc(50%+2.5rem)] w-[calc(100%-5rem)] border-t border-sandstone" />
+                  )}
 
-                {/* Custom illustration with number badge */}
-                <div className="relative mb-5">
-                  <Image
-                    src={step.icon}
-                    alt={step.title}
-                    width={160}
-                    height={160}
-                    className="h-32 w-32 md:h-40 md:w-40"
-                  />
-                  <div className="absolute -top-1 -right-1 flex h-7 w-7 items-center justify-center rounded-full bg-rose-500 text-xs font-bold text-white">
-                    {i + 1}
+                  {/* Custom illustration with number badge */}
+                  <div className="relative mb-5">
+                    <Image
+                      src={step.icon}
+                      alt={step.title}
+                      width={160}
+                      height={160}
+                      className="h-32 w-32 md:h-40 md:w-40"
+                    />
+                    <div className={`absolute -top-1 -right-1 flex h-7 w-7 items-center justify-center rounded-full ${step.circleBg} text-xs font-bold text-white`}>
+                      {i + 1}
+                    </div>
                   </div>
-                </div>
 
-                <h3 className="text-lg font-bold text-foreground">{step.title}</h3>
-                <p className="mt-2 text-sm text-muted-foreground leading-relaxed max-w-xs">
-                  {step.description}
-                </p>
-              </StaggerChild>
-            ))}
-          </StaggerChildren>
+                  <h3 className="text-lg font-bold text-navy-950">{step.title}</h3>
+                  <p className="mt-2 text-sm text-hp-muted leading-relaxed max-w-xs">
+                    {step.description}
+                  </p>
+                </StaggerChild>
+              ))}
+            </StaggerChildren>
+          </div>
 
           <RevealOnScroll className="mt-16 text-center">
-            <Button variant="cta" size="xl" asChild>
+            <Button
+              variant="cta"
+              size="xl"
+              asChild
+              className="bg-coral-600 hover:bg-coral-500 focus-visible:ring-coral-600/50 shadow-[0_4px_14px_rgba(208,90,78,0.25)]"
+            >
               <Link href="/opprett-jobb">Legg ut jobb gratis</Link>
             </Button>
           </RevealOnScroll>
@@ -319,13 +306,13 @@ export default function Home() {
       </section>
 
       {/* ─── Section 5: Trust Cards ─── */}
-      <section className="bg-secondary">
+      <section className="bg-hp-cream">
         <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
           <RevealOnScroll className="text-center mb-12">
-            <p className="text-sm font-semibold text-primary mb-2">
+            <p className="text-sm font-semibold text-coral-600 mb-2">
               Trygt valg
             </p>
-            <h2 className="text-3xl font-bold text-foreground sm:text-4xl">
+            <h2 className="text-3xl font-bold text-navy-950 sm:text-4xl">
               Derfor velger tusenvis Taskly
             </h2>
           </RevealOnScroll>
@@ -333,7 +320,7 @@ export default function Home() {
           <StaggerChildren className="grid gap-6 md:grid-cols-3">
             {trustCards.map((card) => (
               <StaggerChild key={card.title}>
-                <div className="rounded-2xl border border-muted bg-white p-8 text-center transition-shadow hover:shadow-md">
+                <div className="rounded-[14px] border border-sandstone bg-white p-8 text-center transition-all hover:border-coral-600/40 hover:shadow-md hover:shadow-coral-600/10">
                   <Image
                     src={card.illustration}
                     alt={card.title}
@@ -341,8 +328,8 @@ export default function Home() {
                     height={80}
                     className="mx-auto mb-4 h-20 w-20"
                   />
-                  <h3 className="text-lg font-bold text-foreground">{card.title}</h3>
-                  <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
+                  <h3 className="text-lg font-bold text-navy-950">{card.title}</h3>
+                  <p className="mt-2 text-sm text-hp-muted leading-relaxed">
                     {card.text}
                   </p>
                 </div>
@@ -356,10 +343,10 @@ export default function Home() {
       <section className="bg-white">
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
           <RevealOnScroll className="text-center mb-14">
-            <p className="text-sm font-semibold text-primary mb-2">
+            <p className="text-sm font-semibold text-coral-600 mb-2">
               Ekte tilbakemeldinger
             </p>
-            <h2 className="text-3xl font-bold text-foreground sm:text-4xl">
+            <h2 className="text-3xl font-bold text-navy-950 sm:text-4xl">
               Tusenvis stoler på Taskly
             </h2>
             <div className="mt-4 flex items-center justify-center gap-2">
@@ -367,11 +354,11 @@ export default function Home() {
                 {Array.from({ length: 5 }).map((_, i) => (
                   <Star
                     key={i}
-                    className="size-5 fill-rose-500 text-rose-500"
+                    className="size-5 fill-coral-600 text-coral-600"
                   />
                 ))}
               </div>
-              <span className="text-sm text-muted-foreground">
+              <span className="text-sm text-hp-muted">
                 4.8 av 5 — basert på 1 200+ anmeldelser
               </span>
             </div>
@@ -380,8 +367,8 @@ export default function Home() {
           <StaggerChildren className="grid gap-6 md:grid-cols-3">
             {reviews.map((review) => (
               <StaggerChild key={review.name}>
-                <div className="rounded-2xl border border-muted bg-background p-7">
-                  <span className="block text-5xl font-serif text-primary/10 leading-none select-none">
+                <div className="rounded-[14px] border border-sandstone bg-hp-cream p-7">
+                  <span className="block text-5xl font-serif text-navy-950/10 leading-none select-none">
                     &ldquo;
                   </span>
                   <div className="flex gap-0.5 mb-3 -mt-4">
@@ -390,26 +377,26 @@ export default function Home() {
                         key={i}
                         className={`size-4 ${
                           i < review.rating
-                            ? "fill-rose-500 text-rose-500"
-                            : "fill-muted text-muted"
+                            ? "fill-coral-600 text-coral-600"
+                            : "fill-sandstone text-sandstone"
                         }`}
                       />
                     ))}
                   </div>
-                  <p className="text-sm text-foreground leading-relaxed">
+                  <p className="text-sm text-navy-800 leading-relaxed">
                     {review.text}
                   </p>
                   <div className="mt-5 flex items-center justify-between">
                     <div className="flex items-center gap-3">
-                      <div className="flex h-9 w-9 items-center justify-center rounded-full bg-slate-100 text-xs font-bold text-primary">
+                      <div className="flex h-9 w-9 items-center justify-center rounded-full bg-coral-100 text-xs font-bold text-coral-600">
                         {review.name.split(" ").map(n => n[0]).join("")}
                       </div>
                       <div>
-                        <p className="text-sm font-semibold text-foreground">{review.name}</p>
-                        <p className="text-xs text-muted-foreground">{review.location}</p>
+                        <p className="text-sm font-semibold text-navy-950">{review.name}</p>
+                        <p className="text-xs text-hp-muted">{review.location}</p>
                       </div>
                     </div>
-                    <span className="rounded-full bg-white border border-muted px-3 py-1 text-xs font-medium text-muted-foreground">
+                    <span className="rounded-full bg-white border border-sandstone px-3 py-1 text-xs font-medium text-hp-muted">
                       {review.service}
                     </span>
                   </div>
@@ -420,57 +407,64 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ─── Section 7: Mid-page Search CTA ─── */}
-      <section className="bg-slate-50 border-y border-slate-100">
-        <div className="mx-auto max-w-3xl px-4 py-14 sm:px-6 lg:px-8 text-center">
+      {/* ─── Section 7: Mid-page CTA ─── */}
+      <section className="bg-hp-cream">
+        <div className="mx-auto max-w-5xl px-4 py-14 sm:px-6 lg:px-8">
           <RevealOnScroll>
-            <h2 className="text-2xl font-bold text-foreground sm:text-3xl">
-              Klar til å komme i gang?
-            </h2>
-            <p className="mt-3 text-muted-foreground">
-              Beskriv jobben — det tar to minutter og er helt gratis.
-            </p>
+            <div className="relative overflow-hidden rounded-[18px] bg-navy-950 px-8 py-14 sm:px-14 text-center">
+              {/* Subtle coral glow */}
+              <div className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-64 w-64 rounded-full bg-coral-600/10 blur-3xl" aria-hidden="true" />
 
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-center">
-              <div className="relative flex-1 sm:max-w-md">
-                <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-                <input
-                  type="text"
-                  placeholder="Hva trenger du hjelp med?"
-                  className="h-12 w-full rounded-xl border border-slate-200 bg-white pl-10 pr-4 text-sm outline-none placeholder:text-muted-foreground focus:ring-2 focus:ring-primary/20"
-                />
+              <h2 className="relative text-2xl font-bold text-white sm:text-3xl">
+                Klar til å komme i gang?
+              </h2>
+              <p className="relative mt-3 text-navy-200">
+                Beskriv jobben — det tar to minutter og er helt gratis.
+              </p>
+
+              <div className="relative mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-center">
+                <div className="relative flex-1 sm:max-w-md">
+                  <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-hp-muted" />
+                  <input
+                    type="text"
+                    placeholder="Hva trenger du hjelp med?"
+                    className="h-12 w-full rounded-[10px] border-0 bg-white pl-10 pr-4 text-sm text-navy-950 outline-none placeholder:text-hp-muted focus:ring-2 focus:ring-coral-600/30"
+                  />
+                </div>
+                <Button
+                  className="h-12 rounded-[10px] px-8 bg-coral-600 text-white font-bold hover:bg-coral-500 shadow-[0_4px_14px_rgba(208,90,78,0.25)]"
+                >
+                  Kom i gang
+                </Button>
               </div>
-              <Button variant="cta" size="lg" className="h-12 rounded-xl px-8">
-                Kom i gang
-              </Button>
-            </div>
 
-            <p className="mt-4 text-xs text-muted-foreground">
-              Gratis &middot; Uforpliktende &middot; Svar innen 24 timer
-            </p>
+              <p className="relative mt-4 text-xs text-navy-400">
+                Gratis &middot; Uforpliktende &middot; Svar innen 24 timer
+              </p>
+            </div>
           </RevealOnScroll>
         </div>
       </section>
 
       {/* ─── Section 8: Blog / Inspiration ─── */}
-      <section className="bg-secondary">
+      <section className="bg-white">
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
           <RevealOnScroll>
             <div className="flex items-end justify-between mb-10">
               <div>
-                <p className="text-sm font-semibold text-primary mb-2">
+                <p className="text-sm font-semibold text-coral-600 mb-2">
                   Kunnskap
                 </p>
-                <h2 className="text-3xl font-bold text-foreground sm:text-4xl">
+                <h2 className="text-3xl font-bold text-navy-950 sm:text-4xl">
                   Inspirasjon og tips
                 </h2>
-                <p className="mt-2 text-muted-foreground">
+                <p className="mt-2 text-hp-muted">
                   Nyttige artikler for ditt neste prosjekt
                 </p>
               </div>
               <Link
                 href="/blogg"
-                className="hidden sm:flex items-center gap-1 text-sm font-medium text-primary hover:underline"
+                className="hidden sm:flex items-center gap-1 text-sm font-medium text-coral-600 hover:underline"
               >
                 Vis alle artikler <ArrowRight className="size-4" />
               </Link>
@@ -478,89 +472,88 @@ export default function Home() {
           </RevealOnScroll>
 
           <StaggerChildren className="grid gap-6 md:grid-cols-3">
-            {blogPosts.map((post, i) => {
-              const pillStyles = [
-                "bg-rose-50 text-rose-600",
-                "bg-slate-50 text-slate-700",
-                "bg-muted text-foreground",
-              ];
-              return (
-                <StaggerChild key={post.title}>
-                  <article className="group overflow-hidden rounded-2xl border border-muted bg-white transition-shadow hover:shadow-lg cursor-pointer flex flex-col h-full">
-                    <div className="relative h-48 overflow-hidden">
-                      <Image
-                        src={post.image}
-                        alt={post.title}
-                        fill
-                        className="object-cover transition-transform group-hover:scale-105"
-                      />
-                    </div>
-                    <div className="p-5 flex-1 flex flex-col">
-                      <span className={`inline-block self-start rounded-full px-3 py-1 text-xs font-semibold ${pillStyles[i]}`}>
-                        {post.category}
-                      </span>
-                      <h3 className="mt-2 text-base font-bold text-foreground group-hover:text-primary transition-colors">
-                        {post.title}
-                      </h3>
-                      <p className="mt-2 text-sm text-muted-foreground line-clamp-2 flex-1">
-                        {post.excerpt}
-                      </p>
-                      <span className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-primary">
-                        Les mer <ArrowRight className="size-3.5" />
-                      </span>
-                    </div>
-                  </article>
-                </StaggerChild>
-              );
-            })}
+            {blogPosts.map((post) => (
+              <StaggerChild key={post.title}>
+                <article className="group overflow-hidden rounded-[14px] border border-sandstone bg-white transition-all hover:border-coral-600/40 hover:shadow-lg cursor-pointer flex flex-col h-full">
+                  <div className="relative h-48 overflow-hidden">
+                    <Image
+                      src={post.image}
+                      alt={post.title}
+                      fill
+                      className="object-cover transition-transform group-hover:scale-105"
+                    />
+                  </div>
+                  <div className="p-5 flex-1 flex flex-col">
+                    <span className="inline-block self-start rounded-full bg-coral-100 px-3 py-1 text-xs font-semibold text-coral-600">
+                      {post.category}
+                    </span>
+                    <h3 className="mt-2 text-base font-bold text-navy-950 group-hover:text-coral-600 transition-colors">
+                      {post.title}
+                    </h3>
+                    <p className="mt-2 text-sm text-hp-muted line-clamp-2 flex-1">
+                      {post.excerpt}
+                    </p>
+                    <span className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-coral-600">
+                      Les mer <ArrowRight className="size-3.5" />
+                    </span>
+                  </div>
+                </article>
+              </StaggerChild>
+            ))}
           </StaggerChildren>
         </div>
       </section>
 
       {/* ─── Section 9: Business CTA ─── */}
-      <section className="bg-slate-900 text-white">
+      <section className="bg-hp-cream">
         <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
-          <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
-            <RevealOnScroll direction="left">
-              <p className="text-sm font-semibold text-rose-400 mb-3">
-                For fagfolk
-              </p>
-              <h2 className="text-3xl font-bold sm:text-4xl lg:text-5xl lg:leading-[1.1]">
-                Er du håndverker?
-              </h2>
-              <p className="mt-5 text-lg text-white/80 max-w-md leading-relaxed">
-                Registrer bedriften din på Taskly og få tilgang til hundrevis av
-                nye oppdrag hver uke. Det er gratis å komme i gang.
-              </p>
-              <div className="mt-10 flex flex-wrap items-center gap-4">
-                <Button variant="cta" size="xl" asChild>
-                  <Link href="/registrer-bedrift">Registrer bedrift gratis</Link>
-                </Button>
-                <Link
-                  href="/for-bedrifter"
-                  className="text-sm font-medium text-white/70 hover:text-white transition-colors flex items-center gap-1"
-                >
-                  Les mer om fordeler <ArrowRight className="size-3.5" />
-                </Link>
-              </div>
-            </RevealOnScroll>
+          <div className="overflow-hidden rounded-[18px] bg-gradient-to-br from-navy-950 to-navy-800 text-white">
+            <div className="grid items-center gap-12 p-10 sm:p-14 lg:grid-cols-2 lg:gap-16">
+              <RevealOnScroll direction="left">
+                <p className="text-sm font-semibold text-coral-500 mb-3">
+                  For fagfolk
+                </p>
+                <h2 className="text-3xl font-bold sm:text-4xl lg:text-5xl lg:leading-[1.1]">
+                  Er du håndverker?
+                </h2>
+                <p className="mt-5 text-lg text-navy-200 max-w-md leading-relaxed">
+                  Registrer bedriften din på Taskly og få tilgang til hundrevis av
+                  nye oppdrag hver uke. Det er gratis å komme i gang.
+                </p>
+                <div className="mt-10 flex flex-wrap items-center gap-4">
+                  <Button
+                    size="xl"
+                    asChild
+                    className="bg-coral-600 text-white font-bold hover:bg-coral-500 rounded-[10px] shadow-[0_4px_14px_rgba(208,90,78,0.25)]"
+                  >
+                    <Link href="/registrer-bedrift">Registrer bedrift gratis</Link>
+                  </Button>
+                  <Link
+                    href="/for-bedrifter"
+                    className="text-sm font-medium text-navy-200 hover:text-white transition-colors flex items-center gap-1"
+                  >
+                    Les mer om fordeler <ArrowRight className="size-3.5" />
+                  </Link>
+                </div>
+              </RevealOnScroll>
 
-            <StaggerChildren className="grid grid-cols-2 gap-5">
-              {[
-                { value: "1 000+", label: "Registrerte bedrifter", icon: Briefcase },
-                { value: "500+", label: "Nye jobber per uke", icon: TrendingUp },
-                { value: "4.8", label: "Snittkarakter", icon: Award },
-                { value: "Gratis", label: "Å komme i gang", icon: CheckCircle },
-              ].map((stat) => (
-                <StaggerChild key={stat.label}>
-                  <div className="rounded-2xl border border-white/10 bg-white/[0.06] p-6 backdrop-blur-sm">
-                    <stat.icon className="size-5 text-rose-400 mb-3" />
-                    <p className="text-3xl font-extrabold tracking-tight">{stat.value}</p>
-                    <p className="mt-1 text-sm text-white/50">{stat.label}</p>
-                  </div>
-                </StaggerChild>
-              ))}
-            </StaggerChildren>
+              <StaggerChildren className="grid grid-cols-2 gap-5">
+                {[
+                  { value: "1 000+", label: "Registrerte bedrifter", icon: Briefcase },
+                  { value: "500+", label: "Nye jobber per uke", icon: TrendingUp },
+                  { value: "4.8", label: "Snittkarakter", icon: Award },
+                  { value: "Gratis", label: "Å komme i gang", icon: CheckCircle },
+                ].map((stat) => (
+                  <StaggerChild key={stat.label}>
+                    <div className="rounded-[14px] border border-white/10 bg-white/[0.06] p-6 backdrop-blur-sm">
+                      <stat.icon className="size-5 text-coral-500 mb-3" />
+                      <p className="text-3xl font-extrabold tracking-tight text-coral-600">{stat.value}</p>
+                      <p className="mt-1 text-sm text-navy-400">{stat.label}</p>
+                    </div>
+                  </StaggerChild>
+                ))}
+              </StaggerChildren>
+            </div>
           </div>
         </div>
       </section>

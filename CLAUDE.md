@@ -85,6 +85,15 @@ All Zod schemas with Norwegian error messages. Key schemas: `registerSchema`, `l
 - `cn()` utility in `src/lib/utils.ts` (clsx + tailwind-merge)
 - Fonts: Plus Jakarta Sans (body), Outfit (headings via `font-heading`)
 
+### Visual Assets
+
+**Lucide Icons (inline/UI):**
+- Lucide React icons for inline UI elements (buttons, nav, form fields)
+- Color: `text-primary` default, `text-muted-foreground` for inactive
+- Sizes: `size-4` (inline), `size-5` (buttons)
+
+**Legacy icons/illustrations:** `public/icons/` and `public/illustrations/` contain paper-craft assets from earlier brand iteration. Still used in some sections but the paper-craft style is being phased out.
+
 ### Key Patterns
 
 - **Path alias:** `@/*` maps to `./src/*`
