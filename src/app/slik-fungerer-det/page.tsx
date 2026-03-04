@@ -439,7 +439,7 @@ export default function SlikFungererDetPage() {
       {/* ─── Dark CTA ─── */}
       <section className="py-20 md:py-28 px-4 sm:px-6 bg-slate-900 relative overflow-hidden">
         <div className="absolute top-0 left-1/4 w-96 h-96 bg-slate-800/30 rounded-full blur-3xl" />
-        <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-plum-600/10 rounded-full blur-3xl" />
+        <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-rose-600/10 rounded-full blur-3xl" />
         <div className="max-w-3xl mx-auto text-center relative z-10">
           <RevealOnScroll>
             <h2 className="font-bold text-3xl md:text-4xl lg:text-5xl text-white mb-5 leading-tight">

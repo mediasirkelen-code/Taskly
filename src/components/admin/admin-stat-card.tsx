@@ -13,13 +13,13 @@ interface AdminStatCardProps {
 
 const variantStyles = {
   teal: "bg-slate-700/5",
-  terracotta: "bg-plum-600/8",
+  terracotta: "bg-rose-600/8",
   danger: "bg-red-50",
 };
 
 const iconStyles = {
   teal: "text-slate-700",
-  terracotta: "text-plum-600",
+  terracotta: "text-rose-600",
   danger: "text-red-600",
 };
 

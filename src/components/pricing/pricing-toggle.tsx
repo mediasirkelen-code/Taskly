@@ -42,7 +42,7 @@ export function PricingToggle({
         )}
       >
         Årlig
-        <span className="ml-1.5 text-xs font-semibold text-plum-600">
+        <span className="ml-1.5 text-xs font-semibold text-rose-600">
           Spar 20%
         </span>
       </button>

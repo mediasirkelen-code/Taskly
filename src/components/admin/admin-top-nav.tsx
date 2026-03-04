@@ -138,7 +138,7 @@ export function AdminTopNav() {
                 >
                   {item.label}
                   {badgeCount > 0 && (
-                    <span className="ml-1.5 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-plum-600 px-1 text-[10px] font-bold text-white">
+                    <span className="ml-1.5 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-rose-600 px-1 text-[10px] font-bold text-white">
                       {badgeCount}
                     </span>
                   )}
@@ -204,7 +204,7 @@ export function AdminTopNav() {
           </Link>
 
           <div className="hidden items-center gap-2 rounded-lg px-2.5 py-1.5 sm:flex">
-            <div className="flex h-7 w-7 items-center justify-center rounded-full bg-plum-600 text-[10px] font-bold text-white">
+            <div className="flex h-7 w-7 items-center justify-center rounded-full bg-rose-600 text-[10px] font-bold text-white">
               {initials}
             </div>
             <span className="hidden text-xs font-medium text-white/70 lg:inline">
@@ -254,7 +254,7 @@ export function AdminTopNav() {
                       <Icon className="h-4 w-4" />
                       <span className="flex-1">{item.label}</span>
                       {badgeCount > 0 && (
-                        <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-plum-600 px-1.5 text-[10px] font-bold text-white">
+                        <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-rose-600 px-1.5 text-[10px] font-bold text-white">
                           {badgeCount}
                         </span>
                       )}

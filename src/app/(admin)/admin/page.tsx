@@ -232,7 +232,7 @@ export default function AdminDashboardPage() {
           </div>
           <div>
             <p className="text-xs text-gray-500">Estimert provisjon (12 %)</p>
-            <p className="mt-1 text-xl font-bold text-plum-600">
+            <p className="mt-1 text-xl font-bold text-rose-600">
               {formatNOK(data.projection.openJobsCommission)}
             </p>
             <p className="text-xs text-gray-400">fra åpne oppdrag</p>

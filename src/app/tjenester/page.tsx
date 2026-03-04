@@ -89,17 +89,17 @@ export default function TjenesterPage() {
                     <CategoryIcon
                       slug={item.slug}
                       name={item.name}
-                      size={96}
+                      size={128}
                       className="shrink-0"
                     />
                     <div className="min-w-0 flex flex-col">
-                      <span className="text-sm font-semibold text-foreground group-hover:text-primary transition-colors">
+                      <span className="text-base font-semibold text-foreground group-hover:text-primary transition-colors">
                         {item.name}
                       </span>
-                      <p className="mt-1 text-xs text-muted-foreground line-clamp-2 leading-relaxed">
+                      <p className="mt-1 text-sm text-muted-foreground line-clamp-2 leading-relaxed">
                         {item.description}
                       </p>
-                      <span className="mt-auto pt-2 inline-flex items-center gap-1 text-xs font-medium text-primary opacity-0 group-hover:opacity-100 transition-opacity">
+                      <span className="mt-auto pt-2 inline-flex items-center gap-1 text-sm font-medium text-primary opacity-0 group-hover:opacity-100 transition-opacity">
                         Se mer <ArrowRight className="size-3" />
                       </span>
                     </div>

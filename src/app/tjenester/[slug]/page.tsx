@@ -219,7 +219,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
                 title: "Motta anbud",
                 description:
                   "Kvalifiserte fagfolk sender deg anbud med pris og tidsestimat. Du mottar vanligvis 2–5 tilbud.",
-                accent: "bg-plum-500",
+                accent: "bg-rose-500",
               },
               {
                 num: "03",
@@ -285,14 +285,14 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
               >
                 {/* Accent top border */}
                 <div
-                  className={`absolute top-0 left-0 right-0 h-1 ${i % 2 === 0 ? "bg-primary" : "bg-plum-500"}`}
+                  className={`absolute top-0 left-0 right-0 h-1 ${i % 2 === 0 ? "bg-primary" : "bg-rose-500"}`}
                 />
                 <div className="flex items-start gap-4">
                   <div
-                    className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl ${i % 2 === 0 ? "bg-slate-50" : "bg-plum-50"}`}
+                    className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl ${i % 2 === 0 ? "bg-slate-50" : "bg-rose-50"}`}
                   >
                     <benefit.icon
-                      className={`size-6 ${i % 2 === 0 ? "text-primary" : "text-plum-600"}`}
+                      className={`size-6 ${i % 2 === 0 ? "text-primary" : "text-rose-600"}`}
                     />
                   </div>
                   <div>
@@ -334,7 +334,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
                       key={i}
                       className={`size-4 ${
                         i < review.rating
-                          ? "fill-plum-500 text-plum-500"
+                          ? "fill-rose-500 text-rose-500"
                           : "fill-muted text-muted"
                       }`}
                     />
@@ -415,7 +415,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
           <RevealOnScroll className="mx-auto max-w-2xl text-center">
             <h2 className="text-3xl font-bold sm:text-4xl">
               Klar for å starte ditt{" "}
-              <span className="text-plum-400">
+              <span className="text-rose-400">
                 {category.name.toLowerCase()}
               </span>
               -prosjekt?
@@ -440,15 +440,15 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
 
             <div className="mt-10 flex flex-wrap justify-center gap-6 text-sm text-white/50">
               <span className="flex items-center gap-2">
-                <CheckCircle className="size-4 text-plum-400" />
+                <CheckCircle className="size-4 text-rose-400" />
                 Gratis og uforpliktende
               </span>
               <span className="flex items-center gap-2">
-                <ThumbsUp className="size-4 text-plum-400" />
+                <ThumbsUp className="size-4 text-rose-400" />
                 2–5 anbud innen 24 timer
               </span>
               <span className="flex items-center gap-2">
-                <ShieldCheck className="size-4 text-plum-400" />
+                <ShieldCheck className="size-4 text-rose-400" />
                 Verifiserte bedrifter
               </span>
             </div>

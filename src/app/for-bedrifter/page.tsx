@@ -88,7 +88,7 @@ export default function ForBedrifterPage() {
       <section className="pt-12 pb-20 px-4 sm:px-6 bg-slate-900 relative overflow-hidden">
         <div className="absolute inset-0">
           <div className="absolute top-0 left-1/4 w-96 h-96 bg-slate-800/30 rounded-full blur-3xl" />
-          <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-plum-600/10 rounded-full blur-3xl" />
+          <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-rose-600/10 rounded-full blur-3xl" />
         </div>
         <div className="max-w-7xl mx-auto relative z-10">
           <div className="grid md:grid-cols-2 gap-12 items-center">
@@ -157,7 +157,7 @@ export default function ForBedrifterPage() {
               </p>
             </StaggerChild>
             <StaggerChild>
-              <div className="font-extrabold text-2xl sm:text-3xl md:text-4xl text-plum-600 tabular-nums">
+              <div className="font-extrabold text-2xl sm:text-3xl md:text-4xl text-rose-600 tabular-nums">
                 95%
               </div>
               <p className="text-muted-foreground text-sm mt-1">
@@ -165,7 +165,7 @@ export default function ForBedrifterPage() {
               </p>
             </StaggerChild>
             <StaggerChild>
-              <div className="font-extrabold text-2xl sm:text-3xl md:text-4xl text-plum-600 tabular-nums">
+              <div className="font-extrabold text-2xl sm:text-3xl md:text-4xl text-rose-600 tabular-nums">
                 4.8
               </div>
               <p className="text-muted-foreground text-sm mt-1">
@@ -225,7 +225,7 @@ export default function ForBedrifterPage() {
                         <p className="text-sm font-medium">Nye forespørsler</p>
                         <p className="text-xs text-white/50">Denne uken</p>
                       </div>
-                      <span className="font-bold text-2xl text-plum-400 tabular-nums">
+                      <span className="font-bold text-2xl text-rose-400 tabular-nums">
                         12
                       </span>
                     </div>
@@ -248,10 +248,10 @@ export default function ForBedrifterPage() {
                         </p>
                       </div>
                       <div className="flex items-center gap-1">
-                        <span className="font-bold text-2xl text-plum-400 tabular-nums">
+                        <span className="font-bold text-2xl text-rose-400 tabular-nums">
                           4.8
                         </span>
-                        <Star className="w-4 h-4 text-plum-400 fill-plum-400" />
+                        <Star className="w-4 h-4 text-rose-400 fill-rose-400" />
                       </div>
                     </div>
                   </div>
@@ -391,7 +391,7 @@ export default function ForBedrifterPage() {
       <section className="py-24 px-4 sm:px-6 bg-slate-900 relative overflow-hidden">
         <div className="absolute inset-0">
           <div className="absolute top-0 left-1/4 w-96 h-96 bg-slate-800/30 rounded-full blur-3xl" />
-          <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-plum-600/10 rounded-full blur-3xl" />
+          <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-rose-600/10 rounded-full blur-3xl" />
         </div>
         <div className="max-w-3xl mx-auto text-center relative z-10">
           <RevealOnScroll>

@@ -98,7 +98,7 @@ export default function Home() {
         {/* Subtle decorative shapes */}
         <div className="pointer-events-none absolute inset-0" aria-hidden="true">
           <div className="absolute -top-20 right-1/3 h-80 w-80 rounded-full bg-slate-100/40 blur-3xl" />
-          <div className="absolute bottom-0 -left-20 h-64 w-64 rounded-full bg-plum-100/30 blur-3xl" />
+          <div className="absolute bottom-0 -left-20 h-64 w-64 rounded-full bg-rose-100/30 blur-3xl" />
         </div>
 
         <div className="relative mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-24 lg:px-8 lg:py-32">
@@ -297,7 +297,7 @@ export default function Home() {
                     height={160}
                     className="h-32 w-32 md:h-40 md:w-40"
                   />
-                  <div className="absolute -top-1 -right-1 flex h-7 w-7 items-center justify-center rounded-full bg-plum-500 text-xs font-bold text-white">
+                  <div className="absolute -top-1 -right-1 flex h-7 w-7 items-center justify-center rounded-full bg-rose-500 text-xs font-bold text-white">
                     {i + 1}
                   </div>
                 </div>
@@ -367,7 +367,7 @@ export default function Home() {
                 {Array.from({ length: 5 }).map((_, i) => (
                   <Star
                     key={i}
-                    className="size-5 fill-plum-500 text-plum-500"
+                    className="size-5 fill-rose-500 text-rose-500"
                   />
                 ))}
               </div>
@@ -390,7 +390,7 @@ export default function Home() {
                         key={i}
                         className={`size-4 ${
                           i < review.rating
-                            ? "fill-plum-500 text-plum-500"
+                            ? "fill-rose-500 text-rose-500"
                             : "fill-muted text-muted"
                         }`}
                       />
@@ -480,7 +480,7 @@ export default function Home() {
           <StaggerChildren className="grid gap-6 md:grid-cols-3">
             {blogPosts.map((post, i) => {
               const pillStyles = [
-                "bg-plum-50 text-plum-600",
+                "bg-rose-50 text-rose-600",
                 "bg-slate-50 text-slate-700",
                 "bg-muted text-foreground",
               ];
@@ -522,7 +522,7 @@ export default function Home() {
         <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
           <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
             <RevealOnScroll direction="left">
-              <p className="text-sm font-semibold text-plum-400 mb-3">
+              <p className="text-sm font-semibold text-rose-400 mb-3">
                 For fagfolk
               </p>
               <h2 className="text-3xl font-bold sm:text-4xl lg:text-5xl lg:leading-[1.1]">
@@ -554,7 +554,7 @@ export default function Home() {
               ].map((stat) => (
                 <StaggerChild key={stat.label}>
                   <div className="rounded-2xl border border-white/10 bg-white/[0.06] p-6 backdrop-blur-sm">
-                    <stat.icon className="size-5 text-plum-400 mb-3" />
+                    <stat.icon className="size-5 text-rose-400 mb-3" />
                     <p className="text-3xl font-extrabold tracking-tight">{stat.value}</p>
                     <p className="mt-1 text-sm text-white/50">{stat.label}</p>
                   </div>

@@ -206,6 +206,7 @@ const SIZE_MAP: Record<number, { container: string; icon: string; rounded: strin
   40:  { container: "h-10 w-10", icon: "h-5 w-5",     rounded: "rounded-xl" },
   64:  { container: "h-16 w-16", icon: "h-8 w-8",     rounded: "rounded-xl" },
   96:  { container: "h-24 w-24", icon: "h-12 w-12",   rounded: "rounded-2xl" },
+  128: { container: "h-32 w-32", icon: "h-16 w-16",   rounded: "rounded-2xl" },
   200: { container: "h-48 w-48", icon: "h-24 w-24",   rounded: "rounded-3xl" },
 };
 

@@ -99,12 +99,12 @@ export default function GrunnleggerPage() {
       <section className="pt-16 pb-20 px-4 sm:px-6 bg-slate-900 relative overflow-hidden">
         <div className="absolute inset-0">
           <div className="absolute top-0 left-1/4 w-96 h-96 bg-slate-800/30 rounded-full blur-3xl" />
-          <div className="absolute bottom-0 right-1/3 w-96 h-96 bg-plum-600/10 rounded-full blur-3xl" />
+          <div className="absolute bottom-0 right-1/3 w-96 h-96 bg-rose-600/10 rounded-full blur-3xl" />
         </div>
         <div className="max-w-4xl mx-auto text-center relative z-10">
           <RevealOnScroll>
             <div className="inline-flex items-center gap-2 bg-white/[0.07] backdrop-blur-sm border border-white/10 rounded-full px-4 py-1.5 mb-8">
-              <Crown className="size-4 text-plum-400" />
+              <Crown className="size-4 text-rose-400" />
               <span className="text-sm text-white/70 font-medium">
                 Begrenset til 50 plasser
               </span>
@@ -130,7 +130,7 @@ export default function GrunnleggerPage() {
               </span>
               <div className="w-full mt-3 h-2 bg-white/10 rounded-full overflow-hidden">
                 <div
-                  className="h-full bg-plum-600 rounded-full transition-all"
+                  className="h-full bg-rose-600 rounded-full transition-all"
                   style={{ width: `${(TAKEN_SPOTS / TOTAL_SPOTS) * 100}%` }}
                 />
               </div>
@@ -139,7 +139,7 @@ export default function GrunnleggerPage() {
             <div className="mt-10">
               <a
                 href="#soknad"
-                className="inline-flex items-center gap-2 bg-plum-600 text-white hover:bg-plum-700 px-7 py-3 rounded-lg font-medium transition-colors"
+                className="inline-flex items-center gap-2 bg-rose-600 text-white hover:bg-rose-700 px-7 py-3 rounded-lg font-medium transition-colors"
               >
                 Søk nå
                 <ArrowRight className="size-4" />
