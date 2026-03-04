@@ -77,11 +77,11 @@ export default function SlikFungererDetPage() {
           <div className="grid md:grid-cols-2 gap-12 lg:gap-20 items-center">
             <RevealOnScroll direction="left" className="flex items-center justify-center">
               <Image
-                src="/illustrations/step-describe-job.png"
+                src="/illustrations/opprett-jobb.svg"
                 alt="Beskriv jobben din"
-                width={400}
-                height={400}
-                className="w-48 h-48 md:w-56 md:h-56 drop-shadow-lg"
+                width={520}
+                height={520}
+                className="w-64 h-64 md:w-80 md:h-80"
               />
             </RevealOnScroll>
             <RevealOnScroll direction="right">
@@ -134,11 +134,11 @@ export default function SlikFungererDetPage() {
             </RevealOnScroll>
             <RevealOnScroll direction="right" className="md:order-2 flex items-center justify-center">
               <Image
-                src="/illustrations/step-receive-offers.png"
+                src="/illustrations/priser-hero.svg"
                 alt="Motta anbud fra fagfolk"
-                width={400}
-                height={400}
-                className="w-48 h-48 md:w-56 md:h-56 drop-shadow-lg"
+                width={520}
+                height={520}
+                className="w-64 h-64 md:w-80 md:h-80"
               />
             </RevealOnScroll>
           </div>
@@ -151,11 +151,11 @@ export default function SlikFungererDetPage() {
           <div className="grid md:grid-cols-2 gap-12 lg:gap-20 items-center">
             <RevealOnScroll direction="left" className="flex items-center justify-center">
               <Image
-                src="/illustrations/step-compare-choose.png"
+                src="/illustrations/blog-velg-handverker.svg"
                 alt="Sammenlign og velg"
-                width={400}
-                height={400}
-                className="w-48 h-48 md:w-56 md:h-56 drop-shadow-lg"
+                width={520}
+                height={520}
+                className="w-64 h-64 md:w-80 md:h-80"
               />
             </RevealOnScroll>
             <RevealOnScroll direction="right">
@@ -208,11 +208,11 @@ export default function SlikFungererDetPage() {
             </RevealOnScroll>
             <RevealOnScroll direction="right" className="md:order-2 flex items-center justify-center">
               <Image
-                src="/illustrations/step-job-complete.png"
+                src="/illustrations/hero-tools.svg"
                 alt="Jobben utføres"
-                width={400}
-                height={400}
-                className="w-48 h-48 md:w-56 md:h-56 drop-shadow-lg"
+                width={520}
+                height={520}
+                className="w-64 h-64 md:w-80 md:h-80"
               />
             </RevealOnScroll>
           </div>
@@ -249,15 +249,15 @@ export default function SlikFungererDetPage() {
           </RevealOnScroll>
 
           <StaggerChildren className="grid md:grid-cols-3 gap-8 md:gap-12 relative">
-            <div className="hidden md:block absolute top-[7rem] left-[20%] right-[20%] h-0.5 bg-muted" />
+            <div className="hidden md:block absolute top-[9.5rem] left-[20%] right-[20%] h-0.5 bg-muted" />
 
             <StaggerChild className="text-center relative">
               <Image
-                src="/illustrations/business-growth.png"
+                src="/illustrations/bedrift-hero.svg"
                 alt="Registrer bedriften"
-                width={200}
-                height={200}
-                className="w-28 h-28 mx-auto mb-4"
+                width={280}
+                height={280}
+                className="w-36 h-36 mx-auto mb-4"
               />
               <div className="w-14 h-14 mx-auto rounded-full bg-primary text-white flex items-center justify-center font-bold text-lg mb-6 relative z-10">
                 1
@@ -273,11 +273,11 @@ export default function SlikFungererDetPage() {
 
             <StaggerChild className="text-center relative">
               <Image
-                src="/illustrations/business-leads.png"
+                src="/illustrations/tjenester-hero.svg"
                 alt="Motta relevante oppdrag"
-                width={200}
-                height={200}
-                className="w-28 h-28 mx-auto mb-4"
+                width={280}
+                height={280}
+                className="w-36 h-36 mx-auto mb-4"
               />
               <div className="w-14 h-14 mx-auto rounded-full bg-primary text-white flex items-center justify-center font-bold text-lg mb-6 relative z-10">
                 2
@@ -293,11 +293,11 @@ export default function SlikFungererDetPage() {
 
             <StaggerChild className="text-center relative">
               <Image
-                src="/illustrations/business-dashboard.png"
+                src="/illustrations/business-growth.svg"
                 alt="Gi anbud og vinn jobber"
-                width={200}
-                height={200}
-                className="w-28 h-28 mx-auto mb-4"
+                width={280}
+                height={280}
+                className="w-36 h-36 mx-auto mb-4"
               />
               <div className="w-14 h-14 mx-auto rounded-full bg-primary text-white flex items-center justify-center font-bold text-lg mb-6 relative z-10">
                 3
@@ -347,11 +347,11 @@ export default function SlikFungererDetPage() {
             <StaggerChild>
               <div className="bg-white rounded-xl p-8 text-center border border-muted h-full">
                 <Image
-                  src="/illustrations/trust-verified.png"
+                  src="/illustrations/trust-shield.svg"
                   alt="Verifiserte fagfolk"
-                  width={200}
-                  height={200}
-                  className="mx-auto mb-5 w-20 h-20"
+                  width={280}
+                  height={280}
+                  className="mx-auto mb-5 w-28 h-28"
                 />
                 <h3 className="font-bold text-lg text-foreground mb-3">
                   Verifiserte fagfolk
@@ -365,11 +365,11 @@ export default function SlikFungererDetPage() {
             <StaggerChild>
               <div className="bg-white rounded-xl p-8 text-center border border-muted h-full">
                 <Image
-                  src="/illustrations/trust-quality.png"
+                  src="/illustrations/blog-velg-handverker.svg"
                   alt="Kvalitetsgaranti"
-                  width={200}
-                  height={200}
-                  className="mx-auto mb-5 w-20 h-20"
+                  width={280}
+                  height={280}
+                  className="mx-auto mb-5 w-28 h-28"
                 />
                 <h3 className="font-bold text-lg text-foreground mb-3">
                   Kvalitetsgaranti
@@ -383,11 +383,11 @@ export default function SlikFungererDetPage() {
             <StaggerChild>
               <div className="bg-white rounded-xl p-8 text-center border border-muted h-full">
                 <Image
-                  src="/illustrations/trust-communication.png"
+                  src="/illustrations/empty-messages.svg"
                   alt="Direkte kommunikasjon"
-                  width={200}
-                  height={200}
-                  className="mx-auto mb-5 w-20 h-20"
+                  width={280}
+                  height={280}
+                  className="mx-auto mb-5 w-28 h-28"
                 />
                 <h3 className="font-bold text-lg text-foreground mb-3">
                   Direkte kommunikasjon

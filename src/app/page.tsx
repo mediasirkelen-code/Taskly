@@ -5,8 +5,6 @@ import {
   Search,
   CheckCircle,
   ShieldCheck,
-  MessageSquareHeart,
-  Banknote,
   Star,
   ArrowRight,
   Users,
@@ -58,35 +56,35 @@ const blogPosts = [
     title: "5 ting du bør vite før du renoverer badet",
     excerpt: "En komplett guide til baderomsrenovering — fra planlegging til ferdig resultat.",
     category: "Oppussing",
-    image: "/illustrations/step-describe-job.png",
+    image: "/illustrations/blog-renovering.png",
   },
   {
     title: "Slik velger du riktig håndverker",
     excerpt: "Tips for å finne den beste fagpersonen til ditt prosjekt, og hva du bør se etter.",
     category: "Veiledning",
-    image: "/illustrations/trust-verified.png",
+    image: "/illustrations/blog-velg-handverker.png",
   },
   {
     title: "Populære oppussingsprosjekter i 2025",
     excerpt: "Se hvilke prosjekter norske boligeiere prioriterer dette året.",
     category: "Trender",
-    image: "/illustrations/business-growth.png",
+    image: "/illustrations/blog-trender.png",
   },
 ];
 
 const trustCards = [
   {
-    Icon: ShieldCheck,
+    illustration: "/icons/trust/verifiserte-bedrifter.svg",
     title: "Verifiserte fagfolk",
     text: "Alle bedrifter er verifisert med organisasjonsnummer. Du vet hvem du inviterer hjem.",
   },
   {
-    Icon: MessageSquareHeart,
+    illustration: "/icons/trust/ekte-anmeldelser.svg",
     title: "Ekte anmeldelser",
     text: "Les tilbakemeldinger fra ekte kunder. Se vurderinger og historikk før du velger.",
   },
   {
-    Icon: Banknote,
+    illustration: "/icons/trust/gratis-a-bruke.svg",
     title: "Gratis og uforpliktende",
     text: "Det koster ingenting å legge ut en jobb. Du velger selv hvem du jobber med.",
   },
@@ -96,57 +94,92 @@ export default function Home() {
   return (
     <>
       {/* ─── Section 1: Hero ─── */}
-      <section className="bg-gradient-to-b from-white to-[#F8F5F0]">
-        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
+      <section className="relative overflow-hidden bg-gradient-to-b from-[#FBF8F4] to-white">
+        {/* Subtle decorative shapes */}
+        <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+          <div className="absolute -top-20 right-1/3 h-80 w-80 rounded-full bg-blue-100/40 blur-3xl" />
+          <div className="absolute bottom-0 -left-20 h-64 w-64 rounded-full bg-plum-100/30 blur-3xl" />
+        </div>
+
+        <div className="relative mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-24 lg:px-8 lg:py-32">
           <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+            {/* Left: Content */}
             <RevealOnScroll direction="left">
-              <h1 className="text-4xl font-extrabold tracking-tight text-foreground sm:text-5xl lg:text-[3.5rem] lg:leading-[1.1]">
+              <h1 className="text-5xl font-extrabold tracking-tight text-blue-900 sm:text-6xl lg:text-7xl lg:leading-[1.05]">
                 Finn den perfekte{" "}
-                <span className="text-primary">fagpersonen</span> for jobben
+                <span className="text-blue-700">fagpersonen</span> for jobben
               </h1>
-              <p className="mt-4 max-w-md text-lg text-muted-foreground">
-                Beskriv jobben og motta tilbud fra dyktige fagfolk.
-                Gratis og uforpliktende.
+              <p className="mt-6 max-w-lg text-xl text-foreground/60 leading-relaxed">
+                Beskriv jobben du trenger hjelp med og motta anbud fra
+                kvalifiserte håndverkere i ditt nærområde — helt gratis.
               </p>
 
               {/* Search bar */}
-              <div className="mt-8 flex max-w-lg items-center rounded-full border border-muted bg-white py-1.5 pl-5 pr-1.5 shadow-sm">
-                <Search className="mr-3 size-4 shrink-0 text-muted-foreground" />
-                <input
-                  type="text"
-                  placeholder="Hva trenger du hjelp til?"
-                  className="flex-1 bg-transparent text-sm outline-none placeholder:text-muted-foreground"
-                />
-                <Button variant="cta" size="icon" className="h-10 w-10 shrink-0 rounded-full">
-                  <ArrowRight className="size-4" />
+              <form action="/opprett-jobb" method="GET" className="mt-10 flex max-w-lg items-center gap-0 rounded-2xl border border-border bg-white py-2 pl-2 pr-2 shadow-xl shadow-black/8">
+                <div className="flex flex-1 items-center gap-2.5 pl-4">
+                  <Search className="size-4 shrink-0 text-foreground/60" />
+                  <input
+                    type="text"
+                    name="beskrivelse"
+                    placeholder="Hva trenger du hjelp med?"
+                    className="w-full bg-transparent text-sm text-foreground outline-none placeholder:text-foreground/60"
+                  />
+                </div>
+                <div className="hidden sm:flex items-center gap-2.5 border-l border-border pl-4 pr-3">
+                  <MapPin className="size-4 shrink-0 text-foreground/60" />
+                  <input
+                    type="text"
+                    name="sted"
+                    placeholder="Postnr / Sted"
+                    className="w-28 bg-transparent text-sm text-foreground outline-none placeholder:text-foreground/60"
+                  />
+                </div>
+                <Button type="submit" variant="cta" size="sm" className="h-10 shrink-0 rounded-xl px-5 gap-1.5 text-sm">
+                  <Search className="size-3.5" />
+                  <span className="hidden sm:inline">Søk</span>
                 </Button>
-              </div>
+              </form>
 
               {/* Popular category pills */}
-              <div className="mt-4 flex flex-wrap gap-2">
+              <div className="mt-5 flex flex-wrap gap-2.5">
                 {["Baderom", "Maling", "Elektriker", "Snekker", "Kjøkken", "Rørlegger"].map((cat) => (
                   <Link
                     key={cat}
                     href={`/opprett-jobb?kategori=${cat.toLowerCase()}`}
-                    className="rounded-full border border-muted bg-white px-4 py-1.5 text-sm text-muted-foreground transition-colors hover:border-primary/40 hover:text-primary"
+                    className="rounded-full border border-border bg-white px-5 py-2 text-sm font-medium text-foreground/70 transition-colors hover:border-primary hover:text-primary"
                   >
                     {cat}
                   </Link>
                 ))}
               </div>
 
+              {/* Trust stats */}
+              <div className="mt-10 flex flex-wrap items-center gap-6 text-sm font-medium text-foreground/50">
+                <div className="flex items-center gap-2">
+                  <ShieldCheck className="size-5 text-blue-700" />
+                  <span>1 200+ verifiserte bedrifter</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <Star className="size-5 fill-blue-700 text-blue-700" />
+                  <span>4.8 snittkarakter</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <CheckCircle className="size-5 text-blue-700" />
+                  <span>Gratis å bruke</span>
+                </div>
+              </div>
             </RevealOnScroll>
 
-            {/* Right: Hero photo */}
+            {/* Right: Illustration */}
             <RevealOnScroll direction="right">
-              <div className="hidden lg:block">
+              <div className="hidden lg:flex items-center justify-center">
                 <Image
-                  src="/images/hero-craftsman-new.png"
-                  alt="Smilende håndverker måler hylle i moderne hjem"
-                  width={600}
-                  height={400}
+                  src="/illustrations/hero-tools.svg"
+                  alt="Verktøy og hus — hjemmeprosjekt-illustrasjon"
+                  width={520}
+                  height={520}
                   priority
-                  className="rounded-2xl shadow-xl"
+                  className="w-full max-w-lg h-auto"
                 />
               </div>
             </RevealOnScroll>
@@ -314,9 +347,13 @@ export default function Home() {
             {trustCards.map((card) => (
               <StaggerChild key={card.title}>
                 <div className="rounded-2xl border border-muted bg-white p-8 text-center transition-shadow hover:shadow-md">
-                  <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-blue-50">
-                    <card.Icon className="size-7 text-primary" />
-                  </div>
+                  <Image
+                    src={card.illustration}
+                    alt={card.title}
+                    width={80}
+                    height={80}
+                    className="mx-auto mb-4 h-20 w-20"
+                  />
                   <h3 className="text-lg font-bold text-foreground">{card.title}</h3>
                   <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
                     {card.text}

@@ -1,0 +1,10 @@
+Full prompt:
+Match this EXACT style: dark navy blue (#1B2E4A) outline strokes, white fill, soft light blue (#E8F0FE) circular blob behind, small decorative sparkle stars. Playful hand-drawn line art, consistent medium stroke weight. ICON: A handshake between two people with a checkmark or thumbs up above, representing choosing a craftsperson and starting the job. Small sparkle details. Navy outlines only, white fill, light blue blob. No text, no letters, no words. Square centered.. Consistent stroke weight, geometric, clean. Centered on canvas with generous padding.
+
+Options:
+  size: 1024x1024
+  quality: high
+  background: transparent
+  format: png
+  preset: icon
+  date: 2026-03-04

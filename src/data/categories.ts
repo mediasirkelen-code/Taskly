@@ -17,7 +17,7 @@ export const categoryGroups: CategoryGroup[] = [
     items: [
       {
         name: "Baderom",
-        icon: "/icons/categories/baderom.png",
+        icon: "/icons/categories/baderom.svg",
         slug: "baderom",
         description:
           "Komplett baderomsrenovering, membranlegging, flislegging og montering av sanitærutstyr. Få anbud fra erfarne baderomsspesialister.",
@@ -25,7 +25,7 @@ export const categoryGroups: CategoryGroup[] = [
       },
       {
         name: "Membranlegging",
-        icon: "/icons/categories/membranlegging.png",
+        icon: "/icons/categories/membranlegging.svg",
         slug: "membranlegging",
         description:
           "Profesjonell membranlegging i våtrom etter gjeldende krav. Sertifiserte fagfolk som sikrer tett og varig løsning.",
@@ -33,7 +33,7 @@ export const categoryGroups: CategoryGroup[] = [
       },
       {
         name: "Flislegging",
-        icon: "/icons/categories/flislegging.png",
+        icon: "/icons/categories/flislegging.svg",
         slug: "flislegging",
         description:
           "Legging av fliser på bad, kjøkken og gulv. Erfarne flisleggere med øye for detaljer og presisjon.",
@@ -41,7 +41,7 @@ export const categoryGroups: CategoryGroup[] = [
       },
       {
         name: "Sanitærarbeid",
-        icon: "/icons/categories/sanitararbeid.png",
+        icon: "/icons/categories/sanitararbeid.svg",
         slug: "sanitararbeid",
         description:
           "Montering og utskifting av toalett, servant, dusjkabinett og badekar. Profesjonell sanitærinstallasjon.",
@@ -49,7 +49,7 @@ export const categoryGroups: CategoryGroup[] = [
       },
       {
         name: "Baderomsdesign",
-        icon: "/icons/categories/baderomsdesign.png",
+        icon: "/icons/categories/baderomsdesign.svg",
         slug: "baderomsdesign",
         description:
           "Rådgivning og design av baderom med fokus på funksjon, stil og materialvalg. Skreddersydde planløsninger.",
@@ -57,7 +57,7 @@ export const categoryGroups: CategoryGroup[] = [
       },
       {
         name: "Våtromstetting",
-        icon: "/icons/categories/vatromstetting.png",
+        icon: "/icons/categories/vatromstetting.svg",
         slug: "vatromstetting",
         description:
           "Tetting og utbedring av lekkasjer i våtrom. Rask og pålitelig service ved vannproblemer.",
@@ -70,7 +70,7 @@ export const categoryGroups: CategoryGroup[] = [
     items: [
       {
         name: "Kjøkken",
-        icon: "/icons/categories/kjokken.png",
+        icon: "/icons/categories/kjokken.svg",
         slug: "kjokken",
         description:
           "Kjøkkenmontering, ny innredning, benkeplate og tilpasning. Finn sertifiserte kjøkkensnekker i ditt område.",
@@ -78,7 +78,7 @@ export const categoryGroups: CategoryGroup[] = [
       },
       {
         name: "Benkeplater",
-        icon: "/icons/categories/benkeplater.png",
+        icon: "/icons/categories/benkeplater.svg",
         slug: "benkeplater",
         description:
           "Tilpasning og montering av benkeplater i stein, laminat eller heltre. Presist arbeid for et flott kjøkken.",
@@ -86,7 +86,7 @@ export const categoryGroups: CategoryGroup[] = [
       },
       {
         name: "Garderobeløsninger",
-        icon: "/icons/categories/garderobelosninger.png",
+        icon: "/icons/categories/garderobelosninger.svg",
         slug: "garderobelosninger",
         description:
           "Skreddersydde garderobeløsninger med skyvedører, innredning og belysning. Maks utnyttelse av plassen.",
@@ -94,7 +94,7 @@ export const categoryGroups: CategoryGroup[] = [
       },
       {
         name: "Innredningssnekker",
-        icon: "/icons/categories/innredningssnekker.png",
+        icon: "/icons/categories/innredningssnekker.svg",
         slug: "innredningssnekker",
         description:
           "Spesialtilpasset innredning, hyller, skap og oppbevaringsløsninger. Skreddersøm i tre og platematerialer.",
@@ -102,7 +102,7 @@ export const categoryGroups: CategoryGroup[] = [
       },
       {
         name: "Hvitevareinstallasjon",
-        icon: "/icons/categories/hvitevarer.png",
+        icon: "/icons/categories/hvitevarer.svg",
         slug: "hvitevarer",
         description:
           "Installasjon og tilkobling av oppvaskmaskin, komfyr, kjøleskap og vaskemaskin. Trygg og forskriftsmessig montering.",
@@ -115,7 +115,7 @@ export const categoryGroups: CategoryGroup[] = [
     items: [
       {
         name: "Gulvlegging",
-        icon: "/icons/categories/gulvlegging.png",
+        icon: "/icons/categories/gulvlegging.svg",
         slug: "gulvlegging",
         description:
           "Legging av parkett, laminat, vinyl og fliser. Profesjonelle gulvleggere som sikrer et perfekt resultat.",
@@ -123,7 +123,7 @@ export const categoryGroups: CategoryGroup[] = [
       },
       {
         name: "Parkett",
-        icon: "/icons/categories/parkett.png",
+        icon: "/icons/categories/parkett.svg",
         slug: "parkett",
         description:
           "Legging og sliping av parkett i eik, ask og andre tresorter. Tidløst og holdbart gulv med naturlig varme.",
@@ -131,7 +131,7 @@ export const categoryGroups: CategoryGroup[] = [
       },
       {
         name: "Laminat",
-        icon: "/icons/categories/laminat.png",
+        icon: "/icons/categories/laminat.svg",
         slug: "laminat",
         description:
           "Rimelig og slitesterkt laminatgulv i mange design. Rask legging med profesjonelt resultat.",
@@ -139,7 +139,7 @@ export const categoryGroups: CategoryGroup[] = [
       },
       {
         name: "Vinylgulv",
-        icon: "/icons/categories/vinylgulv.png",
+        icon: "/icons/categories/vinylgulv.svg",
         slug: "vinylgulv",
         description:
           "Vanntett og vedlikeholdsfritt vinylgulv til alle rom. Moderne design med god demping.",
@@ -147,7 +147,7 @@ export const categoryGroups: CategoryGroup[] = [
       },
       {
         name: "Epoxygulv",
-        icon: "/icons/categories/epoxygulv.png",
+        icon: "/icons/categories/epoxygulv.svg",
         slug: "epoxygulv",
         description:
           "Sømløst og slitesterkt epoxygulv for garasje, kjeller og næringsbygg. Industriell kvalitet.",
@@ -155,7 +155,7 @@ export const categoryGroups: CategoryGroup[] = [
       },
       {
         name: "Gulvsliping",
-        icon: "/icons/categories/gulvsliping.png",
+        icon: "/icons/categories/gulvsliping.svg",
         slug: "gulvsliping",
         description:
           "Sliping, lakkering og polering av tregulv. Gi gammelt parkett nytt liv med profesjonell behandling.",
@@ -168,7 +168,7 @@ export const categoryGroups: CategoryGroup[] = [
     items: [
       {
         name: "Takarbeid",
-        icon: "/icons/categories/takarbeid.png",
+        icon: "/icons/categories/takarbeid.svg",
         slug: "takarbeid",
         description:
           "Taklegging, takreparasjon, takrenner og taktetting. Sertifiserte takspesialister med garanti.",
@@ -176,7 +176,7 @@ export const categoryGroups: CategoryGroup[] = [
       },
       {
         name: "Fasade",
-        icon: "/icons/categories/fasade.png",
+        icon: "/icons/categories/fasade.svg",
         slug: "fasade",
         description:
           "Fasadekledning, isolering, vinduer og reparasjon. Beskytt boligen med fagmessig utvendig arbeid.",
@@ -184,7 +184,7 @@ export const categoryGroups: CategoryGroup[] = [
       },
       {
         name: "Takrenner",
-        icon: "/icons/categories/takrenner.png",
+        icon: "/icons/categories/takrenner.svg",
         slug: "takrenner",
         description:
           "Montering, utskifting og rens av takrenner og nedløp. Beskytt bygget mot vannskader.",
@@ -192,7 +192,7 @@ export const categoryGroups: CategoryGroup[] = [
       },
       {
         name: "Etterisolering",
-        icon: "/icons/categories/etterisolering.png",
+        icon: "/icons/categories/etterisolering.svg",
         slug: "etterisolering",
         description:
           "Etterisolering av vegger, tak og gulv. Spar energi og øk komforten i boligen.",
@@ -200,7 +200,7 @@ export const categoryGroups: CategoryGroup[] = [
       },
       {
         name: "Balkongrenovering",
-        icon: "/icons/categories/balkongrenovering.png",
+        icon: "/icons/categories/balkongrenovering.svg",
         slug: "balkongrenovering",
         description:
           "Renovering og vedlikehold av balkong med membran, fliser og rekkverk. Forleng levetiden trygt.",
@@ -208,7 +208,7 @@ export const categoryGroups: CategoryGroup[] = [
       },
       {
         name: "Taktetting",
-        icon: "/icons/categories/taktetting.png",
+        icon: "/icons/categories/taktetting.svg",
         slug: "taktetting",
         description:
           "Akutt og planlagt taktetting ved lekkasje. Rask utrykning og varig reparasjon.",
@@ -216,7 +216,7 @@ export const categoryGroups: CategoryGroup[] = [
       },
       {
         name: "Takvindu",
-        icon: "/icons/categories/takvindu.png",
+        icon: "/icons/categories/takvindu.svg",
         slug: "takvindu",
         description:
           "Montering og utskifting av takvinduer. Mer lys og luft på loftet med fagmessig installasjon.",
@@ -229,7 +229,7 @@ export const categoryGroups: CategoryGroup[] = [
     items: [
       {
         name: "Hagearbeid",
-        icon: "/icons/categories/hagearbeid.png",
+        icon: "/icons/categories/hagearbeid.svg",
         slug: "hagearbeid",
         description:
           "Hagedesign, beplantning, gresslegging og vedlikehold. Finn profesjonelle gartnere nær deg.",
@@ -237,7 +237,7 @@ export const categoryGroups: CategoryGroup[] = [
       },
       {
         name: "Hagedesign",
-        icon: "/icons/categories/hagedesign.png",
+        icon: "/icons/categories/hagedesign.svg",
         slug: "hagedesign",
         description:
           "Profesjonell planlegging og design av hagen din. Skreddersydde løsninger for tomten og klimaet.",
@@ -245,7 +245,7 @@ export const categoryGroups: CategoryGroup[] = [
       },
       {
         name: "Terrasse & Platting",
-        icon: "/icons/categories/terrasse.png",
+        icon: "/icons/categories/terrasse.svg",
         slug: "terrasse",
         description:
           "Bygging av terrasse og platting i tre eller kompositt. Nyt utelivet med en solid, vakker uteplass.",
@@ -253,7 +253,7 @@ export const categoryGroups: CategoryGroup[] = [
       },
       {
         name: "Gjerde & Port",
-        icon: "/icons/categories/gjerde.png",
+        icon: "/icons/categories/gjerde.svg",
         slug: "gjerde",
         description:
           "Montering av gjerde, stakitt, port og innhegning. Trygge grenser rundt eiendommen.",
@@ -261,7 +261,7 @@ export const categoryGroups: CategoryGroup[] = [
       },
       {
         name: "Drenering",
-        icon: "/icons/categories/drenering.png",
+        icon: "/icons/categories/drenering.svg",
         slug: "drenering",
         description:
           "Drenering rundt grunnmur og hage. Unngå fuktproblemer med riktig avløp og fall.",
@@ -269,7 +269,7 @@ export const categoryGroups: CategoryGroup[] = [
       },
       {
         name: "Garasje & Carport",
-        icon: "/icons/categories/garasje.png",
+        icon: "/icons/categories/garasje.svg",
         slug: "garasje",
         description:
           "Bygging og renovering av garasje og carport. Praktisk oppbevaring med god plass til bilen.",
@@ -277,7 +277,7 @@ export const categoryGroups: CategoryGroup[] = [
       },
       {
         name: "Trefelling",
-        icon: "/icons/categories/trefelling.png",
+        icon: "/icons/categories/trefelling.svg",
         slug: "trefelling",
         description:
           "Felling, beskjæring og stubbefresing av trær. Trygt og effektivt med sertifiserte arborister.",
@@ -285,7 +285,7 @@ export const categoryGroups: CategoryGroup[] = [
       },
       {
         name: "Utemiljø & Steinlegging",
-        icon: "/icons/categories/utemiljo.png",
+        icon: "/icons/categories/utemiljo.svg",
         slug: "utemiljo",
         description:
           "Belegningsstein, naturstein og kantstein for innkjørsel, gangvei og uteplass. Holdbart og pent.",
@@ -298,7 +298,7 @@ export const categoryGroups: CategoryGroup[] = [
     items: [
       {
         name: "Elektriker",
-        icon: "/icons/categories/elektriker.png",
+        icon: "/icons/categories/elektriker.svg",
         slug: "elektriker",
         description:
           "Elektrisk installasjon, sikringsskap, belysning og feilsøking. Autoriserte elektrikere med sertifisering.",
@@ -306,7 +306,7 @@ export const categoryGroups: CategoryGroup[] = [
       },
       {
         name: "Elbil-lader",
-        icon: "/icons/categories/elbil-lader.png",
+        icon: "/icons/categories/elbil-lader.svg",
         slug: "elbil-lader",
         description:
           "Installasjon av elbil-ladeboks hjemme eller i borettslag. Rask og trygg lading hver dag.",
@@ -314,7 +314,7 @@ export const categoryGroups: CategoryGroup[] = [
       },
       {
         name: "Solceller",
-        icon: "/icons/categories/solceller.png",
+        icon: "/icons/categories/solceller.svg",
         slug: "solceller",
         description:
           "Montering av solcellepanel på tak og fasade. Produser din egen strøm og spar på strømregningen.",
@@ -322,7 +322,7 @@ export const categoryGroups: CategoryGroup[] = [
       },
       {
         name: "Smart-hjem",
-        icon: "/icons/categories/smart-hjem.png",
+        icon: "/icons/categories/smart-hjem.svg",
         slug: "smart-hjem",
         description:
           "Installasjon av smart-hjem-systemer med styring av lys, varme og sikkerhet. Moderne komfort i boligen.",
@@ -330,7 +330,7 @@ export const categoryGroups: CategoryGroup[] = [
       },
       {
         name: "Alarm & Sikkerhet",
-        icon: "/icons/categories/alarm-sikkerhet.png",
+        icon: "/icons/categories/alarm-sikkerhet.svg",
         slug: "alarm-sikkerhet",
         description:
           "Montering av alarm, overvåkningskamera og adgangskontroll. Trygghet for hjem og næring.",
@@ -338,7 +338,7 @@ export const categoryGroups: CategoryGroup[] = [
       },
       {
         name: "Belysning",
-        icon: "/icons/categories/belysning.png",
+        icon: "/icons/categories/belysning.svg",
         slug: "belysning",
         description:
           "Planlegging og installasjon av innvendig og utvendig belysning. Riktig lys skaper atmosfære.",
@@ -346,7 +346,7 @@ export const categoryGroups: CategoryGroup[] = [
       },
       {
         name: "Sikringsskap & Jordfeil",
-        icon: "/icons/categories/sikringsskap.png",
+        icon: "/icons/categories/sikringsskap.svg",
         slug: "sikringsskap",
         description:
           "Oppgradering av sikringsskap, jordfeilbryter og el-kontroll. Trygg strøm i hele boligen.",
@@ -359,7 +359,7 @@ export const categoryGroups: CategoryGroup[] = [
     items: [
       {
         name: "Rørlegger",
-        icon: "/icons/categories/rorlegger.png",
+        icon: "/icons/categories/rorlegger.svg",
         slug: "rorlegger",
         description:
           "Rørlegging, vannlekkasje, avløp og VVS-installasjon. Autoriserte rørleggere med garanti.",
@@ -367,7 +367,7 @@ export const categoryGroups: CategoryGroup[] = [
       },
       {
         name: "Varmesystemer",
-        icon: "/icons/categories/varmesystemer.png",
+        icon: "/icons/categories/varmesystemer.svg",
         slug: "varmesystemer",
         description:
           "Varmepumpe, gulvvarme, peis og oppvarmingsløsninger. Energieffektive løsninger fra erfarne installatører.",
@@ -375,7 +375,7 @@ export const categoryGroups: CategoryGroup[] = [
       },
       {
         name: "Vannlekkasje",
-        icon: "/icons/categories/vannlekkasje.png",
+        icon: "/icons/categories/vannlekkasje.svg",
         slug: "vannlekkasje",
         description:
           "Akutt hjelp ved vannlekkasje og vannskade. Rask feilsøking og reparasjon for å begrense skaden.",
@@ -383,7 +383,7 @@ export const categoryGroups: CategoryGroup[] = [
       },
       {
         name: "Avløp & Kloakk",
-        icon: "/icons/categories/avlop.png",
+        icon: "/icons/categories/avlop.svg",
         slug: "avlop",
         description:
           "Staking, spyling og reparasjon av avløp og kloakk. Finn årsaken og få permanent løsning.",
@@ -391,7 +391,7 @@ export const categoryGroups: CategoryGroup[] = [
       },
       {
         name: "Varmtvannsbereder",
-        icon: "/icons/categories/varmtvannsbereder.png",
+        icon: "/icons/categories/varmtvannsbereder.svg",
         slug: "varmtvannsbereder",
         description:
           "Installasjon og utskifting av varmtvannsbereder. Alltid varmt vann med riktig dimensjonert tank.",
@@ -399,7 +399,7 @@ export const categoryGroups: CategoryGroup[] = [
       },
       {
         name: "Sentralvarme",
-        icon: "/icons/categories/sentralvarme.png",
+        icon: "/icons/categories/sentralvarme.svg",
         slug: "sentralvarme",
         description:
           "Installasjon og vedlikehold av vannbåren varme og radiatorer. Jevn og behagelig oppvarming.",
@@ -407,7 +407,7 @@ export const categoryGroups: CategoryGroup[] = [
       },
       {
         name: "Gulvvarme",
-        icon: "/icons/categories/gulvvarme.png",
+        icon: "/icons/categories/gulvvarme.svg",
         slug: "gulvvarme",
         description:
           "Elektrisk og vannbåren gulvvarme for bad, gang og oppholdsrom. Lun komfort under føttene.",
@@ -420,7 +420,7 @@ export const categoryGroups: CategoryGroup[] = [
     items: [
       {
         name: "Maling",
-        icon: "/icons/categories/maling.png",
+        icon: "/icons/categories/maling.svg",
         slug: "maling",
         description:
           "Innvendig og utvendig maling, tapetsering og overflatebehandling. Profesjonelle malere for et perfekt resultat.",
@@ -428,7 +428,7 @@ export const categoryGroups: CategoryGroup[] = [
       },
       {
         name: "Tapetsering",
-        icon: "/icons/categories/tapetsering.png",
+        icon: "/icons/categories/tapetsering.svg",
         slug: "tapetsering",
         description:
           "Opphenging av tapet og fjerning av gammelt tapet. Skap karakter på veggene med mønstre og teksturer.",
@@ -436,7 +436,7 @@ export const categoryGroups: CategoryGroup[] = [
       },
       {
         name: "Beis & Lakk",
-        icon: "/icons/categories/beis-lakk.png",
+        icon: "/icons/categories/beis-lakk.svg",
         slug: "beis-lakk",
         description:
           "Beising og lakkering av treverk inne og ute. Beskytt og forskjønn treverket med riktig behandling.",
@@ -444,7 +444,7 @@ export const categoryGroups: CategoryGroup[] = [
       },
       {
         name: "Sparkling",
-        icon: "/icons/categories/sparkling.png",
+        icon: "/icons/categories/sparkling.svg",
         slug: "sparkling",
         description:
           "Sparkling av vegger og tak før maling. Glatt og jevn overflate gir det beste resultatet.",
@@ -452,7 +452,7 @@ export const categoryGroups: CategoryGroup[] = [
       },
       {
         name: "Fasademaling",
-        icon: "/icons/categories/fasademaling.png",
+        icon: "/icons/categories/fasademaling.svg",
         slug: "fasademaling",
         description:
           "Utvendig maling av hus, garasje og andre bygninger. Vern mot vær og vind med holdbar maling.",
@@ -460,7 +460,7 @@ export const categoryGroups: CategoryGroup[] = [
       },
       {
         name: "Dekorasjonsmaling",
-        icon: "/icons/categories/dekorasjonsmaling.png",
+        icon: "/icons/categories/dekorasjonsmaling.svg",
         slug: "dekorasjonsmaling",
         description:
           "Spesialteknikker som kalkmaling, betongeffekt og dekorative vegger. Unike uttrykk på veggene.",
@@ -473,7 +473,7 @@ export const categoryGroups: CategoryGroup[] = [
     items: [
       {
         name: "Snekker",
-        icon: "/icons/categories/snekker.png",
+        icon: "/icons/categories/snekker.svg",
         slug: "snekker",
         description:
           "Snekkerarbeid, innredning, terrasse og trearbeid. Dyktige snekkere til store og små prosjekter.",
@@ -481,7 +481,7 @@ export const categoryGroups: CategoryGroup[] = [
       },
       {
         name: "Tilbygg & Påbygg",
-        icon: "/icons/categories/tilbygg.png",
+        icon: "/icons/categories/tilbygg.svg",
         slug: "tilbygg",
         description:
           "Utvidelse av boligen med tilbygg, påbygg eller sokkelleilighet. Mer plass tilpasset dine behov.",
@@ -489,7 +489,7 @@ export const categoryGroups: CategoryGroup[] = [
       },
       {
         name: "Verandabygging",
-        icon: "/icons/categories/verandabygging.png",
+        icon: "/icons/categories/verandabygging.svg",
         slug: "verandabygging",
         description:
           "Bygging av veranda, vinterhage og innglasset terrasse. Nyt utsikten hele året.",
@@ -497,7 +497,7 @@ export const categoryGroups: CategoryGroup[] = [
       },
       {
         name: "Bod & Loftutbygging",
-        icon: "/icons/categories/bod-loft.png",
+        icon: "/icons/categories/bod-loft.svg",
         slug: "bod-loft",
         description:
           "Innredning av loft og bygging av bod og lagerplass. Smart utnyttelse av ubrukt areal.",
@@ -505,7 +505,7 @@ export const categoryGroups: CategoryGroup[] = [
       },
       {
         name: "Vinduer",
-        icon: "/icons/categories/vinduer.png",
+        icon: "/icons/categories/vinduer.svg",
         slug: "vinduer",
         description:
           "Montering og utskifting av vinduer med energiglass. Bedre isolasjon og lavere strømregning.",
@@ -513,7 +513,7 @@ export const categoryGroups: CategoryGroup[] = [
       },
       {
         name: "Dører",
-        icon: "/icons/categories/dorer.png",
+        icon: "/icons/categories/dorer.svg",
         slug: "dorer",
         description:
           "Montering av ytterdører, innerdører og skyvedører. Riktig dør gir sikkerhet og stil.",
@@ -521,7 +521,7 @@ export const categoryGroups: CategoryGroup[] = [
       },
       {
         name: "Murerarbeid",
-        icon: "/icons/categories/murerarbeid.png",
+        icon: "/icons/categories/murerarbeid.svg",
         slug: "murerarbeid",
         description:
           "Muring, pussing, flislegging og pipearbeid. Solide murere med erfaring i stein og betong.",
@@ -529,7 +529,7 @@ export const categoryGroups: CategoryGroup[] = [
       },
       {
         name: "Betongarbeid",
-        icon: "/icons/categories/betongarbeid.png",
+        icon: "/icons/categories/betongarbeid.svg",
         slug: "betongarbeid",
         description:
           "Støping av gulv, grunnmur, trapper og påler. Solid betongarbeid med riktig armering.",
@@ -542,7 +542,7 @@ export const categoryGroups: CategoryGroup[] = [
     items: [
       {
         name: "Renhold",
-        icon: "/icons/categories/renhold.png",
+        icon: "/icons/categories/renhold.svg",
         slug: "renhold",
         description:
           "Profesjonelt renhold for bolig og næring, flyttevask og vindusvask. Grundige rengjøringstjenester.",
@@ -550,7 +550,7 @@ export const categoryGroups: CategoryGroup[] = [
       },
       {
         name: "Flytting & Transport",
-        icon: "/icons/categories/flytting.png",
+        icon: "/icons/categories/flytting.svg",
         slug: "flytting",
         description:
           "Flyttehjelp, lagring og transport av møbler og inventar. Pålitelige flyttebyråer til konkurransedyktige priser.",
@@ -558,7 +558,7 @@ export const categoryGroups: CategoryGroup[] = [
       },
       {
         name: "Låsesmed",
-        icon: "/icons/categories/lasesmed.png",
+        icon: "/icons/categories/lasesmed.svg",
         slug: "lasesmed",
         description:
           "Bytte av lås, nøkkelkopiering og innbruddssikring. Rask hjelp når du er utestengt.",
@@ -566,7 +566,7 @@ export const categoryGroups: CategoryGroup[] = [
       },
       {
         name: "Skadedyrkontroll",
-        icon: "/icons/categories/skadedyrkontroll.png",
+        icon: "/icons/categories/skadedyrkontroll.svg",
         slug: "skadedyrkontroll",
         description:
           "Bekjempelse av mus, rotter, maur, veps og andre skadedyr. Effektiv og diskret behandling.",
@@ -574,7 +574,7 @@ export const categoryGroups: CategoryGroup[] = [
       },
       {
         name: "Glassmaker",
-        icon: "/icons/categories/glassmaker.png",
+        icon: "/icons/categories/glassmaker.svg",
         slug: "glassmaker",
         description:
           "Utskifting av knust glass, spesialglass, dusjvegger og glassrekkverk. Presist glassarbeid.",
@@ -582,7 +582,7 @@ export const categoryGroups: CategoryGroup[] = [
       },
       {
         name: "Sveiser",
-        icon: "/icons/categories/sveiser.png",
+        icon: "/icons/categories/sveiser.svg",
         slug: "sveiser",
         description:
           "Sveising av stålkonstruksjoner, rekkverk, porter og reparasjoner. Solid metallarbeid.",
@@ -590,7 +590,7 @@ export const categoryGroups: CategoryGroup[] = [
       },
       {
         name: "Annet",
-        icon: "/icons/categories/annet.png",
+        icon: "/icons/categories/annet.svg",
         slug: "annet",
         description:
           "Andre håndverkstjenester som ikke passer i de vanlige kategoriene. Beskriv jobben, så finner vi riktig fagperson.",
