@@ -48,60 +48,60 @@ export async function Header() {
         : "/for-bedrifter";
 
   return (
-    <header className="sticky top-0 z-50 border-b border-muted bg-white/95 backdrop-blur-md">
+    <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md">
       <HeaderContainer>
         {/* Left: Logo */}
-        <Link href="/" className="flex items-center gap-2 shrink-0">
+        <Link href="/" className="flex items-center shrink-0">
           <Image
-            src="/logo/taskly-logo-horizontal.svg"
+            src="/logo/taskly-checkmark-color.svg"
             alt="Taskly"
-            width={240}
-            height={64}
+            width={44}
+            height={44}
             priority
           />
         </Link>
 
         {/* Center: Navigation */}
-        <nav className="hidden lg:flex items-center gap-8">
+        <nav className="hidden lg:flex items-center gap-10">
           <Link
             href="/tjenester"
-            className="text-sm font-medium text-foreground hover:text-primary transition-colors"
+            className="text-base font-medium text-foreground hover:text-primary transition-colors"
           >
             Tjenester
           </Link>
           <Link
             href="/slik-fungerer-det"
-            className="text-sm font-medium text-foreground hover:text-primary transition-colors"
+            className="text-base font-medium text-foreground hover:text-primary transition-colors"
           >
             Slik fungerer det
           </Link>
           <Link
             href="/priser"
-            className="text-sm font-medium text-foreground hover:text-primary transition-colors"
+            className="text-base font-medium text-foreground hover:text-primary transition-colors"
           >
             Priser
           </Link>
           <Link
             href={forBedrifterHref}
-            className="text-sm font-medium text-foreground hover:text-primary transition-colors"
+            className="text-base font-medium text-foreground hover:text-primary transition-colors"
           >
             For bedrifter
           </Link>
         </nav>
 
         {/* Right: Auth + CTA */}
-        <div className="flex items-center gap-3 shrink-0">
+        <div className="flex items-center gap-4 shrink-0">
           {user && profile ? (
             <UserNav user={user} profile={profile} />
           ) : (
-            <div className="hidden lg:flex items-center gap-3">
+            <div className="hidden lg:flex items-center gap-4">
               <Link
                 href="/logg-inn"
-                className="text-sm font-medium text-foreground hover:text-primary transition-colors"
+                className="text-base font-medium text-foreground hover:text-primary transition-colors"
               >
                 Logg inn
               </Link>
-              <Button variant="cta" asChild>
+              <Button variant="cta" size="lg" asChild>
                 <Link href="/opprett-jobb">Legg ut jobb</Link>
               </Button>
             </div>
@@ -111,6 +111,7 @@ export async function Header() {
           <MobileNav isLoggedIn={!!user} forBedrifterHref={forBedrifterHref} />
         </div>
       </HeaderContainer>
+      <div className="h-px bg-gradient-to-r from-transparent via-primary/25 to-transparent" />
     </header>
   );
 }
