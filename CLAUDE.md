@@ -80,10 +80,48 @@ All Zod schemas with Norwegian error messages. Key schemas: `registerSchema`, `l
 
 ### Styling
 
-- Brand colors: Slate primary (`#3D5A73`), Rose accent (`#B5606A`), Slate-900 dark (`#1E2E3B`), Cream warm-accent (`#F5F0E8`)
+> **Full design system rules: [`docs/design-system-rules.md`](docs/design-system-rules.md)**
+> Visual reference: `docs/color-palette.html`
+>
+> Read the full rules doc before building any UI. The summary below covers the most critical constraints.
+
+#### Critical Color Rules
+
+- **Primary:** `navy-600` (`#2C4A64`) — buttons, headings, links, focus rings
+- **Accent/CTA:** `coral-600` (`#D05A4E`) — CTA buttons, hover borders, highlights
+- **AA-safe accent text:** `coral-700` (`#B84A40`) — use instead of coral-600 for body text on white
+- **Dark bg:** `navy-950` — hero, CTA, footer sections
+- **Warm bg:** `cream` (`#F7F3EF`) — default section background
+- **Secondary text:** `muted-navy` (`#7A8B9A`) — captions, meta text
+- **Borders on cream:** `sandstone` — not `border-border`
+- Full navy (50–950) and coral (50–700) scales in `globals.css`
+
+#### NEVER Rules (Strict)
+
+- **NEVER** use `text-coral-600` on white for body text (3.8:1 fails AA) → use `text-coral-700` (5.0:1)
+- **NEVER** use `text-white` on `bg-coral-600` for text < 18px → use `bg-coral-700` instead
+- **NEVER** use arbitrary hex colors (`text-[#xyz]`) or Tailwind defaults (`blue-500`, `gray-200`)
+- **NEVER** use `rounded-lg`/`rounded-xl` on cards → always `rounded-[14px]`
+- **NEVER** stack two cream or two white sections back-to-back → alternate them
+- **NEVER** place a card on a same-color background without border or shadow
+- **Max 1 CTA button (`bg-coral-600`) per viewport**
+- **Max 1 `bg-coral-50` section per page**
+
+#### Quick Component Patterns
+
+- **CTA button:** `bg-coral-600 hover:bg-coral-500 text-white shadow-[0_4px_14px_rgba(208,90,78,0.25)]`
+- **Card radius:** `rounded-[14px]` always
+- **Card hover:** `hover:border-coral-600 hover:shadow-md hover:shadow-coral-600/10 group`
+- **Input focus:** `focus:border-navy-600 focus:ring-2 focus:ring-navy-600/20`
+- **Input error:** `border-coral-600 bg-coral-50 ring-2 ring-coral-600/10`
+- **Tags:** always `rounded-full`
+- **Alerts:** always `rounded-[10px]` with circular icon on left
+
+#### Fonts & Utilities
+
 - CSS variables defined in `src/app/globals.css`
 - `cn()` utility in `src/lib/utils.ts` (clsx + tailwind-merge)
-- Fonts: Plus Jakarta Sans (body), Outfit (headings via `font-heading`)
+- Fonts: Plus Jakarta Sans (body via `font-sans`), Outfit (headings via `font-heading`)
 
 ### Visual Assets
 
