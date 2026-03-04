@@ -1,4 +1,4 @@
-import { ShieldCheck, MessageSquareHeart, Banknote, Users } from "lucide-react";
+import Image from "next/image";
 import { RevealOnScroll } from "@/components/animations/RevealOnScroll";
 import {
   StaggerChildren,
@@ -7,22 +7,22 @@ import {
 
 const indicators = [
   {
-    icon: ShieldCheck,
+    illustration: "/icons/trust/verifiserte-bedrifter.svg",
     title: "Verifiserte bedrifter",
     description: "Alle er verifisert med organisasjonsnummer og fagbrev.",
   },
   {
-    icon: MessageSquareHeart,
+    illustration: "/icons/trust/ekte-anmeldelser.svg",
     title: "Ekte anmeldelser",
     description: "Les tilbakemeldinger fra andre kunder før du velger.",
   },
   {
-    icon: Banknote,
+    illustration: "/icons/trust/gratis-a-bruke.svg",
     title: "Helt gratis å bruke",
     description: "Du betaler kun for selve arbeidet — ingen skjulte kostnader.",
   },
   {
-    icon: Users,
+    illustration: "/icons/trust/tusen-fagfolk.svg",
     title: "1 000+ fagfolk",
     description: "Stor bredde av kvalifiserte håndverkere over hele Norge.",
   },
@@ -42,9 +42,13 @@ export function TrustIndicators() {
           {indicators.map((item) => (
             <StaggerChild key={item.title}>
               <div className="flex flex-col items-center text-center rounded-xl border border-muted bg-white p-6 h-full">
-                <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-blue-50 mb-4">
-                  <item.icon className="size-6 text-primary" />
-                </div>
+                <Image
+                  src={item.illustration}
+                  alt={item.title}
+                  width={80}
+                  height={80}
+                  className="h-20 w-20 mb-4"
+                />
                 <h3 className="text-sm font-semibold text-foreground">
                   {item.title}
                 </h3>

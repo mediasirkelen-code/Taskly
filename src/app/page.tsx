@@ -3,7 +3,6 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import {
   Search,
-  MapPin,
   CheckCircle,
   ShieldCheck,
   MessageSquareHeart,
@@ -15,13 +14,13 @@ import {
   TrendingUp,
   Award,
   FileText,
+  MapPin,
 } from "lucide-react";
 import { RevealOnScroll } from "@/components/animations/RevealOnScroll";
 import {
   StaggerChildren,
   StaggerChild,
 } from "@/components/animations/StaggerChildren";
-import { AnimatedCounter } from "@/components/animations/AnimatedCounter";
 
 import { allCategories } from "@/data/categories";
 import { CategoryIcon } from "@/components/ui/category-icon";
@@ -29,15 +28,6 @@ import { CategoryIcon } from "@/components/ui/category-icon";
 const popularCategories = allCategories.filter((c) =>
   ["baderom", "kjokken", "maling", "elektriker", "rorlegger", "snekker", "gulvlegging", "hagearbeid"].includes(c.slug)
 );
-
-const quickPills = [
-  "Baderom",
-  "Maling",
-  "Elektriker",
-  "Snekker",
-  "Kjøkken",
-  "Rørlegger",
-];
 
 const reviews = [
   {
@@ -106,91 +96,82 @@ export default function Home() {
   return (
     <>
       {/* ─── Section 1: Hero ─── */}
-      <section className="bg-secondary">
-        <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-32">
+      <section className="bg-gradient-to-b from-white to-[#F8F5F0]">
+        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
           <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
             <RevealOnScroll direction="left">
               <h1 className="text-4xl font-extrabold tracking-tight text-foreground sm:text-5xl lg:text-[3.5rem] lg:leading-[1.1]">
                 Finn den perfekte{" "}
                 <span className="text-primary">fagpersonen</span> for jobben
               </h1>
-              <p className="mt-5 text-lg text-muted-foreground max-w-lg">
-                Beskriv jobben du trenger hjelp med og motta anbud fra
-                kvalifiserte håndverkere i ditt nærområde — helt gratis.
+              <p className="mt-4 max-w-md text-lg text-muted-foreground">
+                Beskriv jobben og motta tilbud fra dyktige fagfolk.
+                Gratis og uforpliktende.
               </p>
 
-              {/* Composite search bar */}
-              <div className="mt-8 rounded-2xl bg-white p-2 shadow-xl border border-muted">
-                <div className="flex flex-col gap-2 sm:flex-row">
-                  <div className="relative flex-1">
-                    <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-                    <input
-                      type="text"
-                      placeholder="Hva trenger du hjelp med?"
-                      className="h-12 w-full rounded-xl bg-background pl-10 pr-4 text-sm outline-none placeholder:text-muted-foreground focus:ring-2 focus:ring-primary/20"
-                    />
-                  </div>
-                  <div className="relative flex-1 sm:max-w-[200px]">
-                    <MapPin className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-                    <input
-                      type="text"
-                      placeholder="Postnr / Sted"
-                      className="h-12 w-full rounded-xl bg-background pl-10 pr-4 text-sm outline-none placeholder:text-muted-foreground focus:ring-2 focus:ring-primary/20"
-                    />
-                  </div>
-                  <Button variant="cta" size="lg" className="h-12 rounded-xl px-8">
-                    <Search className="size-4" />
-                    Søk
-                  </Button>
-                </div>
+              {/* Search bar */}
+              <div className="mt-8 flex max-w-lg items-center rounded-full border border-muted bg-white py-1.5 pl-5 pr-1.5 shadow-sm">
+                <Search className="mr-3 size-4 shrink-0 text-muted-foreground" />
+                <input
+                  type="text"
+                  placeholder="Hva trenger du hjelp til?"
+                  className="flex-1 bg-transparent text-sm outline-none placeholder:text-muted-foreground"
+                />
+                <Button variant="cta" size="icon" className="h-10 w-10 shrink-0 rounded-full">
+                  <ArrowRight className="size-4" />
+                </Button>
               </div>
 
-              {/* Quick pills */}
-              <div className="mt-4 flex flex-wrap gap-2.5">
-                {quickPills.map((pill) => (
+              {/* Popular category pills */}
+              <div className="mt-4 flex flex-wrap gap-2">
+                {["Baderom", "Maling", "Elektriker", "Snekker", "Kjøkken", "Rørlegger"].map((cat) => (
                   <Link
-                    key={pill}
-                    href={`/opprett-jobb?kategori=${pill.toLowerCase()}`}
-                    className="rounded-full border border-muted bg-white px-3.5 py-1.5 text-xs font-semibold text-muted-foreground hover:border-primary/40 hover:text-primary transition-colors"
+                    key={cat}
+                    href={`/opprett-jobb?kategori=${cat.toLowerCase()}`}
+                    className="rounded-full border border-muted bg-white px-4 py-1.5 text-sm text-muted-foreground transition-colors hover:border-primary/40 hover:text-primary"
                   >
-                    {pill}
+                    {cat}
                   </Link>
                 ))}
               </div>
+
             </RevealOnScroll>
 
-            {/* Hero image */}
-            <RevealOnScroll direction="right" className="hidden lg:block">
-              <Image
-                src="/images/hero-tools-mandala.png"
-                alt="Hus omgitt av håndverksverktøy i papirklipp-stil"
-                width={600}
-                height={400}
-                className="object-contain drop-shadow-2xl"
-                priority
-              />
+            {/* Right: Hero photo */}
+            <RevealOnScroll direction="right">
+              <div className="hidden lg:block">
+                <Image
+                  src="/images/hero-craftsman-new.png"
+                  alt="Smilende håndverker måler hylle i moderne hjem"
+                  width={600}
+                  height={400}
+                  priority
+                  className="rounded-2xl shadow-xl"
+                />
+              </div>
             </RevealOnScroll>
           </div>
         </div>
       </section>
 
-      {/* ─── Section 2: Stats Bar ─── */}
-      <section className="bg-blue-900 text-white">
-        <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 gap-0 divide-x divide-white/10 md:grid-cols-4">
+      {/* ─── Section 2: Trusted Partners ─── */}
+      <section className="bg-blue-900">
+        <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+          <div className="flex flex-wrap items-center justify-center gap-x-20 gap-y-8 sm:gap-x-28">
             {[
-              { target: 1000, suffix: "+", label: "Registrerte fagfolk" },
-              { target: 500, suffix: "+", label: "Nye jobber per uke" },
-              { target: 4.8, suffix: "", label: "Snittkarakter" },
-              { target: 98, suffix: "%", label: "Fornøyde kunder" },
-            ].map((stat) => (
-              <div key={stat.label} className="flex flex-col items-center py-2">
-                <AnimatedCounter
-                  target={stat.target}
-                  suffix={stat.suffix}
-                  className="text-2xl font-extrabold tracking-tight sm:text-3xl"
-                />
-                <span className="mt-1 text-xs text-white/50">{stat.label}</span>
+              { name: "Vipps", letter: "V" },
+              { name: "Gjensidige", letter: "G" },
+              { name: "DNB", letter: "DNB" },
+              { name: "OBOS", letter: "O" },
+              { name: "Norsk Eiendom", letter: "NE" },
+            ].map((partner) => (
+              <div key={partner.name} className="flex items-center gap-3 opacity-40 transition-all hover:opacity-100">
+                <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-white/10 font-bold text-accent-foreground text-base">
+                  {partner.letter}
+                </div>
+                <span className="text-lg font-semibold tracking-tight text-white/80">
+                  {partner.name}
+                </span>
               </div>
             ))}
           </div>
@@ -224,13 +205,13 @@ export default function Home() {
               <StaggerChild key={cat.slug}>
                 <Link
                   href={`/opprett-jobb?kategori=${cat.slug}`}
-                  className="group flex flex-col items-center gap-3 rounded-xl border border-muted bg-white p-4 pt-5 transition-all hover:border-primary/40 hover:shadow-md hover:bg-primary/[0.03] h-full"
+                  className="group flex flex-col items-center gap-4 rounded-xl border border-muted bg-white p-5 pt-6 pb-5 transition-all hover:border-primary/40 hover:shadow-md hover:bg-primary/[0.03] h-full"
                 >
                   <CategoryIcon
                     slug={cat.slug}
                     name={cat.name}
-                    size={64}
-                    className="h-16 w-16"
+                    size={200}
+                    className="h-28 w-28"
                   />
                   <span className="flex items-center gap-1 text-sm font-medium text-foreground group-hover:text-primary transition-colors">
                     {cat.name}
@@ -267,17 +248,17 @@ export default function Home() {
           <StaggerChildren className="grid gap-6 md:grid-cols-3 md:gap-0">
             {[
               {
-                Icon: FileText,
+                icon: "/icons/how-it-works/step-1-beskriv.png",
                 title: "Beskriv jobben",
                 description: "Fortell oss hva du trenger hjelp med — det tar bare et par minutter.",
               },
               {
-                Icon: MessageSquareHeart,
+                icon: "/icons/how-it-works/step-2-anbud.png",
                 title: "Motta anbud",
                 description: "Kvalifiserte håndverkere sender deg anbud med pris og tidsestimat.",
               },
               {
-                Icon: CheckCircle,
+                icon: "/icons/how-it-works/step-3-velg.png",
                 title: "Velg og start",
                 description: "Sammenlign tilbudene og velg håndverkeren som passer best.",
               },
@@ -285,14 +266,17 @@ export default function Home() {
               <StaggerChild key={step.title} className="relative flex flex-col items-center text-center px-4 md:px-8">
                 {/* Connecting line between steps (desktop only) */}
                 {i < 2 && (
-                  <div className="hidden md:block absolute top-8 left-[calc(50%+2rem)] w-[calc(100%-4rem)] border-t border-muted" />
+                  <div className="hidden md:block absolute top-10 left-[calc(50%+2.5rem)] w-[calc(100%-5rem)] border-t border-muted" />
                 )}
 
-                {/* Icon circle with number badge */}
+                {/* Custom illustration with number badge */}
                 <div className="relative mb-5">
-                  <div className="flex h-16 w-16 items-center justify-center rounded-full bg-blue-50 border-2 border-blue-100">
-                    <step.Icon className="size-7 text-primary" />
-                  </div>
+                  <Image
+                    src={step.icon}
+                    alt={step.title}
+                    width={80}
+                    height={80}
+                  />
                   <div className="absolute -top-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full bg-plum-500 text-[10px] font-bold text-white">
                     {i + 1}
                   </div>

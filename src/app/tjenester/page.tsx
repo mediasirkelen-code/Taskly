@@ -89,7 +89,7 @@ export default function TjenesterPage() {
                     <CategoryIcon
                       slug={item.slug}
                       name={item.name}
-                      size={64}
+                      size={96}
                       className="shrink-0"
                     />
                     <div className="min-w-0 flex flex-col">

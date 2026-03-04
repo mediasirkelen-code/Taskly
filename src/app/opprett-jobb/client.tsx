@@ -257,15 +257,16 @@ export function OpprettJobbClient({ categories, repostData }: OpprettJobbClientP
 
   return (
     <div className="min-h-[80vh] bg-secondary">
-      {/* ── Step indicator ── */}
-      <div className="border-b border-muted bg-white">
-        <div className="mx-auto flex max-w-2xl items-center justify-between px-6 py-5">
+      {/* ── Content ── */}
+      <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6 sm:py-14">
+        {/* ── Step indicator ── */}
+        <div className="mb-8 flex items-center justify-between rounded-xl border border-muted bg-white px-4 py-4 sm:px-6">
           {STEP_META.map((s, i) => {
             const stepNum = i + 1;
             const isActive = step === stepNum;
             const isCompleted = step > stepNum;
             return (
-              <div key={s.label} className="flex items-center gap-2 sm:gap-3">
+              <div key={s.label} className="flex shrink-0 items-center gap-2 sm:gap-3">
                 {i > 0 && (
                   <div
                     className={`hidden h-px w-6 sm:block sm:w-10 md:w-16 ${
@@ -305,10 +306,6 @@ export function OpprettJobbClient({ categories, repostData }: OpprettJobbClientP
             );
           })}
         </div>
-      </div>
-
-      {/* ── Content ── */}
-      <div className="mx-auto max-w-2xl px-4 py-10 sm:px-6 sm:py-14">
         {/* ═══════════ Step 1: Categories (multi-select) ═══════════ */}
         {step === 1 && (
           <div className="animate-in fade-in slide-in-from-right-4 duration-300">
@@ -325,7 +322,7 @@ export function OpprettJobbClient({ categories, repostData }: OpprettJobbClientP
                 value={categorySearch}
                 onChange={(e) => setCategorySearch(e.target.value)}
                 placeholder="Søk etter tjeneste..."
-                className="pl-9 pr-9"
+                className="bg-white pl-9 pr-9"
               />
               {categorySearch && (
                 <button
@@ -376,7 +373,7 @@ export function OpprettJobbClient({ categories, repostData }: OpprettJobbClientP
                       className="flex w-full items-center justify-between px-4 py-3 text-left transition-colors hover:bg-background cursor-pointer"
                     >
                       <div className="flex items-center gap-3">
-                        <span className="text-sm font-semibold text-foreground">
+                        <span className="text-base font-semibold text-foreground">
                           {group.title}
                         </span>
                         {selectedCount > 0 && (
@@ -412,7 +409,7 @@ export function OpprettJobbClient({ categories, repostData }: OpprettJobbClientP
                               <button
                                 key={cat.slug}
                                 onClick={() => toggleCategory(cat.slug)}
-                                className={`group flex items-center gap-2.5 rounded-lg border-2 p-2.5 text-left transition-all cursor-pointer ${
+                                className={`group flex items-center gap-3 rounded-lg border-2 px-3 py-3 text-left transition-all cursor-pointer ${
                                   isSelected
                                     ? "border-primary bg-blue-50 shadow-sm"
                                     : isPreHighlighted
@@ -423,11 +420,11 @@ export function OpprettJobbClient({ categories, repostData }: OpprettJobbClientP
                                 <CategoryIcon
                                   slug={cat.slug}
                                   name={cat.name}
-                                  size={32}
+                                  size={48}
                                   className="shrink-0"
                                 />
                                 <span
-                                  className={`text-xs font-medium leading-tight ${
+                                  className={`text-sm font-medium leading-tight ${
                                     isSelected || isPreHighlighted
                                       ? "text-primary"
                                       : "text-foreground"
@@ -770,19 +767,15 @@ export function OpprettJobbClient({ categories, repostData }: OpprettJobbClientP
 /* ─── Sub-components ─── */
 
 function StepHeader({
-  icon: Icon,
   title,
   subtitle,
 }: {
-  icon: React.ComponentType<{ className?: string }>;
+  icon?: React.ComponentType<{ className?: string }>;
   title: string;
   subtitle: string;
 }) {
   return (
     <div className="mb-8">
-      <div className="mb-4 flex size-12 items-center justify-center rounded-2xl bg-primary/10">
-        <Icon className="size-6 text-primary" />
-      </div>
       <h1 className="text-2xl font-bold text-foreground sm:text-3xl">
         {title}
       </h1>

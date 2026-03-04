@@ -31,8 +31,8 @@ export function CategoryGrid({
             <CategoryIcon
               slug={cat.slug}
               name={cat.name}
-              size={96}
-              className="h-24 w-24"
+              size={200}
+              className="h-28 w-28"
             />
             <span className="text-sm font-medium text-foreground group-hover:text-primary transition-colors">
               {cat.name}
