@@ -25,14 +25,22 @@ export function PriserContent() {
   return (
     <>
       {/* ─── Hero ─── */}
-      <section className="pt-16 pb-4 px-4 sm:px-6 bg-white">
-        <div className="max-w-4xl mx-auto text-center">
+      <section className="pt-20 pb-8 px-4 sm:px-6 bg-cream relative overflow-hidden">
+        <div className="absolute inset-0 pointer-events-none">
+          <div className="absolute -top-24 left-1/4 w-[500px] h-[500px] bg-navy-100/40 rounded-full blur-3xl" />
+          <div className="absolute bottom-0 right-1/3 w-80 h-80 bg-coral-200/20 rounded-full blur-3xl" />
+        </div>
+        <div className="max-w-4xl mx-auto text-center relative z-10">
           <RevealOnScroll>
-            <p className="text-sm font-semibold text-primary mb-3">Priser</p>
-            <h1 className="font-heading font-extrabold text-4xl md:text-5xl lg:text-6xl text-foreground mb-6 leading-tight">
-              Transparente priser for fagfolk
+            <p className="text-xs font-bold text-navy-400 mb-4 uppercase tracking-widest">
+              Priser
+            </p>
+            <h1 className="font-heading font-extrabold text-4xl md:text-5xl lg:text-6xl text-ink mb-6 leading-tight">
+              Transparente priser
+              <br className="hidden sm:block" /> for{" "}
+              <span className="text-coral-700">fagfolk</span>
             </h1>
-            <p className="text-muted-foreground text-lg md:text-xl max-w-2xl mx-auto mb-10">
+            <p className="text-dim text-lg md:text-xl max-w-2xl mx-auto mb-10 leading-relaxed">
               Ingen skjulte kostnader. Ingen klipp. Fast pris du kan planlegge
               etter.
             </p>
@@ -42,9 +50,9 @@ export function PriserContent() {
       </section>
 
       {/* ─── Tier Cards ─── */}
-      <section className="py-12 px-4 sm:px-6 bg-white">
+      <section className="py-16 px-4 sm:px-6 bg-white">
         <div className="max-w-6xl mx-auto">
-          <StaggerChildren className="grid md:grid-cols-3 gap-8 items-start">
+          <StaggerChildren className="grid md:grid-cols-3 gap-8 md:gap-6 items-stretch">
             {tiers.map((tier) => (
               <StaggerChild key={tier.id}>
                 <PricingCard
@@ -59,19 +67,19 @@ export function PriserContent() {
       </section>
 
       {/* ─── Comparison Table ─── */}
-      <section className="py-16 px-4 sm:px-6 bg-secondary">
+      <section className="py-20 px-4 sm:px-6 bg-cream">
         <div className="max-w-5xl mx-auto">
           <RevealOnScroll className="text-center mb-12">
-            <h2 className="font-heading font-bold text-3xl md:text-4xl text-foreground mb-4">
+            <h2 className="font-heading font-bold text-3xl md:text-4xl text-ink mb-4">
               Sammenlign planer
             </h2>
-            <p className="text-muted-foreground max-w-xl mx-auto">
+            <p className="text-dim max-w-xl mx-auto">
               Se alle funksjonene side om side og finn planen som passer for din
               bedrift.
             </p>
           </RevealOnScroll>
           <RevealOnScroll>
-            <div className="bg-white rounded-2xl border border-muted p-6 md:p-8">
+            <div className="bg-white rounded-[14px] border border-sandstone p-6 md:p-8">
               <ComparisonTable />
             </div>
           </RevealOnScroll>
@@ -88,10 +96,10 @@ export function PriserContent() {
       </section>
 
       {/* ─── FAQ ─── */}
-      <section className="py-16 px-4 sm:px-6 bg-secondary">
+      <section className="py-20 px-4 sm:px-6 bg-navy-50">
         <div className="max-w-3xl mx-auto">
           <RevealOnScroll className="text-center mb-12">
-            <h2 className="font-heading font-bold text-3xl md:text-4xl text-foreground mb-4">
+            <h2 className="font-heading font-bold text-3xl md:text-4xl text-ink mb-4">
               Vanlige spørsmål
             </h2>
           </RevealOnScroll>
@@ -102,19 +110,19 @@ export function PriserContent() {
       </section>
 
       {/* ─── CTA ─── */}
-      <section className="py-24 px-4 sm:px-6 bg-slate-900 relative overflow-hidden">
-        <div className="absolute inset-0">
-          <div className="absolute top-0 left-1/4 w-96 h-96 bg-slate-800/30 rounded-full blur-3xl" />
-          <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-rose-600/10 rounded-full blur-3xl" />
+      <section className="py-24 px-4 sm:px-6 bg-navy-950 relative overflow-hidden">
+        <div className="absolute inset-0 pointer-events-none">
+          <div className="absolute top-0 left-1/4 w-96 h-96 bg-navy-800/30 rounded-full blur-3xl" />
+          <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-coral-600/10 rounded-full blur-3xl" />
         </div>
         <div className="max-w-3xl mx-auto text-center relative z-10">
           <RevealOnScroll>
             <h2 className="font-heading font-bold text-3xl md:text-5xl text-white mb-6 leading-tight">
               Klar til å vokse?
             </h2>
-            <p className="text-white/60 text-lg mb-10 max-w-xl mx-auto">
-              Start gratis og oppgrader når du er klar. Ingen bindingstid,
-              ingen risiko.
+            <p className="text-navy-300 text-lg mb-10 max-w-xl mx-auto leading-relaxed">
+              Start gratis og oppgrader når du er klar. Ingen bindingstid, ingen
+              risiko.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button variant="cta" size="lg" asChild>

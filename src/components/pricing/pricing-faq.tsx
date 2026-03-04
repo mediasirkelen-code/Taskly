@@ -16,7 +16,7 @@ export function PricingFaq() {
           <AccordionTrigger className="text-left text-base">
             {item.question}
           </AccordionTrigger>
-          <AccordionContent className="text-muted-foreground leading-relaxed">
+          <AccordionContent className="text-dim leading-relaxed">
             {item.answer}
           </AccordionContent>
         </AccordionItem>
