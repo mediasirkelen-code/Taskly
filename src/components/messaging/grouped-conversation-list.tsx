@@ -42,19 +42,43 @@ const ACTIVE_STATUSES = ["open", "in_progress"];
 
 export function GroupedConversationList({
   activeId,
+  search = "",
   onSelect,
 }: {
   activeId?: string;
+  search?: string;
   onSelect?: () => void;
 }) {
   const { grouped } = useRealtimeMessenger();
-  const activeJobs = grouped.filter((g) => ACTIVE_STATUSES.includes(g.jobStatus));
-  const finishedJobs = grouped.filter((g) => !ACTIVE_STATUSES.includes(g.jobStatus));
+
+  const filtered = search.trim()
+    ? grouped
+        .map((g) => ({
+          ...g,
+          conversations: g.conversations.filter(
+            (c) =>
+              c.otherName.toLowerCase().includes(search.toLowerCase()) ||
+              g.jobTitle.toLowerCase().includes(search.toLowerCase())
+          ),
+        }))
+        .filter((g) => g.conversations.length > 0)
+    : grouped;
+
+  const activeJobs = filtered.filter((g) => ACTIVE_STATUSES.includes(g.jobStatus));
+  const finishedJobs = filtered.filter((g) => !ACTIVE_STATUSES.includes(g.jobStatus));
 
   if (grouped.length === 0) {
     return (
       <div className="py-12 text-center text-sm text-muted-foreground">
         Ingen samtaler ennaa
+      </div>
+    );
+  }
+
+  if (filtered.length === 0 && search.trim()) {
+    return (
+      <div className="py-12 text-center text-sm text-muted-foreground">
+        Ingen treff for &ldquo;{search}&rdquo;
       </div>
     );
   }

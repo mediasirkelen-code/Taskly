@@ -260,8 +260,124 @@ export async function rejectBid(bidId: string) {
 
   if (error) return { error: "Kunne ikke avslå anbudet" };
 
+  // Insert system message about rejection
+  try {
+    const { data: bidForConv } = await supabase
+      .from("bids")
+      .select("business_id")
+      .eq("id", bidId)
+      .single();
+
+    if (bidForConv) {
+      const { data: conv } = await supabase
+        .from("conversations")
+        .select("id")
+        .eq("job_id", bid.job_id)
+        .eq("business_id", bidForConv.business_id)
+        .maybeSingle();
+
+      if (conv) {
+        await supabase.from("messages").insert({
+          conversation_id: conv.id,
+          sender_id: user.id,
+          content: "Anbud avslått",
+          message_type: "system",
+        });
+      }
+    }
+  } catch (sysErr) {
+    console.error("System message error:", sysErr);
+  }
+
   revalidatePath(`/mine-jobber/${bid.job_id}`);
   revalidatePath("/mine-jobber");
   revalidatePath("/dashboard");
+  return { success: true };
+}
+
+export async function submitBidFromChat(input: {
+  conversationId: string;
+  jobId: string;
+  amount: number;
+  description: string;
+  estimatedDays?: number;
+}) {
+  const supabase = await createClient();
+  if (!supabase) return { error: "Ikke autentisert" };
+
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user) return { error: "Ikke autentisert" };
+
+  // Validate with existing bidSchema
+  const result = bidSchema.safeParse({
+    amount: input.amount,
+    description: input.description,
+    estimated_days: input.estimatedDays,
+  });
+  if (!result.success) {
+    return { error: result.error.issues[0].message };
+  }
+
+  // Get business for current user
+  const { data: business } = await supabase
+    .from("businesses")
+    .select("id")
+    .eq("profile_id", user.id)
+    .maybeSingle();
+  if (!business) return { error: "Ingen bedriftsprofil funnet" };
+
+  // Verify job is open
+  const { data: job } = await supabase
+    .from("jobs")
+    .select("id, status")
+    .eq("id", input.jobId)
+    .single();
+  if (!job || job.status !== "open") return { error: "Jobben er ikke lenger åpen" };
+
+  // Check for existing bid
+  const { data: existingBid } = await supabase
+    .from("bids")
+    .select("id")
+    .eq("job_id", input.jobId)
+    .eq("business_id", business.id)
+    .maybeSingle();
+  if (existingBid) return { error: "Du har allerede lagt inn et anbud" };
+
+  // Create bid
+  const { data: newBid, error: bidError } = await supabase
+    .from("bids")
+    .insert({
+      job_id: input.jobId,
+      business_id: business.id,
+      amount: result.data.amount,
+      description: result.data.description,
+      estimated_days: result.data.estimated_days ?? null,
+    })
+    .select("id")
+    .single();
+
+  if (bidError || !newBid) {
+    console.error("submitBidFromChat error:", bidError);
+    return { error: "Kunne ikke sende anbud. Prøv igjen." };
+  }
+
+  // Insert bid card message
+  const bidCardContent = JSON.stringify({
+    bidId: newBid.id,
+    amount: result.data.amount,
+    estimatedDays: result.data.estimated_days ?? null,
+    description: result.data.description,
+  });
+
+  await supabase.from("messages").insert({
+    conversation_id: input.conversationId,
+    sender_id: user.id,
+    content: bidCardContent,
+    message_type: "bid",
+  });
+
+  revalidatePath("/meldinger", "layout");
   return { success: true };
 }

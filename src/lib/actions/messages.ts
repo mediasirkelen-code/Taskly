@@ -217,11 +217,16 @@ export async function getConversations(): Promise<{
       // Fetch last message
       const { data: lastMsg } = await supabase
         .from("messages")
-        .select("content, created_at")
+        .select("content, created_at, message_type")
         .eq("conversation_id", conv.id)
         .order("created_at", { ascending: false })
         .limit(1)
         .single();
+
+      const lastMessagePreview =
+        lastMsg?.message_type === "bid"
+          ? "Nytt anbud sendt"
+          : lastMsg?.content ?? null;
 
       // Fetch unread count
       const { count: unreadCount } = await supabase
@@ -238,7 +243,7 @@ export async function getConversations(): Promise<{
         jobStatus: jobs?.status ?? "open",
         otherName,
         otherAvatar,
-        lastMessage: lastMsg?.content ?? null,
+        lastMessage: lastMessagePreview,
         lastMessageAt: lastMsg?.created_at ?? conv.last_message_at ?? conv.created_at,
         unreadCount: unreadCount ?? 0,
       };

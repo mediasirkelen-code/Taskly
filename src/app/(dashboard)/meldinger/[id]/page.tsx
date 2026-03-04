@@ -2,7 +2,8 @@ import { createDashboardClient } from "@/lib/supabase/server";
 import { redirect, notFound } from "next/navigation";
 import Link from "next/link";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { ArrowLeft, MoreHorizontal } from "lucide-react";
+import { ArrowLeft, Info, MoreHorizontal } from "lucide-react";
+import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { MessageThread } from "@/components/messaging/message-thread";
 import { MessageInput } from "@/components/messaging/message-input";
 import { TypingIndicator } from "@/components/messaging/typing-indicator";
@@ -189,6 +190,9 @@ export default async function ConversationPage({
         ? `/bedrift/${businessData.id}`
         : null,
     },
+    conversationId,
+    jobId: conversation.job_id,
+    isBusiness,
   };
 
   return (
@@ -223,6 +227,20 @@ export default async function ConversationPage({
               </p>
             )}
           </div>
+          {/* Context panel toggle for non-xl screens */}
+          <Sheet>
+            <SheetTrigger asChild>
+              <button
+                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-muted-foreground hover:bg-muted transition-colors xl:hidden"
+                aria-label="Vis detaljer"
+              >
+                <Info className="h-5 w-5" />
+              </button>
+            </SheetTrigger>
+            <SheetContent side="right" className="w-80 p-0 overflow-y-auto">
+              <ConversationContextPanel {...contextData} />
+            </SheetContent>
+          </Sheet>
           <button
             className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-muted-foreground hover:bg-muted transition-colors"
             aria-label="Flere valg"
@@ -238,6 +256,7 @@ export default async function ConversationPage({
           currentUserId={user.id}
           otherName={otherName}
           otherAvatar={otherAvatar}
+          bidStatus={bid?.status ?? null}
         />
 
         <TypingIndicator conversationId={conversationId} />

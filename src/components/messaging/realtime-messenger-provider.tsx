@@ -102,6 +102,21 @@ export function RealtimeMessengerProvider({
 
   const supabase = useMemo(() => createClient(), []);
 
+  // === Re-fetch conversations on window focus (picks up name/avatar changes) ===
+  useEffect(() => {
+    function handleVisibilityChange() {
+      if (document.visibilityState === "visible") {
+        getConversations().then((result) => {
+          if (result.data) setConversations(result.data);
+        });
+      }
+    }
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+    return () => {
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
+    };
+  }, []);
+
   // === Postgres Changes subscription: all message INSERTs (RLS-filtered) ===
   useEffect(() => {
     const channel = supabase
@@ -161,9 +176,14 @@ export function RealtimeMessengerProvider({
                 msg.conversation_id === activeConversationIdRef.current;
               const isFromOther = msg.sender_id !== userId;
 
+              const previewContent =
+                msg.message_type === "bid"
+                  ? "Nytt anbud sendt"
+                  : msg.content;
+
               return {
                 ...conv,
-                lastMessage: msg.content,
+                lastMessage: previewContent,
                 lastMessageAt: msg.created_at,
                 unreadCount:
                   isActive || !isFromOther

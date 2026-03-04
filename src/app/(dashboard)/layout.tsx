@@ -2,11 +2,8 @@ import { redirect } from "next/navigation";
 import { createDashboardClient } from "@/lib/supabase/server";
 import { DashboardSidebar } from "@/components/dashboard/dashboard-sidebar";
 import { ConsumerSidebar } from "@/components/dashboard/consumer-sidebar";
-import { DashboardShell } from "@/components/dashboard/dashboard-shell";
+import { DashboardLayoutClient } from "@/components/dashboard/dashboard-layout-client";
 import { RealtimeMessengerProvider } from "@/components/messaging/realtime-messenger-provider";
-import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
-import { Button } from "@/components/ui/button";
-import { Menu } from "lucide-react";
 
 export default async function DashboardLayout({
   children,
@@ -212,26 +209,9 @@ export default async function DashboardLayout({
       userName={profile.full_name ?? "Bruker"}
       initialUnreadTotal={unreadMessageCount}
     >
-      <div className="mx-auto px-4 py-6 sm:px-6 lg:px-8" style={{ maxWidth: "80%" }}>
-        <DashboardShell
-          sidebar={sidebarContent}
-          mobileTrigger={
-            <Sheet>
-              <SheetTrigger asChild>
-                <Button variant="outline" size="sm">
-                  <Menu className="mr-2 h-4 w-4" />
-                  Meny
-                </Button>
-              </SheetTrigger>
-              <SheetContent side="left" className="w-80 p-4">
-                {sidebarContent}
-              </SheetContent>
-            </Sheet>
-          }
-        >
-          {children}
-        </DashboardShell>
-      </div>
+      <DashboardLayoutClient sidebar={sidebarContent}>
+        {children}
+      </DashboardLayoutClient>
     </RealtimeMessengerProvider>
   );
 }

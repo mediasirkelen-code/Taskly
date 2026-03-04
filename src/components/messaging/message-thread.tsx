@@ -6,6 +6,8 @@ import { Check, CheckCheck, Copy } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { markAsRead } from "@/lib/actions/messages";
 import { useRealtimeMessenger } from "./realtime-messenger-provider";
+import { BidCard } from "./bid-card";
+import { SystemMessage } from "./system-message";
 
 export type Message = {
   id: string;
@@ -13,7 +15,7 @@ export type Message = {
   content: string;
   is_read: boolean;
   created_at: string;
-  message_type?: string;
+  message_type: string;
 };
 
 function formatTime(dateStr: string): string {
@@ -186,12 +188,14 @@ export function MessageThread({
   currentUserId,
   otherName,
   otherAvatar,
+  bidStatus,
 }: {
   conversationId: string;
   initialMessages: Message[];
   currentUserId: string;
   otherName: string;
   otherAvatar: string | null;
+  bidStatus?: string | null;
 }) {
   const { activeMessages, setActiveConversation } = useRealtimeMessenger();
   const bottomRef = useRef<HTMLDivElement>(null);
@@ -262,23 +266,45 @@ export function MessageThread({
 
             {/* Clusters */}
             {clusters.map((cluster, clusterIdx) => {
-              const isSystemCluster = cluster.messages[0].message_type === "system";
+              const firstMsg = cluster.messages[0];
 
-              if (isSystemCluster) {
-                const msg = cluster.messages[0];
+              if (firstMsg.message_type === "system") {
                 return (
-                  <div
-                    key={msg.id}
-                    className="mb-6 flex justify-center motion-safe:animate-in motion-safe:fade-in motion-safe:duration-200"
-                  >
-                    <div className="rounded-lg bg-muted/50 px-4 py-2 text-center shadow-sm">
-                      <p className="text-xs font-medium text-muted-foreground">{msg.content}</p>
-                      <p className="mt-0.5 text-[10px] text-muted-foreground/70">
-                        {formatTime(msg.created_at)}
-                      </p>
-                    </div>
-                  </div>
+                  <SystemMessage
+                    key={firstMsg.id}
+                    content={firstMsg.content}
+                    timestamp={firstMsg.created_at}
+                  />
                 );
+              }
+
+              if (firstMsg.message_type === "bid") {
+                try {
+                  const bidData = JSON.parse(firstMsg.content);
+                  return (
+                    <div
+                      key={firstMsg.id}
+                      className={cn(
+                        "mb-5",
+                        firstMsg.sender_id === currentUserId
+                          ? "flex justify-end"
+                          : "flex justify-start"
+                      )}
+                    >
+                      <BidCard
+                        bidId={bidData.bidId}
+                        amount={bidData.amount}
+                        estimatedDays={bidData.estimatedDays}
+                        description={bidData.description}
+                        status={bidStatus ?? "pending"}
+                        isOwn={firstMsg.sender_id === currentUserId}
+                        conversationId={conversationId}
+                      />
+                    </div>
+                  );
+                } catch {
+                  // Fallback to text if JSON parse fails
+                }
               }
 
               const lastMsgInCluster = cluster.messages[cluster.messages.length - 1];

@@ -3,8 +3,8 @@
 import { useState } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
-import { ChevronsLeft, ChevronsRight, Plus } from "lucide-react";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { ArrowLeft, Search, X } from "lucide-react";
+import { Input } from "@/components/ui/input";
 import { GroupedConversationList } from "./grouped-conversation-list";
 import {
   Sheet,
@@ -12,18 +12,7 @@ import {
   SheetHeader,
   SheetTitle,
 } from "@/components/ui/sheet";
-import { useRealtimeMessenger } from "./realtime-messenger-provider";
 import { cn } from "@/lib/utils";
-
-function getInitials(name: string): string {
-  return name
-    .split(" ")
-    .filter(Boolean)
-    .map((part) => part[0])
-    .join("")
-    .toUpperCase()
-    .slice(0, 2) || "?";
-}
 
 export function MessagingShell({
   error,
@@ -38,7 +27,7 @@ export function MessagingShell({
     ? pathname.split("/meldinger/")[1]
     : undefined;
   const [drawerOpen, setDrawerOpen] = useState(false);
-  const [panelExpanded, setPanelExpanded] = useState(false);
+  const [search, setSearch] = useState("");
 
   if (error) {
     return (
@@ -51,9 +40,6 @@ export function MessagingShell({
     );
   }
 
-  // Desktop: show full panel when no conversation open OR when manually expanded
-  const showFullPanel = !isConversationOpen || panelExpanded;
-
   return (
     <>
       {/* Mobile drawer for conversation list */}
@@ -65,127 +51,71 @@ export function MessagingShell({
           <div className="overflow-y-auto h-[calc(100%-57px)]">
             <GroupedConversationList
               activeId={activeId}
+              search={search}
               onSelect={() => setDrawerOpen(false)}
             />
           </div>
         </SheetContent>
       </Sheet>
 
-      <div className="flex h-[calc(100vh-10rem)] rounded-xl border overflow-hidden bg-background">
-        {/* Left column — full expanded list */}
-        {showFullPanel && (
-          <div
-            className={cn(
-              "shrink-0 border-r overflow-y-auto bg-background motion-safe:animate-in motion-safe:slide-in-from-left motion-safe:duration-300",
-              isConversationOpen
-                ? "hidden lg:block lg:w-72 xl:w-80"
-                : "w-full lg:w-72 xl:w-80"
-            )}
-          >
-            <div className="sticky top-0 z-10 border-b bg-background px-4 py-3 space-y-3">
-              <div className="flex items-center justify-between">
-                <h2 className="text-lg font-semibold">Meldinger</h2>
-                {isConversationOpen && (
-                  <button
-                    onClick={() => setPanelExpanded(false)}
-                    className="flex h-7 w-7 items-center justify-center rounded-md text-muted-foreground hover:bg-muted transition-colors"
-                    aria-label="Minimer panel"
-                  >
-                    <ChevronsLeft className="h-4 w-4" />
-                  </button>
-                )}
-              </div>
-              <button className="flex w-full items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90">
-                <Plus className="h-4 w-4" />
-                Ny melding
-              </button>
-            </div>
-            <GroupedConversationList activeId={activeId} />
-          </div>
-        )}
-
-        {/* Left column — collapsed avatar strip (desktop, when conversation open) */}
-        {isConversationOpen && !panelExpanded && (
-          <CollapsedPanel
-            activeId={activeId}
-            onExpand={() => setPanelExpanded(true)}
-          />
-        )}
-
-        {/* Center column: chat thread */}
+      <div className="flex h-[calc(100vh-5rem)] overflow-hidden rounded-xl border bg-background">
+        {/* Left column — conversation list */}
         <div
-          key={activeId ?? "empty"}
+          className={cn(
+            "shrink-0 flex-col border-r bg-background",
+            isConversationOpen
+              ? "hidden lg:flex lg:w-72 xl:w-80"
+              : "flex w-full lg:w-72 xl:w-80"
+          )}
+        >
+          {/* Header with back link + search */}
+          <div className="shrink-0 space-y-3 border-b px-4 py-3">
+            <Link
+              href="/dashboard"
+              className="inline-flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
+            >
+              <ArrowLeft className="h-3.5 w-3.5" />
+              Tilbake
+            </Link>
+            <h2 className="text-lg font-semibold">Meldinger</h2>
+            <div className="relative">
+              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+              <Input
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                placeholder="Søk i samtaler..."
+                className="pl-9 pr-9 h-9"
+              />
+              {search && (
+                <button
+                  onClick={() => setSearch("")}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground cursor-pointer"
+                >
+                  <X className="h-3.5 w-3.5" />
+                </button>
+              )}
+            </div>
+          </div>
+
+          {/* Conversation list */}
+          <div className="flex-1 overflow-y-auto">
+            <GroupedConversationList
+              activeId={activeId}
+              search={search}
+            />
+          </div>
+        </div>
+
+        {/* Center column — chat thread or empty state */}
+        <div
           className={cn(
             "flex-1 min-w-0",
-            !isConversationOpen && "hidden lg:block",
-            isConversationOpen &&
-              "motion-safe:animate-in motion-safe:fade-in motion-safe:duration-200"
+            !isConversationOpen && "hidden lg:flex"
           )}
         >
           {children}
         </div>
       </div>
     </>
-  );
-}
-
-function CollapsedPanel({
-  activeId,
-  onExpand,
-}: {
-  activeId?: string;
-  onExpand: () => void;
-}) {
-  const { grouped } = useRealtimeMessenger();
-  const allConversations = grouped.flatMap((g) => g.conversations);
-
-  return (
-    <div className="hidden lg:flex w-[68px] shrink-0 flex-col border-r bg-background/60 motion-safe:animate-in motion-safe:fade-in motion-safe:duration-200">
-      {/* Expand button */}
-      <div className="flex items-center justify-center border-b py-3">
-        <button
-          onClick={onExpand}
-          className="flex h-8 w-8 items-center justify-center rounded-md text-muted-foreground hover:bg-muted transition-colors"
-          aria-label="Utvid samtaler"
-        >
-          <ChevronsRight className="h-4 w-4" />
-        </button>
-      </div>
-
-      {/* Avatar list */}
-      <div className="flex flex-1 flex-col items-center gap-1 overflow-y-auto py-2">
-        {allConversations.map((conv) => {
-          const isActive = activeId === conv.id;
-          return (
-            <Link
-              key={conv.id}
-              href={`/meldinger/${conv.id}`}
-              className={cn(
-                "relative flex h-11 w-11 items-center justify-center rounded-full transition-all",
-                isActive
-                  ? "ring-2 ring-primary ring-offset-2 ring-offset-background"
-                  : "hover:bg-muted"
-              )}
-              title={conv.otherName}
-            >
-              <Avatar className="h-9 w-9">
-                <AvatarImage
-                  src={conv.otherAvatar ?? undefined}
-                  alt={conv.otherName}
-                />
-                <AvatarFallback className="text-[10px]">
-                  {getInitials(conv.otherName)}
-                </AvatarFallback>
-              </Avatar>
-              {conv.unreadCount > 0 && (
-                <span className="absolute -top-0.5 -right-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-primary text-[9px] font-bold text-primary-foreground ring-2 ring-background">
-                  {conv.unreadCount}
-                </span>
-              )}
-            </Link>
-          );
-        })}
-      </div>
-    </div>
   );
 }

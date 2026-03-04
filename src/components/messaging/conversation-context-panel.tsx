@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Briefcase, MapPin, Calendar, Star, ShieldCheck, ArrowRight } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { cn } from "@/lib/utils";
+import { InlineBidForm } from "./inline-bid-form";
 
 type ContextProps = {
   job: {
@@ -29,6 +30,9 @@ type ContextProps = {
     isVerified: boolean;
     profileUrl: string | null;
   };
+  conversationId?: string;
+  jobId?: string;
+  isBusiness?: boolean;
 };
 
 const statusLabel: Record<string, string> = {
@@ -84,7 +88,7 @@ function getInitials(name: string): string {
     .slice(0, 2) || "?";
 }
 
-export function ConversationContextPanel({ job, bid, otherParty }: ContextProps) {
+export function ConversationContextPanel({ job, bid, otherParty, conversationId, jobId, isBusiness }: ContextProps) {
   return (
     <div className="space-y-3 p-4">
       {/* Job card */}
@@ -123,7 +127,7 @@ export function ConversationContextPanel({ job, bid, otherParty }: ContextProps)
       )}
 
       {/* Bid card */}
-      {bid && (
+      {bid ? (
         <div className="rounded-xl border bg-card p-4 space-y-3">
           <div className="flex items-center justify-between gap-2">
             <h3 className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
@@ -146,7 +150,14 @@ export function ConversationContextPanel({ job, bid, otherParty }: ContextProps)
             </p>
           )}
         </div>
-      )}
+      ) : isBusiness && conversationId && jobId && job?.status === "open" ? (
+        <div className="rounded-xl border bg-card p-4 space-y-3">
+          <h3 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+            Anbud
+          </h3>
+          <InlineBidForm conversationId={conversationId} jobId={jobId} />
+        </div>
+      ) : null}
 
       {/* Profile card */}
       <div className="rounded-xl border bg-card p-4 space-y-3">
