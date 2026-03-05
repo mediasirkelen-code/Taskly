@@ -7,6 +7,7 @@ import { cn } from "@/lib/utils";
 import { markAsRead } from "@/lib/actions/messages";
 import { useRealtimeMessenger } from "./realtime-messenger-provider";
 import { BidCard } from "./bid-card";
+import { BidSummaryCard } from "./bid-summary-card";
 import { SystemMessage } from "./system-message";
 
 export type Message = {
@@ -278,6 +279,27 @@ export function MessageThread({
                 );
               }
 
+              if (firstMsg.message_type === "bid_summary") {
+                try {
+                  const summaryData = JSON.parse(firstMsg.content);
+                  return (
+                    <div
+                      key={firstMsg.id}
+                      className={cn(
+                        "mb-3",
+                        firstMsg.sender_id === currentUserId
+                          ? "flex justify-end"
+                          : "flex justify-start"
+                      )}
+                    >
+                      <BidSummaryCard data={summaryData} />
+                    </div>
+                  );
+                } catch {
+                  // Fallback to text rendering
+                }
+              }
+
               if (firstMsg.message_type === "bid") {
                 try {
                   const bidData = JSON.parse(firstMsg.content);
@@ -299,6 +321,7 @@ export function MessageThread({
                         status={bidStatus ?? "pending"}
                         isOwn={firstMsg.sender_id === currentUserId}
                         conversationId={conversationId}
+                        partCategoryName={bidData.partCategoryName}
                       />
                     </div>
                   );
