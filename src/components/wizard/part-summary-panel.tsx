@@ -37,10 +37,6 @@ export function PartSummaryPanel({ parts, onRemovePart }: PartSummaryPanelProps)
 
   return (
     <div className="sticky top-24 rounded-[14px] border border-edge bg-white overflow-hidden">
-      <div className="flex h-1">
-        <div className="flex-[3] bg-navy-600" />
-        <div className="flex-1 bg-coral-500" />
-      </div>
       <div className="p-4">
         <h3 className="text-sm font-semibold text-ink mb-3">
           Oppsummering ({parts.length} deler)

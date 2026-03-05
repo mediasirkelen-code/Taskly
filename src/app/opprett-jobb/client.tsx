@@ -39,10 +39,12 @@ import {
 import { PostalCodeInput } from "@/components/ui/postal-code-input";
 import { createJob } from "@/lib/actions/jobs";
 import { createMultiPartJob } from "@/lib/actions/job-parts";
+import { autoSignUpAndCreateJob } from "@/lib/actions/auth";
+import { HERO_PREFILL_KEY, type HeroPrefillData } from "@/types/hero-prefill";
 import { PartDetailForm, type PartDetail } from "@/components/wizard/part-detail-form";
 import { PartSummaryPanel } from "@/components/wizard/part-summary-panel";
 import { AiCategoryChat } from "@/components/wizard/ai-category-chat";
-import { Layers, Sparkles } from "lucide-react";
+import { Layers, Sparkles, Mail } from "lucide-react";
 
 type Category = {
   id: string;
@@ -67,6 +69,7 @@ type RepostData = {
 interface OpprettJobbClientProps {
   categories: Category[];
   repostData?: RepostData | null;
+  isAuthenticated: boolean;
 }
 
 const SINGLE_STEPS = [
@@ -84,7 +87,7 @@ const MULTI_STEPS = [
   { label: "Bekreft", icon: CheckCircle },
 ];
 
-export function OpprettJobbClient({ categories, repostData }: OpprettJobbClientProps) {
+export function OpprettJobbClient({ categories, repostData, isAuthenticated }: OpprettJobbClientProps) {
   const router = useRouter();
   const searchParams = useSearchParams();
   const [isPending, startTransition] = useTransition();
@@ -100,6 +103,11 @@ export function OpprettJobbClient({ categories, repostData }: OpprettJobbClientP
 
   const [step, setStep] = useState(1);
   const [useAiChat, setUseAiChat] = useState(!kategoriParam); // Default to AI chat unless kategori param is set
+
+  // Unauthenticated flow state
+  const [showEmailField, setShowEmailField] = useState(false);
+  const [signupEmail, setSignupEmail] = useState("");
+  const [emailError, setEmailError] = useState("");
 
   // Step 1: Categories (multi-select)
   const [selectedCategoryIds, setSelectedCategoryIds] = useState<string[]>(
@@ -173,6 +181,39 @@ export function OpprettJobbClient({ categories, repostData }: OpprettJobbClientP
   useEffect(() => {
     if (!isCrossGroup) setMultiPartChoice(null);
   }, [isCrossGroup]);
+
+  // Prefill from sessionStorage (hero AI chat flow)
+  useEffect(() => {
+    const prefilled = searchParams.get("prefilled");
+    if (prefilled !== "1") return;
+
+    try {
+      const raw = sessionStorage.getItem(HERO_PREFILL_KEY);
+      if (!raw) return;
+
+      const data: HeroPrefillData = JSON.parse(raw);
+      sessionStorage.removeItem(HERO_PREFILL_KEY);
+
+      // Map slugs to category IDs
+      const ids = data.categorySlugs
+        .map((slug) => slugToId.get(slug))
+        .filter((id): id is string => !!id);
+
+      if (ids.length > 0) setSelectedCategoryIds(ids);
+      if (data.title) setTitle(data.title);
+      if (data.description) setDescription(data.description);
+      if (data.city) setCity(data.city);
+      if (data.postalCode) setPostalCode(data.postalCode);
+      if (data.budgetMin) setBudgetMin(data.budgetMin);
+      if (data.budgetMax) setBudgetMax(data.budgetMax);
+
+      // Jump to review step
+      setStep(SINGLE_STEPS.length);
+    } catch {
+      // Invalid data — stay on step 1
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const STEP_META = isMultiPart ? MULTI_STEPS : SINGLE_STEPS;
   const TOTAL_STEPS = STEP_META.length;
@@ -326,6 +367,50 @@ export function OpprettJobbClient({ categories, repostData }: OpprettJobbClientP
     if (step > 1) setStep((s) => s - 1);
   }
 
+  function handleUnauthSubmit() {
+    if (!showEmailField) {
+      setShowEmailField(true);
+      return;
+    }
+
+    if (!signupEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(signupEmail)) {
+      setEmailError("Oppgi en gyldig e-postadresse");
+      return;
+    }
+
+    setEmailError("");
+    startTransition(async () => {
+      const result = await autoSignUpAndCreateJob({
+        email: signupEmail,
+        jobData: {
+          title: title.trim(),
+          description: description.trim(),
+          category_ids: selectedCategoryIds,
+          city: city.trim(),
+          postal_code: postalCode.trim(),
+          address: address.trim() || undefined,
+          budget_min: budgetMin ? parseFloat(budgetMin) : undefined,
+          budget_max: budgetMax ? parseFloat(budgetMax) : undefined,
+          deadline: deadline || undefined,
+        },
+      });
+
+      if (result.error) {
+        if ("existingUser" in result && result.existingUser) {
+          setEmailError(result.error);
+        } else {
+          toast.error(result.error);
+        }
+        return;
+      }
+
+      if (result.success && result.jobId) {
+        toast.success("Oppdraget er publisert! Sjekk e-posten din for å sette passord.");
+        router.push(`/mine-jobber/${result.jobId}`);
+      }
+    });
+  }
+
   function handleSubmit() {
     startTransition(async () => {
       if (isMultiPart) {
@@ -352,7 +437,7 @@ export function OpprettJobbClient({ categories, repostData }: OpprettJobbClientP
         }
         if (result.success && result.jobId) {
           toast.success("Oppdraget er publisert!");
-          router.push(`/finn-jobber/${result.jobId}`);
+          router.push(`/mine-jobber/${result.jobId}`);
         }
       } else {
         // Single job creation (existing flow)
@@ -379,7 +464,7 @@ export function OpprettJobbClient({ categories, repostData }: OpprettJobbClientP
         }
         if (result.success && result.jobId) {
           toast.success("Oppdraget er publisert!");
-          router.push(`/finn-jobber/${result.jobId}`);
+          router.push(`/mine-jobber/${result.jobId}`);
         }
       }
     });
@@ -396,11 +481,6 @@ export function OpprettJobbClient({ categories, repostData }: OpprettJobbClientP
       <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6 sm:py-14">
         {/* ── Step indicator ── */}
         <div className="mb-8 overflow-hidden rounded-xl border border-edge bg-white">
-          {/* Split top bar */}
-          <div className="flex h-1">
-            <div className="flex-[3] bg-navy-600" />
-            <div className="flex-1 bg-coral-500" />
-          </div>
           <div className="flex items-center justify-between px-4 py-4 sm:px-6">
             {STEP_META.map((s, i) => {
               const stepNum = i + 1;
@@ -690,10 +770,6 @@ export function OpprettJobbClient({ categories, repostData }: OpprettJobbClientP
 
             <div className="space-y-4">
               <div className="overflow-hidden rounded-xl border border-edge bg-white">
-                <div className="flex h-1">
-                  <div className="flex-[3] bg-navy-600" />
-                  <div className="flex-1 bg-coral-500" />
-                </div>
                 <div className="p-5 space-y-5">
                 <div className="space-y-2">
                   <Label htmlFor="title">
@@ -732,10 +808,6 @@ export function OpprettJobbClient({ categories, repostData }: OpprettJobbClientP
               </div>
 
               <div className="overflow-hidden rounded-xl border border-edge bg-white">
-                <div className="flex h-1">
-                  <div className="flex-[3] bg-navy-600" />
-                  <div className="flex-1 bg-coral-500" />
-                </div>
                 <div className="p-5">
                   <Label className="mb-3 block">
                     Bilder{" "}
@@ -803,10 +875,6 @@ export function OpprettJobbClient({ categories, repostData }: OpprettJobbClientP
             <div className="flex flex-col gap-6 md:flex-row">
               <div className="flex-1 min-w-0 space-y-4">
                 <div className="overflow-hidden rounded-xl border border-edge bg-white">
-                  <div className="flex h-1">
-                    <div className="flex-[3] bg-navy-600" />
-                    <div className="flex-1 bg-coral-500" />
-                  </div>
                   <div className="p-5 space-y-5">
                   <PostalCodeInput
                     postalCode={postalCode}
@@ -831,10 +899,6 @@ export function OpprettJobbClient({ categories, repostData }: OpprettJobbClientP
 
                 {!isMultiPart && (
                   <div className="overflow-hidden rounded-xl border border-edge bg-white">
-                    <div className="flex h-1">
-                      <div className="flex-[3] bg-navy-600" />
-                      <div className="flex-1 bg-coral-500" />
-                    </div>
                     <div className="p-5 space-y-5">
                     <div className="grid grid-cols-2 gap-4">
                       <div className="space-y-2">
@@ -865,10 +929,6 @@ export function OpprettJobbClient({ categories, repostData }: OpprettJobbClientP
                 )}
 
                 <div className="overflow-hidden rounded-xl border border-edge bg-white">
-                  <div className="flex h-1">
-                    <div className="flex-[3] bg-navy-600" />
-                    <div className="flex-1 bg-coral-500" />
-                  </div>
                   <div className="p-5">
                     <div className="space-y-2">
                       <Label htmlFor="deadline">Ønsket frist (valgfritt)</Label>
@@ -1059,23 +1119,81 @@ export function OpprettJobbClient({ categories, repostData }: OpprettJobbClientP
                   <ChevronLeft className="size-4" />
                   Tilbake
                 </Button>
-                <Button
-                  variant="cta"
-                  size="lg"
-                  onClick={handleSubmit}
-                  disabled={isPending}
-                  className="flex-1"
-                >
-                  {isPending ? (
-                    <>
-                      <Loader2 className="size-4 animate-spin" />
-                      Publiserer...
-                    </>
-                  ) : (
-                    "Publiser jobb"
-                  )}
-                </Button>
+                {isAuthenticated ? (
+                  <Button
+                    variant="cta"
+                    size="lg"
+                    onClick={handleSubmit}
+                    disabled={isPending}
+                    className="flex-1"
+                  >
+                    {isPending ? (
+                      <>
+                        <Loader2 className="size-4 animate-spin" />
+                        Publiserer...
+                      </>
+                    ) : (
+                      "Publiser jobb"
+                    )}
+                  </Button>
+                ) : (
+                  <Button
+                    variant="cta"
+                    size="lg"
+                    onClick={handleUnauthSubmit}
+                    disabled={isPending}
+                    className="flex-1"
+                  >
+                    {isPending ? (
+                      <>
+                        <Loader2 className="size-4 animate-spin" />
+                        Publiserer...
+                      </>
+                    ) : showEmailField ? (
+                      "Opprett konto og publiser"
+                    ) : (
+                      "Publiser jobb"
+                    )}
+                  </Button>
+                )}
               </div>
+
+              {/* Inline email field for unauthenticated users */}
+              {!isAuthenticated && showEmailField && (
+                <div className="animate-in fade-in slide-in-from-top-2 duration-200 overflow-hidden rounded-xl border border-edge bg-white p-5 space-y-3">
+                  <p className="text-sm text-ink">
+                    Vi oppretter en konto for deg. Du far e-post for a sette passord.
+                  </p>
+                  <div className="relative">
+                    <Mail className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-dim" />
+                    <Input
+                      type="email"
+                      placeholder="din@epost.no"
+                      value={signupEmail}
+                      onChange={(e) => {
+                        setSignupEmail(e.target.value);
+                        setEmailError("");
+                      }}
+                      className="pl-9"
+                      autoFocus
+                    />
+                  </div>
+                  {emailError && (
+                    <p className="text-xs text-coral-700">
+                      {emailError}{" "}
+                      {emailError.includes("allerede registrert") && (
+                        <a
+                          href={`/logg-inn?redirect=/opprett-jobb&prefilled=1`}
+                          className="underline font-medium text-navy-600 hover:text-navy-800"
+                        >
+                          Logg inn
+                        </a>
+                      )}
+                    </p>
+                  )}
+                </div>
+              )}
+
               <p className="text-center text-xs text-dim flex items-center justify-center gap-1.5">
                 <CheckCircle className="size-3.5 text-navy-600" />
                 Gratis og uforpliktende — du velger selv hvem du jobber med.
@@ -1223,11 +1341,6 @@ function ReviewSection({
 }) {
   return (
     <div className="rounded-xl border border-edge bg-white overflow-hidden">
-      {/* Split top bar */}
-      <div className="flex h-1">
-        <div className="flex-[3] bg-navy-600" />
-        <div className="flex-1 bg-coral-500" />
-      </div>
       <div className="flex items-center justify-between bg-page px-5 py-3 border-b border-edge">
         <h3 className="text-sm font-semibold text-ink">{title}</h3>
         <button

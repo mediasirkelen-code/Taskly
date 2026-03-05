@@ -30,18 +30,6 @@ export function PricingCard({
           "bg-white border border-navy-100 hover:border-navy-200 hover:shadow-lg"
       )}
     >
-      {/* Gradient top accent bar */}
-      {(isHighlighted || isDark) && (
-        <div
-          className={cn(
-            "h-1",
-            isHighlighted
-              ? "bg-gradient-to-r from-navy-600 via-coral-500 to-coral-600"
-              : "bg-gradient-to-r from-coral-600 to-coral-500"
-          )}
-        />
-      )}
-
       {/* Popular badge */}
       {tier.badge && (
         <div className="flex justify-center pt-5">

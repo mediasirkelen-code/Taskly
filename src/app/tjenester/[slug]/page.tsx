@@ -219,11 +219,6 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
                 key={step.num}
                 className="overflow-hidden rounded-[14px] border border-sandstone bg-white shadow-sm"
               >
-                {/* Split top bar */}
-                <div className="flex h-1">
-                  <div className="flex-[3] bg-navy-600" />
-                  <div className="flex-1 bg-coral-500" />
-                </div>
                 <div className="p-6 text-center">
                   <div className="mx-auto mb-4 flex size-10 items-center justify-center rounded-full bg-navy-600 text-sm font-bold text-white shadow-md">
                     {i + 1}
@@ -268,11 +263,6 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
                 key={benefit.title}
                 className="overflow-hidden rounded-[14px] border bg-white shadow-sm"
               >
-                {/* Split top bar */}
-                <div className="flex h-1">
-                  <div className="flex-[3] bg-navy-600" />
-                  <div className="flex-1 bg-coral-500" />
-                </div>
                 <div className="flex items-start gap-4 p-6">
                   <div className="flex size-12 shrink-0 items-center justify-center rounded-[10px] bg-navy-50">
                     <benefit.icon className="size-6 text-navy-600" />
@@ -310,11 +300,6 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
                 key={review.name}
                 className="flex flex-col overflow-hidden rounded-[14px] border border-sandstone bg-white shadow-sm"
               >
-                {/* Split top bar */}
-                <div className="flex h-1">
-                  <div className="flex-[3] bg-navy-600" />
-                  <div className="flex-1 bg-coral-500" />
-                </div>
                 <div className="flex flex-1 flex-col p-6">
                   <div className="flex gap-0.5 mb-4">
                     {[...Array(5)].map((_, i) => (
@@ -381,11 +366,6 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
               {faqs.map((faq) => (
                 <StaggerChild key={faq.q}>
                 <details className="group overflow-hidden rounded-[14px] border border-edge bg-white shadow-sm">
-                  {/* Split top bar */}
-                  <div className="flex h-1">
-                    <div className="flex-[3] bg-navy-600" />
-                    <div className="flex-1 bg-coral-500" />
-                  </div>
                   <summary className="flex cursor-pointer items-center justify-between px-6 py-4 text-sm font-semibold text-ink [&::-webkit-details-marker]:hidden">
                     {faq.q}
                     <span className="ml-4 shrink-0 text-lg text-dim transition-transform group-open:rotate-45">
@@ -477,11 +457,6 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
                 href={`/tjenester/${related.slug}`}
                 className="group block overflow-hidden rounded-[14px] border border-sandstone bg-white shadow-sm transition-all hover:border-coral-600 hover:shadow-md hover:shadow-coral-600/10"
               >
-                {/* Split top bar */}
-                <div className="flex h-1">
-                  <div className="flex-[3] bg-navy-600" />
-                  <div className="flex-1 bg-coral-500" />
-                </div>
                 <div className="flex items-center gap-4 p-5">
                   <div className="min-w-0 flex-1">
                     <span className="text-base font-semibold text-navy-950 group-hover:text-coral-700 transition-colors">

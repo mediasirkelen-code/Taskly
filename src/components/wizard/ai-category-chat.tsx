@@ -101,11 +101,6 @@ export function AiCategoryChat({
 
   return (
     <div className="rounded-[14px] border border-edge bg-white overflow-hidden">
-      <div className="flex h-1">
-        <div className="flex-[3] bg-navy-600" />
-        <div className="flex-1 bg-coral-500" />
-      </div>
-
       {/* Header */}
       <div className="flex items-center justify-between border-b border-edge px-4 py-3">
         <div className="flex items-center gap-2">

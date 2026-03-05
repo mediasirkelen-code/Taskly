@@ -139,12 +139,6 @@ export default async function MineJobberPage({
                 href={`/mine-jobber/${job.id}`}
                 className="group block overflow-hidden rounded-[14px] border bg-white shadow-sm transition-all hover:border-coral-600 hover:shadow-md hover:shadow-coral-600/10"
               >
-                {/* Split top bar — 3:1 navy/coral */}
-                <div className="flex h-1">
-                  <div className="flex-[3] bg-navy-600" />
-                  <div className="flex-1 bg-coral-500" />
-                </div>
-
                 <div className="flex items-center gap-4 px-5 py-4">
                   {/* Content */}
                   <div className="min-w-0 flex-1">

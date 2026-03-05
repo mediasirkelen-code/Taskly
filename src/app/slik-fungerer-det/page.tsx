@@ -141,7 +141,6 @@ function StepCard({
   step: (typeof consumerSteps)[number];
 }) {
   const isHighlighted = step.accent === "highlighted";
-  const hasGradientBar = step.accent === "gradient-bar";
   const hasCornerFlag = step.accent === "corner-flag";
 
   return (
@@ -153,11 +152,6 @@ function StepCard({
           : "border border-sandstone"
       )}
     >
-      {/* Gradient top bar accent */}
-      {hasGradientBar && (
-        <div className="h-1 bg-gradient-to-r from-navy-600 to-coral-500" />
-      )}
-
       {/* Corner flag accent */}
       {hasCornerFlag && <CornerFlag />}
 
@@ -356,8 +350,6 @@ export default function SlikFungererDetPage() {
             {businessSteps.map((step) => (
               <StaggerChild key={step.number}>
                 <div className="bg-navy-800 rounded-[14px] border border-navy-700 overflow-hidden h-full flex flex-col">
-                  {/* Coral gradient top bar */}
-                  <div className="h-1 bg-gradient-to-r from-coral-600 to-coral-500" />
                   <div className="p-8 flex flex-col flex-1">
                     <div className="w-12 h-12 rounded-full bg-gradient-to-br from-coral-600 to-coral-500 flex items-center justify-center mb-6 shadow-lg shadow-coral-600/20">
                       <span className="font-heading font-bold text-white">
