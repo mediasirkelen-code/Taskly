@@ -3,5 +3,5 @@
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700');
   </style>
-  <text x="0" y="46" font-family="'Plus Jakarta Sans', 'Inter', system-ui, sans-serif" font-weight="700" font-size="52" fill="#0D6B6E" letter-spacing="-0.02em">Taskly</text>
+  <text x="0" y="46" font-family="'Plus Jakarta Sans', 'Inter', system-ui, sans-serif" font-weight="700" font-size="52" fill="#2C4A64" letter-spacing="-0.02em">Taskly</text>
 </svg>

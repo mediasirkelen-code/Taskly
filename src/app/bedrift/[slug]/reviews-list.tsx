@@ -49,8 +49,8 @@ function StarRating({ rating }: { rating: number }) {
           key={i}
           className={`h-4 w-4 ${
             i < rating
-              ? "fill-amber-400 text-amber-400"
-              : "fill-muted text-muted"
+              ? "fill-coral-500 text-coral-500"
+              : "fill-navy-100 text-navy-100"
           }`}
         />
       ))}
@@ -129,7 +129,7 @@ export function ReviewsList({
                   <span className="text-sm font-medium">
                     {profile.full_name ?? "Anonym bruker"}
                   </span>
-                  <span className="text-xs text-muted-foreground">
+                  <span className="text-xs text-dim">
                     {formatDate(review.created_at)}
                   </span>
                 </div>
@@ -139,7 +139,7 @@ export function ReviewsList({
                 </div>
 
                 {review.comment && (
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                  <p className="mt-2 text-sm leading-relaxed text-dim">
                     {review.comment}
                   </p>
                 )}

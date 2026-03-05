@@ -52,7 +52,7 @@ export default async function ProfilPage() {
     <div className="space-y-6">
       <div>
         <h1 className="text-2xl font-bold">Profilinnstillinger</h1>
-        <p className="text-sm text-muted-foreground">
+        <p className="text-sm text-dim">
           Administrer profilen din og kontoinnstillinger
         </p>
       </div>

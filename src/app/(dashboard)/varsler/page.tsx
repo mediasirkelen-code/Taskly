@@ -35,7 +35,7 @@ export default async function VarslerPage() {
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-2xl font-bold">Varsler</h1>
-          <p className="text-sm text-muted-foreground">
+          <p className="text-sm text-dim">
             Dine varsler og oppdateringer
           </p>
         </div>

@@ -15,12 +15,24 @@ The **only** colors permitted in the codebase. No hex values, no arbitrary color
 | **AA-safe accent text** | coral-700 | `#B84A40` | `text-coral-700` |
 | **Dark background** | navy-950 | `#14202E` | `bg-navy-950` |
 | **Warm background** | cream | `#F7F3EF` | `bg-cream` |
-| **Page background** | background | `#F5F7F9` | `bg-background` |
-| **Body text** | foreground | `#1A2530` | `text-foreground` |
-| **Secondary text** | muted-navy | `#7A8B9A` | `text-muted-navy` |
-| **Borders (on white)** | border | `#D0D6DC` | `border-border` |
+| **Page background** | page | `#F5F7F9` | `bg-page` |
+| **Body text** | ink | `#1A2530` | `text-ink` |
+| **Secondary text** | dim | `#5A6672` | `text-dim` |
+| **Tertiary text** | muted-navy | `#7A8B9A` | `text-muted-navy` |
+| **Borders (on white)** | edge | `#D0D6DC` | `border-edge` |
 | **Borders (on cream)** | sandstone | `#E8DDD0` | `border-sandstone` |
 | **Destructive** | destructive | `#DC2626` | `text-destructive`, `bg-destructive` |
+
+### Named Neutral Tokens
+
+These are explicit, descriptive tokens that replace shadcn/ui semantic tokens. Always prefer these over semantic equivalents.
+
+| Token | Hex | Replaces (semantic) | Use For |
+|-------|-----|---------------------|---------|
+| **ink** | `#1A2530` | `foreground`, `text-foreground` | Primary body text on light backgrounds |
+| **dim** | `#5A6672` | `muted-foreground`, `text-muted-foreground` | Secondary/helper text, captions, meta info |
+| **edge** | `#D0D6DC` | `border`, `border-border`, `border-muted` | Default borders on white backgrounds |
+| **page** | `#F5F7F9` | `background`, `bg-background`, `bg-muted` | Page-level background, muted surfaces |
 
 ### Full Scales
 
@@ -28,20 +40,70 @@ The **only** colors permitted in the codebase. No hex values, no arbitrary color
 
 **Coral scale:** coral-50 (`#FEF5F5`) through coral-700 (`#B84A40`) â€” 8 shades for accents, alerts, and highlights.
 
-**Neutrals:** cream (`#F7F3EF`), sandstone (`#E8DDD0`), muted-navy (`#7A8B9A`).
+**Neutrals:** cream (`#F7F3EF`), sandstone (`#E8DDD0`), muted-navy (`#7A8B9A`), dim (`#5A6672`), ink (`#1A2530`), edge (`#D0D6DC`), page (`#F5F7F9`).
 
 ---
 
-## 2. Section Backgrounds
+## 2. Token Migration
+
+### Philosophy: Explicit-First
+
+Taskly uses an **explicit-first** token strategy. Every class in the codebase should clearly communicate its visual intent through descriptive token names rather than abstract semantic indirection.
+
+**Why explicit tokens?**
+- `text-ink` tells you it's dark body text. `text-foreground` tells you nothing about its color.
+- `border-edge` describes a light neutral border. `border-border` is a tautology.
+- `bg-page` describes the page surface. `bg-background` is generic.
+- Explicit tokens make code reviews, audits, and onboarding faster because you can read the intent from the class name.
+
+### Migration Map
+
+When writing new code or updating existing pages, replace semantic tokens with their explicit equivalents:
+
+| Semantic Token (DO NOT USE) | Explicit Token (USE THIS) |
+|-----------------------------|---------------------------|
+| `text-foreground` | `text-ink` |
+| `text-muted-foreground` | `text-dim` or `text-muted-navy` |
+| `text-primary` | `text-navy-600` |
+| `text-primary-foreground` | `text-white` |
+| `bg-primary` | `bg-navy-600` |
+| `bg-primary/10` | `bg-navy-600/10` |
+| `bg-background` | `bg-page` |
+| `bg-muted` | `bg-page` or `bg-navy-50` |
+| `border-border` | `border-edge` |
+| `border-muted` | `border-edge` |
+| `hover:border-primary` | `hover:border-navy-600` |
+| `hover:bg-primary` | `hover:bg-navy-600` |
+| `ring-primary` | `ring-navy-600` |
+| `fill-muted` | `fill-navy-200` |
+| `text-muted` | `text-muted-navy` |
+| `rounded-xl` (on cards) | `rounded-[14px]` |
+| `rounded-lg` (on cards) | `rounded-[14px]` |
+
+### Off-Palette Colors to Replace
+
+These Tailwind defaults appear in some admin pages and must be migrated:
+
+| Off-Palette (DO NOT USE) | Replacement |
+|--------------------------|-------------|
+| `purple-100` / `purple-700` | `navy-100` / `navy-700` |
+| `orange-100` / `orange-700` | `coral-100` / `coral-700` |
+| `red-100` / `red-600` / `red-700` | `coral-100` / `coral-600` / `coral-700` (or `destructive` for error states) |
+| `text-white/50`, `text-white/60` | `text-navy-300` or `text-navy-400` (on dark bg) |
+| Raw hex (`#2E6BB5`, `#6b7280`, `#e5e7eb`) | Use palette tokens: `navy-600`, `muted-navy`, `navy-100` |
+
+---
+
+## 3. Section Backgrounds
 
 | Background | Use For | Card Treatment |
 |------------|---------|----------------|
 | `bg-cream` | Default warm sections (trust, steps, categories, forms, testimonials) | White cards with `border-sandstone` |
-| `bg-white` | Content cards, header areas, contrast against cream | Cards with `border-border` or `shadow-sm` |
+| `bg-white` | Content cards, header areas, contrast against cream | Cards with `border-edge` or `shadow-sm` |
 | `bg-navy-950` | Hero, CTA, footer | Cards use `bg-navy-800 border-navy-700` |
 | `bg-coral-50` | Accent highlight sections (sparingly, max 1 per page) | White cards or no cards |
 | `bg-navy-50` | Cool professional sections (sparingly â€” reads blue/teal) | White cards with light shadow |
-| `bg-background` | Page-level default | White cards with `shadow-sm` |
+| `bg-page` | Page-level default (dashboard, admin) | White cards with `shadow-sm` |
 
 ### Rules
 
@@ -51,7 +113,7 @@ The **only** colors permitted in the codebase. No hex values, no arbitrary color
 
 ---
 
-## 3. Buttons
+## 4. Buttons
 
 Exact classes for each variant. Use the `Button` component with variant props â€” never build buttons from scratch.
 
@@ -74,14 +136,14 @@ Exact classes for each variant. Use the `Button` component with variant props â€
 
 ---
 
-## 4. Cards
+## 5. Cards
 
 ### Light Cards (on cream or white backgrounds)
 
 | Pattern | Classes | Use For |
 |---------|---------|---------|
 | **Borderless on page bg** | `bg-white rounded-[14px] shadow-sm` | Default floating card |
-| **Bordered on white** | `bg-white rounded-[14px] border border-border` | Structured lists, form sections |
+| **Bordered on white** | `bg-white rounded-[14px] border border-edge` | Structured lists, form sections |
 | **Bordered on cream** | `bg-white rounded-[14px] border border-sandstone` | Cards inside cream sections |
 | **Hover interactive** | Add `hover:border-coral-600 hover:shadow-md hover:shadow-coral-600/10 group` | Job cards, bid cards, clickable items |
 | **Selected/active** | `border-2 border-navy-600` | Currently selected card in a picker |
@@ -118,7 +180,7 @@ Exact classes for each variant. Use the `Button` component with variant props â€
 
 ---
 
-## 5. Tags & Badges
+## 6. Tags & Badges
 
 | Variant | Classes | Use For |
 |---------|---------|---------|
@@ -140,7 +202,7 @@ Exact classes for each variant. Use the `Button` component with variant props â€
 
 ---
 
-## 6. Alerts & Notices
+## 7. Alerts & Notices
 
 | Type | Container | Icon Circle | Use For |
 |------|-----------|-------------|---------|
@@ -157,11 +219,11 @@ Exact classes for each variant. Use the `Button` component with variant props â€
 
 ---
 
-## 7. Form Inputs
+## 8. Form Inputs
 
 | State | Classes |
 |-------|---------|
-| **Default** | `border border-border bg-white text-foreground rounded-[10px] h-[42px] px-3.5 text-sm` |
+| **Default** | `border border-edge bg-white text-ink rounded-[10px] h-[42px] px-3.5 text-sm` |
 | **Navy border** | `border border-navy-200 bg-white` (on cream backgrounds) |
 | **Focused** | `border-navy-600 ring-2 ring-navy-600/20` |
 | **Error** | `border-coral-600 bg-coral-50 ring-2 ring-coral-600/10` |
@@ -175,15 +237,15 @@ Exact classes for each variant. Use the `Button` component with variant props â€
 
 - Use the shadcn `Input` component â€” never build raw inputs.
 - Input radius is `rounded-[10px]` (base radius).
-- On cream backgrounds, use `border-navy-200` instead of `border-border` for better contrast.
+- On cream backgrounds, use `border-navy-200` instead of `border-edge` for better contrast.
 
 ---
 
-## 8. Surface Layering
+## 9. Surface Layering
 
 | Page Background | Card Background | Card Border | Card Shadow |
 |----------------|----------------|-------------|-------------|
-| `bg-background` (#F5F7F9) | `bg-white` | None | `shadow-sm` |
+| `bg-page` (#F5F7F9) | `bg-white` | None | `shadow-sm` |
 | `bg-cream` | `bg-white` | `border-sandstone` | None |
 | `bg-navy-950` | `bg-navy-800` | `border-navy-700` | None |
 | `bg-navy-50` | `bg-white` | None | `shadow-sm` (subtle) |
@@ -191,21 +253,21 @@ Exact classes for each variant. Use the `Button` component with variant props â€
 
 ### Rules
 
-- **On cream:** use `border-sandstone` for card borders, not `border-border`.
+- **On cream:** use `border-sandstone` for card borders, not `border-edge`.
 - **On dark:** use `border-navy-700` for card borders, with `bg-navy-800` card.
 - **Never shadow + border.** Use one or the other, not both.
 
 ---
 
-## 9. Typography
+## 10. Typography
 
 | Element | Font | Weight | Size | Color (light bg) | Color (dark bg) |
 |---------|------|--------|------|-------------------|-----------------|
 | **H1** | `font-heading` (Outfit) | `font-extrabold` | `text-4xl`+ | `text-navy-950` | `text-white` |
 | **H2** | `font-heading` (Outfit) | `font-bold` | `text-2xl`+ | `text-navy-950` | `text-white` |
 | **H3** | `font-heading` (Outfit) | `font-bold` | `text-lg`+ | `text-navy-950` | `text-white` |
-| **Body** | `font-sans` (Plus Jakarta Sans) | `font-normal` | `text-base` | `text-foreground` | `text-navy-300` |
-| **Secondary** | `font-sans` | `font-normal` | `text-sm` | `text-muted-navy` | `text-navy-400` |
+| **Body** | `font-sans` (Plus Jakarta Sans) | `font-normal` | `text-base` | `text-ink` | `text-navy-300` |
+| **Secondary** | `font-sans` | `font-normal` | `text-sm` | `text-dim` | `text-navy-400` |
 | **Caption** | `font-sans` | `font-medium` | `text-xs` | `text-muted-navy` | `text-navy-400` |
 | **Section label** | `font-sans` | `font-bold` | `text-xs uppercase tracking-widest` | `text-navy-400` | `text-navy-400` |
 | **Accent text** | `font-sans` | `font-semibold` | any | `text-coral-700` | `text-coral-500` |
@@ -218,7 +280,7 @@ Exact classes for each variant. Use the `Button` component with variant props â€
 
 ---
 
-## 10. Accessibility NEVER Rules
+## 11. Accessibility NEVER Rules
 
 ### Forbidden Color Combinations
 
@@ -228,7 +290,7 @@ Exact classes for each variant. Use the `Button` component with variant props â€
 | `text-white` on `bg-coral-600` for text < 18px | 3.8:1 â€” AA-large only | `text-white` on `bg-coral-700` (5.0:1) |
 | `text-navy-300` on white/cream | Too low contrast | `text-muted-navy` minimum (4.1:1) |
 | Arbitrary hex colors `text-[#xyz]` | Off-palette | Use design system tokens only |
-| Tailwind defaults (`blue-500`, `gray-200`, `green-600`) | Off-brand | Use navy-*, coral-*, or semantic tokens |
+| Tailwind defaults (`blue-500`, `gray-200`, `green-600`) | Off-brand | Use navy-*, coral-*, or explicit neutral tokens |
 
 ### Required Contrast Minimums
 
@@ -250,17 +312,22 @@ Exact classes for each variant. Use the `Button` component with variant props â€
 | `text-white` | `bg-coral-700` | 5.0:1 | Any text |
 | `text-coral-500` | `bg-navy-950` | 4.9:1 | Any text |
 | `text-muted-navy` | `bg-white` | 4.1:1 | Secondary text only |
+| `text-dim` | `bg-white` | 5.5:1 | Any text |
+| `text-ink` | `bg-white` | 14.8:1 | Any text |
+| `text-ink` | `bg-cream` | 13.0:1 | Any text |
+| `text-dim` | `bg-cream` | 4.8:1 | Any text |
 | `text-navy-800` | `bg-navy-50` | 8.3:1 | Any text |
 | `text-navy-700` | `bg-navy-100` | 5.8:1 | Any text |
 
 ---
 
-## 11. General Rules
+## 12. General Rules
 
 1. **Use `cn()` from `@/lib/utils`** for all conditional class merging.
 2. **Use shadcn/ui components** â€” never build raw HTML for buttons, inputs, cards, badges, etc.
-3. **Use Lucide React icons** â€” `size-4` inline, `size-5` in buttons. Color: `text-primary` default, `text-muted-foreground` inactive.
+3. **Use Lucide React icons** â€” `size-4` inline, `size-5` in buttons. Color: `text-navy-600` default, `text-muted-navy` inactive.
 4. **Currency formatting:** always use `formatNOK()` from `@/lib/utils`.
 5. **Animations:** use `RevealOnScroll` and `StaggerChildren`/`StaggerChild` from `@/components/animations/`.
 6. **No inline styles.** All styling through Tailwind classes.
 7. **No new color definitions.** If a design requires a color not in this system, flag it for approval.
+8. **Explicit tokens only.** Never use semantic tokens (`text-foreground`, `text-muted-foreground`, `text-primary`, `bg-primary`, `bg-background`, `bg-muted`, `border-border`, `border-muted`) in new code. Use the explicit equivalents from the Migration Map in Section 2.

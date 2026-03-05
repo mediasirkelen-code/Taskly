@@ -42,7 +42,7 @@ export function StarRating({
               readonly
                 ? "cursor-default"
                 : "cursor-pointer hover:scale-110 transition-transform",
-              filled ? "text-amber-400" : "text-gray-300"
+              filled ? "text-coral-500" : "text-navy-200"
             )}
             onClick={() => {
               if (!readonly && onRatingChange) {

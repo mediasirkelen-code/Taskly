@@ -35,6 +35,26 @@ export const jobSchema = z.object({
   deadline: z.string().optional(),
 });
 
+export const jobPartSchema = z.object({
+  category_id: z.string().uuid("Ugyldig kategori"),
+  description: z.string().min(10, "Beskrivelse må være minst 10 tegn").max(2000, "Beskrivelse kan ikke være lengre enn 2000 tegn"),
+  budget_min: z.coerce.number().min(0, "Budsjett kan ikke være negativt").optional(),
+  budget_max: z.coerce.number().min(0, "Budsjett kan ikke være negativt").optional(),
+});
+
+export const multiPartJobSchema = z.object({
+  title: z.string().min(5, "Tittel må være minst 5 tegn").max(100, "Tittel kan ikke være lengre enn 100 tegn"),
+  description: z.string().min(20, "Beskrivelse må være minst 20 tegn").max(2000, "Beskrivelse kan ikke være lengre enn 2000 tegn"),
+  city: z.string().min(1, "By er påkrevd"),
+  postal_code: z.string().regex(/^\d{4}$/, "Postnummer må være 4 siffer"),
+  address: z.string().optional(),
+  deadline: z.string().optional(),
+  parts: z.array(jobPartSchema).min(2, "En flerdelsjobb må ha minst 2 deler"),
+});
+
+export type JobPartInput = z.infer<typeof jobPartSchema>;
+export type MultiPartJobInput = z.infer<typeof multiPartJobSchema>;
+
 export const bidSchema = z.object({
   amount: z.coerce.number().min(1, "Beløp må være minst 1 kr"),
   description: z.string().min(10, "Beskrivelse må være minst 10 tegn").max(1000, "Beskrivelse kan ikke være lengre enn 1000 tegn"),

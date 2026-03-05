@@ -348,6 +348,7 @@ export type Database = {
           budget_max: number | null;
           status: JobStatus;
           deadline: string | null;
+          is_multi_part: boolean;
           moderation_status: ModerationStatus;
           moderation_note: string | null;
           moderated_by: string | null;
@@ -367,6 +368,7 @@ export type Database = {
           address?: string | null;
           budget_min?: number | null;
           budget_max?: number | null;
+          is_multi_part?: boolean;
           status?: JobStatus;
           deadline?: string | null;
           moderation_status?: ModerationStatus;
@@ -386,6 +388,7 @@ export type Database = {
           address?: string | null;
           budget_min?: number | null;
           budget_max?: number | null;
+          is_multi_part?: boolean;
           status?: JobStatus;
           deadline?: string | null;
           moderation_status?: ModerationStatus;
@@ -440,10 +443,96 @@ export type Database = {
           },
         ];
       };
+      job_part_invitations: {
+        Row: {
+          id: string;
+          job_part_id: string;
+          business_id: string;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          job_part_id: string;
+          business_id: string;
+          created_at?: string;
+        };
+        Update: {
+          job_part_id?: string;
+          business_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "job_part_invitations_job_part_id_fkey";
+            columns: ["job_part_id"];
+            isOneToOne: false;
+            referencedRelation: "job_parts";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "job_part_invitations_business_id_fkey";
+            columns: ["business_id"];
+            isOneToOne: false;
+            referencedRelation: "businesses";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      job_parts: {
+        Row: {
+          id: string;
+          job_id: string;
+          category_id: string;
+          description: string;
+          budget_min: number | null;
+          budget_max: number | null;
+          status: JobStatus;
+          sort_order: number;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          job_id: string;
+          category_id: string;
+          description: string;
+          budget_min?: number | null;
+          budget_max?: number | null;
+          status?: JobStatus;
+          sort_order?: number;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          category_id?: string;
+          description?: string;
+          budget_min?: number | null;
+          budget_max?: number | null;
+          status?: JobStatus;
+          sort_order?: number;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "job_parts_job_id_fkey";
+            columns: ["job_id"];
+            isOneToOne: false;
+            referencedRelation: "jobs";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "job_parts_category_id_fkey";
+            columns: ["category_id"];
+            isOneToOne: false;
+            referencedRelation: "categories";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       bids: {
         Row: {
           id: string;
           job_id: string;
+          job_part_id: string | null;
           business_id: string;
           amount: number;
           description: string | null;
@@ -454,6 +543,7 @@ export type Database = {
         Insert: {
           id?: string;
           job_id: string;
+          job_part_id?: string | null;
           business_id: string;
           amount: number;
           description?: string | null;
@@ -463,6 +553,7 @@ export type Database = {
         };
         Update: {
           job_id?: string;
+          job_part_id?: string | null;
           business_id?: string;
           amount?: number;
           description?: string | null;
@@ -964,6 +1055,23 @@ export type Database = {
           company_name: string;
           city: string;
           avg_rating: number;
+          total_score: number;
+        }[];
+      };
+      match_businesses_to_job_part: {
+        Args: {
+          p_job_part_id: string;
+          p_limit?: number;
+        };
+        Returns: {
+          business_id: string;
+          profile_id: string;
+          company_name: string;
+          slug: string;
+          city: string;
+          avg_rating: number;
+          total_reviews: number;
+          verification_status: string;
           total_score: number;
         }[];
       };

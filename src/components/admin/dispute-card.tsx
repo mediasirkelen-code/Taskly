@@ -114,14 +114,14 @@ export function DisputeCard({ dispute, onResolved }: DisputeCardProps) {
 
   return (
     <>
-      <Card className={cn(isOpen && "border-yellow-300 bg-yellow-50/30")}>
+      <Card className={cn(isOpen && "border-coral-300 bg-coral-50/30")}>
         <CardHeader>
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0 flex-1">
               <CardTitle className="text-base">
                 {dispute.jobs?.title || "Ukjent oppdrag"}
               </CardTitle>
-              <p className="mt-1 text-xs text-gray-500">
+              <p className="mt-1 text-xs text-muted-navy">
                 Opprettet{" "}
                 {new Date(dispute.created_at).toLocaleDateString("nb-NO", {
                   day: "numeric",
@@ -135,13 +135,13 @@ export function DisputeCard({ dispute, onResolved }: DisputeCardProps) {
                 className={cn(
                   "text-xs",
                   isOpen
-                    ? "bg-yellow-100 text-yellow-700"
-                    : "bg-green-100 text-green-700"
+                    ? "bg-coral-100 text-coral-700"
+                    : "bg-navy-100 text-navy-700"
                 )}
               >
                 {isOpen ? "Apen" : "Lost"}
               </Badge>
-              <span className="text-sm font-semibold text-gray-900">
+              <span className="text-sm font-semibold text-navy-950">
                 {formatNOK(escrowAmount)}
               </span>
             </div>
@@ -151,45 +151,45 @@ export function DisputeCard({ dispute, onResolved }: DisputeCardProps) {
         <CardContent className="space-y-4">
           {/* Parties */}
           <div className="flex items-center gap-2 text-sm">
-            <span className="text-gray-500">Oppdragsgiver:</span>
-            <span className="font-medium text-gray-900">
+            <span className="text-muted-navy">Oppdragsgiver:</span>
+            <span className="font-medium text-navy-950">
               {dispute.consumer?.full_name || "Ukjent"}
             </span>
-            <ArrowRight className="h-3 w-3 text-gray-400" />
-            <span className="text-gray-500">Apnet av:</span>
-            <span className="font-medium text-gray-900">
+            <ArrowRight className="h-3 w-3 text-muted-navy" />
+            <span className="text-muted-navy">Apnet av:</span>
+            <span className="font-medium text-navy-950">
               {dispute.opener?.full_name || "Ukjent"}
             </span>
           </div>
 
           {/* Reason */}
           <div className="text-sm">
-            <span className="text-gray-500">Grunn: </span>
-            <span className="font-medium text-gray-700">
+            <span className="text-muted-navy">Grunn: </span>
+            <span className="font-medium text-navy-700">
               {REASON_LABELS[dispute.reason] || dispute.reason}
             </span>
           </div>
 
           {/* Description */}
           {dispute.description && (
-            <div className="rounded-lg bg-gray-50 p-3 text-sm text-gray-700">
+            <div className="rounded-lg bg-navy-50 p-3 text-sm text-navy-700">
               {dispute.description}
             </div>
           )}
 
           {/* Resolution info (for resolved disputes) */}
           {!isOpen && dispute.resolution && (
-            <div className="rounded-lg border border-green-200 bg-green-50 p-3 text-sm">
-              <span className="font-medium text-green-800">
+            <div className="rounded-lg border border-navy-200 bg-navy-50 p-3 text-sm">
+              <span className="font-medium text-navy-800">
                 {RESOLUTION_LABELS[dispute.resolution] || dispute.resolution}
               </span>
               {dispute.resolution_amount != null && (
-                <span className="ml-2 text-green-700">
+                <span className="ml-2 text-navy-700">
                   ({formatNOK(dispute.resolution_amount)})
                 </span>
               )}
               {dispute.resolved_at && (
-                <span className="ml-2 text-green-600">
+                <span className="ml-2 text-navy-600">
                   &mdash;{" "}
                   {new Date(dispute.resolved_at).toLocaleDateString("nb-NO", {
                     day: "numeric",
@@ -207,7 +207,7 @@ export function DisputeCard({ dispute, onResolved }: DisputeCardProps) {
               <Button
                 variant="outline"
                 size="sm"
-                className="text-green-600 hover:bg-green-50"
+                className="text-navy-600 hover:bg-navy-50"
                 onClick={() => openDialog("released")}
               >
                 Frigi
@@ -223,7 +223,7 @@ export function DisputeCard({ dispute, onResolved }: DisputeCardProps) {
               <Button
                 variant="outline"
                 size="sm"
-                className="text-yellow-600 hover:bg-yellow-50"
+                className="text-coral-600 hover:bg-coral-50"
                 onClick={() => openDialog("partially_refunded")}
               >
                 Delvis refusjon
@@ -238,7 +238,7 @@ export function DisputeCard({ dispute, onResolved }: DisputeCardProps) {
         <DialogContent>
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
-              <AlertTriangle className="h-5 w-5 text-yellow-500" />
+              <AlertTriangle className="h-5 w-5 text-coral-600" />
               Bekreft handling
             </DialogTitle>
             <DialogDescription>
@@ -247,20 +247,20 @@ export function DisputeCard({ dispute, onResolved }: DisputeCardProps) {
           </DialogHeader>
 
           <div className="space-y-4">
-            <div className="rounded-lg bg-gray-50 p-3 text-sm">
-              <p className="text-gray-500">Oppdrag</p>
-              <p className="font-medium text-gray-900">
+            <div className="rounded-lg bg-navy-50 p-3 text-sm">
+              <p className="text-muted-navy">Oppdrag</p>
+              <p className="font-medium text-navy-950">
                 {dispute.jobs?.title || "Ukjent"}
               </p>
-              <p className="mt-2 text-gray-500">Escrow-belop</p>
-              <p className="font-medium text-gray-900">
+              <p className="mt-2 text-muted-navy">Escrow-belop</p>
+              <p className="font-medium text-navy-950">
                 {formatNOK(escrowAmount)}
               </p>
             </div>
 
             {selectedAction === "partially_refunded" && (
               <div>
-                <label className="mb-1.5 block text-sm font-medium text-gray-700">
+                <label className="mb-1.5 block text-sm font-medium text-navy-700">
                   Refusjonsbelop (NOK)
                 </label>
                 <Input
@@ -297,11 +297,11 @@ export function DisputeCard({ dispute, onResolved }: DisputeCardProps) {
                 }
                 className={cn(
                   selectedAction === "released" &&
-                    "bg-green-600 hover:bg-green-700 text-white",
+                    "bg-navy-600 hover:bg-navy-700 text-white",
                   selectedAction === "refunded" &&
                     "bg-red-600 hover:bg-red-700 text-white",
                   selectedAction === "partially_refunded" &&
-                    "bg-yellow-600 hover:bg-yellow-700 text-white"
+                    "bg-coral-600 hover:bg-coral-700 text-white"
                 )}
               >
                 {loading ? (

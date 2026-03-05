@@ -34,17 +34,17 @@ export default function LoginPage() {
   return (
     <div>
       <h2 className="text-2xl font-bold mb-2">Logg inn</h2>
-      <p className="text-muted-foreground mb-6">
+      <p className="text-dim mb-6">
         Velkommen tilbake! Logg inn på kontoen din.
       </p>
 
       {error && (
-        <div className="bg-destructive/10 text-destructive text-sm p-3 rounded-md mb-4">
+        <div className="bg-red-600/10 text-red-600 text-sm p-3 rounded-md mb-4">
           {error}
         </div>
       )}
       {success && (
-        <div className="bg-slate-50 text-slate-700 text-sm p-3 rounded-md mb-4">
+        <div className="bg-navy-50 text-navy-600 text-sm p-3 rounded-md mb-4">
           {success}
         </div>
       )}
@@ -67,7 +67,7 @@ export default function LoginPage() {
               <Label htmlFor="password">Passord</Label>
               <Link
                 href="/glemt-passord"
-                className="text-sm text-primary hover:underline"
+                className="text-sm text-navy-600 hover:underline"
               >
                 Glemt passord?
               </Link>
@@ -90,7 +90,7 @@ export default function LoginPage() {
 
       <button
         onClick={() => setMode(mode === "password" ? "magic" : "password")}
-        className="text-sm text-muted-foreground hover:text-foreground mt-3 w-full text-center"
+        className="text-sm text-dim hover:text-ink mt-3 w-full text-center"
       >
         {mode === "password" ? (
           <span className="flex items-center justify-center gap-1">
@@ -135,9 +135,9 @@ export default function LoginPage() {
         </Button>
       </div>
 
-      <p className="text-center text-sm text-muted-foreground mt-6">
+      <p className="text-center text-sm text-dim mt-6">
         Har du ikke konto?{" "}
-        <Link href="/registrer" className="text-primary font-medium hover:underline">
+        <Link href="/registrer" className="text-navy-600 font-medium hover:underline">
           Registrer deg
         </Link>
       </p>

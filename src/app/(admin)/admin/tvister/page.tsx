@@ -54,12 +54,12 @@ export default function TvisterPage() {
     <div className="space-y-6">
       {/* Page header */}
       <div className="flex items-center gap-3">
-        <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-slate-100">
-          <Scale className="h-5 w-5 text-slate-700" />
+        <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-navy-100">
+          <Scale className="h-5 w-5 text-navy-600" />
         </div>
         <div>
-          <h1 className="text-2xl font-bold text-gray-900">Tvister</h1>
-          <p className="text-sm text-gray-500">
+          <h1 className="text-2xl font-bold text-navy-950">Tvister</h1>
+          <p className="text-sm text-muted-navy">
             Administrer tvister mellom oppdragsgivere og bedrifter
           </p>
         </div>
@@ -72,8 +72,8 @@ export default function TvisterPage() {
           className={cn(
             "rounded-full px-4 py-1.5 text-sm font-medium transition-colors",
             tab === "open"
-              ? "bg-slate-700 text-white"
-              : "text-gray-600 hover:bg-gray-100"
+              ? "bg-navy-600 text-white"
+              : "text-navy-500 hover:bg-navy-50"
           )}
         >
           Apne ({openDisputes.length})
@@ -83,8 +83,8 @@ export default function TvisterPage() {
           className={cn(
             "rounded-full px-4 py-1.5 text-sm font-medium transition-colors",
             tab === "resolved"
-              ? "bg-slate-700 text-white"
-              : "text-gray-600 hover:bg-gray-100"
+              ? "bg-navy-600 text-white"
+              : "text-navy-500 hover:bg-navy-50"
           )}
         >
           Loste ({resolvedDisputes.length})
@@ -94,17 +94,17 @@ export default function TvisterPage() {
       {/* Content */}
       {loading ? (
         <div className="flex items-center justify-center py-12">
-          <div className="h-8 w-8 animate-spin rounded-full border-4 border-gray-200 border-t-slate-600" />
+          <div className="h-8 w-8 animate-spin rounded-full border-4 border-navy-200 border-t-navy-600" />
         </div>
       ) : filtered.length === 0 ? (
         <div className="flex flex-col items-center justify-center py-16 text-center">
-          <div className="flex h-16 w-16 items-center justify-center rounded-full bg-gray-100">
-            <Scale className="h-8 w-8 text-gray-400" />
+          <div className="flex h-16 w-16 items-center justify-center rounded-full bg-navy-100">
+            <Scale className="h-8 w-8 text-muted-navy" />
           </div>
-          <p className="mt-4 text-sm font-medium text-gray-900">
+          <p className="mt-4 text-sm font-medium text-navy-950">
             {tab === "open" ? "Ingen apne tvister" : "Ingen loste tvister"}
           </p>
-          <p className="mt-1 text-sm text-gray-500">
+          <p className="mt-1 text-sm text-muted-navy">
             {tab === "open"
               ? "Det er for tiden ingen uloste tvister."
               : "Ingen tvister har blitt lost enna."}

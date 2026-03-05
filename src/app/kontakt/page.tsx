@@ -79,17 +79,17 @@ export default function KontaktPage() {
                 {contactCards.map((card) => (
                   <StaggerChild
                     key={card.title}
-                    className="rounded-xl border border-muted bg-background p-6"
+                    className="rounded-xl border border-edge bg-page p-6"
                   >
                     <div className="flex items-start gap-4">
-                      <div className="rounded-lg bg-primary/10 p-2.5 text-primary">
+                      <div className="rounded-lg bg-navy-600/10 p-2.5 text-navy-600">
                         <card.icon className="size-5" />
                       </div>
                       <div>
-                        <h3 className="font-semibold text-foreground">
+                        <h3 className="font-semibold text-ink">
                           {card.title}
                         </h3>
-                        <p className="mt-1 text-muted-foreground">
+                        <p className="mt-1 text-dim">
                           {card.value}
                         </p>
                       </div>
@@ -103,10 +103,10 @@ export default function KontaktPage() {
       </section>
 
       {/* ─── FAQ ─── */}
-      <section className="bg-secondary">
+      <section className="bg-navy-50">
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
           <RevealOnScroll className="text-center mb-12">
-            <h2 className="text-2xl font-bold text-foreground sm:text-3xl">
+            <h2 className="text-2xl font-bold text-ink sm:text-3xl">
               Vanlige spørsmål
             </h2>
           </RevealOnScroll>
@@ -114,14 +114,14 @@ export default function KontaktPage() {
           <StaggerChildren className="mx-auto max-w-3xl space-y-4">
             {faqItems.map((item) => (
               <StaggerChild key={item.question}>
-                <details className="group rounded-xl border border-muted bg-white">
-                  <summary className="flex cursor-pointer items-center justify-between px-6 py-4 font-medium text-foreground">
+                <details className="group rounded-xl border border-edge bg-white">
+                  <summary className="flex cursor-pointer items-center justify-between px-6 py-4 font-medium text-ink">
                     {item.question}
-                    <span className="ml-4 text-muted-foreground transition-transform group-open:rotate-45">
+                    <span className="ml-4 text-dim transition-transform group-open:rotate-45">
                       +
                     </span>
                   </summary>
-                  <div className="px-6 pb-4 text-muted-foreground">
+                  <div className="px-6 pb-4 text-dim">
                     {item.answer}
                   </div>
                 </details>

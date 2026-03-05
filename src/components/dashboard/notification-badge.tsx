@@ -14,7 +14,7 @@ export function NotificationBadge({
   return (
     <span
       className={cn(
-        "flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1.5 text-[11px] font-semibold leading-none text-primary-foreground",
+        "flex h-5 min-w-5 items-center justify-center rounded-full bg-navy-600 px-1.5 text-[11px] font-semibold leading-none text-white",
         className
       )}
     >

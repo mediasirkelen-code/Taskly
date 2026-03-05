@@ -18,14 +18,17 @@ export function DashboardLayoutClient({
 
   if (isMessenger) {
     return (
-      <div className="mx-auto px-0 sm:px-4 sm:py-6 lg:px-8" style={{ maxWidth: "80%" }}>
-        {children}
+      <div className="min-h-[calc(100vh-4rem)] bg-cream">
+        <div className="mx-auto px-0 sm:px-4 sm:py-6 lg:px-8" style={{ maxWidth: "80%" }}>
+          {children}
+        </div>
       </div>
     );
   }
 
   return (
-    <div className="mx-auto px-4 py-6 sm:px-6 lg:px-8" style={{ maxWidth: "80%" }}>
+    <div className="min-h-[calc(100vh-4rem)] bg-cream">
+      <div className="mx-auto px-4 py-6 sm:px-6 lg:px-8" style={{ maxWidth: "80%" }}>
       <DashboardShell
         sidebar={sidebar}
         mobileTrigger={
@@ -44,6 +47,7 @@ export function DashboardLayoutClient({
       >
         {children}
       </DashboardShell>
+      </div>
     </div>
   );
 }

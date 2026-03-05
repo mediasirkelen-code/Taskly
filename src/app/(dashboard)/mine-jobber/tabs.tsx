@@ -42,8 +42,8 @@ export function MineJobberTabs({
             className={cn(
               "relative flex items-center gap-1.5 px-4 py-2.5 text-sm font-medium transition-colors",
               isActive
-                ? "text-foreground"
-                : "text-muted-foreground hover:text-foreground"
+                ? "text-ink"
+                : "text-dim hover:text-ink"
             )}
           >
             {tab.label}
@@ -52,8 +52,8 @@ export function MineJobberTabs({
                 className={cn(
                   "rounded-full px-1.5 py-0.5 text-xs tabular-nums",
                   isActive
-                    ? "bg-primary/10 text-primary font-medium"
-                    : "bg-muted text-muted-foreground"
+                    ? "bg-navy-600/10 text-navy-600 font-medium"
+                    : "bg-navy-100 text-dim"
                 )}
               >
                 {count}
@@ -61,7 +61,7 @@ export function MineJobberTabs({
             )}
             {/* Active indicator */}
             {isActive && (
-              <span className="absolute inset-x-0 -bottom-px h-0.5 rounded-full bg-primary" />
+              <span className="absolute inset-x-0 -bottom-px h-0.5 rounded-full bg-navy-600" />
             )}
           </button>
         );

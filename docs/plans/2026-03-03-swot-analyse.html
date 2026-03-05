@@ -1,0 +1,1291 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Taskly — SWOT-analyse vs Fixa.no og Mittanbud.no</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+  :root {
+    --teal: #0D6B6E;
+    --teal-light: #E8F4F4;
+    --teal-dark: #094D4F;
+    --terracotta: #C4663B;
+    --terracotta-light: #FDF0EB;
+    --sand: #E7E0D8;
+    --sand-light: #F5F2EE;
+    --text: #1a1a1a;
+    --text-muted: #555;
+    --green: #16a34a;
+    --green-bg: #f0fdf4;
+    --red: #dc2626;
+    --red-bg: #fef2f2;
+    --blue: #2563eb;
+    --blue-bg: #eff6ff;
+    --amber: #d97706;
+    --amber-bg: #fffbeb;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    color: var(--text);
+    background: #fff;
+    line-height: 1.6;
+    font-size: 11pt;
+  }
+
+  /* Page break helpers */
+  .page-break { page-break-after: always; }
+  .avoid-break { page-break-inside: avoid; }
+
+  /* Cover page */
+  .cover {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, var(--teal) 0%, var(--teal-dark) 100%);
+    color: white;
+    text-align: center;
+    padding: 60px;
+  }
+  .cover .logo {
+    font-size: 64pt;
+    font-weight: 800;
+    letter-spacing: -2px;
+    margin-bottom: 8px;
+  }
+  .cover .logo span {
+    color: var(--terracotta);
+    opacity: 0.9;
+  }
+  .cover .subtitle {
+    font-size: 20pt;
+    font-weight: 300;
+    opacity: 0.9;
+    margin-bottom: 40px;
+  }
+  .cover .divider {
+    width: 80px;
+    height: 3px;
+    background: var(--terracotta);
+    margin: 0 auto 40px;
+    border-radius: 2px;
+  }
+  .cover .meta {
+    font-size: 11pt;
+    opacity: 0.7;
+    line-height: 2;
+  }
+
+  /* Slide/section pages */
+  .slide {
+    padding: 50px 60px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  .slide-header {
+    margin-bottom: 30px;
+    padding-bottom: 16px;
+    border-bottom: 3px solid var(--teal);
+  }
+  .slide-header h2 {
+    font-size: 22pt;
+    font-weight: 700;
+    color: var(--teal);
+  }
+  .slide-header .section-num {
+    font-size: 12pt;
+    font-weight: 600;
+    color: var(--terracotta);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 4px;
+  }
+
+  /* Summary box */
+  .summary-box {
+    background: var(--sand-light);
+    border-left: 4px solid var(--teal);
+    padding: 20px 24px;
+    border-radius: 0 8px 8px 0;
+    margin-bottom: 24px;
+    font-size: 11pt;
+    line-height: 1.7;
+  }
+
+  /* Tables */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    font-size: 10pt;
+  }
+  th {
+    background: var(--teal);
+    color: white;
+    padding: 10px 14px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 9pt;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  td {
+    padding: 10px 14px;
+    border-bottom: 1px solid #eee;
+    vertical-align: top;
+  }
+  tr:nth-child(even) td {
+    background: #fafafa;
+  }
+  td:first-child {
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  /* SWOT matrix */
+  .swot-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin: 20px 0;
+  }
+  .swot-card {
+    border-radius: 12px;
+    padding: 20px;
+    page-break-inside: avoid;
+  }
+  .swot-card h3 {
+    font-size: 14pt;
+    font-weight: 700;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .swot-card ul {
+    list-style: none;
+    padding: 0;
+  }
+  .swot-card li {
+    padding: 6px 0;
+    font-size: 10pt;
+    line-height: 1.5;
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+  }
+  .swot-card li:last-child { border-bottom: none; }
+  .swot-card .tag {
+    display: inline-block;
+    font-weight: 700;
+    font-size: 9pt;
+    margin-right: 6px;
+    min-width: 24px;
+  }
+
+  .swot-strengths { background: var(--green-bg); border: 1px solid #bbf7d0; }
+  .swot-strengths h3 { color: var(--green); }
+  .swot-strengths .tag { color: var(--green); }
+
+  .swot-weaknesses { background: var(--red-bg); border: 1px solid #fecaca; }
+  .swot-weaknesses h3 { color: var(--red); }
+  .swot-weaknesses .tag { color: var(--red); }
+
+  .swot-opportunities { background: var(--blue-bg); border: 1px solid #bfdbfe; }
+  .swot-opportunities h3 { color: var(--blue); }
+  .swot-opportunities .tag { color: var(--blue); }
+
+  .swot-threats { background: var(--amber-bg); border: 1px solid #fde68a; }
+  .swot-threats h3 { color: var(--amber); }
+  .swot-threats .tag { color: var(--amber); }
+
+  .swot-label {
+    font-size: 9pt;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+    display: block;
+  }
+
+  /* Impact badges */
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 8pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .badge-high { background: #fecaca; color: #991b1b; }
+  .badge-medium { background: #fde68a; color: #92400e; }
+  .badge-low { background: #d1fae5; color: #065f46; }
+
+  /* Strategy cards */
+  .strategy-card {
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 18px 20px;
+    margin: 12px 0;
+    page-break-inside: avoid;
+  }
+  .strategy-card h4 {
+    font-size: 11pt;
+    font-weight: 700;
+    margin-bottom: 6px;
+    color: var(--teal-dark);
+  }
+  .strategy-card p {
+    font-size: 10pt;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+  .strategy-card .refs {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+    flex-wrap: wrap;
+  }
+  .strategy-card .ref-tag {
+    font-size: 8pt;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: var(--teal-light);
+    color: var(--teal);
+  }
+  .strategy-card .priority-score {
+    float: right;
+    font-size: 20pt;
+    font-weight: 800;
+    color: var(--teal);
+    opacity: 0.3;
+    line-height: 1;
+  }
+
+  /* Positioning chart */
+  .positioning-chart {
+    margin: 20px auto;
+    max-width: 500px;
+    position: relative;
+    aspect-ratio: 1;
+    border: 2px solid #e5e7eb;
+    border-radius: 12px;
+    background: #fafafa;
+  }
+  .chart-axis-v {
+    position: absolute;
+    left: 50%;
+    top: 10%;
+    bottom: 10%;
+    width: 2px;
+    background: #d1d5db;
+  }
+  .chart-axis-h {
+    position: absolute;
+    top: 50%;
+    left: 10%;
+    right: 10%;
+    height: 2px;
+    background: #d1d5db;
+  }
+  .chart-label {
+    position: absolute;
+    font-size: 9pt;
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+
+  /* Action plan table */
+  .action-table td:nth-child(4) {
+    font-weight: 700;
+    color: var(--teal);
+  }
+
+  /* Scenario cards */
+  .scenario-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 16px;
+    margin: 20px 0;
+  }
+  .scenario-card {
+    border-radius: 10px;
+    padding: 18px;
+    page-break-inside: avoid;
+  }
+  .scenario-card h4 {
+    font-size: 11pt;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .scenario-card p {
+    font-size: 9.5pt;
+    line-height: 1.6;
+  }
+  .scenario-worst { background: var(--red-bg); border: 1px solid #fecaca; }
+  .scenario-worst h4 { color: var(--red); }
+  .scenario-best { background: var(--green-bg); border: 1px solid #bbf7d0; }
+  .scenario-best h4 { color: var(--green); }
+  .scenario-likely { background: var(--blue-bg); border: 1px solid #bfdbfe; }
+  .scenario-likely h4 { color: var(--blue); }
+
+  /* Next steps checklist */
+  .checklist {
+    list-style: none;
+    padding: 0;
+  }
+  .checklist li {
+    padding: 12px 16px;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    margin: 8px 0;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 10pt;
+    page-break-inside: avoid;
+  }
+  .checklist .check-box {
+    width: 18px;
+    height: 18px;
+    border: 2px solid var(--teal);
+    border-radius: 4px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .checklist .step-num {
+    font-weight: 800;
+    color: var(--teal);
+    font-size: 12pt;
+    min-width: 24px;
+  }
+
+  /* Footer */
+  .slide-footer {
+    margin-top: auto;
+    padding-top: 16px;
+    border-top: 1px solid #eee;
+    display: flex;
+    justify-content: space-between;
+    font-size: 8pt;
+    color: #aaa;
+  }
+
+  /* Competitor comparison */
+  .comp-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 16px;
+    margin: 20px 0;
+  }
+  .comp-card {
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+    page-break-inside: avoid;
+  }
+  .comp-card.highlight {
+    border-color: var(--teal);
+    background: var(--teal-light);
+  }
+  .comp-card h4 {
+    font-size: 14pt;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .comp-card.highlight h4 { color: var(--teal); }
+  .comp-card .comp-sub {
+    font-size: 9pt;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+  }
+  .comp-card .comp-stat {
+    font-size: 9pt;
+    padding: 4px 0;
+    border-bottom: 1px solid #f0f0f0;
+  }
+  .comp-card .comp-stat:last-child { border-bottom: none; }
+  .comp-card .comp-stat strong {
+    color: var(--teal-dark);
+  }
+
+  /* Positioning visual */
+  .pos-visual {
+    text-align: center;
+    margin: 24px 0;
+    font-family: 'Courier New', monospace;
+    font-size: 10pt;
+    line-height: 1.4;
+    white-space: pre;
+    background: #fafafa;
+    border-radius: 12px;
+    padding: 24px;
+    border: 1px solid #e5e7eb;
+  }
+
+  /* Source list */
+  .sources {
+    font-size: 9pt;
+    color: var(--text-muted);
+  }
+  .sources li {
+    margin: 4px 0;
+  }
+  .sources a {
+    color: var(--teal);
+    text-decoration: none;
+  }
+
+  @page {
+    size: A4;
+    margin: 0;
+  }
+
+  @media print {
+    body { font-size: 10pt; margin: 0; }
+    .slide { min-height: auto; page-break-inside: avoid; }
+    .slide.page-break { page-break-after: always; }
+    .slide:last-child { page-break-after: avoid; }
+    .cover { height: auto; min-height: 100vh; }
+    .slide-footer { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ========== COVER ========== -->
+<div class="cover">
+  <div class="logo">Taskly<span>.</span></div>
+  <div class="subtitle">SWOT-analyse</div>
+  <div class="divider"></div>
+  <div style="font-size: 14pt; font-weight: 500; margin-bottom: 32px;">
+    vs Fixa.no og Mittanbud.no
+  </div>
+  <div class="meta">
+    Dato: 3. mars 2026<br>
+    Status: Utkast<br>
+    Form&aring;l: Strategisk retning, go-to-market, produktstrategi
+  </div>
+</div>
+
+<!-- ========== SAMMENDRAG ========== -->
+<div class="slide page-break">
+  <div class="slide-header">
+    <div class="section-num">01</div>
+    <h2>Sammendrag</h2>
+  </div>
+  <div class="summary-box">
+    Taskly er en norsk markedsplass for h&aring;ndverkertjenester i <strong>pre-launch-fasen</strong> med et lite team.
+    Produktet er ~85% ferdig med kjernefeatures (jobb-posting, budgivning, sanntids-meldinger, BankID-verifisering, AI-matching).
+    De to hovedkonkurrentene &mdash; <strong>Mittanbud</strong> (markedsleder, solgt til Verdane for 550 MNOK) og
+    <strong>Fixa</strong> (rebrandet fra Anbudstorget mars 2026, 7 500+ leverand&oslash;rer) &mdash; dominerer det norske markedet.
+  </div>
+  <div class="summary-box" style="border-left-color: var(--terracotta);">
+    Taskly sin viktigste strategiske mulighet ligger i &aring; differensiere gjennom <strong>moderne teknologi</strong>
+    (AI-matching, sanntidskommunikasjon) og et <strong>bedre brukeropplevelse</strong>, spesielt for
+    <strong>mellomstore prosjekter</strong> (NOK 10K&ndash;100K) der Mittanbud er svak.
+  </div>
+
+  <h3 style="margin: 24px 0 16px; color: var(--teal);">Markedskontekst</h3>
+  <table>
+    <tr>
+      <th style="width: 140px;"></th>
+      <th>Mittanbud</th>
+      <th>Fixa (Anbudstorget)</th>
+      <th>Taskly</th>
+    </tr>
+    <tr>
+      <td>Grunnlagt</td>
+      <td>2009</td>
+      <td>2021 (Fixa AS)</td>
+      <td>2026 (pre-launch)</td>
+    </tr>
+    <tr>
+      <td>Eier</td>
+      <td>Verdane (550 MNOK)</td>
+      <td>Uavhengig</td>
+      <td>Uavhengig</td>
+    </tr>
+    <tr>
+      <td>Modell</td>
+      <td>Klipp/lead-fee</td>
+      <td>Abonnement 2&ndash;5K/mnd</td>
+      <td>TBD (transparent)</td>
+    </tr>
+    <tr>
+      <td>Leverand&oslash;rer</td>
+      <td>4 500+ verifisert</td>
+      <td>7 500+</td>
+      <td>0 (pre-launch)</td>
+    </tr>
+    <tr>
+      <td>Dekning</td>
+      <td>Nordisk (NO/SE/FI/DK)</td>
+      <td>Norge, 300+ kategorier</td>
+      <td>Norge (pilotby-first)</td>
+    </tr>
+  </table>
+
+  <div style="margin-top: 12px; font-size: 9pt; color: var(--text-muted);">
+    Markedsst&oslash;rrelse: NOK 70+ mrd &aring;rlig i oppussing/vedlikehold (Prognosesenteret).
+    Markedet beskrives som &laquo;underdigitalisert&raquo; (Verdane).
+  </div>
+
+  <div class="slide-footer">
+    <span>Taskly &mdash; SWOT-analyse 2026</span>
+    <span>Konfidensielt</span>
+  </div>
+</div>
+
+<!-- ========== SWOT MATRISE ========== -->
+<div class="slide page-break">
+  <div class="slide-header">
+    <div class="section-num">02</div>
+    <h2>SWOT-matrise</h2>
+  </div>
+
+  <div style="display: grid; grid-template-columns: auto 1fr 1fr; gap: 0; margin-bottom: 20px;">
+    <div style="width: 100px;"></div>
+    <div style="text-align: center; padding: 8px; font-weight: 700; font-size: 10pt; color: var(--green);">Positivt</div>
+    <div style="text-align: center; padding: 8px; font-weight: 700; font-size: 10pt; color: var(--red);">Negativt</div>
+  </div>
+
+  <div class="swot-grid">
+    <div class="swot-card swot-strengths">
+      <span class="swot-label" style="color: var(--green);">Internt &bull; Positivt</span>
+      <h3>Styrker</h3>
+      <ul>
+        <li><span class="tag">S1</span> Moderne tech stack (Next.js 16, React 19, Supabase Realtime)</li>
+        <li><span class="tag">S2</span> AI-drevet jobbmatching med OpenAI embeddings</li>
+        <li><span class="tag">S3</span> Sanntids-meldinger med typing indicators</li>
+        <li><span class="tag">S4</span> BankID/Vipps-verifisering av bedrifter (Criipto)</li>
+        <li><span class="tag">S5</span> Full admin-dashboard med moderering</li>
+        <li><span class="tag">S6</span> Postnummer-basert tjenesteomr&aring;der</li>
+        <li><span class="tag">S7</span> Fleksibel arkitektur (Server Actions + Zod + RLS)</li>
+      </ul>
+    </div>
+
+    <div class="swot-card swot-weaknesses">
+      <span class="swot-label" style="color: var(--red);">Internt &bull; Negativt</span>
+      <h3>Svakheter</h3>
+      <ul>
+        <li><span class="tag">W1</span> Ingen brukere enn&aring; (kaldstart-problem)</li>
+        <li><span class="tag">W2</span> Betalingsl&oslash;sning mangler UI/checkout</li>
+        <li><span class="tag">W3</span> Lite team, begrenset kapasitet</li>
+        <li><span class="tag">W4</span> Ingen merkevaregjenkjennelse</li>
+        <li><span class="tag">W5</span> Ingen markedsf&oslash;ringsbudsjett</li>
+        <li><span class="tag">W6</span> Ingen automatisering/cron-jobs</li>
+        <li><span class="tag">W7</span> Ingen push/e-postvarsler</li>
+      </ul>
+    </div>
+
+    <div class="swot-card swot-opportunities">
+      <span class="swot-label" style="color: var(--blue);">Eksternt &bull; Positivt</span>
+      <h3>Muligheter</h3>
+      <ul>
+        <li><span class="tag">O1</span> Underdigitalisert marked &mdash; NOK 70+ mrd</li>
+        <li><span class="tag">O2</span> Mittanbud eierskifte &rarr; mulig forvirring/churn</li>
+        <li><span class="tag">O3</span> Mellomstore prosjekter er underserved</li>
+        <li><span class="tag">O4</span> AI/automation-trenden gir tech-first fordel</li>
+        <li><span class="tag">O5</span> Innovasjon Norge / startup-st&oslash;tte</li>
+        <li><span class="tag">O6</span> Transparent prismodell</li>
+        <li><span class="tag">O7</span> Integrert betalingsplattform</li>
+      </ul>
+    </div>
+
+    <div class="swot-card swot-threats">
+      <span class="swot-label" style="color: var(--amber);">Eksternt &bull; Negativt</span>
+      <h3>Trusler</h3>
+      <ul>
+        <li><span class="tag">T1</span> Mittanbud har 16 &aring;rs forsprang + Verdane-kapital</li>
+        <li><span class="tag">T2</span> Fixa rebrand &rarr; fornyet markedsf&oslash;ring</li>
+        <li><span class="tag">T3</span> Kaldstart: uten leverand&oslash;rer, ingen kunder</li>
+        <li><span class="tag">T4</span> Schibsted/Finn.no kan re-entre markedet</li>
+        <li><span class="tag">T5</span> Betalingsvillighet hos leverand&oslash;rer usikker</li>
+        <li><span class="tag">T6</span> Regulatorisk kompleksitet (PSD2, GDPR)</li>
+        <li><span class="tag">T7</span> Makro&oslash;konomi &mdash; h&oslash;ye renter demper markedet</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="slide-footer">
+    <span>Taskly &mdash; SWOT-analyse 2026</span>
+    <span>Konfidensielt</span>
+  </div>
+</div>
+
+<!-- ========== STYRKER (detalj) ========== -->
+<div class="slide page-break">
+  <div class="slide-header">
+    <div class="section-num">03</div>
+    <h2>Styrker &mdash; detaljer</h2>
+  </div>
+
+  <table>
+    <tr>
+      <th style="width: 36px;">#</th>
+      <th>Styrke</th>
+      <th>Dimensjon</th>
+      <th style="width: 80px;">P&aring;virkning</th>
+      <th>Begrunnelse</th>
+    </tr>
+    <tr>
+      <td>S1</td>
+      <td>Moderne tech stack</td>
+      <td>Produkt/Teknologi</td>
+      <td><span class="badge badge-high">H&oslash;y</span></td>
+      <td>Next.js 16 + React 19 + Supabase Realtime gir raskere feature-utvikling enn legacy-plattformer. Mittanbud bygget 2009, sannsynligvis eldre tech.</td>
+    </tr>
+    <tr>
+      <td>S2</td>
+      <td>AI-drevet jobbmatching</td>
+      <td>Produkt/Teknologi</td>
+      <td><span class="badge badge-high">H&oslash;y</span></td>
+      <td>OpenAI embeddings + pgvector for semantisk matching mellom jobber og bedrifter. Mittanbud har AI-priskalkulator, men ikke matching. Unik differensiator.</td>
+    </tr>
+    <tr>
+      <td>S3</td>
+      <td>Sanntids-meldinger</td>
+      <td>Produkt/Teknologi</td>
+      <td><span class="badge badge-medium">Medium</span></td>
+      <td>Supabase Realtime med typing indicators, leselister, mobildrawer. Mer moderne enn Mittanbud sin meldings-UX.</td>
+    </tr>
+    <tr>
+      <td>S4</td>
+      <td>BankID/Vipps-verifisering</td>
+      <td>Tillit</td>
+      <td><span class="badge badge-high">H&oslash;y</span></td>
+      <td>Criipto-integrasjon for norsk BankID/Vipps + BRREG-oppslag. Matcher Mittanbud sin verifisering.</td>
+    </tr>
+    <tr>
+      <td>S5</td>
+      <td>Komplett admin-dashboard</td>
+      <td>Operasjonelt</td>
+      <td><span class="badge badge-medium">Medium</span></td>
+      <td>Jobbmoderering, tvisteh&aring;ndtering, verifiseringsk&oslash;, aktivitetslogg, AI-bruksstatistikk. Klart for skalering fra dag 1.</td>
+    </tr>
+    <tr>
+      <td>S6</td>
+      <td>Postnr-basert tjenesteomr&aring;der</td>
+      <td>Produkt</td>
+      <td><span class="badge badge-medium">Medium</span></td>
+      <td>Bedrifter velger n&oslash;yaktige tjenesteomr&aring;der med postnummer. Muliggj&oslash;r presis geografisk matching.</td>
+    </tr>
+    <tr>
+      <td>S7</td>
+      <td>Fleksibel arkitektur</td>
+      <td>Teknologi</td>
+      <td><span class="badge badge-medium">Medium</span></td>
+      <td>Server Actions + Zod-validering + RLS-policies gir sikker og vedlikeholdbar kodebase. TypeScript strict mode.</td>
+    </tr>
+  </table>
+
+  <div class="slide-footer">
+    <span>Taskly &mdash; SWOT-analyse 2026</span>
+    <span>Konfidensielt</span>
+  </div>
+</div>
+
+<!-- ========== SVAKHETER (detalj) ========== -->
+<div class="slide page-break">
+  <div class="slide-header">
+    <div class="section-num">04</div>
+    <h2>Svakheter &mdash; detaljer</h2>
+  </div>
+
+  <table>
+    <tr>
+      <th style="width: 36px;">#</th>
+      <th>Svakhet</th>
+      <th>Dimensjon</th>
+      <th style="width: 80px;">P&aring;virkning</th>
+      <th>Begrunnelse</th>
+    </tr>
+    <tr>
+      <td>W1</td>
+      <td>Ingen brukere / kaldstart</td>
+      <td>Marked</td>
+      <td><span class="badge badge-high">H&oslash;y</span></td>
+      <td>Null eksisterende brukerbase. Markedsplass-paradokset: trenger leverand&oslash;rer for &aring; tiltrekke kunder og omvendt.</td>
+    </tr>
+    <tr>
+      <td>W2</td>
+      <td>Betalinger ikke implementert</td>
+      <td>Produkt</td>
+      <td><span class="badge badge-high">H&oslash;y</span></td>
+      <td>Database-skjema for betalinger finnes, men ingen checkout-UI, Stripe Elements, webhooks eller kvitteringer.</td>
+    </tr>
+    <tr>
+      <td>W3</td>
+      <td>Lite team (2&ndash;5 pers)</td>
+      <td>Team</td>
+      <td><span class="badge badge-high">H&oslash;y</span></td>
+      <td>Begrenset utviklingskapasitet, salgskraft og kundest&oslash;tte. Konkurrentene har 50+ ansatte.</td>
+    </tr>
+    <tr>
+      <td>W4</td>
+      <td>Ingen merkevaregjenkjennelse</td>
+      <td>Marked</td>
+      <td><span class="badge badge-high">H&oslash;y</span></td>
+      <td>&laquo;Taskly&raquo; er ukjent i markedet. Mittanbud har 16 &aring;rs brand equity.</td>
+    </tr>
+    <tr>
+      <td>W5</td>
+      <td>Manglende markedsf&oslash;ringsbudsjett</td>
+      <td>&Oslash;konomi</td>
+      <td><span class="badge badge-medium">Medium</span></td>
+      <td>Pre-revenue uten ekstern finansiering begrenser paid acquisition og synlighet.</td>
+    </tr>
+    <tr>
+      <td>W6</td>
+      <td>Ingen automatisering/cron-jobs</td>
+      <td>Operasjonelt</td>
+      <td><span class="badge badge-medium">Medium</span></td>
+      <td>Mangler automatisk jobb-utl&oslash;p, p&aring;minnelser, stale-jobb-arkivering. Krever manuell oppf&oslash;lging.</td>
+    </tr>
+    <tr>
+      <td>W7</td>
+      <td>Ingen push/e-postvarsler</td>
+      <td>Produkt</td>
+      <td><span class="badge badge-medium">Medium</span></td>
+      <td>Varsler lagres i DB men leveres ikke via e-post eller push. Brukere m&aring; logge inn for &aring; se dem.</td>
+    </tr>
+  </table>
+
+  <div class="slide-footer">
+    <span>Taskly &mdash; SWOT-analyse 2026</span>
+    <span>Konfidensielt</span>
+  </div>
+</div>
+
+<!-- ========== MULIGHETER (detalj) ========== -->
+<div class="slide page-break">
+  <div class="slide-header">
+    <div class="section-num">05</div>
+    <h2>Muligheter &mdash; detaljer</h2>
+  </div>
+
+  <table>
+    <tr>
+      <th style="width: 36px;">#</th>
+      <th>Mulighet</th>
+      <th>Kategori</th>
+      <th style="width: 70px;">Sanns.</th>
+      <th style="width: 70px;">P&aring;virk.</th>
+      <th>Begrunnelse</th>
+    </tr>
+    <tr>
+      <td>O1</td>
+      <td>Underdigitalisert marked</td>
+      <td>Marked</td>
+      <td><span class="badge badge-high">H&oslash;y</span></td>
+      <td><span class="badge badge-high">H&oslash;y</span></td>
+      <td>NOK 70+ mrd marked. Verdane kaller markedet &laquo;underdigitalisert&raquo;. Stor plass for nye akt&oslash;rer.</td>
+    </tr>
+    <tr>
+      <td>O2</td>
+      <td>Mittanbud eierskifte</td>
+      <td>Konkurranse</td>
+      <td><span class="badge badge-medium">Medium</span></td>
+      <td><span class="badge badge-medium">Medium</span></td>
+      <td>Vend &rarr; Verdane overgang kan skape usikkerhet blant leverand&oslash;rer.</td>
+    </tr>
+    <tr>
+      <td>O3</td>
+      <td>Mellomstore prosjekter</td>
+      <td>Marked</td>
+      <td><span class="badge badge-high">H&oslash;y</span></td>
+      <td><span class="badge badge-high">H&oslash;y</span></td>
+      <td>Mellomst&oslash;rrelse (NOK 10K&ndash;100K) er underserved. Taskly kan eie dette segmentet.</td>
+    </tr>
+    <tr>
+      <td>O4</td>
+      <td>AI-first differensiering</td>
+      <td>Teknologi</td>
+      <td><span class="badge badge-high">H&oslash;y</span></td>
+      <td><span class="badge badge-high">H&oslash;y</span></td>
+      <td>Smart matching, automatisk prisestimering, AI-assistert jobbeskrivning.</td>
+    </tr>
+    <tr>
+      <td>O5</td>
+      <td>Innovasjon Norge / tilskudd</td>
+      <td>&Oslash;konomi</td>
+      <td><span class="badge badge-medium">Medium</span></td>
+      <td><span class="badge badge-medium">Medium</span></td>
+      <td>Startup-st&oslash;tte for tech-plattformer. Kan finansiere de kritiske f&oslash;rste 12 m&aring;nedene.</td>
+    </tr>
+    <tr>
+      <td>O6</td>
+      <td>Transparent prismodell</td>
+      <td>Konkurranse</td>
+      <td><span class="badge badge-medium">Medium</span></td>
+      <td><span class="badge badge-medium">Medium</span></td>
+      <td>Mittanbud har ingen offentlige priser. En enkel, transparent modell kan tiltrekke frustrerte leverand&oslash;rer.</td>
+    </tr>
+    <tr>
+      <td>O7</td>
+      <td>Integrert betalingsplattform</td>
+      <td>Produkt</td>
+      <td><span class="badge badge-medium">Medium</span></td>
+      <td><span class="badge badge-high">H&oslash;y</span></td>
+      <td>Stripe Connect muliggj&oslash;r on-platform betalinger. Verken Mittanbud eller Fixa h&aring;ndterer betalinger.</td>
+    </tr>
+  </table>
+
+  <div class="slide-footer">
+    <span>Taskly &mdash; SWOT-analyse 2026</span>
+    <span>Konfidensielt</span>
+  </div>
+</div>
+
+<!-- ========== TRUSLER (detalj) ========== -->
+<div class="slide page-break">
+  <div class="slide-header">
+    <div class="section-num">06</div>
+    <h2>Trusler &mdash; detaljer</h2>
+  </div>
+
+  <table>
+    <tr>
+      <th style="width: 36px;">#</th>
+      <th>Trussel</th>
+      <th>Kategori</th>
+      <th style="width: 70px;">Sanns.</th>
+      <th style="width: 70px;">P&aring;virk.</th>
+      <th>Begrunnelse</th>
+    </tr>
+    <tr>
+      <td>T1</td>
+      <td>Mittanbud markedsdominans</td>
+      <td>Konkurranse</td>
+      <td><span class="badge badge-high">H&oslash;y</span></td>
+      <td><span class="badge badge-high">H&oslash;y</span></td>
+      <td>16 &aring;r i markedet, 4 500+ verifiserte bedrifter, 80% positiv Trustpilot, sterk merkevare.</td>
+    </tr>
+    <tr>
+      <td>T2</td>
+      <td>Fixa rebrand-momentum</td>
+      <td>Konkurranse</td>
+      <td><span class="badge badge-medium">Medium</span></td>
+      <td><span class="badge badge-medium">Medium</span></td>
+      <td>Anbudstorget &rarr; Fixa (mars 2026) med 7 500+ leverand&oslash;rer og 300+ kategorier.</td>
+    </tr>
+    <tr>
+      <td>T3</td>
+      <td>Kaldstart-fellen</td>
+      <td>Marked</td>
+      <td><span class="badge badge-high">H&oslash;y</span></td>
+      <td><span class="badge badge-high">H&oslash;y</span></td>
+      <td>Uten kritisk masse av leverand&oslash;rer f&aring;r forbrukere ingen bud &rarr; forlater plattformen. Eksistensiell risiko.</td>
+    </tr>
+    <tr>
+      <td>T4</td>
+      <td>Finn.no / Schibsted re-entry</td>
+      <td>Konkurranse</td>
+      <td><span class="badge badge-low">Lav</span></td>
+      <td><span class="badge badge-high">H&oslash;y</span></td>
+      <td>Schibsted la ned Finn Oppdrag i 2016, men kan re-entre. Enorm brukerbase i Norge.</td>
+    </tr>
+    <tr>
+      <td>T5</td>
+      <td>Leverand&oslash;r betalingsvillighet</td>
+      <td>&Oslash;konomi</td>
+      <td><span class="badge badge-medium">Medium</span></td>
+      <td><span class="badge badge-high">H&oslash;y</span></td>
+      <td>H&aring;ndverkere er ofte skeptiske til digitale plattformer, spesielt fra en ukjent akt&oslash;r.</td>
+    </tr>
+    <tr>
+      <td>T6</td>
+      <td>Regulatorisk kompleksitet</td>
+      <td>Regulering</td>
+      <td><span class="badge badge-low">Lav</span></td>
+      <td><span class="badge badge-medium">Medium</span></td>
+      <td>Forbrukertilsynet, Datatilsynet, PSD2 for betalinger. On-platform betalinger krever ekstra compliance.</td>
+    </tr>
+    <tr>
+      <td>T7</td>
+      <td>Makro&oslash;konomi</td>
+      <td>&Oslash;konomi</td>
+      <td><span class="badge badge-medium">Medium</span></td>
+      <td><span class="badge badge-medium">Medium</span></td>
+      <td>H&oslash;ye renter kan dempe oppussingsmarkedet. Nedgangstider rammer nye akt&oslash;rer f&oslash;rst.</td>
+    </tr>
+  </table>
+
+  <div class="slide-footer">
+    <span>Taskly &mdash; SWOT-analyse 2026</span>
+    <span>Konfidensielt</span>
+  </div>
+</div>
+
+<!-- ========== TOWS STRATEGIER ========== -->
+<div class="slide page-break">
+  <div class="slide-header">
+    <div class="section-num">07</div>
+    <h2>TOWS-strategier</h2>
+  </div>
+
+  <h3 style="color: var(--green); margin-bottom: 12px;">SO-strategier (Angrep) &mdash; Bruk styrker for &aring; gripe muligheter</h3>
+
+  <div class="strategy-card">
+    <div class="priority-score">100</div>
+    <h4>SO1: AI-first posisjonering</h4>
+    <p>Lanser med AI-matching som kjernedifferensiator. &laquo;Taskly finner riktig h&aring;ndverker for deg&raquo; vs Mittanbuds manuelle browsing.</p>
+    <div class="refs">
+      <span class="ref-tag">S2 AI-matching</span>
+      <span class="ref-tag">O4 AI-differensiering</span>
+    </div>
+  </div>
+
+  <div class="strategy-card">
+    <div class="priority-score">80</div>
+    <h4>SO3: Transparent prismodell</h4>
+    <p>Publiser &aring;pne, enkle priser for leverand&oslash;rer. Kontrast mot Mittanbuds &laquo;kontakt oss&raquo;-tiln&aelig;rming.</p>
+    <div class="refs">
+      <span class="ref-tag">S7 Fleksibel arkitektur</span>
+      <span class="ref-tag">O6 Transparent pris</span>
+    </div>
+  </div>
+
+  <div class="strategy-card">
+    <div class="priority-score">60</div>
+    <h4>SO2: Integrert betaling</h4>
+    <p>Implementer Stripe Connect for trygg on-platform betaling. Verken Mittanbud eller Fixa tilbyr dette.</p>
+    <div class="refs">
+      <span class="ref-tag">S1 Tech stack</span>
+      <span class="ref-tag">S4 Verifisering</span>
+      <span class="ref-tag">O7 Integrert betaling</span>
+    </div>
+  </div>
+
+  <h3 style="color: var(--amber); margin: 24px 0 12px;">ST-strategier (Forsvar) &mdash; Bruk styrker for &aring; motvirke trusler</h3>
+
+  <div class="strategy-card">
+    <div class="priority-score">100</div>
+    <h4>ST2: Nisje-first lansering</h4>
+    <p>Start med 2&ndash;3 h&aring;ndverkerkategorier i &eacute;n by for &aring; l&oslash;se kaldstart. Bygg tetthet i en nisje f&oslash;r ekspansjon.</p>
+    <div class="refs">
+      <span class="ref-tag">S6 Postnr-matching</span>
+      <span class="ref-tag">T3 Kaldstart-fellen</span>
+    </div>
+  </div>
+
+  <div class="strategy-card">
+    <div class="priority-score">48</div>
+    <h4>ST1: Tech-moat mot kopering</h4>
+    <p>Bygg AI-matching, sanntidskommunikasjon og betalingsintegrasjon som teknisk barriere.</p>
+    <div class="refs">
+      <span class="ref-tag">S1+S2+S3</span>
+      <span class="ref-tag">T1 Mittanbud dominans</span>
+    </div>
+  </div>
+
+  <div class="slide-footer">
+    <span>Taskly &mdash; SWOT-analyse 2026</span>
+    <span>Konfidensielt</span>
+  </div>
+</div>
+
+<!-- ========== TOWS STRATEGIER (forts.) ========== -->
+<div class="slide page-break">
+  <div class="slide-header">
+    <div class="section-num">07</div>
+    <h2>TOWS-strategier (forts.)</h2>
+  </div>
+
+  <h3 style="color: var(--blue); margin-bottom: 12px;">WO-strategier (Investering) &mdash; Fiks svakheter for &aring; frigjøre muligheter</h3>
+
+  <div class="strategy-card">
+    <div class="priority-score">100</div>
+    <h4>WO1: Implementer Stripe checkout</h4>
+    <p>Prioriter betalings-UI som #1 feature gap. On-platform betaling er den sterkeste differensiatoren vs konkurrentene.</p>
+    <div class="refs">
+      <span class="ref-tag">W2 Betalinger mangler</span>
+      <span class="ref-tag">O7 Integrert betaling</span>
+    </div>
+  </div>
+
+  <div class="strategy-card">
+    <div class="priority-score">80</div>
+    <h4>WO2: E-post/push-varsler</h4>
+    <p>Implementer Supabase Edge Functions eller Resend for leveranse av varsler. Kritisk for aktivering og retention.</p>
+    <div class="refs">
+      <span class="ref-tag">W7 Ingen push/e-post</span>
+      <span class="ref-tag">O3 Mellomstore prosjekter</span>
+    </div>
+  </div>
+
+  <div class="strategy-card">
+    <div class="priority-score">48</div>
+    <h4>WO3: S&oslash;k Innovasjon Norge-st&oslash;tte</h4>
+    <p>Bruk AI-matching og integrert betaling som innovasjonsargument for tilskudd.</p>
+    <div class="refs">
+      <span class="ref-tag">W5 Manglende budsjett</span>
+      <span class="ref-tag">O5 Tilskudd</span>
+    </div>
+  </div>
+
+  <h3 style="color: var(--red); margin: 24px 0 12px;">WT-strategier (Overlevelse) &mdash; Minimer svakheter som eksponerer for trusler</h3>
+
+  <div class="strategy-card">
+    <div class="priority-score">100</div>
+    <h4>WT1: &laquo;Founding member&raquo;-program</h4>
+    <p>Rekrutter 20&ndash;50 h&aring;ndverkere gratis med lifetime-fordeler. L&oslash;ser kaldstart OG brand-problemet.</p>
+    <div class="refs">
+      <span class="ref-tag">W1+W4 Ingen brukere/brand</span>
+      <span class="ref-tag">T3+T5 Kaldstart + betalingsvillighet</span>
+    </div>
+  </div>
+
+  <div class="strategy-card">
+    <div class="priority-score">36</div>
+    <h4>WT2: Partnerskap med bransjeorg</h4>
+    <p>Samarbeid med NHO Byggen&aelig;ringen, Maler- og Byggtapetsermestrenes Forening, etc.</p>
+    <div class="refs">
+      <span class="ref-tag">W4 Ingen brand</span>
+      <span class="ref-tag">T1 Mittanbud dominans</span>
+    </div>
+  </div>
+
+  <div class="slide-footer">
+    <span>Taskly &mdash; SWOT-analyse 2026</span>
+    <span>Konfidensielt</span>
+  </div>
+</div>
+
+<!-- ========== HANDLINGSPLAN ========== -->
+<div class="slide page-break">
+  <div class="slide-header">
+    <div class="section-num">08</div>
+    <h2>Handlingsplan &mdash; Topp 5</h2>
+  </div>
+
+  <table class="action-table">
+    <tr>
+      <th style="width: 36px;">#</th>
+      <th>Tiltak</th>
+      <th style="width: 70px;">TOWS</th>
+      <th style="width: 56px;">Score</th>
+      <th style="width: 72px;">Tidsramme</th>
+      <th>Detaljer</th>
+    </tr>
+    <tr>
+      <td>1</td>
+      <td><strong>Nisje-first lansering i &eacute;n by</strong></td>
+      <td>ST2+WT1</td>
+      <td>100</td>
+      <td>0&ndash;3 mnd</td>
+      <td>Velg &eacute;n by (Bergen/Trondheim). Rekrutter 20&ndash;50 h&aring;ndverkere gratis via founding member-program. Fokus: snekker, maler, r&oslash;rlegger.</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td><strong>Implementer Stripe Connect betalinger</strong></td>
+      <td>WO1+SO2</td>
+      <td>100</td>
+      <td>0&ndash;3 mnd</td>
+      <td>Checkout-side, Stripe Elements, webhooks, betalingsstatus-UI. Ingen konkurrent tilbyr dette.</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td><strong>AI-matching som kjernefunksjon</strong></td>
+      <td>SO1</td>
+      <td>100</td>
+      <td>0&ndash;3 mnd</td>
+      <td>Forbedre UI for matchede forslag, push-varsler til matchede bedrifter. &laquo;Vi finner rett h&aring;ndverker for deg automatisk.&raquo;</td>
+    </tr>
+    <tr>
+      <td>4</td>
+      <td><strong>Transparent, enkel prismodell</strong></td>
+      <td>SO3</td>
+      <td>80</td>
+      <td>0&ndash;3 mnd</td>
+      <td>2&ndash;3 klare abonnementstier. Gratis / NOK 990/mnd / NOK 1 990/mnd. Ingen &laquo;kontakt oss&raquo;-barrier.</td>
+    </tr>
+    <tr>
+      <td>5</td>
+      <td><strong>E-post/push-varslingssystem</strong></td>
+      <td>WO2</td>
+      <td>80</td>
+      <td>3&ndash;6 mnd</td>
+      <td>E-postintegrasjon (Resend/SendGrid), push-subscriptions, preference-panel.</td>
+    </tr>
+  </table>
+
+  <div class="slide-footer">
+    <span>Taskly &mdash; SWOT-analyse 2026</span>
+    <span>Konfidensielt</span>
+  </div>
+</div>
+
+<!-- ========== POSISJONERING ========== -->
+<div class="slide page-break">
+  <div class="slide-header">
+    <div class="section-num">09</div>
+    <h2>Konkurranseposisjonering</h2>
+  </div>
+
+  <div class="pos-visual">
+                    Enkel / Sm&aring;jobber
+                         |
+               Mittanbud  |
+                    &#9679;      |
+                           |
+  Lavpris ─────────────────┼───────────────── Premium
+                           |
+                           |    &#9679; Taskly
+                           |    (AI + betaling + mellomstore)
+                    &#9679;      |
+                  Fixa     |
+                           |
+                    Kompleks / Store prosjekter
+  </div>
+
+  <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-top: 20px;">
+    <div class="comp-card">
+      <h4>Mittanbud</h4>
+      <div class="comp-sub">Markedsleder</div>
+      <div class="comp-stat">Segment: <strong>Sm&aring;jobber</strong></div>
+      <div class="comp-stat">Modell: <strong>Lead-fee/klipp</strong></div>
+      <div class="comp-stat">Styrke: <strong>16 &aring;rs brand equity</strong></div>
+      <div class="comp-stat">Svakhet: <strong>Legacy tech, ingen betaling</strong></div>
+    </div>
+    <div class="comp-card highlight">
+      <h4>Taskly</h4>
+      <div class="comp-sub">Utfordrer</div>
+      <div class="comp-stat">Segment: <strong>Mellomstore (10K&ndash;100K)</strong></div>
+      <div class="comp-stat">Modell: <strong>Transparent abonnement</strong></div>
+      <div class="comp-stat">Styrke: <strong>AI-matching + betaling</strong></div>
+      <div class="comp-stat">Svakhet: <strong>Ingen brukere (enn&aring;)</strong></div>
+    </div>
+    <div class="comp-card">
+      <h4>Fixa</h4>
+      <div class="comp-sub">Breddeakt&oslash;r</div>
+      <div class="comp-stat">Segment: <strong>Alt (bil &rarr; finans &rarr; hjem)</strong></div>
+      <div class="comp-stat">Modell: <strong>Abonnement 2&ndash;5K/mnd</strong></div>
+      <div class="comp-stat">Styrke: <strong>7 500+ leverand&oslash;rer</strong></div>
+      <div class="comp-stat">Svakhet: <strong>Nytt brand (rebrand mars 2026)</strong></div>
+    </div>
+  </div>
+
+  <div class="slide-footer">
+    <span>Taskly &mdash; SWOT-analyse 2026</span>
+    <span>Konfidensielt</span>
+  </div>
+</div>
+
+<!-- ========== RISIKOSCENARIOER ========== -->
+<div class="slide page-break">
+  <div class="slide-header">
+    <div class="section-num">10</div>
+    <h2>Risikoscenarioer</h2>
+  </div>
+
+  <div class="scenario-grid">
+    <div class="scenario-card scenario-worst">
+      <h4>Worst case</h4>
+      <p>Mittanbud, styrket av Verdane-kapital, investerer i AI og moderne UX. Fixa (med 7 500 leverand&oslash;rer) tar resten av markedet. Taskly f&aring;r ikke kritisk masse og forblir en ghost marketplace. Kaldstart-fellen spiser opp ressurser uten traction.</p>
+    </div>
+    <div class="scenario-card scenario-likely">
+      <h4>Most likely</h4>
+      <p>Taskly klarer &aring; bygge en nisjeplattform i 1&ndash;2 byer med 30&ndash;50 aktive leverand&oslash;rer innen 12 mnd. AI-matching og betaling gir bedre brukeropplevelse, men markedsf&oslash;ring og brand-bygging blir flaskehalsen. Mittanbud forblir dominerende, men Taskly finner sitt segment.</p>
+    </div>
+    <div class="scenario-card scenario-best">
+      <h4>Best case</h4>
+      <p>Taskly lanserer nisje-first i &eacute;n by, bygger tetthet raskt. AI-matching og integrert betaling differensierer tydelig. Mittanbud-eierskiftet skaper churn. Founding member-programmet gir 50+ aktive leverand&oslash;rer innen 6 mnd. Innovasjon Norge-tilskudd finansierer vekst.</p>
+    </div>
+  </div>
+
+  <div class="slide-footer">
+    <span>Taskly &mdash; SWOT-analyse 2026</span>
+    <span>Konfidensielt</span>
+  </div>
+</div>
+
+<!-- ========== NESTE STEG ========== -->
+<div class="slide">
+  <div class="slide-header">
+    <div class="section-num">11</div>
+    <h2>Neste steg</h2>
+  </div>
+
+  <ol class="checklist">
+    <li>
+      <span class="step-num">1</span>
+      <div>
+        <strong>Implementer Stripe Connect betalingsflyt</strong><br>
+        <span style="font-size: 9pt; color: var(--text-muted);">Prioritet #1 for differensiering. Checkout-side, Stripe Elements, webhooks.</span>
+      </div>
+    </li>
+    <li>
+      <span class="step-num">2</span>
+      <div>
+        <strong>Design founding member-program</strong><br>
+        <span style="font-size: 9pt; color: var(--text-muted);">Rekrutteringsplan for 20&ndash;50 h&aring;ndverkere i pilotby. Gratis tilgang + verified badge.</span>
+      </div>
+    </li>
+    <li>
+      <span class="step-num">3</span>
+      <div>
+        <strong>Velg pilotby</strong><br>
+        <span style="font-size: 9pt; color: var(--text-muted);">Analyser markedsdata for Bergen, Trondheim, Stavanger.</span>
+      </div>
+    </li>
+    <li>
+      <span class="step-num">4</span>
+      <div>
+        <strong>Forbedre AI-matching UI</strong><br>
+        <span style="font-size: 9pt; color: var(--text-muted);">Gj&oslash;r matchede forslag synlige og actionable for b&aring;de forbrukere og bedrifter.</span>
+      </div>
+    </li>
+    <li>
+      <span class="step-num">5</span>
+      <div>
+        <strong>Design detaljert prismodell</strong><br>
+        <span style="font-size: 9pt; color: var(--text-muted);">2&ndash;3 klare abonnementstier med charm pricing (X,990). Transparent p&aring; nettsiden.</span>
+      </div>
+    </li>
+    <li>
+      <span class="step-num">6</span>
+      <div>
+        <strong>Implementer e-postvarsler</strong><br>
+        <span style="font-size: 9pt; color: var(--text-muted);">Minimum: nye bud, nye meldinger, jobb-match. Resend eller SendGrid.</span>
+      </div>
+    </li>
+    <li>
+      <span class="step-num">7</span>
+      <div>
+        <strong>S&oslash;k Innovasjon Norge</strong><br>
+        <span style="font-size: 9pt; color: var(--text-muted);">Forbered s&oslash;knad med AI-innovasjon og integrert betaling som vinkel.</span>
+      </div>
+    </li>
+  </ol>
+
+  <div style="margin-top: 24px; padding: 16px; background: var(--sand-light); border-radius: 8px;">
+    <h4 style="font-size: 10pt; color: var(--text-muted); margin-bottom: 8px;">Kilder</h4>
+    <div style="font-size: 8pt; color: var(--text-muted); columns: 2; column-gap: 24px;">
+      <p>Mittanbud prising &mdash; mittanbud.no/proff/aktuelt/hva-koster-mittanbud</p>
+      <p>Mittanbud historie &mdash; mittanbud.no/om/vaar-historie</p>
+      <p>Verdane kj&oslash;per Mittanbud &mdash; shifter.no</p>
+      <p>550M for Mittanbud &mdash; norskbyggebransje.no</p>
+      <p>Fixa.no &mdash; handverker.fixa.no</p>
+      <p>Mittanbud erfaring &mdash; boligduden.no/mittanbud-erfaring</p>
+      <p>Oppussingsmarkedet 70+ mrd &mdash; abcnyheter.no</p>
+    </div>
+  </div>
+
+  <div class="slide-footer">
+    <span>Taskly &mdash; SWOT-analyse 2026</span>
+    <span>Konfidensielt</span>
+  </div>
+</div>
+
+</body>
+</html>

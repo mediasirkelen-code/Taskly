@@ -2,7 +2,8 @@ import Link from "next/link";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
-import { MapPin, Clock, Users, AlertTriangle } from "lucide-react";
+import { CornerFlag } from "@/components/ui/corner-flag";
+import { MapPin, Clock, Users, AlertTriangle, Layers } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { BookmarkButton } from "./bookmark-button";
 
@@ -23,6 +24,8 @@ export type JobCardData = {
   bid_count: number;
   is_bookmarked?: boolean;
   match_score?: number;
+  is_multi_part?: boolean;
+  part_count?: number;
 };
 
 function getDeadlineBadge(deadline: string | null) {
@@ -87,10 +90,11 @@ export function JobCard({
   return (
     <Card
       className={cn(
-        "group relative p-0 transition-shadow hover:shadow-md",
-        variant === "featured" && "border-primary/20 bg-accent/30"
+        "group relative p-0 overflow-hidden transition-shadow hover:shadow-md",
+        variant === "featured" && "border-navy-600/20"
       )}
     >
+      {variant === "featured" && <CornerFlag size="sm" />}
       <CardContent className="p-5">
         {/* Header: Consumer + Bookmark */}
         <div className="flex items-start justify-between gap-3">
@@ -99,7 +103,7 @@ export function JobCard({
               <AvatarImage src={job.consumer_avatar ?? undefined} />
               <AvatarFallback className="text-xs">{initials}</AvatarFallback>
             </Avatar>
-            <span className="truncate text-sm text-muted-foreground">
+            <span className="truncate text-sm text-dim">
               {job.consumer_name || "Anonym"}
             </span>
           </div>
@@ -111,24 +115,30 @@ export function JobCard({
 
         {/* Title + Description */}
         <Link href={`/finn-jobber/${job.id}`} className="mt-3 block">
-          <h3 className="line-clamp-1 font-semibold group-hover:text-primary transition-colors">
+          <h3 className="line-clamp-1 font-semibold group-hover:text-navy-600 transition-colors">
             {job.title}
           </h3>
-          <p className="mt-1 line-clamp-2 text-sm text-muted-foreground">
+          <p className="mt-1 line-clamp-2 text-sm text-dim">
             {job.description}
           </p>
         </Link>
 
         {/* Budget */}
         {budget && (
-          <p className="mt-3 text-lg font-bold text-primary">{budget}</p>
+          <p className="mt-3 text-lg font-bold text-navy-600">{budget}</p>
         )}
 
         {/* Badges row */}
         <div className="mt-3 flex flex-wrap items-center gap-2">
           {job.match_score != null && job.match_score > 0 && (
-            <Badge className="bg-slate-100 text-slate-800 dark:bg-slate-900/40 dark:text-slate-300 border-slate-200 dark:border-slate-800 text-xs">
+            <Badge className="bg-navy-100 text-navy-800 dark:bg-navy-950/40 dark:text-navy-300 border-navy-200 dark:border-navy-800 text-xs">
               {Math.round(job.match_score * 100)}% treff
+            </Badge>
+          )}
+          {job.is_multi_part && (
+            <Badge className="bg-navy-100 text-navy-800 border-navy-200 text-xs">
+              <Layers className="mr-1 h-3 w-3" />
+              {job.part_count ?? 0} deler
             </Badge>
           )}
           <Badge variant="secondary" className="text-xs">
@@ -149,7 +159,7 @@ export function JobCard({
         </div>
 
         {/* Footer: Bid count + Time */}
-        <div className="mt-3 flex items-center gap-4 text-xs text-muted-foreground">
+        <div className="mt-3 flex items-center gap-4 text-xs text-dim">
           <span className="flex items-center gap-1">
             <Users className="h-3.5 w-3.5" />
             {job.bid_count} anbud

@@ -40,7 +40,7 @@ export function AdminModerationActions({ jobId, currentStatus, onModerated }: Ad
           <Button
             variant="outline"
             size="sm"
-            className="text-green-600 hover:bg-green-50"
+            className="text-navy-600 hover:bg-navy-50"
             onClick={() => moderate("approved")}
             disabled={loading}
           >
@@ -52,7 +52,7 @@ export function AdminModerationActions({ jobId, currentStatus, onModerated }: Ad
           <Button
             variant="outline"
             size="sm"
-            className="text-yellow-600 hover:bg-yellow-50"
+            className="text-coral-600 hover:bg-coral-50"
             onClick={() => { setShowNoteForm("flagged"); setNote(""); }}
             disabled={loading}
           >
@@ -75,12 +75,12 @@ export function AdminModerationActions({ jobId, currentStatus, onModerated }: Ad
       </div>
 
       {showNoteForm && (
-        <div className="space-y-2 rounded-lg border border-gray-200 p-3">
+        <div className="space-y-2 rounded-lg border border-navy-200 p-3">
           <textarea
             value={note}
             onChange={(e) => setNote(e.target.value)}
             placeholder={showNoteForm === "rejected" ? "Grunn for avvisning (pakrevd)..." : "Merknad (valgfritt)..."}
-            className="w-full rounded-lg border border-gray-300 p-2 text-sm outline-none focus:border-slate-600 focus:ring-1 focus:ring-slate-600"
+            className="w-full rounded-lg border border-navy-200 p-2 text-sm outline-none focus:border-navy-600 focus:ring-1 focus:ring-navy-600"
             rows={2}
           />
           <div className="flex gap-2">
@@ -89,7 +89,7 @@ export function AdminModerationActions({ jobId, currentStatus, onModerated }: Ad
             </Button>
             <Button
               size="sm"
-              className={showNoteForm === "rejected" ? "bg-red-600 hover:bg-red-700 text-white" : "bg-yellow-600 hover:bg-yellow-700 text-white"}
+              className={showNoteForm === "rejected" ? "bg-red-600 hover:bg-red-700 text-white" : "bg-coral-600 hover:bg-coral-700 text-white"}
               onClick={() => moderate(showNoteForm, note)}
               disabled={loading || (showNoteForm === "rejected" && !note.trim())}
             >

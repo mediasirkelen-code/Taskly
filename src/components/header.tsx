@@ -47,8 +47,11 @@ export async function Header() {
         ? "/registrer-bedrift"
         : "/for-bedrifter";
 
+  const linkClass =
+    "text-lg font-bold text-ink transition-colors hover:text-navy-600 group-data-[transparent]:text-white/90 group-data-[transparent]:hover:text-white";
+
   return (
-    <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md">
+    <header className="fixed top-0 left-0 right-0 z-50">
       <HeaderContainer>
         {/* Left: Logo */}
         <Link href="/" className="flex items-center shrink-0">
@@ -58,33 +61,22 @@ export async function Header() {
             width={44}
             height={44}
             priority
+            className="group-data-[transparent]:brightness-0 group-data-[transparent]:invert transition-[filter] duration-300"
           />
         </Link>
 
         {/* Center: Navigation */}
         <nav className="hidden lg:flex items-center gap-10">
-          <Link
-            href="/tjenester"
-            className="text-base font-medium text-foreground hover:text-primary transition-colors"
-          >
+          <Link href="/tjenester" className={linkClass}>
             Tjenester
           </Link>
-          <Link
-            href="/slik-fungerer-det"
-            className="text-base font-medium text-foreground hover:text-primary transition-colors"
-          >
+          <Link href="/slik-fungerer-det" className={linkClass}>
             Slik fungerer det
           </Link>
-          <Link
-            href="/priser"
-            className="text-base font-medium text-foreground hover:text-primary transition-colors"
-          >
+          <Link href="/priser" className={linkClass}>
             Priser
           </Link>
-          <Link
-            href={forBedrifterHref}
-            className="text-base font-medium text-foreground hover:text-primary transition-colors"
-          >
+          <Link href={forBedrifterHref} className={linkClass}>
             For bedrifter
           </Link>
         </nav>
@@ -95,13 +87,10 @@ export async function Header() {
             <UserNav user={user} profile={profile} />
           ) : (
             <div className="hidden lg:flex items-center gap-4">
-              <Link
-                href="/logg-inn"
-                className="text-base font-medium text-foreground hover:text-primary transition-colors"
-              >
+              <Link href="/logg-inn" className={linkClass}>
                 Logg inn
               </Link>
-              <Button variant="cta" size="lg" asChild>
+              <Button size="lg" asChild className="bg-coral-600 text-white font-bold hover:bg-coral-500 shadow-[0_4px_14px_rgba(208,90,78,0.25)]">
                 <Link href="/opprett-jobb">Legg ut jobb</Link>
               </Button>
             </div>
@@ -111,7 +100,6 @@ export async function Header() {
           <MobileNav isLoggedIn={!!user} forBedrifterHref={forBedrifterHref} />
         </div>
       </HeaderContainer>
-      <div className="h-px bg-gradient-to-r from-transparent via-primary/25 to-transparent" />
     </header>
   );
 }

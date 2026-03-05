@@ -600,6 +600,65 @@ export const categoryGroups: CategoryGroup[] = [
   },
 ];
 
+// Slugs that duplicate the group concept — removed from wizard only
+const overarchingSlugs = new Set([
+  "baderom",
+  "kjokken",
+  "gulvlegging",
+  "takarbeid",
+  "hagearbeid",
+  "elektriker",
+  "rorlegger",
+  "maling",
+  "snekker",
+]);
+
+// Group slug mapping for per-group "Annet" items
+const groupSlugMap: Record<string, string> = {
+  "Bad & Våtrom": "bad-vatrom",
+  "Kjøkken & Garderobe": "kjokken-garderobe",
+  "Gulv & Overflater": "gulv-overflater",
+  "Tak & Fasade": "tak-fasade",
+  "Hage & Utendørs": "hage-utendors",
+  "Elektro & Teknikk": "elektro-teknikk",
+  "Rør & VVS": "ror-vvs",
+  "Maling & Overflatebehandling": "maling-overflate",
+  "Snekker & Bygg": "snekker-bygg",
+};
+
+/**
+ * Wizard-specific category groups:
+ * - Removes overarching items that duplicate the group name
+ * - Adds "Annet" to each group that doesn't have it
+ */
+export const wizardCategoryGroups: CategoryGroup[] = categoryGroups.map((group) => {
+  const groupSlug = groupSlugMap[group.title];
+
+  // Filter out overarching items
+  const filteredItems = group.items.filter(
+    (item) => !overarchingSlugs.has(item.slug)
+  );
+
+  // "Service & Annet" already has "Annet" — skip adding
+  if (!groupSlug) return { ...group, items: filteredItems };
+
+  // Check if group already has an "Annet" item
+  const hasAnnet = filteredItems.some((item) => item.slug.endsWith("-annet"));
+  if (hasAnnet) return { ...group, items: filteredItems };
+
+  // Add "Annet" item
+  const annetSlug = `${groupSlug}-annet`;
+  const annetItem: CategoryItem = {
+    name: "Annet",
+    slug: annetSlug,
+    icon: "/icons/categories/annet.svg",
+    description: `Andre jobber innen ${group.title.toLowerCase()} som ikke passer i de vanlige kategoriene.`,
+    relatedSlugs: filteredItems.slice(0, 3).map((i) => i.slug),
+  };
+
+  return { ...group, items: [...filteredItems, annetItem] };
+});
+
 export const allCategories: CategoryItem[] = categoryGroups.flatMap(
   (g) => g.items
 );
@@ -617,6 +676,15 @@ export function findGroupBySlug(
         groupTitle: group.title,
         slugs: group.items.map((item) => item.slug),
       };
+    }
+  }
+  return null;
+}
+
+export function findGroupForWizardSlug(slug: string): string | null {
+  for (const group of wizardCategoryGroups) {
+    if (group.items.some((item) => item.slug === slug)) {
+      return group.title;
     }
   }
   return null;

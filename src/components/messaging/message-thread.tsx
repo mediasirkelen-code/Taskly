@@ -146,13 +146,13 @@ function MessageBubble({
       <button
         onClick={handleCopy}
         className={cn(
-          "flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white shadow-md border border-muted text-muted-foreground opacity-0 transition-all duration-150 hover:text-foreground hover:scale-110 group-hover:opacity-100 focus:opacity-100",
+          "flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white shadow-md border border-navy-100 text-dim opacity-0 transition-all duration-150 hover:text-ink hover:scale-110 group-hover:opacity-100 focus:opacity-100",
           isOwn ? "order-first" : "order-last"
         )}
         aria-label="Kopier melding"
       >
         {copied ? (
-          <Check className="h-3 w-3 text-slate-600" />
+          <Check className="h-3 w-3 text-navy-600" />
         ) : (
           <Copy className="h-3 w-3" />
         )}
@@ -164,11 +164,11 @@ function MessageBubble({
           "max-w-[70%] rounded-2xl px-3.5 py-2.5 transition-shadow duration-150",
           isOwn
             ? cn(
-                "bg-slate-700 text-white shadow-md shadow-slate-900/10",
+                "bg-navy-600 text-white shadow-md shadow-navy-950/10",
                 isLast ? "rounded-br-sm" : ""
               )
             : cn(
-                "bg-secondary text-foreground shadow-sm",
+                "bg-navy-100 text-ink shadow-sm",
                 isLast ? "rounded-bl-sm" : ""
               ),
           "group-hover:shadow-lg"
@@ -228,24 +228,24 @@ export function MessageThread({
         <div className="flex h-full flex-col items-center justify-center gap-3">
           {/* Illustrated chat bubbles */}
           <div className="relative w-28 h-24">
-            <div className="absolute left-0 top-1 flex h-10 w-16 items-center justify-center rounded-2xl rounded-bl-sm bg-muted/50">
+            <div className="absolute left-0 top-1 flex h-10 w-16 items-center justify-center rounded-2xl rounded-bl-sm bg-navy-100/50">
               <div className="flex gap-1">
-                <span className="h-1.5 w-1.5 rounded-full bg-muted-foreground/30" />
-                <span className="h-1.5 w-1.5 rounded-full bg-muted-foreground/30" />
-                <span className="h-1.5 w-1.5 rounded-full bg-muted-foreground/30" />
+                <span className="h-1.5 w-1.5 rounded-full bg-dim/30" />
+                <span className="h-1.5 w-1.5 rounded-full bg-dim/30" />
+                <span className="h-1.5 w-1.5 rounded-full bg-dim/30" />
               </div>
             </div>
-            <div className="absolute right-0 bottom-1 flex h-10 w-16 items-center justify-center rounded-2xl rounded-br-sm bg-primary/10">
+            <div className="absolute right-0 bottom-1 flex h-10 w-16 items-center justify-center rounded-2xl rounded-br-sm bg-navy-600/10">
               <div className="flex gap-1">
-                <span className="h-1.5 w-1.5 rounded-full bg-primary/30" />
-                <span className="h-1.5 w-1.5 rounded-full bg-primary/30" />
-                <span className="h-1.5 w-1.5 rounded-full bg-primary/30" />
+                <span className="h-1.5 w-1.5 rounded-full bg-navy-600/30" />
+                <span className="h-1.5 w-1.5 rounded-full bg-navy-600/30" />
+                <span className="h-1.5 w-1.5 rounded-full bg-navy-600/30" />
               </div>
             </div>
           </div>
           <div className="text-center">
-            <p className="font-medium text-foreground">Ingen meldinger enda</p>
-            <p className="mt-0.5 text-sm text-muted-foreground">
+            <p className="font-medium text-ink">Ingen meldinger enda</p>
+            <p className="mt-0.5 text-sm text-dim">
               Send den første meldingen til {otherName}.
             </p>
           </div>
@@ -259,7 +259,7 @@ export function MessageThread({
           <div key={dateKey}>
             {/* Date separator — pill badge style */}
             <div className="my-6 flex items-center justify-center">
-              <span className="rounded-full bg-muted/80 px-3.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground shadow-sm">
+              <span className="rounded-full bg-navy-100/80 px-3.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-dim shadow-sm">
                 {formatDateLabel(dayMessages[0].created_at)}
               </span>
             </div>
@@ -320,7 +320,7 @@ export function MessageThread({
                   {/* Sender label */}
                   <p
                     className={cn(
-                      "mb-1.5 text-[11px] font-semibold tracking-wide text-muted-foreground/80",
+                      "mb-1.5 text-[11px] font-semibold tracking-wide text-dim/80",
                       cluster.isOwn ? "text-right pr-1" : "text-left",
                       !cluster.isOwn && "ml-10"
                     )}
@@ -350,15 +350,15 @@ export function MessageThread({
                       cluster.isOwn ? "justify-end pr-1" : "justify-start ml-10"
                     )}
                   >
-                    <span className="text-[11px] text-muted-foreground/70">
+                    <span className="text-[11px] text-dim/70">
                       {formatTime(lastMsgInCluster.created_at)}
                     </span>
                     {/* Read receipt for own messages */}
                     {cluster.isOwn && (
                       lastMsgInCluster.is_read ? (
-                        <CheckCheck className="h-3.5 w-3.5 text-slate-500" />
+                        <CheckCheck className="h-3.5 w-3.5 text-navy-500" />
                       ) : (
-                        <Check className="h-3.5 w-3.5 text-muted-foreground/50" />
+                        <Check className="h-3.5 w-3.5 text-dim/50" />
                       )
                     )}
                   </div>

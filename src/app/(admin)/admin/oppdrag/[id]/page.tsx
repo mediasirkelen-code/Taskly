@@ -117,14 +117,14 @@ export default function OppdragDetailPage() {
   if (loading) {
     return (
       <div className="flex items-center justify-center py-24">
-        <div className="h-8 w-8 animate-spin rounded-full border-4 border-gray-200 border-t-slate-600" />
+        <div className="h-8 w-8 animate-spin rounded-full border-4 border-navy-200 border-t-navy-600" />
       </div>
     );
   }
 
   if (!job) {
     return (
-      <div className="py-24 text-center text-gray-500">Oppdrag ikke funnet</div>
+      <div className="py-24 text-center text-muted-navy">Oppdrag ikke funnet</div>
     );
   }
 
@@ -142,7 +142,7 @@ export default function OppdragDetailPage() {
       {/* Back button */}
       <button
         onClick={() => router.push("/admin/oppdrag")}
-        className="flex items-center gap-1 text-sm text-gray-500 hover:text-gray-900 transition-colors"
+        className="flex items-center gap-1 text-sm text-muted-navy hover:text-navy-950 transition-colors"
       >
         <ArrowLeft className="h-4 w-4" />
         Tilbake til oppdrag
@@ -152,9 +152,9 @@ export default function OppdragDetailPage() {
         {/* Left column - 2/3 */}
         <div className="space-y-6 lg:col-span-2">
           {/* Job details card */}
-          <Card className="border-gray-200">
+          <Card className="border-navy-200">
             <CardHeader>
-              <CardTitle className="text-xl text-gray-900">{job.title}</CardTitle>
+              <CardTitle className="text-xl text-navy-950">{job.title}</CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
               {/* Status + Moderation badges */}
@@ -162,10 +162,10 @@ export default function OppdragDetailPage() {
                 <Badge
                   className={cn(
                     "text-xs",
-                    job.status === "open" && "bg-slate-100 text-slate-700",
-                    job.status === "in_progress" && "bg-yellow-100 text-yellow-700",
-                    job.status === "completed" && "bg-green-100 text-green-700",
-                    job.status === "cancelled" && "bg-gray-100 text-gray-600"
+                    job.status === "open" && "bg-navy-100 text-navy-600",
+                    job.status === "in_progress" && "bg-coral-100 text-coral-700",
+                    job.status === "completed" && "bg-navy-100 text-navy-700",
+                    job.status === "cancelled" && "bg-navy-100 text-muted-navy"
                   )}
                 >
                   {STATUS_LABELS[job.status] || job.status}
@@ -173,8 +173,8 @@ export default function OppdragDetailPage() {
                 <Badge
                   className={cn(
                     "text-xs",
-                    job.moderation_status === "approved" && "bg-green-100 text-green-700",
-                    job.moderation_status === "pending" && "bg-yellow-100 text-yellow-700",
+                    job.moderation_status === "approved" && "bg-navy-100 text-navy-700",
+                    job.moderation_status === "pending" && "bg-coral-100 text-coral-700",
                     job.moderation_status === "rejected" && "bg-red-100 text-red-700",
                     job.moderation_status === "flagged" && "bg-orange-100 text-orange-700"
                   )}
@@ -185,47 +185,47 @@ export default function OppdragDetailPage() {
 
               {/* Description */}
               {job.description && (
-                <div className="prose prose-sm max-w-none text-gray-700">
+                <div className="prose prose-sm max-w-none text-navy-700">
                   <p className="whitespace-pre-wrap">{job.description}</p>
                 </div>
               )}
 
               {/* Meta grid */}
-              <div className="grid grid-cols-2 gap-4 border-t border-gray-200 pt-4">
+              <div className="grid grid-cols-2 gap-4 border-t border-navy-200 pt-4">
                 <div className="flex items-center gap-2 text-sm">
-                  <DollarSign className="h-4 w-4 text-gray-400" />
-                  <span className="text-gray-500">Budsjett:</span>
-                  <span className="font-medium text-gray-900">
+                  <DollarSign className="h-4 w-4 text-muted-navy" />
+                  <span className="text-muted-navy">Budsjett:</span>
+                  <span className="font-medium text-navy-950">
                     {formatBudget(job.budget_min, job.budget_max)}
                   </span>
                 </div>
                 {job.category_name && (
                   <div className="flex items-center gap-2 text-sm">
-                    <FolderOpen className="h-4 w-4 text-gray-400" />
-                    <span className="text-gray-500">Kategori:</span>
-                    <span className="font-medium text-gray-900">{job.category_name}</span>
+                    <FolderOpen className="h-4 w-4 text-muted-navy" />
+                    <span className="text-muted-navy">Kategori:</span>
+                    <span className="font-medium text-navy-950">{job.category_name}</span>
                   </div>
                 )}
                 {job.city && (
                   <div className="flex items-center gap-2 text-sm">
-                    <MapPin className="h-4 w-4 text-gray-400" />
-                    <span className="text-gray-500">Sted:</span>
-                    <span className="font-medium text-gray-900">{job.city}</span>
+                    <MapPin className="h-4 w-4 text-muted-navy" />
+                    <span className="text-muted-navy">Sted:</span>
+                    <span className="font-medium text-navy-950">{job.city}</span>
                   </div>
                 )}
                 {job.deadline && (
                   <div className="flex items-center gap-2 text-sm">
-                    <Clock className="h-4 w-4 text-gray-400" />
-                    <span className="text-gray-500">Frist:</span>
-                    <span className="font-medium text-gray-900">
+                    <Clock className="h-4 w-4 text-muted-navy" />
+                    <span className="text-muted-navy">Frist:</span>
+                    <span className="font-medium text-navy-950">
                       {new Date(job.deadline).toLocaleDateString("nb-NO")}
                     </span>
                   </div>
                 )}
                 <div className="flex items-center gap-2 text-sm">
-                  <Calendar className="h-4 w-4 text-gray-400" />
-                  <span className="text-gray-500">Opprettet:</span>
-                  <span className="font-medium text-gray-900">
+                  <Calendar className="h-4 w-4 text-muted-navy" />
+                  <span className="text-muted-navy">Opprettet:</span>
+                  <span className="font-medium text-navy-950">
                     {new Date(job.created_at).toLocaleDateString("nb-NO")}
                   </span>
                 </div>
@@ -234,16 +234,16 @@ export default function OppdragDetailPage() {
           </Card>
 
           {/* Bids card */}
-          <Card className="border-gray-200">
+          <Card className="border-navy-200">
             <CardHeader>
-              <CardTitle className="flex items-center gap-2 text-lg text-gray-900">
-                <Briefcase className="h-5 w-5 text-slate-600" />
+              <CardTitle className="flex items-center gap-2 text-lg text-navy-950">
+                <Briefcase className="h-5 w-5 text-navy-600" />
                 Tilbud ({bids.length})
               </CardTitle>
             </CardHeader>
             <CardContent>
               {bids.length === 0 ? (
-                <p className="text-center text-sm text-gray-500 py-4">
+                <p className="text-center text-sm text-muted-navy py-4">
                   Ingen tilbud enna
                 </p>
               ) : (
@@ -251,7 +251,7 @@ export default function OppdragDetailPage() {
                   {bids.map((bid) => (
                     <div
                       key={bid.id}
-                      className="flex items-center justify-between rounded-lg border border-gray-200 p-4"
+                      className="flex items-center justify-between rounded-lg border border-navy-200 p-4"
                     >
                       <div className="flex items-center gap-3 min-w-0">
                         <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-purple-100 text-sm font-semibold text-purple-700">
@@ -262,10 +262,10 @@ export default function OppdragDetailPage() {
                           )}
                         </div>
                         <div className="min-w-0">
-                          <p className="truncate font-medium text-gray-900">
+                          <p className="truncate font-medium text-navy-950">
                             {bid.businesses?.company_name || "Ukjent bedrift"}
                           </p>
-                          <p className="truncate text-xs text-gray-500">
+                          <p className="truncate text-xs text-muted-navy">
                             {formatNOK(bid.amount)}
                             {bid.estimated_days != null &&
                               ` · ${bid.estimated_days} dager`}
@@ -275,8 +275,8 @@ export default function OppdragDetailPage() {
                       <Badge
                         className={cn(
                           "ml-3 shrink-0 text-xs",
-                          bid.status === "pending" && "bg-yellow-100 text-yellow-700",
-                          bid.status === "accepted" && "bg-green-100 text-green-700",
+                          bid.status === "pending" && "bg-coral-100 text-coral-700",
+                          bid.status === "accepted" && "bg-navy-100 text-navy-700",
                           bid.status === "rejected" && "bg-red-100 text-red-700"
                         )}
                       >
@@ -293,25 +293,25 @@ export default function OppdragDetailPage() {
         {/* Right column - 1/3 */}
         <div className="space-y-6">
           {/* Consumer card */}
-          <Card className="border-gray-200">
+          <Card className="border-navy-200">
             <CardHeader>
-              <CardTitle className="flex items-center gap-2 text-lg text-gray-900">
-                <User className="h-5 w-5 text-gray-400" />
+              <CardTitle className="flex items-center gap-2 text-lg text-navy-950">
+                <User className="h-5 w-5 text-muted-navy" />
                 Oppdragsgiver
               </CardTitle>
             </CardHeader>
             <CardContent>
               <div className="flex items-center gap-3">
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-slate-100 text-lg font-bold text-slate-700">
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-navy-100 text-lg font-bold text-navy-600">
                   {getInitials(job.profiles?.full_name || null)}
                 </div>
                 <div className="min-w-0">
-                  <p className="truncate font-medium text-gray-900">
+                  <p className="truncate font-medium text-navy-950">
                     {job.profiles?.full_name || "Ukjent bruker"}
                   </p>
                   <button
                     onClick={() => router.push(`/admin/brukere/${job.consumer_id}`)}
-                    className="text-sm text-slate-600 hover:text-slate-700 hover:underline"
+                    className="text-sm text-navy-600 hover:text-navy-600 hover:underline"
                   >
                     Se brukerprofil
                   </button>
@@ -321,19 +321,19 @@ export default function OppdragDetailPage() {
           </Card>
 
           {/* Moderation card */}
-          <Card className="border-gray-200">
+          <Card className="border-navy-200">
             <CardHeader>
-              <CardTitle className="text-lg text-gray-900">Moderering</CardTitle>
+              <CardTitle className="text-lg text-navy-950">Moderering</CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="space-y-2">
                 <div className="flex items-center gap-2 text-sm">
-                  <span className="text-gray-500">Status:</span>
+                  <span className="text-muted-navy">Status:</span>
                   <Badge
                     className={cn(
                       "text-xs",
-                      job.moderation_status === "approved" && "bg-green-100 text-green-700",
-                      job.moderation_status === "pending" && "bg-yellow-100 text-yellow-700",
+                      job.moderation_status === "approved" && "bg-navy-100 text-navy-700",
+                      job.moderation_status === "pending" && "bg-coral-100 text-coral-700",
                       job.moderation_status === "rejected" && "bg-red-100 text-red-700",
                       job.moderation_status === "flagged" && "bg-orange-100 text-orange-700"
                     )}
@@ -342,19 +342,19 @@ export default function OppdragDetailPage() {
                   </Badge>
                 </div>
                 {job.moderation_note && (
-                  <div className="rounded-lg bg-gray-50 border border-gray-200 p-3">
-                    <p className="text-xs font-medium text-gray-500 mb-1">Merknad</p>
-                    <p className="text-sm text-gray-700">{job.moderation_note}</p>
+                  <div className="rounded-lg bg-navy-50 border border-navy-200 p-3">
+                    <p className="text-xs font-medium text-muted-navy mb-1">Merknad</p>
+                    <p className="text-sm text-navy-700">{job.moderation_note}</p>
                   </div>
                 )}
                 {job.moderated_at && (
-                  <p className="text-xs text-gray-500">
+                  <p className="text-xs text-muted-navy">
                     Moderert {new Date(job.moderated_at).toLocaleDateString("nb-NO")}
                   </p>
                 )}
               </div>
 
-              <div className="border-t border-gray-200 pt-4">
+              <div className="border-t border-navy-200 pt-4">
                 <AdminModerationActions
                   jobId={job.id}
                   currentStatus={job.moderation_status}

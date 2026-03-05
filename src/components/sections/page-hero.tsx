@@ -20,14 +20,14 @@ export function PageHero({
   children,
 }: PageHeroProps) {
   return (
-    <section className="bg-secondary">
+    <section className="bg-navy-50">
       <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
         <RevealOnScroll className="mx-auto max-w-3xl text-center">
-          <h1 className="text-4xl font-extrabold tracking-tight text-foreground sm:text-5xl">
+          <h1 className="text-4xl font-extrabold tracking-tight text-ink sm:text-5xl">
             {title}{" "}
-            {highlight && <span className="text-primary">{highlight}</span>}
+            {highlight && <span className="text-navy-600">{highlight}</span>}
           </h1>
-          <p className="mt-5 text-lg text-muted-foreground">{description}</p>
+          <p className="mt-5 text-lg text-dim">{description}</p>
           {ctaText && ctaHref && (
             <div className="mt-8">
               <Button variant="cta" size="xl" asChild>

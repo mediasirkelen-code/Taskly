@@ -37,17 +37,17 @@ export default function RegisterPage() {
   return (
     <div>
       <h2 className="text-2xl font-bold mb-2">Opprett konto</h2>
-      <p className="text-muted-foreground mb-6">
+      <p className="text-dim mb-6">
         Registrer deg for å komme i gang.
       </p>
 
       {error && (
-        <div className="bg-destructive/10 text-destructive text-sm p-3 rounded-md mb-4">
+        <div className="bg-red-600/10 text-red-600 text-sm p-3 rounded-md mb-4">
           {error}
         </div>
       )}
       {success && (
-        <div className="bg-slate-50 text-slate-700 text-sm p-3 rounded-md mb-4">
+        <div className="bg-navy-50 text-navy-600 text-sm p-3 rounded-md mb-4">
           {success}
         </div>
       )}
@@ -58,24 +58,24 @@ export default function RegisterPage() {
           <div className="grid grid-cols-2 gap-4">
             <button
               onClick={() => setRole("consumer")}
-              className="flex flex-col items-center gap-3 p-6 border-2 rounded-lg hover:border-primary hover:bg-slate-50/50 transition-colors"
+              className="flex flex-col items-center gap-3 p-6 border-2 rounded-lg hover:border-navy-600 hover:bg-navy-50/50 transition-colors"
             >
               <User className="h-8 w-8" />
               <div className="text-center">
                 <p className="font-medium">Forbruker</p>
-                <p className="text-xs text-muted-foreground mt-1">
+                <p className="text-xs text-dim mt-1">
                   Jeg trenger en håndverker
                 </p>
               </div>
             </button>
             <button
               onClick={() => setRole("business")}
-              className="flex flex-col items-center gap-3 p-6 border-2 rounded-lg hover:border-primary hover:bg-slate-50/50 transition-colors"
+              className="flex flex-col items-center gap-3 p-6 border-2 rounded-lg hover:border-navy-600 hover:bg-navy-50/50 transition-colors"
             >
               <Building2 className="h-8 w-8" />
               <div className="text-center">
                 <p className="font-medium">Bedrift</p>
-                <p className="text-xs text-muted-foreground mt-1">
+                <p className="text-xs text-dim mt-1">
                   Jeg tilbyr håndverkstjenester
                 </p>
               </div>
@@ -86,12 +86,12 @@ export default function RegisterPage() {
         <>
           <button
             onClick={() => setRole(null)}
-            className="text-sm text-muted-foreground hover:text-foreground mb-4 flex items-center gap-1"
+            className="text-sm text-dim hover:text-ink mb-4 flex items-center gap-1"
           >
             &larr; Bytt rolle
           </button>
 
-          <div className="inline-flex items-center gap-2 bg-muted px-3 py-1 rounded-full text-sm mb-4">
+          <div className="inline-flex items-center gap-2 bg-navy-100 px-3 py-1 rounded-full text-sm mb-4">
             {role === "consumer" ? (
               <User className="h-3 w-3" />
             ) : (
@@ -148,9 +148,9 @@ export default function RegisterPage() {
         </>
       )}
 
-      <p className="text-center text-sm text-muted-foreground mt-6">
+      <p className="text-center text-sm text-dim mt-6">
         Har du allerede konto?{" "}
-        <Link href="/logg-inn" className="text-primary font-medium hover:underline">
+        <Link href="/logg-inn" className="text-navy-600 font-medium hover:underline">
           Logg inn
         </Link>
       </p>

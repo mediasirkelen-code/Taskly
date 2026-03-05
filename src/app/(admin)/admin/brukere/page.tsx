@@ -119,16 +119,16 @@ export default function BrukerePage() {
               "flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-sm font-semibold",
               row.role === "business"
                 ? "bg-purple-100 text-purple-700"
-                : "bg-slate-100 text-slate-700"
+                : "bg-navy-100 text-navy-600"
             )}
           >
             {getInitials(row.full_name)}
           </div>
           <div className="min-w-0">
-            <p className="truncate font-medium text-gray-900">
+            <p className="truncate font-medium text-navy-950">
               {row.full_name || "Uten navn"}
             </p>
-            <p className="truncate text-xs text-gray-500">{row.email}</p>
+            <p className="truncate text-xs text-muted-navy">{row.email}</p>
           </div>
         </div>
       ),
@@ -140,9 +140,9 @@ export default function BrukerePage() {
         <Badge
           className={cn(
             "text-xs",
-            row.role === "consumer" && "bg-slate-100 text-slate-700",
+            row.role === "consumer" && "bg-navy-100 text-navy-600",
             row.role === "business" && "bg-purple-100 text-purple-700",
-            row.role === "admin" && "bg-yellow-100 text-yellow-700"
+            row.role === "admin" && "bg-coral-100 text-coral-700"
           )}
         >
           {ROLE_LABELS[row.role] || row.role}
@@ -156,14 +156,14 @@ export default function BrukerePage() {
         row.is_suspended ? (
           <Badge className="bg-red-100 text-red-700 text-xs">Suspendert</Badge>
         ) : (
-          <Badge className="bg-green-100 text-green-700 text-xs">Aktiv</Badge>
+          <Badge className="bg-navy-100 text-navy-700 text-xs">Aktiv</Badge>
         ),
     },
     {
       key: "created_at",
       label: "Registrert",
       render: (row) => (
-        <span className="text-gray-500">
+        <span className="text-muted-navy">
           {new Date(row.created_at).toLocaleDateString("nb-NO")}
         </span>
       ),
@@ -173,28 +173,28 @@ export default function BrukerePage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-gray-900">Brukere</h1>
-        <p className="mt-1 text-sm text-gray-500">
+        <h1 className="text-2xl font-bold text-navy-950">Brukere</h1>
+        <p className="mt-1 text-sm text-muted-navy">
           Administrer alle brukere på plattformen
         </p>
       </div>
 
       {/* Search */}
       <div className="relative max-w-md">
-        <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" />
+        <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-navy" />
         <input
           type="text"
           placeholder="Sok etter navn eller e-post..."
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          className="w-full rounded-lg border border-gray-200 bg-white py-2 pl-10 pr-4 text-sm text-gray-900 placeholder:text-gray-400 focus:border-slate-500 focus:outline-none focus:ring-1 focus:ring-slate-500"
+          className="w-full rounded-lg border border-navy-200 bg-white py-2 pl-10 pr-4 text-sm text-navy-950 placeholder:text-muted-navy focus:border-navy-500 focus:outline-none focus:ring-1 focus:ring-navy-500"
         />
       </div>
 
       {/* Filters */}
       <div className="flex flex-wrap gap-6">
         <div className="flex items-center gap-2">
-          <span className="text-sm font-medium text-gray-500">Rolle:</span>
+          <span className="text-sm font-medium text-muted-navy">Rolle:</span>
           <div className="flex gap-1">
             {ROLE_FILTERS.map((f) => (
               <button
@@ -203,8 +203,8 @@ export default function BrukerePage() {
                 className={cn(
                   "rounded-full px-3 py-1 text-sm font-medium transition-colors",
                   roleFilter === f.value
-                    ? "bg-slate-700 text-white"
-                    : "text-gray-600 hover:bg-gray-100"
+                    ? "bg-navy-600 text-white"
+                    : "text-navy-500 hover:bg-navy-50"
                 )}
               >
                 {f.label}
@@ -214,7 +214,7 @@ export default function BrukerePage() {
         </div>
 
         <div className="flex items-center gap-2">
-          <span className="text-sm font-medium text-gray-500">Status:</span>
+          <span className="text-sm font-medium text-muted-navy">Status:</span>
           <div className="flex gap-1">
             {STATUS_FILTERS.map((f) => (
               <button
@@ -223,8 +223,8 @@ export default function BrukerePage() {
                 className={cn(
                   "rounded-full px-3 py-1 text-sm font-medium transition-colors",
                   statusFilter === f.value
-                    ? "bg-slate-700 text-white"
-                    : "text-gray-600 hover:bg-gray-100"
+                    ? "bg-navy-600 text-white"
+                    : "text-navy-500 hover:bg-navy-50"
                 )}
               >
                 {f.label}
@@ -237,7 +237,7 @@ export default function BrukerePage() {
       {/* Table */}
       {loading ? (
         <div className="flex items-center justify-center py-12">
-          <div className="h-8 w-8 animate-spin rounded-full border-4 border-gray-200 border-t-slate-600" />
+          <div className="h-8 w-8 animate-spin rounded-full border-4 border-navy-200 border-t-navy-600" />
         </div>
       ) : (
         <AdminDataTable

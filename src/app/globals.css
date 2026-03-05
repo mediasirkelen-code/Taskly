@@ -39,47 +39,37 @@
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
 
-  /* Slate palette */
-  --color-slate-900: #1E2E3B;
-  --color-slate-800: #2E4558;
-  --color-slate-700: #3D5A73;
-  --color-slate-600: #4A6B80;
-  --color-slate-500: #5F8298;
-  --color-slate-400: #8BA5B8;
-  --color-slate-300: #B3C5D2;
-  --color-slate-200: #D4DEE5;
-  --color-slate-100: #E8EEF2;
-  --color-slate-50: #F3F6F8;
-
-  /* Rose palette */
-  --color-rose-700: #9A4F58;
-  --color-rose-600: #B5606A;
-  --color-rose-500: #C87A83;
-  --color-rose-400: #DBA3AA;
-  --color-rose-200: #EDCDD1;
-  --color-rose-100: #F5E2E5;
-  --color-rose-50: #FAF0F2;
-
-  /* Cream (warm accent from illustration) */
-  --color-cream: #F5F0E8;
-
-  /* Navy palette (homepage) */
+  /* Navy palette */
   --color-navy-950: #14202E;
+  --color-navy-900: #192A3B;
   --color-navy-800: #1E3448;
+  --color-navy-700: #253E56;
   --color-navy-600: #2C4A64;
+  --color-navy-500: #436380;
   --color-navy-400: #5A7D99;
+  --color-navy-300: #87A3B8;
   --color-navy-200: #B3C7D6;
   --color-navy-100: #DDE6ED;
+  --color-navy-50: #EEF3F7;
 
-  /* Coral palette (homepage) */
+  /* Coral palette */
+  --color-coral-700: #B84A40;
   --color-coral-600: #D05A4E;
   --color-coral-500: #DC7268;
+  --color-coral-400: #E59B94;
+  --color-coral-300: #F0BBB7;
+  --color-coral-200: #F6D5D3;
   --color-coral-100: #FDECEB;
+  --color-coral-50: #FEF5F5;
 
-  /* Homepage neutrals */
+  /* Neutrals */
+  --color-cream: #F7F3EF;
   --color-sandstone: #E8DDD0;
-  --color-hp-cream: #F7F3EF;
-  --color-hp-muted: #7A8B9A;
+  --color-muted-navy: #7A8B9A;
+  --color-ink: #1A2530;
+  --color-dim: #5A6672;
+  --color-edge: #D0D6DC;
+  --color-page: #F5F7F9;
 
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
@@ -98,73 +88,73 @@
   --card-foreground: #1A2530;
   --popover: #FFFFFF;
   --popover-foreground: #1A2530;
-  --primary: #3D5A73;
+  --primary: #2C4A64;
   --primary-foreground: #FFFFFF;
-  --secondary: #E8EEF2;
-  --secondary-foreground: #1E2E3B;
-  --muted: #E4E9EE;
+  --secondary: #DDE6ED;
+  --secondary-foreground: #14202E;
+  --muted: #DDE6ED;
   --muted-foreground: #5A6672;
-  --accent: #FAF0F2;
-  --accent-foreground: #B5606A;
+  --accent: #FEF5F5;
+  --accent-foreground: #D05A4E;
   --destructive: #DC2626;
   --border: #D0D6DC;
   --input: #D0D6DC;
-  --ring: #3D5A73;
-  --chart-1: #3D5A73;
-  --chart-2: #4A6B80;
-  --chart-3: #5F8298;
-  --chart-4: #B5606A;
-  --chart-5: #C87A83;
+  --ring: #2C4A64;
+  --chart-1: #2C4A64;
+  --chart-2: #253E56;
+  --chart-3: #436380;
+  --chart-4: #D05A4E;
+  --chart-5: #DC7268;
   --sidebar: #FAFAFA;
   --sidebar-foreground: #1A2530;
-  --sidebar-primary: #3D5A73;
+  --sidebar-primary: #2C4A64;
   --sidebar-primary-foreground: #FFFFFF;
-  --sidebar-accent: #E8EEF2;
-  --sidebar-accent-foreground: #3D5A73;
+  --sidebar-accent: #DDE6ED;
+  --sidebar-accent-foreground: #2C4A64;
   --sidebar-border: #D0D6DC;
-  --sidebar-ring: #3D5A73;
+  --sidebar-ring: #2C4A64;
 }
 
 .dark {
   --background: #0A0F14;
-  --foreground: #E8EEF2;
+  --foreground: #DDE6ED;
   --card: #131B23;
-  --card-foreground: #E8EEF2;
+  --card-foreground: #DDE6ED;
   --popover: #131B23;
-  --popover-foreground: #E8EEF2;
-  --primary: #5F8298;
+  --popover-foreground: #DDE6ED;
+  --primary: #5A7D99;
   --primary-foreground: #FFFFFF;
-  --secondary: #1E2E3B;
-  --secondary-foreground: #E8EEF2;
-  --muted: #1E2E3B;
-  --muted-foreground: #8BA5B8;
+  --secondary: #1E3448;
+  --secondary-foreground: #DDE6ED;
+  --muted: #1E3448;
+  --muted-foreground: #87A3B8;
   --accent: #2A1A1D;
-  --accent-foreground: #DBA3AA;
+  --accent-foreground: #E59B94;
   --destructive: #EF4444;
   --border: rgba(255, 255, 255, 0.1);
   --input: rgba(255, 255, 255, 0.15);
-  --ring: #5F8298;
-  --chart-1: #5F8298;
-  --chart-2: #8BA5B8;
-  --chart-3: #B3C5D2;
-  --chart-4: #B5606A;
-  --chart-5: #C87A83;
+  --ring: #5A7D99;
+  --chart-1: #5A7D99;
+  --chart-2: #87A3B8;
+  --chart-3: #B3C7D6;
+  --chart-4: #D05A4E;
+  --chart-5: #DC7268;
   --sidebar: #131B23;
-  --sidebar-foreground: #E8EEF2;
-  --sidebar-primary: #5F8298;
+  --sidebar-foreground: #DDE6ED;
+  --sidebar-primary: #5A7D99;
   --sidebar-primary-foreground: #FFFFFF;
-  --sidebar-accent: #1E2E3B;
-  --sidebar-accent-foreground: #5F8298;
+  --sidebar-accent: #1E3448;
+  --sidebar-accent-foreground: #5A7D99;
   --sidebar-border: rgba(255, 255, 255, 0.1);
-  --sidebar-ring: #5F8298;
+  --sidebar-ring: #5A7D99;
 }
 
 @layer base {
   * {
-    @apply border-border outline-ring/50;
+    @apply border-edge outline-navy-600/50;
   }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-page text-ink;
   }
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-heading), var(--font-sans), sans-serif;

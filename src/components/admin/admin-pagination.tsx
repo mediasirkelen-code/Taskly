@@ -13,7 +13,7 @@ interface AdminPaginationProps {
 export function AdminPagination({ page, totalPages, total, onPageChange }: AdminPaginationProps) {
   return (
     <div className="flex items-center justify-between">
-      <p className="text-sm text-gray-500">
+      <p className="text-sm text-muted-navy">
         Totalt {total} resultater
       </p>
       <div className="flex items-center gap-2">
@@ -26,7 +26,7 @@ export function AdminPagination({ page, totalPages, total, onPageChange }: Admin
           <ChevronLeft className="h-4 w-4" />
           Forrige
         </Button>
-        <span className="px-2 text-sm text-gray-600">
+        <span className="px-2 text-sm text-navy-500">
           Side {page} av {totalPages || 1}
         </span>
         <Button

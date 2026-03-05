@@ -12,14 +12,14 @@ interface AdminStatCardProps {
 }
 
 const variantStyles = {
-  teal: "bg-slate-700/5",
-  terracotta: "bg-rose-600/8",
+  teal: "bg-navy-600/5",
+  terracotta: "bg-coral-600/8",
   danger: "bg-red-50",
 };
 
 const iconStyles = {
-  teal: "text-slate-700",
-  terracotta: "text-rose-600",
+  teal: "text-navy-600",
+  terracotta: "text-coral-600",
   danger: "text-red-600",
 };
 
@@ -38,7 +38,7 @@ export function AdminStatCard({
     <Component
       onClick={onClick}
       className={cn(
-        "rounded-xl border border-slate-900/6 bg-white p-5 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md",
+        "rounded-xl border border-navy-950/6 bg-white p-5 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md",
         onClick && "cursor-pointer text-left w-full",
         className
       )}
@@ -56,7 +56,7 @@ export function AdminStatCard({
           <span
             className={cn(
               "flex items-center gap-0.5 text-xs font-semibold",
-              trend.positive ? "text-green-700" : "text-red-600"
+              trend.positive ? "text-navy-600" : "text-coral-600"
             )}
           >
             <svg
@@ -83,13 +83,13 @@ export function AdminStatCard({
       <div
         className={cn(
           "text-2xl font-bold tracking-tight",
-          variant === "danger" ? "text-red-600" : "text-slate-900"
+          variant === "danger" ? "text-red-600" : "text-navy-950"
         )}
         style={{ fontFeatureSettings: "'tnum'" }}
       >
         {value}
       </div>
-      <div className="mt-0.5 text-xs text-gray-500">{label}</div>
+      <div className="mt-0.5 text-xs text-muted-navy">{label}</div>
     </Component>
   );
 }

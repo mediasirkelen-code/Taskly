@@ -20,7 +20,7 @@ export default function AuthLayout({
           priority
         />
         {/* Brand color overlay */}
-        <div className="absolute inset-0 bg-gradient-to-b from-primary/85 to-primary/90" />
+        <div className="absolute inset-0 bg-gradient-to-b from-navy-600/85 to-navy-600/90" />
         {/* Subtle radial glow */}
         <div className="absolute top-1/4 left-1/2 -translate-x-1/2 h-[500px] w-[500px] rounded-full bg-white/[0.04] blur-3xl" />
 
@@ -35,10 +35,10 @@ export default function AuthLayout({
           />
 
           {/* Headline */}
-          <h1 className="text-4xl font-bold tracking-tight text-primary-foreground">
+          <h1 className="text-4xl font-bold tracking-tight text-white">
             Finn riktig h&aring;ndverker
           </h1>
-          <p className="mt-4 text-lg leading-relaxed text-primary-foreground/70">
+          <p className="mt-4 text-lg leading-relaxed text-white/70">
             Legg ut en jobb og motta anbud fra kvalifiserte h&aring;ndverkere i
             ditt n&aelig;romr&aring;de.
           </p>
@@ -54,8 +54,8 @@ export default function AuthLayout({
                 key={badge.text}
                 className="flex items-center gap-3 rounded-lg bg-white/[0.08] px-4 py-3"
               >
-                <badge.icon className="h-5 w-5 shrink-0 text-primary-foreground/80" />
-                <span className="text-sm font-medium text-primary-foreground/90">
+                <badge.icon className="h-5 w-5 shrink-0 text-white/80" />
+                <span className="text-sm font-medium text-white/90">
                   {badge.text}
                 </span>
               </div>
@@ -66,21 +66,21 @@ export default function AuthLayout({
           <div className="mt-10 flex items-center gap-3 border-t border-white/10 pt-8">
             <div className="flex -space-x-2">
               {[
-                "bg-amber-400",
-                "bg-sky-400",
-                "bg-rose-400",
-                "bg-emerald-400",
+                "bg-navy-600",
+                "bg-coral-500",
+                "bg-navy-400",
+                "bg-coral-600",
               ].map((color, i) => (
                 <div
                   key={i}
-                  className={`h-8 w-8 rounded-full border-2 border-primary ${color} flex items-center justify-center text-xs font-semibold text-white`}
+                  className={`h-8 w-8 rounded-full border-2 border-navy-600 ${color} flex items-center justify-center text-xs font-semibold text-white`}
                 >
                   {["JK", "MS", "AL", "TS"][i]}
                 </div>
               ))}
             </div>
-            <p className="text-sm text-primary-foreground/60">
-              <span className="font-semibold text-primary-foreground/80">
+            <p className="text-sm text-white/60">
+              <span className="font-semibold text-white/80">
                 2 400+
               </span>{" "}
               forn&oslash;yde kunder
@@ -99,7 +99,7 @@ export default function AuthLayout({
               width={32}
               height={32}
             />
-            <span className="text-xl font-bold text-primary">Taskly</span>
+            <span className="text-xl font-bold text-navy-600">Taskly</span>
           </Link>
           {children}
         </div>

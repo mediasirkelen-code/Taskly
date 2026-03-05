@@ -61,7 +61,7 @@ const testimonials = [
     name: "Lars Hansen",
     company: "Hansen Bygg AS",
     initials: "LH",
-    color: "bg-slate-600",
+    color: "bg-navy-600",
   },
   {
     quote:
@@ -69,7 +69,7 @@ const testimonials = [
     name: "Ingrid Solberg",
     company: "Solberg Rørlegger",
     initials: "IS",
-    color: "bg-amber-600",
+    color: "bg-coral-600",
   },
   {
     quote:
@@ -77,7 +77,7 @@ const testimonials = [
     name: "Erik Nordahl",
     company: "Nordahl Elektro",
     initials: "EN",
-    color: "bg-indigo-600",
+    color: "bg-navy-800",
   },
 ];
 
@@ -85,17 +85,17 @@ export default function ForBedrifterPage() {
   return (
     <>
       {/* ─── Hero ─── */}
-      <section className="pt-12 pb-20 px-4 sm:px-6 bg-slate-900 relative overflow-hidden">
+      <section className="pt-12 pb-20 px-4 sm:px-6 bg-navy-950 relative overflow-hidden">
         <div className="absolute inset-0">
-          <div className="absolute top-0 left-1/4 w-96 h-96 bg-slate-800/30 rounded-full blur-3xl" />
-          <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-rose-600/10 rounded-full blur-3xl" />
+          <div className="absolute top-0 left-1/4 w-96 h-96 bg-navy-800/30 rounded-full blur-3xl" />
+          <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-coral-600/10 rounded-full blur-3xl" />
         </div>
         <div className="max-w-7xl mx-auto relative z-10">
           <div className="grid md:grid-cols-2 gap-12 items-center">
           <div className="max-w-xl">
             <RevealOnScroll>
               <div className="inline-flex items-center gap-2 bg-white/[0.07] backdrop-blur-sm border border-white/10 rounded-full px-4 py-1.5 mb-8">
-                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                <span className="w-2 h-2 rounded-full bg-coral-500 animate-pulse" />
                 <span className="text-sm text-white/70 font-medium">
                   Åpent for nye bedrifter
                 </span>
@@ -139,36 +139,36 @@ export default function ForBedrifterPage() {
       </section>
 
       {/* ─── Stats ─── */}
-      <section className="py-16 px-4 sm:px-6 bg-secondary">
+      <section className="py-16 px-4 sm:px-6 bg-navy-50">
         <div className="max-w-6xl mx-auto">
           <StaggerChildren className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-8 text-center">
             <StaggerChild>
-              <div className="font-extrabold text-2xl sm:text-3xl md:text-4xl text-primary">
+              <div className="font-extrabold text-2xl sm:text-3xl md:text-4xl text-navy-600">
                 <AnimatedCounter target={1000} suffix="+" />
               </div>
-              <p className="text-muted-foreground text-sm mt-1">Bedrifter</p>
+              <p className="text-dim text-sm mt-1">Bedrifter</p>
             </StaggerChild>
             <StaggerChild>
-              <div className="font-extrabold text-2xl sm:text-3xl md:text-4xl text-primary">
+              <div className="font-extrabold text-2xl sm:text-3xl md:text-4xl text-navy-600">
                 <AnimatedCounter target={500} suffix="+" />
               </div>
-              <p className="text-muted-foreground text-sm mt-1">
+              <p className="text-dim text-sm mt-1">
                 Jobber per uke
               </p>
             </StaggerChild>
             <StaggerChild>
-              <div className="font-extrabold text-2xl sm:text-3xl md:text-4xl text-rose-600 tabular-nums">
+              <div className="font-extrabold text-2xl sm:text-3xl md:text-4xl text-coral-600 tabular-nums">
                 95%
               </div>
-              <p className="text-muted-foreground text-sm mt-1">
+              <p className="text-dim text-sm mt-1">
                 Fornøyde kunder
               </p>
             </StaggerChild>
             <StaggerChild>
-              <div className="font-extrabold text-2xl sm:text-3xl md:text-4xl text-rose-600 tabular-nums">
+              <div className="font-extrabold text-2xl sm:text-3xl md:text-4xl text-coral-600 tabular-nums">
                 4.8
               </div>
-              <p className="text-muted-foreground text-sm mt-1">
+              <p className="text-dim text-sm mt-1">
                 Snittkarakter
               </p>
             </StaggerChild>
@@ -180,8 +180,8 @@ export default function ForBedrifterPage() {
       <section className="py-24 px-4 sm:px-6 bg-white">
         <div className="max-w-6xl mx-auto">
           <RevealOnScroll className="text-center mb-16">
-            <p className="text-sm font-semibold text-primary mb-2">Fordeler</p>
-            <h2 className="font-bold text-3xl md:text-4xl text-foreground">
+            <p className="text-sm font-semibold text-navy-600 mb-2">Fordeler</p>
+            <h2 className="font-bold text-3xl md:text-4xl text-ink">
               Hvorfor velge Taskly?
             </h2>
           </RevealOnScroll>
@@ -190,13 +190,13 @@ export default function ForBedrifterPage() {
             {benefits.map((benefit) => (
               <StaggerChild
                 key={benefit.title}
-                className="bg-white rounded-xl p-8 border border-muted"
+                className="bg-white rounded-xl p-8 border border-edge"
               >
-                <benefit.icon className="w-10 h-10 text-primary mb-5" />
-                <h3 className="font-semibold text-lg text-foreground mb-3">
+                <benefit.icon className="w-10 h-10 text-navy-600 mb-5" />
+                <h3 className="font-semibold text-lg text-ink mb-3">
                   {benefit.title}
                 </h3>
-                <p className="text-sm text-muted-foreground leading-relaxed">
+                <p className="text-sm text-dim leading-relaxed">
                   {benefit.text}
                 </p>
               </StaggerChild>
@@ -206,12 +206,12 @@ export default function ForBedrifterPage() {
       </section>
 
       {/* ─── Dashboard Preview ─── */}
-      <section className="py-24 px-4 sm:px-6 bg-secondary">
+      <section className="py-24 px-4 sm:px-6 bg-cream">
         <div className="max-w-6xl mx-auto">
           <div className="grid md:grid-cols-2 gap-16 items-center">
             <RevealOnScroll>
-              <div className="bg-slate-900 rounded-xl p-8 text-white relative overflow-hidden">
-                <div className="absolute top-0 right-0 w-40 h-40 bg-slate-800 rounded-full -translate-y-1/2 translate-x-1/2 opacity-30" />
+              <div className="bg-navy-950 rounded-xl p-8 text-white relative overflow-hidden">
+                <div className="absolute top-0 right-0 w-40 h-40 bg-navy-800 rounded-full -translate-y-1/2 translate-x-1/2 opacity-30" />
                 <div className="relative z-10">
                   <h3 className="font-bold text-2xl mb-2">
                     Bedrifts-dashboard
@@ -225,7 +225,7 @@ export default function ForBedrifterPage() {
                         <p className="text-sm font-medium">Nye forespørsler</p>
                         <p className="text-xs text-white/50">Denne uken</p>
                       </div>
-                      <span className="font-bold text-2xl text-rose-400 tabular-nums">
+                      <span className="font-bold text-2xl text-coral-400 tabular-nums">
                         12
                       </span>
                     </div>
@@ -236,7 +236,7 @@ export default function ForBedrifterPage() {
                           Tilbud &rarr; bestilling
                         </p>
                       </div>
-                      <span className="font-bold text-2xl text-emerald-400 tabular-nums">
+                      <span className="font-bold text-2xl text-coral-400 tabular-nums">
                         34%
                       </span>
                     </div>
@@ -248,10 +248,10 @@ export default function ForBedrifterPage() {
                         </p>
                       </div>
                       <div className="flex items-center gap-1">
-                        <span className="font-bold text-2xl text-rose-400 tabular-nums">
+                        <span className="font-bold text-2xl text-coral-400 tabular-nums">
                           4.8
                         </span>
-                        <Star className="w-4 h-4 text-rose-400 fill-rose-400" />
+                        <Star className="w-4 h-4 text-coral-400 fill-coral-400" />
                       </div>
                     </div>
                   </div>
@@ -260,13 +260,13 @@ export default function ForBedrifterPage() {
             </RevealOnScroll>
 
             <RevealOnScroll direction="right">
-              <p className="text-sm font-semibold text-primary mb-2">
+              <p className="text-sm font-semibold text-navy-600 mb-2">
                 Dashboard
               </p>
-              <h2 className="font-bold text-3xl md:text-4xl text-foreground mb-6">
+              <h2 className="font-bold text-3xl md:text-4xl text-ink mb-6">
                 Ditt kontrollpanel for vekst
               </h2>
-              <p className="text-muted-foreground leading-relaxed mb-8">
+              <p className="text-dim leading-relaxed mb-8">
                 Få oversikt over forespørsler, tilbud, statistikk og
                 kapasitetsstyring — alt samlet i ett brukervennlig dashboard
                 designet for håndverksbedrifter.
@@ -281,9 +281,9 @@ export default function ForBedrifterPage() {
                 ].map((item) => (
                   <li
                     key={item}
-                    className="flex items-center gap-3 text-sm text-muted-foreground"
+                    className="flex items-center gap-3 text-sm text-dim"
                   >
-                    <Check className="w-5 h-5 text-primary shrink-0" />
+                    <Check className="w-5 h-5 text-navy-600 shrink-0" />
                     {item}
                   </li>
                 ))}
@@ -297,15 +297,15 @@ export default function ForBedrifterPage() {
       <section className="py-24 px-4 sm:px-6 bg-white">
         <div className="max-w-6xl mx-auto">
           <RevealOnScroll className="text-center mb-14">
-            <h2 className="font-bold text-3xl md:text-4xl text-foreground mb-4">
+            <h2 className="font-bold text-3xl md:text-4xl text-ink mb-4">
               Hva bedrifter sier om oss
             </h2>
           </RevealOnScroll>
           <StaggerChildren className="grid md:grid-cols-3 gap-8">
             {testimonials.map((testimonial) => (
               <StaggerChild key={testimonial.name}>
-                <div className="rounded-xl border border-muted bg-white p-6 h-full">
-                  <p className="text-sm leading-relaxed text-muted-foreground">
+                <div className="rounded-xl border border-edge bg-white p-6 h-full">
+                  <p className="text-sm leading-relaxed text-dim">
                     &ldquo;{testimonial.quote}&rdquo;
                   </p>
                   <div className="mt-4 flex items-center gap-3">
@@ -315,10 +315,10 @@ export default function ForBedrifterPage() {
                       {testimonial.initials}
                     </div>
                     <div>
-                      <p className="text-sm font-semibold text-foreground">
+                      <p className="text-sm font-semibold text-ink">
                         {testimonial.name}
                       </p>
-                      <p className="text-xs text-muted-foreground">
+                      <p className="text-xs text-dim">
                         {testimonial.company}
                       </p>
                     </div>
@@ -331,54 +331,54 @@ export default function ForBedrifterPage() {
       </section>
 
       {/* ─── How to get started ─── */}
-      <section className="py-24 px-4 sm:px-6 bg-secondary">
+      <section className="py-24 px-4 sm:px-6 bg-cream">
         <div className="max-w-6xl mx-auto">
           <RevealOnScroll className="text-center mb-16">
-            <p className="text-sm font-semibold text-primary mb-2">
+            <p className="text-sm font-semibold text-navy-600 mb-2">
               Kom i gang
             </p>
-            <h2 className="font-bold text-3xl md:text-4xl text-foreground">
+            <h2 className="font-bold text-3xl md:text-4xl text-ink">
               Tre steg til flere kunder
             </h2>
           </RevealOnScroll>
 
           <StaggerChildren className="grid md:grid-cols-3 gap-8 md:gap-12 relative">
-            <div className="hidden md:block absolute top-[7rem] left-[20%] right-[20%] h-0.5 bg-muted" />
+            <div className="hidden md:block absolute top-[7rem] left-[20%] right-[20%] h-0.5 bg-navy-100" />
 
             <StaggerChild className="text-center relative">
-              <div className="w-14 h-14 mx-auto rounded-full bg-primary text-white flex items-center justify-center font-bold text-lg mb-6 relative z-10">
+              <div className="w-14 h-14 mx-auto rounded-full bg-navy-600 text-white flex items-center justify-center font-bold text-lg mb-6 relative z-10">
                 1
               </div>
-              <h3 className="font-semibold text-lg text-foreground mb-3">
+              <h3 className="font-semibold text-lg text-ink mb-3">
                 Opprett profil
               </h3>
-              <p className="text-muted-foreground text-sm leading-relaxed">
+              <p className="text-dim text-sm leading-relaxed">
                 Registrer deg, legg til tjenester og kompetanseområder.
                 Verifiseringsprosessen tar under 24 timer.
               </p>
             </StaggerChild>
 
             <StaggerChild className="text-center relative">
-              <div className="w-14 h-14 mx-auto rounded-full bg-primary text-white flex items-center justify-center font-bold text-lg mb-6 relative z-10">
+              <div className="w-14 h-14 mx-auto rounded-full bg-navy-600 text-white flex items-center justify-center font-bold text-lg mb-6 relative z-10">
                 2
               </div>
-              <h3 className="font-semibold text-lg text-foreground mb-3">
+              <h3 className="font-semibold text-lg text-ink mb-3">
                 Motta forespørsler
               </h3>
-              <p className="text-muted-foreground text-sm leading-relaxed">
+              <p className="text-dim text-sm leading-relaxed">
                 Bli matchet med kunder som trenger dine tjenester. Send tilbud
                 direkte fra dashboardet.
               </p>
             </StaggerChild>
 
             <StaggerChild className="text-center relative">
-              <div className="w-14 h-14 mx-auto rounded-full bg-primary text-white flex items-center justify-center font-bold text-lg mb-6 relative z-10">
+              <div className="w-14 h-14 mx-auto rounded-full bg-navy-600 text-white flex items-center justify-center font-bold text-lg mb-6 relative z-10">
                 3
               </div>
-              <h3 className="font-semibold text-lg text-foreground mb-3">
+              <h3 className="font-semibold text-lg text-ink mb-3">
                 Voks bedriften
               </h3>
-              <p className="text-muted-foreground text-sm leading-relaxed">
+              <p className="text-dim text-sm leading-relaxed">
                 Bygg omdømme med gode anmeldelser, få mer synlighet og øk
                 omsetningen — uten markedsføringsbudsjett.
               </p>
@@ -388,10 +388,10 @@ export default function ForBedrifterPage() {
       </section>
 
       {/* ─── Dark CTA ─── */}
-      <section className="py-24 px-4 sm:px-6 bg-slate-900 relative overflow-hidden">
+      <section className="py-24 px-4 sm:px-6 bg-navy-950 relative overflow-hidden">
         <div className="absolute inset-0">
-          <div className="absolute top-0 left-1/4 w-96 h-96 bg-slate-800/30 rounded-full blur-3xl" />
-          <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-rose-600/10 rounded-full blur-3xl" />
+          <div className="absolute top-0 left-1/4 w-96 h-96 bg-navy-800/30 rounded-full blur-3xl" />
+          <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-coral-600/10 rounded-full blur-3xl" />
         </div>
         <div className="max-w-3xl mx-auto text-center relative z-10">
           <RevealOnScroll>

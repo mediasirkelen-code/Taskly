@@ -164,14 +164,14 @@ export default function BrukerDetailPage() {
   if (loading) {
     return (
       <div className="flex items-center justify-center py-24">
-        <div className="h-8 w-8 animate-spin rounded-full border-4 border-gray-200 border-t-slate-600" />
+        <div className="h-8 w-8 animate-spin rounded-full border-4 border-navy-200 border-t-navy-600" />
       </div>
     );
   }
 
   if (!profile) {
     return (
-      <div className="py-24 text-center text-gray-500">Bruker ikke funnet</div>
+      <div className="py-24 text-center text-muted-navy">Bruker ikke funnet</div>
     );
   }
 
@@ -180,7 +180,7 @@ export default function BrukerDetailPage() {
       {/* Back button */}
       <button
         onClick={() => router.push("/admin/brukere")}
-        className="flex items-center gap-1 text-sm text-gray-500 hover:text-gray-900 transition-colors"
+        className="flex items-center gap-1 text-sm text-muted-navy hover:text-navy-950 transition-colors"
       >
         <ArrowLeft className="h-4 w-4" />
         Tilbake til brukere
@@ -190,23 +190,23 @@ export default function BrukerDetailPage() {
         {/* Left column - 2/3 */}
         <div className="space-y-6 lg:col-span-2">
           {/* Profile card */}
-          <div className="rounded-xl border border-gray-200 bg-white p-6">
+          <div className="rounded-xl border border-navy-200 bg-white p-6">
             <div className="flex items-start gap-4">
               <div
                 className={cn(
                   "flex h-16 w-16 shrink-0 items-center justify-center rounded-full text-xl font-bold",
                   profile.role === "business"
                     ? "bg-purple-100 text-purple-700"
-                    : "bg-slate-100 text-slate-700"
+                    : "bg-navy-100 text-navy-600"
                 )}
               >
                 {getInitials(profile.full_name)}
               </div>
               <div className="min-w-0 flex-1">
-                <h2 className="text-xl font-bold text-gray-900">
+                <h2 className="text-xl font-bold text-navy-950">
                   {profile.full_name || "Uten navn"}
                 </h2>
-                <div className="mt-1 flex items-center gap-2 text-sm text-gray-500">
+                <div className="mt-1 flex items-center gap-2 text-sm text-muted-navy">
                   <Mail className="h-4 w-4" />
                   {profile.email}
                 </div>
@@ -214,9 +214,9 @@ export default function BrukerDetailPage() {
                   <Badge
                     className={cn(
                       "text-xs",
-                      profile.role === "consumer" && "bg-slate-100 text-slate-700",
+                      profile.role === "consumer" && "bg-navy-100 text-navy-600",
                       profile.role === "business" && "bg-purple-100 text-purple-700",
-                      profile.role === "admin" && "bg-yellow-100 text-yellow-700"
+                      profile.role === "admin" && "bg-coral-100 text-coral-700"
                     )}
                   >
                     {ROLE_LABELS[profile.role] || profile.role}
@@ -226,7 +226,7 @@ export default function BrukerDetailPage() {
                       Suspendert
                     </Badge>
                   ) : (
-                    <Badge className="bg-green-100 text-green-700 text-xs">
+                    <Badge className="bg-navy-100 text-navy-700 text-xs">
                       Aktiv
                     </Badge>
                   )}
@@ -256,53 +256,53 @@ export default function BrukerDetailPage() {
 
           {/* Business info */}
           {business && (
-            <div className="rounded-xl border border-gray-200 bg-white p-6">
-              <h3 className="flex items-center gap-2 text-lg font-semibold text-gray-900">
+            <div className="rounded-xl border border-navy-200 bg-white p-6">
+              <h3 className="flex items-center gap-2 text-lg font-semibold text-navy-950">
                 <Briefcase className="h-5 w-5 text-purple-600" />
                 Bedriftsinformasjon
               </h3>
               <div className="mt-4 grid grid-cols-2 gap-4">
                 <div>
-                  <p className="text-xs font-medium uppercase text-gray-500">
+                  <p className="text-xs font-medium uppercase text-muted-navy">
                     Firmanavn
                   </p>
-                  <p className="mt-1 font-medium text-gray-900">
+                  <p className="mt-1 font-medium text-navy-950">
                     {business.company_name}
                   </p>
                 </div>
                 {business.org_number && (
                   <div>
-                    <p className="text-xs font-medium uppercase text-gray-500">
+                    <p className="text-xs font-medium uppercase text-muted-navy">
                       Org. nummer
                     </p>
-                    <p className="mt-1 font-medium text-gray-900">
+                    <p className="mt-1 font-medium text-navy-950">
                       {business.org_number}
                     </p>
                   </div>
                 )}
                 {business.city && (
                   <div>
-                    <p className="text-xs font-medium uppercase text-gray-500">
+                    <p className="text-xs font-medium uppercase text-muted-navy">
                       Sted
                     </p>
-                    <p className="mt-1 flex items-center gap-1 font-medium text-gray-900">
-                      <MapPin className="h-3 w-3 text-gray-400" />
+                    <p className="mt-1 flex items-center gap-1 font-medium text-navy-950">
+                      <MapPin className="h-3 w-3 text-muted-navy" />
                       {business.city}
                     </p>
                   </div>
                 )}
                 <div>
-                  <p className="text-xs font-medium uppercase text-gray-500">
+                  <p className="text-xs font-medium uppercase text-muted-navy">
                     Verifisert
                   </p>
                   <p className="mt-1">
                     {business.is_verified ? (
-                      <Badge className="bg-green-100 text-green-700 text-xs">
+                      <Badge className="bg-navy-100 text-navy-700 text-xs">
                         <CheckCircle className="h-3 w-3" />
                         Verifisert
                       </Badge>
                     ) : (
-                      <Badge className="bg-gray-100 text-gray-600 text-xs">
+                      <Badge className="bg-navy-100 text-muted-navy text-xs">
                         Ikke verifisert
                       </Badge>
                     )}
@@ -310,11 +310,11 @@ export default function BrukerDetailPage() {
                 </div>
                 {business.avg_rating !== null && (
                   <div>
-                    <p className="text-xs font-medium uppercase text-gray-500">
+                    <p className="text-xs font-medium uppercase text-muted-navy">
                       Vurdering
                     </p>
-                    <p className="mt-1 flex items-center gap-1 font-medium text-gray-900">
-                      <Star className="h-4 w-4 fill-yellow-400 text-yellow-400" />
+                    <p className="mt-1 flex items-center gap-1 font-medium text-navy-950">
+                      <Star className="h-4 w-4 fill-coral-600 text-coral-600" />
                       {business.avg_rating.toFixed(1)} ({business.total_reviews}{" "}
                       anmeldelser)
                     </p>
@@ -326,27 +326,27 @@ export default function BrukerDetailPage() {
 
           {/* Stats grid */}
           <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-            <div className="rounded-xl border border-gray-200 bg-white p-4 text-center">
-              <p className="text-2xl font-bold text-gray-900">{jobs.length}</p>
-              <p className="mt-1 text-xs text-gray-500">Jobber</p>
+            <div className="rounded-xl border border-navy-200 bg-white p-4 text-center">
+              <p className="text-2xl font-bold text-navy-950">{jobs.length}</p>
+              <p className="mt-1 text-xs text-muted-navy">Jobber</p>
             </div>
-            <div className="rounded-xl border border-gray-200 bg-white p-4 text-center">
-              <p className="text-2xl font-bold text-gray-900">{bids.length}</p>
-              <p className="mt-1 text-xs text-gray-500">Tilbud</p>
+            <div className="rounded-xl border border-navy-200 bg-white p-4 text-center">
+              <p className="text-2xl font-bold text-navy-950">{bids.length}</p>
+              <p className="mt-1 text-xs text-muted-navy">Tilbud</p>
             </div>
-            <div className="rounded-xl border border-gray-200 bg-white p-4 text-center">
-              <p className="text-2xl font-bold text-gray-900">
+            <div className="rounded-xl border border-navy-200 bg-white p-4 text-center">
+              <p className="text-2xl font-bold text-navy-950">
                 {new Date(profile.created_at).toLocaleDateString("nb-NO")}
               </p>
-              <p className="mt-1 text-xs text-gray-500">Registrert</p>
+              <p className="mt-1 text-xs text-muted-navy">Registrert</p>
             </div>
-            <div className="rounded-xl border border-gray-200 bg-white p-4 text-center">
-              <p className="text-2xl font-bold text-gray-900">
+            <div className="rounded-xl border border-navy-200 bg-white p-4 text-center">
+              <p className="text-2xl font-bold text-navy-950">
                 {profile.role === "business" && business
                   ? business.total_reviews
                   : "-"}
               </p>
-              <p className="mt-1 text-xs text-gray-500">Anmeldelser</p>
+              <p className="mt-1 text-xs text-muted-navy">Anmeldelser</p>
             </div>
           </div>
 
@@ -359,7 +359,7 @@ export default function BrukerDetailPage() {
 
             <TabsContent value="jobs" className="mt-4">
               {jobs.length === 0 ? (
-                <div className="rounded-xl border border-gray-200 bg-white p-8 text-center text-sm text-gray-500">
+                <div className="rounded-xl border border-navy-200 bg-white p-8 text-center text-sm text-muted-navy">
                   Ingen jobber funnet
                 </div>
               ) : (
@@ -367,13 +367,13 @@ export default function BrukerDetailPage() {
                   {jobs.map((job) => (
                     <div
                       key={job.id}
-                      className="flex items-center justify-between rounded-lg border border-gray-200 bg-white p-4"
+                      className="flex items-center justify-between rounded-lg border border-navy-200 bg-white p-4"
                     >
                       <div className="min-w-0 flex-1">
-                        <p className="truncate font-medium text-gray-900">
+                        <p className="truncate font-medium text-navy-950">
                           {job.title}
                         </p>
-                        <p className="mt-0.5 text-xs text-gray-500">
+                        <p className="mt-0.5 text-xs text-muted-navy">
                           {job.budget_min != null && job.budget_max != null
                             ? `${formatNOK(job.budget_min)} - ${formatNOK(job.budget_max)}`
                             : "Ikke spesifisert"}
@@ -384,12 +384,12 @@ export default function BrukerDetailPage() {
                       <Badge
                         className={cn(
                           "ml-3 shrink-0 text-xs",
-                          job.status === "open" && "bg-slate-100 text-slate-700",
+                          job.status === "open" && "bg-navy-100 text-navy-600",
                           job.status === "in_progress" &&
-                            "bg-yellow-100 text-yellow-700",
+                            "bg-coral-100 text-coral-700",
                           job.status === "completed" &&
-                            "bg-green-100 text-green-700",
-                          job.status === "cancelled" && "bg-gray-100 text-gray-600"
+                            "bg-navy-100 text-navy-700",
+                          job.status === "cancelled" && "bg-navy-100 text-muted-navy"
                         )}
                       >
                         {STATUS_LABELS[job.status] || job.status}
@@ -402,7 +402,7 @@ export default function BrukerDetailPage() {
 
             <TabsContent value="bids" className="mt-4">
               {bids.length === 0 ? (
-                <div className="rounded-xl border border-gray-200 bg-white p-8 text-center text-sm text-gray-500">
+                <div className="rounded-xl border border-navy-200 bg-white p-8 text-center text-sm text-muted-navy">
                   Ingen tilbud funnet
                 </div>
               ) : (
@@ -410,13 +410,13 @@ export default function BrukerDetailPage() {
                   {bids.map((bid) => (
                     <div
                       key={bid.id}
-                      className="flex items-center justify-between rounded-lg border border-gray-200 bg-white p-4"
+                      className="flex items-center justify-between rounded-lg border border-navy-200 bg-white p-4"
                     >
                       <div className="min-w-0 flex-1">
-                        <p className="truncate font-medium text-gray-900">
+                        <p className="truncate font-medium text-navy-950">
                           {bid.jobs?.title || `Jobb ${bid.job_id}`}
                         </p>
-                        <p className="mt-0.5 text-xs text-gray-500">
+                        <p className="mt-0.5 text-xs text-muted-navy">
                           {formatNOK(bid.amount)}
                           {" | "}
                           {new Date(bid.created_at).toLocaleDateString("nb-NO")}
@@ -426,9 +426,9 @@ export default function BrukerDetailPage() {
                         className={cn(
                           "ml-3 shrink-0 text-xs",
                           bid.status === "pending" &&
-                            "bg-yellow-100 text-yellow-700",
+                            "bg-coral-100 text-coral-700",
                           bid.status === "accepted" &&
-                            "bg-green-100 text-green-700",
+                            "bg-navy-100 text-navy-700",
                           bid.status === "rejected" && "bg-red-100 text-red-700"
                         )}
                       >
@@ -445,9 +445,9 @@ export default function BrukerDetailPage() {
         {/* Right column - 1/3 */}
         <div className="space-y-6">
           {/* Actions card */}
-          <div className="rounded-xl border border-gray-200 bg-white p-6">
-            <h3 className="flex items-center gap-2 text-lg font-semibold text-gray-900">
-              <Shield className="h-5 w-5 text-gray-400" />
+          <div className="rounded-xl border border-navy-200 bg-white p-6">
+            <h3 className="flex items-center gap-2 text-lg font-semibold text-navy-950">
+              <Shield className="h-5 w-5 text-muted-navy" />
               Handlinger
             </h3>
 
@@ -456,7 +456,7 @@ export default function BrukerDetailPage() {
                 <Button
                   onClick={handleUnsuspend}
                   disabled={actionLoading}
-                  className="w-full bg-green-600 hover:bg-green-700 text-white"
+                  className="w-full bg-navy-600 hover:bg-navy-700 text-white"
                 >
                   <CheckCircle className="h-4 w-4" />
                   {actionLoading ? "Behandler..." : "Fjern suspendering"}
@@ -475,18 +475,18 @@ export default function BrukerDetailPage() {
             </div>
 
             {/* User info summary */}
-            <div className="mt-6 space-y-3 border-t border-gray-200 pt-4">
+            <div className="mt-6 space-y-3 border-t border-navy-200 pt-4">
               <div className="flex items-center gap-2 text-sm">
-                <User className="h-4 w-4 text-gray-400" />
-                <span className="text-gray-500">ID:</span>
-                <span className="truncate font-mono text-xs text-gray-600">
+                <User className="h-4 w-4 text-muted-navy" />
+                <span className="text-muted-navy">ID:</span>
+                <span className="truncate font-mono text-xs text-navy-500">
                   {profile.id}
                 </span>
               </div>
               <div className="flex items-center gap-2 text-sm">
-                <Calendar className="h-4 w-4 text-gray-400" />
-                <span className="text-gray-500">Registrert:</span>
-                <span className="text-gray-900">
+                <Calendar className="h-4 w-4 text-muted-navy" />
+                <span className="text-muted-navy">Registrert:</span>
+                <span className="text-navy-950">
                   {new Date(profile.created_at).toLocaleDateString("nb-NO")}
                 </span>
               </div>
@@ -510,7 +510,7 @@ export default function BrukerDetailPage() {
           <div>
             <label
               htmlFor="suspend-reason"
-              className="block text-sm font-medium text-gray-700"
+              className="block text-sm font-medium text-navy-700"
             >
               Grunn for suspendering *
             </label>
@@ -520,7 +520,7 @@ export default function BrukerDetailPage() {
               value={suspendReason}
               onChange={(e) => setSuspendReason(e.target.value)}
               placeholder="Beskriv grunnen til suspendering..."
-              className="mt-1 w-full rounded-lg border border-gray-200 px-3 py-2 text-sm text-gray-900 placeholder:text-gray-400 focus:border-slate-500 focus:outline-none focus:ring-1 focus:ring-slate-500"
+              className="mt-1 w-full rounded-lg border border-navy-200 px-3 py-2 text-sm text-navy-950 placeholder:text-muted-navy focus:border-navy-500 focus:outline-none focus:ring-1 focus:ring-navy-500"
             />
           </div>
 

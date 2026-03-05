@@ -30,7 +30,7 @@ export function AskQuestionButton({ jobId }: { jobId: string }) {
       disabled={isPending}
       className="w-full"
     >
-      {isPending ? "Oppretter samtale..." : "Still sporsmal"}
+      {isPending ? "Oppretter samtale..." : "Send melding"}
     </Button>
   );
 }

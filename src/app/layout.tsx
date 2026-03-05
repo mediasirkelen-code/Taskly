@@ -3,6 +3,7 @@ import { Plus_Jakarta_Sans, Outfit } from "next/font/google";
 import { NuqsAdapter } from "nuqs/adapters/next/app";
 import { Toaster } from "@/components/ui/sonner";
 import { Header } from "@/components/header";
+import { HeaderSpacer } from "@/components/header-spacer";
 import { Footer } from "@/components/footer";
 import { LayoutChrome } from "@/components/layout-chrome";
 import "./globals.css";
@@ -37,6 +38,7 @@ export default function RootLayout({
           <LayoutChrome>
             <Header />
           </LayoutChrome>
+          <HeaderSpacer />
           <main className="min-h-[calc(100vh-72px)]">{children}</main>
           <LayoutChrome>
             <Footer />

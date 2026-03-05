@@ -26,7 +26,7 @@ export function WithdrawButton({ bidId }: { bidId: string }) {
       size="sm"
       onClick={handleWithdraw}
       disabled={isPending}
-      className="text-xs text-muted-foreground"
+      className="text-xs text-dim"
     >
       {isPending ? (
         <Loader2 className="mr-1 h-3 w-3 animate-spin" />

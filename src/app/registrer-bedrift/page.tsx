@@ -453,9 +453,9 @@ export default function RegistrerBedriftPage() {
   }
 
   return (
-    <div className="min-h-[80vh] bg-secondary">
+    <div className="min-h-[80vh] bg-cream">
       {/* ── Step indicator ── */}
-      <div className="border-b border-muted bg-white">
+      <div className="border-b border-edge bg-white">
         <div className="mx-auto flex max-w-2xl items-center justify-between px-6 py-5">
           {STEP_META.map((s, i) => {
             const stepNum = i + 1;
@@ -466,7 +466,7 @@ export default function RegistrerBedriftPage() {
                 {i > 0 && (
                   <div
                     className={`hidden h-px w-6 sm:block sm:w-8 md:w-12 ${
-                      step > i ? "bg-primary" : "bg-muted"
+                      step > i ? "bg-navy-600" : "bg-navy-100"
                     }`}
                   />
                 )}
@@ -477,17 +477,17 @@ export default function RegistrerBedriftPage() {
                   disabled={!isCompleted}
                   className={`flex items-center gap-2 rounded-full px-2.5 py-1.5 text-sm font-medium transition-all ${
                     isActive
-                      ? "bg-primary/10 text-primary"
+                      ? "bg-navy-600/10 text-navy-600"
                       : isCompleted
-                        ? "text-primary cursor-pointer hover:bg-primary/5"
-                        : "text-muted-foreground"
+                        ? "text-navy-600 cursor-pointer hover:bg-navy-600/5"
+                        : "text-dim"
                   }`}
                 >
                   <span
                     className={`flex size-7 items-center justify-center rounded-full text-xs font-bold transition-colors ${
                       isActive || isCompleted
-                        ? "bg-primary text-white"
-                        : "bg-muted text-muted-foreground"
+                        ? "bg-navy-600 text-white"
+                        : "bg-navy-100 text-dim"
                     }`}
                   >
                     {isCompleted ? (
@@ -507,7 +507,7 @@ export default function RegistrerBedriftPage() {
       {/* ── Content ── */}
       <div className="mx-auto max-w-2xl px-4 py-10 sm:px-6 sm:py-14">
         {error && (
-          <div className="mb-6 rounded-lg border border-destructive/20 bg-destructive/10 p-3 text-sm text-destructive">
+          <div className="mb-6 rounded-lg border border-red-600/20 bg-red-600/10 p-3 text-sm text-red-600">
             {error}
           </div>
         )}
@@ -523,11 +523,11 @@ export default function RegistrerBedriftPage() {
 
             <div className="space-y-5">
               {/* Org number — moved to TOP with brreg auto-lookup */}
-              <div className="rounded-xl border border-muted bg-white p-5">
+              <div className="rounded-xl border border-edge bg-white p-5">
                 <div className="space-y-2">
                   <Label htmlFor="org_number">
                     Organisasjonsnummer{" "}
-                    <span className="text-destructive">*</span>
+                    <span className="text-red-600">*</span>
                   </Label>
                   <div className="relative">
                     <Input
@@ -542,44 +542,44 @@ export default function RegistrerBedriftPage() {
                     />
                     {brregLooking && (
                       <div className="absolute right-3 top-1/2 -translate-y-1/2">
-                        <Loader2 className="size-4 animate-spin text-muted-foreground" />
+                        <Loader2 className="size-4 animate-spin text-dim" />
                       </div>
                     )}
                     {brregLocked && (
                       <div className="absolute right-3 top-1/2 -translate-y-1/2">
-                        <Lock className="size-4 text-primary" />
+                        <Lock className="size-4 text-navy-600" />
                       </div>
                     )}
                   </div>
                   {brregError && (
-                    <p className="text-xs text-destructive">{brregError}</p>
+                    <p className="text-xs text-red-600">{brregError}</p>
                   )}
                   {brregLocked && (
                     <div className="flex items-center justify-between">
-                      <p className="flex items-center gap-1.5 text-xs text-emerald-600">
+                      <p className="flex items-center gap-1.5 text-xs text-navy-600">
                         <ShieldCheck className="size-3.5" />
                         Funnet i Brønnøysundregistrene
                       </p>
                       <button
                         onClick={handleClearBrreg}
-                        className="text-xs text-primary hover:underline cursor-pointer"
+                        className="text-xs text-navy-600 hover:underline cursor-pointer"
                       >
                         Endre
                       </button>
                     </div>
                   )}
                   {!brregLocked && !brregError && (
-                    <p className="text-xs text-muted-foreground">
+                    <p className="text-xs text-dim">
                       Påkrevd for verifisering med BankID.
                     </p>
                   )}
                 </div>
               </div>
 
-              <div className="rounded-xl border border-muted bg-white p-5">
+              <div className="rounded-xl border border-edge bg-white p-5">
                 <div className="space-y-2">
                   <Label htmlFor="company_name">
-                    Bedriftsnavn <span className="text-destructive">*</span>
+                    Bedriftsnavn <span className="text-red-600">*</span>
                   </Label>
                   <div className="relative">
                     <Input
@@ -592,18 +592,18 @@ export default function RegistrerBedriftPage() {
                     />
                     {brregLocked && (
                       <div className="absolute right-3 top-1/2 -translate-y-1/2">
-                        <Lock className="size-4 text-muted-foreground" />
+                        <Lock className="size-4 text-dim" />
                       </div>
                     )}
                   </div>
                 </div>
               </div>
 
-              <div className="rounded-xl border border-muted bg-white p-5">
+              <div className="rounded-xl border border-edge bg-white p-5">
                 <div className="space-y-2">
                   <Label htmlFor="description">
                     Kort beskrivelse{" "}
-                    <span className="text-muted-foreground font-normal">
+                    <span className="text-dim font-normal">
                       (valgfritt)
                     </span>
                   </Label>
@@ -639,11 +639,11 @@ export default function RegistrerBedriftPage() {
             <div className="space-y-4">
               {/* Verification buttons */}
               {!verificationResult?.verified && (
-                <div className="rounded-xl border border-muted bg-white p-6 space-y-3">
-                  <p className="text-sm text-muted-foreground mb-4">
+                <div className="rounded-xl border border-edge bg-white p-6 space-y-3">
+                  <p className="text-sm text-dim mb-4">
                     Velg hvordan du vil verifisere identiteten din. Vi sjekker
                     deretter om du har en registrert rolle i{" "}
-                    <span className="font-medium text-foreground">
+                    <span className="font-medium text-ink">
                       {companyName}
                     </span>{" "}
                     via Brønnøysundregistrene.
@@ -654,21 +654,21 @@ export default function RegistrerBedriftPage() {
                       startCriiptoAuth("urn:grn:authn:no:bankid:substantial")
                     }
                     disabled={verificationLoading}
-                    className="flex w-full items-center gap-4 rounded-lg border-2 border-muted bg-white p-4 text-left transition-all hover:border-primary hover:shadow-sm disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+                    className="flex w-full items-center gap-4 rounded-lg border-2 border-edge bg-white p-4 text-left transition-all hover:border-navy-600 hover:shadow-sm disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
                   >
                     <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#00315C]">
                       <span className="text-lg font-bold text-white">B</span>
                     </div>
                     <div>
-                      <span className="text-sm font-semibold text-foreground">
+                      <span className="text-sm font-semibold text-ink">
                         Verifiser med BankID
                       </span>
-                      <p className="text-xs text-muted-foreground">
+                      <p className="text-xs text-dim">
                         Bruk BankID på mobil eller kodebrikke
                       </p>
                     </div>
                     {verificationLoading && (
-                      <Loader2 className="ml-auto size-5 animate-spin text-muted-foreground" />
+                      <Loader2 className="ml-auto size-5 animate-spin text-dim" />
                     )}
                   </button>
 
@@ -677,21 +677,21 @@ export default function RegistrerBedriftPage() {
                       startCriiptoAuth("urn:grn:authn:no:vipps")
                     }
                     disabled={verificationLoading}
-                    className="flex w-full items-center gap-4 rounded-lg border-2 border-muted bg-white p-4 text-left transition-all hover:border-primary hover:shadow-sm disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+                    className="flex w-full items-center gap-4 rounded-lg border-2 border-edge bg-white p-4 text-left transition-all hover:border-navy-600 hover:shadow-sm disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
                   >
                     <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#FF5B24]">
                       <span className="text-lg font-bold text-white">V</span>
                     </div>
                     <div>
-                      <span className="text-sm font-semibold text-foreground">
+                      <span className="text-sm font-semibold text-ink">
                         Verifiser med Vipps
                       </span>
-                      <p className="text-xs text-muted-foreground">
+                      <p className="text-xs text-dim">
                         Bruk Vipps-appen for å bekrefte identiteten din
                       </p>
                     </div>
                     {verificationLoading && (
-                      <Loader2 className="ml-auto size-5 animate-spin text-muted-foreground" />
+                      <Loader2 className="ml-auto size-5 animate-spin text-dim" />
                     )}
                   </button>
                 </div>
@@ -699,14 +699,14 @@ export default function RegistrerBedriftPage() {
 
               {/* Verification error */}
               {verificationError && !verificationResult?.verified && (
-                <div className="rounded-xl border border-destructive/20 bg-destructive/5 p-4">
+                <div className="rounded-xl border border-red-600/20 bg-red-600/5 p-4">
                   <div className="flex items-start gap-3">
-                    <AlertCircle className="size-5 text-destructive shrink-0 mt-0.5" />
+                    <AlertCircle className="size-5 text-red-600 shrink-0 mt-0.5" />
                     <div>
-                      <p className="text-sm font-medium text-destructive">
+                      <p className="text-sm font-medium text-red-600">
                         Verifisering mislyktes
                       </p>
-                      <p className="mt-1 text-sm text-destructive/80">
+                      <p className="mt-1 text-sm text-red-600/80">
                         {verificationError}
                       </p>
                       <button
@@ -714,7 +714,7 @@ export default function RegistrerBedriftPage() {
                           setVerificationError(null);
                           setVerificationResult(null);
                         }}
-                        className="mt-2 text-sm font-medium text-primary hover:underline cursor-pointer"
+                        className="mt-2 text-sm font-medium text-navy-600 hover:underline cursor-pointer"
                       >
                         Prøv igjen
                       </button>
@@ -725,16 +725,16 @@ export default function RegistrerBedriftPage() {
 
               {/* Verification success */}
               {verificationResult?.verified && (
-                <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-6">
+                <div className="rounded-xl border border-navy-200 bg-navy-50 p-6">
                   <div className="flex items-start gap-3">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-emerald-100">
-                      <ShieldCheck className="size-5 text-emerald-700" />
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-navy-100">
+                      <ShieldCheck className="size-5 text-navy-700" />
                     </div>
                     <div>
-                      <p className="text-sm font-semibold text-emerald-900">
+                      <p className="text-sm font-semibold text-navy-950">
                         Verifisert som {verificationResult.role}
                       </p>
-                      <p className="mt-1 text-sm text-emerald-700">
+                      <p className="mt-1 text-sm text-navy-700">
                         {verificationResult.personName}
                         {" · "}
                         {new Date(
@@ -745,7 +745,7 @@ export default function RegistrerBedriftPage() {
                           year: "numeric",
                         })}
                       </p>
-                      <p className="mt-2 text-xs text-emerald-600">
+                      <p className="mt-2 text-xs text-navy-600">
                         Verifisert via{" "}
                         {verificationResult.method === "vipps"
                           ? "Vipps"
@@ -757,11 +757,11 @@ export default function RegistrerBedriftPage() {
               )}
 
               {/* Info box */}
-              <div className="rounded-xl border border-muted bg-background p-4">
-                <p className="text-xs text-muted-foreground leading-relaxed">
+              <div className="rounded-xl border border-edge bg-page p-4">
+                <p className="text-xs text-dim leading-relaxed">
                   Vi sjekker om din identitet matcher en person med en offisiell
                   rolle (daglig leder, styreleder, styremedlem, o.l.) i{" "}
-                  <span className="font-medium text-foreground">
+                  <span className="font-medium text-ink">
                     {companyName}
                   </span>
                   . Informasjonen hentes fra Brønnøysundregistrene og
@@ -789,7 +789,7 @@ export default function RegistrerBedriftPage() {
 
             {/* Search */}
             <div className="relative">
-              <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+              <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-dim" />
               <Input
                 value={categorySearch}
                 onChange={(e) => setCategorySearch(e.target.value)}
@@ -800,7 +800,7 @@ export default function RegistrerBedriftPage() {
               {categorySearch && (
                 <button
                   onClick={() => setCategorySearch("")}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground cursor-pointer"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-dim hover:text-ink cursor-pointer"
                 >
                   <X className="size-4" />
                 </button>
@@ -818,7 +818,7 @@ export default function RegistrerBedriftPage() {
                     <button
                       key={slug}
                       onClick={() => toggleCategory(slug)}
-                      className="inline-flex items-center gap-1 rounded-full bg-primary/10 px-2.5 py-1 text-xs font-medium text-primary transition-colors hover:bg-primary/20 cursor-pointer"
+                      className="inline-flex items-center gap-1 rounded-full bg-navy-600/10 px-2.5 py-1 text-xs font-medium text-navy-600 transition-colors hover:bg-navy-600/20 cursor-pointer"
                     >
                       {cat?.name}
                       <X className="size-3" />
@@ -836,28 +836,28 @@ export default function RegistrerBedriftPage() {
                 return (
                   <div
                     key={group.title}
-                    className="overflow-hidden rounded-xl border border-muted bg-white transition-shadow hover:shadow-sm"
+                    className="overflow-hidden rounded-xl border border-edge bg-white transition-shadow hover:shadow-sm"
                   >
                     <button
                       onClick={() => toggleGroup(group.title)}
-                      className="flex w-full items-center justify-between px-4 py-3 text-left transition-colors hover:bg-background cursor-pointer"
+                      className="flex w-full items-center justify-between px-4 py-3 text-left transition-colors hover:bg-page cursor-pointer"
                     >
                       <div className="flex items-center gap-3">
-                        <span className="text-sm font-semibold text-foreground">
+                        <span className="text-sm font-semibold text-ink">
                           {group.title}
                         </span>
                         {selectedCount > 0 && (
-                          <span className="flex size-5 items-center justify-center rounded-full bg-primary text-[10px] font-bold text-white">
+                          <span className="flex size-5 items-center justify-center rounded-full bg-navy-600 text-[10px] font-bold text-white">
                             {selectedCount}
                           </span>
                         )}
                       </div>
                       <div className="flex items-center gap-2">
-                        <span className="text-xs text-muted-foreground">
+                        <span className="text-xs text-dim">
                           {group.items.length}
                         </span>
                         <ChevronDown
-                          className={`size-4 text-muted-foreground transition-transform duration-200 ${
+                          className={`size-4 text-dim transition-transform duration-200 ${
                             isExpanded ? "rotate-180" : ""
                           }`}
                         />
@@ -865,7 +865,7 @@ export default function RegistrerBedriftPage() {
                     </button>
 
                     {isExpanded && (
-                      <div className="border-t border-muted bg-background/50 px-3 py-3">
+                      <div className="border-t border-edge bg-page/50 px-3 py-3">
                         <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
                           {group.items.map((cat) => {
                             const isSelected = selectedCategories.includes(
@@ -877,8 +877,8 @@ export default function RegistrerBedriftPage() {
                                 onClick={() => toggleCategory(cat.slug)}
                                 className={`group flex items-center gap-2.5 rounded-lg border-2 p-2.5 text-left transition-all cursor-pointer ${
                                   isSelected
-                                    ? "border-primary bg-slate-50 shadow-sm"
-                                    : "border-transparent bg-white hover:border-muted hover:shadow-sm"
+                                    ? "border-navy-600 bg-navy-50 shadow-sm"
+                                    : "border-transparent bg-white hover:border-edge hover:shadow-sm"
                                 }`}
                               >
                                 <CategoryIcon
@@ -890,14 +890,14 @@ export default function RegistrerBedriftPage() {
                                 <span
                                   className={`text-xs font-medium leading-tight ${
                                     isSelected
-                                      ? "text-primary"
-                                      : "text-foreground"
+                                      ? "text-navy-600"
+                                      : "text-ink"
                                   }`}
                                 >
                                   {cat.name}
                                 </span>
                                 {isSelected && (
-                                  <Check className="ml-auto size-3.5 shrink-0 text-primary" />
+                                  <Check className="ml-auto size-3.5 shrink-0 text-navy-600" />
                                 )}
                               </button>
                             );
@@ -911,12 +911,12 @@ export default function RegistrerBedriftPage() {
             </div>
 
             {filteredGroups.length === 0 && (
-              <p className="mt-6 text-center text-sm text-muted-foreground">
+              <p className="mt-6 text-center text-sm text-dim">
                 Ingen tjenester matcher &ldquo;{categorySearch}&rdquo;
               </p>
             )}
 
-            <p className="mt-3 text-xs text-muted-foreground">
+            <p className="mt-3 text-xs text-dim">
               {selectedCategories.length === 0
                 ? "Velg minst 1 tjeneste for å fortsette"
                 : `${selectedCategories.length} tjeneste(r) valgt`}
@@ -942,54 +942,54 @@ export default function RegistrerBedriftPage() {
             <div className="space-y-5">
               {/* Section 1: Offisiell adresse (fra Brønnøysundregistrene) */}
               {brregLocked && (
-                <div className="rounded-xl border border-muted bg-white p-5 space-y-4">
+                <div className="rounded-xl border border-edge bg-white p-5 space-y-4">
                   <div className="flex items-center gap-2">
-                    <Lock className="size-4 text-muted-foreground" />
-                    <h3 className="text-sm font-semibold text-foreground">
+                    <Lock className="size-4 text-dim" />
+                    <h3 className="text-sm font-semibold text-ink">
                       Offisiell adresse
                     </h3>
-                    <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 border border-emerald-200 px-2 py-0.5 text-[11px] font-medium text-emerald-700">
+                    <span className="inline-flex items-center gap-1 rounded-full bg-navy-50 border border-navy-200 px-2 py-0.5 text-[11px] font-medium text-navy-700">
                       <ShieldCheck className="size-3" />
                       Brønnøysundregistrene
                     </span>
                   </div>
                   <div className="grid grid-cols-2 gap-4">
                     <div className="space-y-1">
-                      <Label className="text-xs text-muted-foreground">Poststed</Label>
+                      <Label className="text-xs text-dim">Poststed</Label>
                       <div className="relative">
                         <Input
                           value={city}
                           readOnly
-                          className="opacity-70 bg-muted"
+                          className="opacity-70 bg-navy-100"
                           tabIndex={-1}
                         />
-                        <Lock className="absolute right-3 top-1/2 -translate-y-1/2 size-3.5 text-muted-foreground" />
+                        <Lock className="absolute right-3 top-1/2 -translate-y-1/2 size-3.5 text-dim" />
                       </div>
                     </div>
                     <div className="space-y-1">
-                      <Label className="text-xs text-muted-foreground">Postnummer</Label>
+                      <Label className="text-xs text-dim">Postnummer</Label>
                       <div className="relative">
                         <Input
                           value={postalCode}
                           readOnly
-                          className="opacity-70 bg-muted"
+                          className="opacity-70 bg-navy-100"
                           tabIndex={-1}
                         />
-                        <Lock className="absolute right-3 top-1/2 -translate-y-1/2 size-3.5 text-muted-foreground" />
+                        <Lock className="absolute right-3 top-1/2 -translate-y-1/2 size-3.5 text-dim" />
                       </div>
                     </div>
                   </div>
                   {address && (
                     <div className="space-y-1">
-                      <Label className="text-xs text-muted-foreground">Adresse</Label>
+                      <Label className="text-xs text-dim">Adresse</Label>
                       <div className="relative">
                         <Input
                           value={address}
                           readOnly
-                          className="opacity-70 bg-muted"
+                          className="opacity-70 bg-navy-100"
                           tabIndex={-1}
                         />
-                        <Lock className="absolute right-3 top-1/2 -translate-y-1/2 size-3.5 text-muted-foreground" />
+                        <Lock className="absolute right-3 top-1/2 -translate-y-1/2 size-3.5 text-dim" />
                       </div>
                     </div>
                   )}
@@ -997,14 +997,14 @@ export default function RegistrerBedriftPage() {
               )}
 
               {/* Section 2: Besøksadresse (valgfritt) */}
-              <div className="rounded-xl border border-muted bg-white p-5 space-y-4">
+              <div className="rounded-xl border border-edge bg-white p-5 space-y-4">
                 <div>
-                  <h3 className="text-sm font-semibold text-foreground">
+                  <h3 className="text-sm font-semibold text-ink">
                     Besøksadresse{" "}
-                    <span className="text-muted-foreground font-normal">(valgfritt)</span>
+                    <span className="text-dim font-normal">(valgfritt)</span>
                   </h3>
                   {brregLocked && (
-                    <p className="text-xs text-muted-foreground mt-1">
+                    <p className="text-xs text-dim mt-1">
                       Oppgi besøksadresse hvis den er forskjellig fra den offisielle adressen
                     </p>
                   )}
@@ -1015,7 +1015,7 @@ export default function RegistrerBedriftPage() {
                     <div className="grid grid-cols-2 gap-4">
                       <div className="space-y-2">
                         <Label htmlFor="city">
-                          By / Sted <span className="text-destructive">*</span>
+                          By / Sted <span className="text-red-600">*</span>
                         </Label>
                         <Input
                           id="city"
@@ -1027,7 +1027,7 @@ export default function RegistrerBedriftPage() {
                       </div>
                       <div className="space-y-2">
                         <Label htmlFor="postal_code">
-                          Postnummer <span className="text-destructive">*</span>
+                          Postnummer <span className="text-red-600">*</span>
                         </Label>
                         <Input
                           id="postal_code"
@@ -1042,7 +1042,7 @@ export default function RegistrerBedriftPage() {
                     <div className="space-y-2">
                       <Label htmlFor="address">
                         Adresse{" "}
-                        <span className="text-muted-foreground font-normal">
+                        <span className="text-dim font-normal">
                           (valgfritt)
                         </span>
                       </Label>
@@ -1067,7 +1067,7 @@ export default function RegistrerBedriftPage() {
                     <div className="space-y-2">
                       <Label htmlFor="visit_address">
                         Adresse{" "}
-                        <span className="text-muted-foreground font-normal">
+                        <span className="text-dim font-normal">
                           (valgfritt)
                         </span>
                       </Label>
@@ -1083,12 +1083,12 @@ export default function RegistrerBedriftPage() {
               </div>
 
               {/* Section 3: Dekningsområde */}
-              <div className="rounded-xl border border-muted bg-white p-5 space-y-4">
+              <div className="rounded-xl border border-edge bg-white p-5 space-y-4">
                 <div>
-                  <h3 className="text-sm font-semibold text-foreground">
-                    Dekningsområde <span className="text-destructive">*</span>
+                  <h3 className="text-sm font-semibold text-ink">
+                    Dekningsområde <span className="text-red-600">*</span>
                   </h3>
-                  <p className="text-xs text-muted-foreground mt-1">
+                  <p className="text-xs text-dim mt-1">
                     Velg hvilke områder du tilbyr tjenester i
                   </p>
                 </div>
@@ -1098,7 +1098,7 @@ export default function RegistrerBedriftPage() {
                   defaultMunicipality={brregLocked ? city : undefined}
                 />
                 {serviceAreaPostalCodes.length === 0 && (
-                  <p className="text-xs text-muted-foreground">
+                  <p className="text-xs text-dim">
                     Velg minst ett område for å fortsette
                   </p>
                 )}
@@ -1126,18 +1126,18 @@ export default function RegistrerBedriftPage() {
               <ReviewSection title="Bedrift" onEdit={() => setStep(1)}>
                 <div className="space-y-2 text-sm">
                   <div className="flex items-center gap-2">
-                    <Building2 className="size-4 text-muted-foreground shrink-0" />
-                    <span className="font-medium text-foreground">
+                    <Building2 className="size-4 text-dim shrink-0" />
+                    <span className="font-medium text-ink">
                       {companyName}
                     </span>
                   </div>
                   {orgNumber && (
                     <div className="flex items-center gap-2 pl-6">
-                      <p className="text-muted-foreground">
+                      <p className="text-dim">
                         Org.nr: {orgNumber}
                       </p>
                       {brregLocked && (
-                        <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 border border-emerald-200 px-2 py-0.5 text-[11px] font-medium text-emerald-700">
+                        <span className="inline-flex items-center gap-1 rounded-full bg-navy-50 border border-navy-200 px-2 py-0.5 text-[11px] font-medium text-navy-700">
                           <ShieldCheck className="size-3" />
                           Bekreftet i Brønnøysundregistrene
                         </span>
@@ -1145,7 +1145,7 @@ export default function RegistrerBedriftPage() {
                     </div>
                   )}
                   {description && (
-                    <p className="text-muted-foreground pl-6 line-clamp-2">
+                    <p className="text-dim pl-6 line-clamp-2">
                       {description}
                     </p>
                   )}
@@ -1156,14 +1156,14 @@ export default function RegistrerBedriftPage() {
               {verificationResult?.verified && (
                 <ReviewSection title="Verifisering" onEdit={() => setStep(2)}>
                   <div className="flex items-center gap-3 text-sm">
-                    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-emerald-100">
-                      <ShieldCheck className="size-4 text-emerald-700" />
+                    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-navy-100">
+                      <ShieldCheck className="size-4 text-navy-700" />
                     </div>
                     <div>
-                      <p className="font-medium text-emerald-900">
+                      <p className="font-medium text-navy-950">
                         {verificationResult.role}
                       </p>
-                      <p className="text-xs text-emerald-700">
+                      <p className="text-xs text-navy-600">
                         {verificationResult.personName} · via{" "}
                         {verificationResult.method === "vipps"
                           ? "Vipps"
@@ -1183,7 +1183,7 @@ export default function RegistrerBedriftPage() {
                     return (
                       <span
                         key={slug}
-                        className="inline-flex items-center gap-1.5 rounded-full bg-slate-50 border border-primary/20 px-3 py-1 text-xs font-medium text-primary"
+                        className="inline-flex items-center gap-1.5 rounded-full bg-navy-50 border border-navy-600/20 px-3 py-1 text-xs font-medium text-navy-600"
                       >
                         <CategoryIcon
                           slug={cat?.slug ?? ""}
@@ -1202,26 +1202,26 @@ export default function RegistrerBedriftPage() {
                 <div className="space-y-3 text-sm">
                   {brregLocked && (
                     <div>
-                      <p className="text-xs font-medium text-muted-foreground mb-1">Offisiell adresse</p>
-                      <div className="flex items-center gap-2 text-foreground">
-                        <MapPin className="size-4 text-muted-foreground shrink-0" />
+                      <p className="text-xs font-medium text-dim mb-1">Offisiell adresse</p>
+                      <div className="flex items-center gap-2 text-ink">
+                        <MapPin className="size-4 text-dim shrink-0" />
                         {city} {postalCode}
                         {address && `, ${address}`}
                       </div>
                     </div>
                   )}
                   {!brregLocked && (
-                    <div className="flex items-center gap-2 text-foreground">
-                      <MapPin className="size-4 text-muted-foreground shrink-0" />
+                    <div className="flex items-center gap-2 text-ink">
+                      <MapPin className="size-4 text-dim shrink-0" />
                       {city} {postalCode}
                       {address && `, ${address}`}
                     </div>
                   )}
                   {visitPostalCode && visitCity && (
                     <div>
-                      <p className="text-xs font-medium text-muted-foreground mb-1">Besøksadresse</p>
-                      <div className="flex items-center gap-2 text-foreground">
-                        <MapPin className="size-4 text-muted-foreground shrink-0" />
+                      <p className="text-xs font-medium text-dim mb-1">Besøksadresse</p>
+                      <div className="flex items-center gap-2 text-ink">
+                        <MapPin className="size-4 text-dim shrink-0" />
                         {visitCity} {visitPostalCode}
                         {visitAddress && `, ${visitAddress}`}
                       </div>
@@ -1229,8 +1229,8 @@ export default function RegistrerBedriftPage() {
                   )}
                   {serviceAreaPostalCodes.length > 0 && (
                     <div>
-                      <p className="text-xs font-medium text-muted-foreground mb-1">Dekningsområde</p>
-                      <p className="text-foreground">
+                      <p className="text-xs font-medium text-dim mb-1">Dekningsområde</p>
+                      <p className="text-ink">
                         {serviceAreaPostalCodes.length} postnumre valgt
                       </p>
                     </div>
@@ -1263,8 +1263,8 @@ export default function RegistrerBedriftPage() {
                   )}
                 </Button>
               </div>
-              <p className="text-center text-xs text-muted-foreground flex items-center justify-center gap-1.5">
-                <CheckCircle className="size-3.5 text-primary" />
+              <p className="text-center text-xs text-dim flex items-center justify-center gap-1.5">
+                <CheckCircle className="size-3.5 text-navy-600" />
                 Gratis å registrere — du betaler kun for leads du velger.
               </p>
             </div>
@@ -1288,13 +1288,13 @@ function StepHeader({
 }) {
   return (
     <div className="mb-8">
-      <div className="mb-4 flex size-12 items-center justify-center rounded-2xl bg-primary/10">
-        <Icon className="size-6 text-primary" />
+      <div className="mb-4 flex size-12 items-center justify-center rounded-2xl bg-navy-600/10">
+        <Icon className="size-6 text-navy-600" />
       </div>
-      <h1 className="text-2xl font-bold text-foreground sm:text-3xl">
+      <h1 className="text-2xl font-bold text-ink sm:text-3xl">
         {title}
       </h1>
-      <p className="mt-2 text-muted-foreground">{subtitle}</p>
+      <p className="mt-2 text-dim">{subtitle}</p>
     </div>
   );
 }
@@ -1315,7 +1315,7 @@ function StepNav({
       {isFirst ? (
         <Link
           href="/"
-          className="flex items-center gap-1 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
+          className="flex items-center gap-1 text-sm font-medium text-dim hover:text-ink transition-colors"
         >
           <ChevronLeft className="size-4" />
           Avbryt
@@ -1323,7 +1323,7 @@ function StepNav({
       ) : (
         <button
           onClick={onBack}
-          className="flex items-center gap-1 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+          className="flex items-center gap-1 text-sm font-medium text-dim hover:text-ink transition-colors cursor-pointer"
         >
           <ChevronLeft className="size-4" />
           Tilbake
@@ -1347,12 +1347,12 @@ function ReviewSection({
   children: React.ReactNode;
 }) {
   return (
-    <div className="rounded-xl border border-muted bg-white overflow-hidden">
-      <div className="flex items-center justify-between bg-background px-5 py-3 border-b border-muted">
-        <h3 className="text-sm font-semibold text-foreground">{title}</h3>
+    <div className="rounded-xl border border-edge bg-white overflow-hidden">
+      <div className="flex items-center justify-between bg-page px-5 py-3 border-b border-edge">
+        <h3 className="text-sm font-semibold text-ink">{title}</h3>
         <button
           onClick={onEdit}
-          className="flex items-center gap-1 text-xs text-primary hover:underline cursor-pointer"
+          className="flex items-center gap-1 text-xs text-navy-600 hover:underline cursor-pointer"
         >
           <Pencil className="size-3" />
           Endre

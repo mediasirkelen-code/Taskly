@@ -34,10 +34,10 @@ const PERIOD_FILTERS = [
 ];
 
 const STATUS_STYLES: Record<string, string> = {
-  completed: "bg-green-100 text-green-700",
-  pending: "bg-yellow-100 text-yellow-700",
+  completed: "bg-navy-100 text-navy-700",
+  pending: "bg-coral-100 text-coral-700",
   failed: "bg-red-100 text-red-700",
-  refunded: "bg-slate-100 text-slate-700",
+  refunded: "bg-navy-100 text-navy-600",
 };
 
 const STATUS_LABELS: Record<string, string> = {
@@ -94,7 +94,7 @@ export default function BetalingerPage() {
       key: "job",
       label: "Oppdrag",
       render: (row) => (
-        <span className="font-medium text-gray-900">
+        <span className="font-medium text-navy-950">
           {row.jobs?.title || "Ukjent oppdrag"}
         </span>
       ),
@@ -103,7 +103,7 @@ export default function BetalingerPage() {
       key: "payer",
       label: "Betaler",
       render: (row) => (
-        <span className="text-gray-700">
+        <span className="text-navy-700">
           {row.payer?.full_name || "Ukjent"}
         </span>
       ),
@@ -112,7 +112,7 @@ export default function BetalingerPage() {
       key: "payee",
       label: "Mottaker",
       render: (row) => (
-        <span className="text-gray-700">
+        <span className="text-navy-700">
           {row.payee?.full_name || "Ukjent"}
         </span>
       ),
@@ -121,7 +121,7 @@ export default function BetalingerPage() {
       key: "amount",
       label: "Belop",
       render: (row) => (
-        <span className="font-medium text-gray-900">
+        <span className="font-medium text-navy-950">
           {formatNOK(row.amount)}
         </span>
       ),
@@ -130,7 +130,7 @@ export default function BetalingerPage() {
       key: "platform_fee",
       label: "Gebyr",
       render: (row) => (
-        <span className="text-gray-500">{formatNOK(row.platform_fee)}</span>
+        <span className="text-muted-navy">{formatNOK(row.platform_fee)}</span>
       ),
     },
     {
@@ -140,7 +140,7 @@ export default function BetalingerPage() {
         <Badge
           className={cn(
             "text-xs",
-            STATUS_STYLES[row.status] || "bg-gray-100 text-gray-700"
+            STATUS_STYLES[row.status] || "bg-navy-100 text-navy-700"
           )}
         >
           {STATUS_LABELS[row.status] || row.status}
@@ -151,7 +151,7 @@ export default function BetalingerPage() {
       key: "created_at",
       label: "Dato",
       render: (row) => (
-        <span className="text-gray-500">
+        <span className="text-muted-navy">
           {new Date(row.created_at).toLocaleDateString("nb-NO")}
         </span>
       ),
@@ -162,8 +162,8 @@ export default function BetalingerPage() {
     <div className="space-y-6">
       {/* Page header */}
       <div>
-        <h1 className="text-2xl font-bold text-gray-900">Betalinger</h1>
-        <p className="mt-1 text-sm text-gray-500">
+        <h1 className="text-2xl font-bold text-navy-950">Betalinger</h1>
+        <p className="mt-1 text-sm text-muted-navy">
           Oversikt over betalinger og inntekter
         </p>
       </div>
@@ -198,7 +198,7 @@ export default function BetalingerPage() {
 
       {/* Period filter tabs */}
       <div className="flex items-center gap-2">
-        <span className="text-sm font-medium text-gray-500">Periode:</span>
+        <span className="text-sm font-medium text-muted-navy">Periode:</span>
         <div className="flex gap-1">
           {PERIOD_FILTERS.map((f) => (
             <button
@@ -207,8 +207,8 @@ export default function BetalingerPage() {
               className={cn(
                 "rounded-full px-3 py-1 text-sm font-medium transition-colors",
                 period === f.value
-                  ? "bg-slate-700 text-white"
-                  : "text-gray-600 hover:bg-gray-100"
+                  ? "bg-navy-600 text-white"
+                  : "text-navy-500 hover:bg-navy-50"
               )}
             >
               {f.label}
@@ -220,7 +220,7 @@ export default function BetalingerPage() {
       {/* Data table */}
       {loading ? (
         <div className="flex items-center justify-center py-12">
-          <div className="h-8 w-8 animate-spin rounded-full border-4 border-gray-200 border-t-slate-600" />
+          <div className="h-8 w-8 animate-spin rounded-full border-4 border-navy-200 border-t-navy-600" />
         </div>
       ) : (
         <AdminDataTable

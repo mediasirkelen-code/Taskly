@@ -78,7 +78,7 @@ function Initials({ name }: { name: string | null }) {
     : "?";
 
   return (
-    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-slate-700/10 text-xs font-semibold text-slate-700">
+    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-navy-600/10 text-xs font-semibold text-navy-600">
       {initials}
     </div>
   );
@@ -104,17 +104,17 @@ function ComparisonRow({
 
   return (
     <div className="grid grid-cols-[140px_1fr_1fr] gap-2 text-sm">
-      <span className="text-gray-500">{label}</span>
-      <span className="font-medium text-gray-900">{userValue || "—"}</span>
+      <span className="text-muted-navy">{label}</span>
+      <span className="font-medium text-navy-950">{userValue || "—"}</span>
       <span
         className={cn(
           "font-medium",
-          match ? "text-green-700" : "text-amber-600"
+          match ? "text-navy-700" : "text-coral-600"
         )}
       >
         {brregValue || "—"}
         {userValue && brregValue && !match && (
-          <span className="ml-1 text-xs text-amber-500">(avvik)</span>
+          <span className="ml-1 text-xs text-coral-600">(avvik)</span>
         )}
       </span>
     </div>
@@ -176,21 +176,21 @@ function VerificationCard({
         className={cn(
           "rounded-xl border bg-white shadow-sm",
           isPending
-            ? "border-amber-200 bg-amber-50/20"
+            ? "border-coral-200 bg-coral-50/20"
             : business.verification_status === "verified"
-              ? "border-green-200"
+              ? "border-navy-200"
               : "border-red-200"
         )}
       >
         {/* Header */}
-        <div className="flex items-start justify-between gap-4 border-b border-gray-100 px-6 py-4">
+        <div className="flex items-start justify-between gap-4 border-b border-navy-100 px-6 py-4">
           <div className="flex items-center gap-3">
             <Initials name={business.profile?.full_name ?? null} />
             <div>
-              <h3 className="text-base font-semibold text-gray-900">
+              <h3 className="text-base font-semibold text-navy-950">
                 {business.company_name}
               </h3>
-              <p className="text-xs text-gray-500">
+              <p className="text-xs text-muted-navy">
                 {business.profile?.full_name || "Ukjent eier"} — Registrert{" "}
                 {formatDate(business.created_at)}
               </p>
@@ -198,7 +198,7 @@ function VerificationCard({
           </div>
           <div className="flex items-center gap-2">
             {isBankIdVerified && business.verification_status === "verified" && (
-              <Badge className="bg-emerald-100 text-emerald-800 text-xs gap-1">
+              <Badge className="bg-navy-100 text-navy-700 text-xs gap-1">
                 <ShieldCheck className="h-3 w-3" />
                 {business.verification_method === "vipps" ? "Vipps" : "BankID"}
               </Badge>
@@ -207,9 +207,9 @@ function VerificationCard({
               className={cn(
                 "text-xs",
                 isPending
-                  ? "bg-amber-100 text-amber-700"
+                  ? "bg-coral-100 text-coral-700"
                   : business.verification_status === "verified"
-                    ? "bg-green-100 text-green-700"
+                    ? "bg-navy-100 text-navy-700"
                     : "bg-red-100 text-red-700"
               )}
             >
@@ -224,7 +224,7 @@ function VerificationCard({
 
         {/* Data comparison */}
         <div className="px-6 py-4">
-          <div className="mb-3 grid grid-cols-[140px_1fr_1fr] gap-2 text-xs font-medium text-gray-400 uppercase tracking-wider">
+          <div className="mb-3 grid grid-cols-[140px_1fr_1fr] gap-2 text-xs font-medium text-muted-navy uppercase tracking-wider">
             <span>Felt</span>
             <span>Oppgitt av bruker</span>
             <span>Fra Brreg</span>
@@ -257,9 +257,9 @@ function VerificationCard({
             />
             {business.brreg_org_form && (
               <div className="grid grid-cols-[140px_1fr_1fr] gap-2 text-sm">
-                <span className="text-gray-500">Organisasjonsform</span>
+                <span className="text-muted-navy">Organisasjonsform</span>
                 <span />
-                <span className="font-medium text-gray-700">
+                <span className="font-medium text-navy-700">
                   {business.brreg_org_form}
                 </span>
               </div>
@@ -272,7 +272,7 @@ function VerificationCard({
               href={`https://data.brreg.no/enhetsregisteret/oppslag/enheter/${business.org_number}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-4 inline-flex items-center gap-1.5 text-xs font-medium text-slate-700 hover:text-slate-900 hover:underline"
+              className="mt-4 inline-flex items-center gap-1.5 text-xs font-medium text-navy-600 hover:text-navy-950 hover:underline"
             >
               <ExternalLink className="h-3.5 w-3.5" />
               Se i Brreg
@@ -291,18 +291,18 @@ function VerificationCard({
 
         {/* Verified info */}
         {business.verification_status === "verified" && business.verified_at && (
-          <div className="mx-6 mb-4 rounded-lg border border-green-200 bg-green-50 p-3 text-sm text-green-800">
+          <div className="mx-6 mb-4 rounded-lg border border-navy-200 bg-navy-50 p-3 text-sm text-navy-800">
             {isBankIdVerified ? (
               <div className="space-y-1">
                 <div className="flex items-center gap-2 font-medium">
-                  <ShieldCheck className="h-4 w-4 text-green-700" />
+                  <ShieldCheck className="h-4 w-4 text-navy-700" />
                   Automatisk verifisert via{" "}
                   {business.verification_method === "vipps" ? "Vipps" : "BankID"}
                 </div>
-                <p className="text-green-700">
+                <p className="text-navy-700">
                   {business.verified_person_name} — {business.verified_role}
                 </p>
-                <p className="text-xs text-green-600">
+                <p className="text-xs text-navy-600">
                   {formatDate(business.verified_at)}
                 </p>
               </div>
@@ -314,10 +314,10 @@ function VerificationCard({
 
         {/* Action buttons (only for pending) */}
         {isPending && (
-          <div className="flex items-center gap-2 border-t border-gray-100 px-6 py-4">
+          <div className="flex items-center gap-2 border-t border-navy-100 px-6 py-4">
             <Button
               size="sm"
-              className="bg-green-600 text-white hover:bg-green-700"
+              className="bg-navy-600 text-white hover:bg-navy-700"
               onClick={() => handleAction("approve")}
               disabled={loading !== null}
             >
@@ -412,7 +412,7 @@ function VerificationSkeleton() {
   return (
     <div className="space-y-4 animate-pulse">
       {Array.from({ length: 3 }).map((_, i) => (
-        <div key={i} className="h-64 rounded-xl bg-muted" />
+        <div key={i} className="h-64 rounded-xl bg-navy-100" />
       ))}
     </div>
   );
@@ -494,12 +494,12 @@ export default function VerifiseringerPage() {
     <div className="space-y-6">
       {/* Page header */}
       <div className="flex items-center gap-3">
-        <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-slate-100">
-          <ShieldCheck className="h-5 w-5 text-slate-700" />
+        <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-navy-100">
+          <ShieldCheck className="h-5 w-5 text-navy-600" />
         </div>
         <div>
-          <h1 className="text-2xl font-bold text-gray-900">Verifiseringer</h1>
-          <p className="text-sm text-gray-500">
+          <h1 className="text-2xl font-bold text-navy-950">Verifiseringer</h1>
+          <p className="text-sm text-muted-navy">
             Gjennomga og behandle bedriftsverifiseringer
           </p>
         </div>
@@ -514,8 +514,8 @@ export default function VerifiseringerPage() {
             className={cn(
               "rounded-full px-4 py-1.5 text-sm font-medium transition-colors",
               tab === key
-                ? "bg-slate-700 text-white"
-                : "text-gray-600 hover:bg-gray-100"
+                ? "bg-navy-600 text-white"
+                : "text-navy-500 hover:bg-navy-50"
             )}
           >
             {label} ({counts[key]})
@@ -528,17 +528,17 @@ export default function VerifiseringerPage() {
         <VerificationSkeleton />
       ) : businesses.length === 0 ? (
         <div className="flex flex-col items-center justify-center py-16 text-center">
-          <div className="flex h-16 w-16 items-center justify-center rounded-full bg-gray-100">
-            <Search className="h-8 w-8 text-gray-400" />
+          <div className="flex h-16 w-16 items-center justify-center rounded-full bg-navy-100">
+            <Search className="h-8 w-8 text-muted-navy" />
           </div>
-          <p className="mt-4 text-sm font-medium text-gray-900">
+          <p className="mt-4 text-sm font-medium text-navy-950">
             {tab === "pending"
               ? "Ingen ventende verifiseringer"
               : tab === "verified"
                 ? "Ingen godkjente bedrifter"
                 : "Ingen avviste verifiseringer"}
           </p>
-          <p className="mt-1 text-sm text-gray-500">
+          <p className="mt-1 text-sm text-muted-navy">
             {tab === "pending"
               ? "Alle bedriftsverifiseringer er behandlet."
               : tab === "verified"

@@ -25,9 +25,9 @@ const ENTITY_FILTERS = [
 ];
 
 const ENTITY_BADGE_STYLES: Record<string, string> = {
-  user: "bg-slate-100 text-slate-700",
+  user: "bg-navy-100 text-navy-600",
   job: "bg-purple-100 text-purple-700",
-  payment: "bg-yellow-100 text-yellow-700",
+  payment: "bg-coral-100 text-coral-700",
   dispute: "bg-red-100 text-red-700",
 };
 
@@ -81,7 +81,7 @@ export default function AktivitetsloggPage() {
       key: "created_at",
       label: "Tidspunkt",
       render: (row) => (
-        <span className="whitespace-nowrap text-gray-500">
+        <span className="whitespace-nowrap text-muted-navy">
           {new Date(row.created_at).toLocaleString("nb-NO", {
             day: "2-digit",
             month: "2-digit",
@@ -96,7 +96,7 @@ export default function AktivitetsloggPage() {
       key: "admin_id",
       label: "Admin",
       render: (row) => (
-        <span className="font-mono text-xs text-gray-600">
+        <span className="font-mono text-xs text-navy-500">
           {row.admin_id.slice(0, 8)}...
         </span>
       ),
@@ -105,7 +105,7 @@ export default function AktivitetsloggPage() {
       key: "action",
       label: "Handling",
       render: (row) => (
-        <span className="font-medium text-gray-900">{row.action}</span>
+        <span className="font-medium text-navy-950">{row.action}</span>
       ),
     },
     {
@@ -115,7 +115,7 @@ export default function AktivitetsloggPage() {
         <Badge
           className={cn(
             "text-xs",
-            ENTITY_BADGE_STYLES[row.entity_type] || "bg-gray-100 text-gray-700"
+            ENTITY_BADGE_STYLES[row.entity_type] || "bg-navy-100 text-navy-700"
           )}
         >
           {row.entity_type}
@@ -126,7 +126,7 @@ export default function AktivitetsloggPage() {
       key: "entity_id",
       label: "ID",
       render: (row) => (
-        <span className="font-mono text-xs text-gray-500">
+        <span className="font-mono text-xs text-muted-navy">
           {row.entity_id ? row.entity_id.slice(0, 8) : "-"}
         </span>
       ),
@@ -135,7 +135,7 @@ export default function AktivitetsloggPage() {
       key: "details",
       label: "Detaljer",
       render: (row) => (
-        <span className="text-xs text-gray-500">
+        <span className="text-xs text-muted-navy">
           {summarizeDetails(row.details)}
         </span>
       ),
@@ -146,15 +146,15 @@ export default function AktivitetsloggPage() {
     <div className="space-y-6">
       {/* Page header */}
       <div>
-        <h1 className="text-2xl font-bold text-gray-900">Aktivitetslogg</h1>
-        <p className="mt-1 text-sm text-gray-500">
+        <h1 className="text-2xl font-bold text-navy-950">Aktivitetslogg</h1>
+        <p className="mt-1 text-sm text-muted-navy">
           Oversikt over admin-handlinger
         </p>
       </div>
 
       {/* Entity type filter tabs */}
       <div className="flex items-center gap-2">
-        <span className="text-sm font-medium text-gray-500">Type:</span>
+        <span className="text-sm font-medium text-muted-navy">Type:</span>
         <div className="flex gap-1">
           {ENTITY_FILTERS.map((f) => (
             <button
@@ -163,8 +163,8 @@ export default function AktivitetsloggPage() {
               className={cn(
                 "rounded-full px-3 py-1 text-sm font-medium transition-colors",
                 entityType === f.value
-                  ? "bg-slate-700 text-white"
-                  : "text-gray-600 hover:bg-gray-100"
+                  ? "bg-navy-600 text-white"
+                  : "text-navy-500 hover:bg-navy-50"
               )}
             >
               {f.label}
@@ -176,7 +176,7 @@ export default function AktivitetsloggPage() {
       {/* Data table */}
       {loading ? (
         <div className="flex items-center justify-center py-12">
-          <div className="h-8 w-8 animate-spin rounded-full border-4 border-gray-200 border-t-slate-600" />
+          <div className="h-8 w-8 animate-spin rounded-full border-4 border-navy-200 border-t-navy-600" />
         </div>
       ) : (
         <AdminDataTable

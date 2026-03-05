@@ -108,8 +108,8 @@ export default function InnstillingerPage() {
     <div className="space-y-6">
       {/* Page header */}
       <div>
-        <h1 className="text-2xl font-bold text-gray-900">Innstillinger</h1>
-        <p className="mt-1 text-sm text-gray-500">
+        <h1 className="text-2xl font-bold text-navy-950">Innstillinger</h1>
+        <p className="mt-1 text-sm text-muted-navy">
           Plattformkonfigurasjon og admin-brukere
         </p>
       </div>
@@ -118,34 +118,34 @@ export default function InnstillingerPage() {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-lg">
-            <Settings className="h-5 w-5 text-slate-700" />
+            <Settings className="h-5 w-5 text-navy-600" />
             Plattformkonfigurasjon
           </CardTitle>
         </CardHeader>
         <CardContent>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-            <div className="rounded-lg border border-gray-200 bg-gray-50/50 p-4">
+            <div className="rounded-lg border border-navy-200 bg-navy-50/50 p-4">
               <div className="mb-1 flex items-center gap-2">
-                <Percent className="h-4 w-4 text-slate-700" />
-                <span className="text-sm font-medium text-gray-500">Provisjonssats</span>
+                <Percent className="h-4 w-4 text-navy-600" />
+                <span className="text-sm font-medium text-muted-navy">Provisjonssats</span>
               </div>
-              <p className="text-2xl font-bold text-slate-900">12%</p>
+              <p className="text-2xl font-bold text-navy-950">12%</p>
             </div>
-            <div className="rounded-lg border border-gray-200 bg-gray-50/50 p-4">
+            <div className="rounded-lg border border-navy-200 bg-navy-50/50 p-4">
               <div className="mb-1 flex items-center gap-2">
-                <Users className="h-4 w-4 text-slate-700" />
-                <span className="text-sm font-medium text-gray-500">Forbruker</span>
+                <Users className="h-4 w-4 text-navy-600" />
+                <span className="text-sm font-medium text-muted-navy">Forbruker</span>
               </div>
-              <p className="text-2xl font-bold text-slate-900">Gratis</p>
-              <p className="text-xs text-gray-500">Ingen gebyr for oppdragsgivere</p>
+              <p className="text-2xl font-bold text-navy-950">Gratis</p>
+              <p className="text-xs text-muted-navy">Ingen gebyr for oppdragsgivere</p>
             </div>
-            <div className="rounded-lg border border-gray-200 bg-gray-50/50 p-4">
+            <div className="rounded-lg border border-navy-200 bg-navy-50/50 p-4">
               <div className="mb-1 flex items-center gap-2">
-                <ShieldCheck className="h-4 w-4 text-slate-700" />
-                <span className="text-sm font-medium text-gray-500">Bedrift</span>
+                <ShieldCheck className="h-4 w-4 text-navy-600" />
+                <span className="text-sm font-medium text-muted-navy">Bedrift</span>
               </div>
-              <p className="text-2xl font-bold text-slate-900">Gratis</p>
-              <p className="text-xs text-gray-500">Ingen abonnement</p>
+              <p className="text-2xl font-bold text-navy-950">Gratis</p>
+              <p className="text-xs text-muted-navy">Ingen abonnement</p>
             </div>
           </div>
         </CardContent>
@@ -155,21 +155,21 @@ export default function InnstillingerPage() {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-lg">
-            <ShieldCheck className="h-5 w-5 text-slate-700" />
+            <ShieldCheck className="h-5 w-5 text-navy-600" />
             Admin-brukere
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
           {loading ? (
             <div className="flex items-center justify-center py-8">
-              <div className="h-8 w-8 animate-spin rounded-full border-4 border-gray-200 border-t-slate-600" />
+              <div className="h-8 w-8 animate-spin rounded-full border-4 border-navy-200 border-t-navy-600" />
             </div>
           ) : (
             <>
               {/* Admin list */}
-              <div className="divide-y divide-gray-100 rounded-lg border border-gray-200">
+              <div className="divide-y divide-navy-100 rounded-lg border border-navy-200">
                 {admins.length === 0 ? (
-                  <div className="px-4 py-8 text-center text-sm text-gray-500">
+                  <div className="px-4 py-8 text-center text-sm text-muted-navy">
                     Ingen admin-brukere funnet
                   </div>
                 ) : (
@@ -178,18 +178,18 @@ export default function InnstillingerPage() {
                       <div
                         className={cn(
                           "flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-sm font-semibold",
-                          "bg-yellow-100 text-yellow-700"
+                          "bg-coral-100 text-coral-700"
                         )}
                       >
                         {getInitials(admin.full_name)}
                       </div>
                       <div className="min-w-0 flex-1">
-                        <p className="truncate font-medium text-gray-900">
+                        <p className="truncate font-medium text-navy-950">
                           {admin.full_name || "Uten navn"}
                         </p>
-                        <p className="truncate text-xs text-gray-500">{admin.email}</p>
+                        <p className="truncate text-xs text-muted-navy">{admin.email}</p>
                       </div>
-                      <Badge className="bg-yellow-100 text-yellow-700 text-xs">
+                      <Badge className="bg-coral-100 text-coral-700 text-xs">
                         Admin
                       </Badge>
                     </div>
@@ -198,8 +198,8 @@ export default function InnstillingerPage() {
               </div>
 
               {/* Promote form */}
-              <div className="rounded-lg border border-gray-200 bg-gray-50/50 p-4">
-                <h3 className="mb-3 text-sm font-semibold text-gray-900">
+              <div className="rounded-lg border border-navy-200 bg-navy-50/50 p-4">
+                <h3 className="mb-3 text-sm font-semibold text-navy-950">
                   Legg til ny admin
                 </h3>
                 <form onSubmit={handlePromote} className="flex gap-2">
@@ -208,7 +208,7 @@ export default function InnstillingerPage() {
                     placeholder="E-postadresse..."
                     value={promoteEmail}
                     onChange={(e) => setPromoteEmail(e.target.value)}
-                    className="flex-1 rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm text-gray-900 placeholder:text-gray-400 focus:border-slate-600 focus:outline-none focus:ring-1 focus:ring-slate-600"
+                    className="flex-1 rounded-lg border border-navy-200 bg-white px-3 py-2 text-sm text-navy-950 placeholder:text-muted-navy focus:border-navy-600 focus:outline-none focus:ring-1 focus:ring-navy-600"
                     required
                   />
                   <Button type="submit" size="sm" disabled={promoting}>
@@ -219,7 +219,7 @@ export default function InnstillingerPage() {
                   <p
                     className={cn(
                       "mt-2 text-sm",
-                      message.type === "success" ? "text-green-700" : "text-red-600"
+                      message.type === "success" ? "text-navy-700" : "text-red-600"
                     )}
                   >
                     {message.text}

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo, useTransition } from "react";
+import { useState, useMemo, useEffect, useTransition } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -22,8 +22,9 @@ import {
 } from "lucide-react";
 import { CategoryIcon } from "@/components/ui/category-icon";
 import {
-  categoryGroups,
+  wizardCategoryGroups,
   findGroupBySlug,
+  findGroupForWizardSlug,
   type CategoryGroup,
 } from "@/data/categories";
 import { toast } from "sonner";
@@ -37,6 +38,11 @@ import {
 } from "@/components/jobs/image-upload-zone";
 import { PostalCodeInput } from "@/components/ui/postal-code-input";
 import { createJob } from "@/lib/actions/jobs";
+import { createMultiPartJob } from "@/lib/actions/job-parts";
+import { PartDetailForm, type PartDetail } from "@/components/wizard/part-detail-form";
+import { PartSummaryPanel } from "@/components/wizard/part-summary-panel";
+import { AiCategoryChat } from "@/components/wizard/ai-category-chat";
+import { Layers, Sparkles } from "lucide-react";
 
 type Category = {
   id: string;
@@ -63,11 +69,17 @@ interface OpprettJobbClientProps {
   repostData?: RepostData | null;
 }
 
-const TOTAL_STEPS = 4;
-
-const STEP_META = [
+const SINGLE_STEPS = [
   { label: "Kategori", icon: Briefcase },
   { label: "Detaljer", icon: FileText },
+  { label: "Sted", icon: MapPin },
+  { label: "Bekreft", icon: CheckCircle },
+];
+
+const MULTI_STEPS = [
+  { label: "Kategori", icon: Briefcase },
+  { label: "Detaljer", icon: FileText },
+  { label: "Deljobber", icon: Layers },
   { label: "Sted", icon: MapPin },
   { label: "Bekreft", icon: CheckCircle },
 ];
@@ -87,6 +99,7 @@ export function OpprettJobbClient({ categories, repostData }: OpprettJobbClientP
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
 
   const [step, setStep] = useState(1);
+  const [useAiChat, setUseAiChat] = useState(!kategoriParam); // Default to AI chat unless kategori param is set
 
   // Step 1: Categories (multi-select)
   const [selectedCategoryIds, setSelectedCategoryIds] = useState<string[]>(
@@ -107,7 +120,10 @@ export function OpprettJobbClient({ categories, repostData }: OpprettJobbClientP
     })) ?? []
   );
 
-  // Step 3: Location + Budget + Deadline
+  // Step 3 (multi): Per-part details
+  const [partDetails, setPartDetails] = useState<PartDetail[]>([]);
+
+  // Step 3/4: Location + Budget + Deadline
   const [city, setCity] = useState(() => repostData?.city ?? "");
   const [postalCode, setPostalCode] = useState(() => repostData?.postal_code ?? "");
   const [address, setAddress] = useState(() => repostData?.address ?? "");
@@ -119,6 +135,9 @@ export function OpprettJobbClient({ categories, repostData }: OpprettJobbClientP
   );
   const [deadline, setDeadline] = useState("");
 
+  // Multi-part: user choice for cross-group categories
+  const [multiPartChoice, setMultiPartChoice] = useState<'single' | 'multi' | null>(null);
+
   // Build a slug→id lookup from DB categories
   const slugToId = useMemo(() => {
     const map = new Map<string, string>();
@@ -126,11 +145,69 @@ export function OpprettJobbClient({ categories, repostData }: OpprettJobbClientP
     return map;
   }, [categories]);
 
+  // Build id→category lookup
+  const idToCategory = useMemo(() => {
+    const map = new Map<string, Category>();
+    for (const c of categories) map.set(c.id, c);
+    return map;
+  }, [categories]);
+
+  // Compute distinct wizard groups from selected categories
+  const distinctGroups = useMemo(() => {
+    const groups = new Set<string>();
+    for (const catId of selectedCategoryIds) {
+      const cat = idToCategory.get(catId);
+      if (cat) {
+        const group = findGroupForWizardSlug(cat.slug);
+        if (group) groups.add(group);
+      }
+    }
+    return groups;
+  }, [selectedCategoryIds, idToCategory]);
+
+  const isCrossGroup = distinctGroups.size >= 2;
+
+  const isMultiPart = isCrossGroup && multiPartChoice === 'multi';
+
+  // Reset choice when cross-group state becomes false
+  useEffect(() => {
+    if (!isCrossGroup) setMultiPartChoice(null);
+  }, [isCrossGroup]);
+
+  const STEP_META = isMultiPart ? MULTI_STEPS : SINGLE_STEPS;
+  const TOTAL_STEPS = STEP_META.length;
+
+  // Sync part details when selected categories change (for multi-part)
+  function syncPartDetails() {
+    setPartDetails((prev) => {
+      const existingMap = new Map(prev.map((p) => [p.categoryId, p]));
+      return selectedCategoryIds.map((catId) => {
+        const existing = existingMap.get(catId);
+        if (existing) return existing;
+        const cat = idToCategory.get(catId);
+        return {
+          categoryId: catId,
+          categorySlug: cat?.slug ?? "",
+          categoryName: cat?.name ?? "",
+          description: "",
+          budgetMin: "",
+          budgetMax: "",
+        };
+      });
+    });
+  }
+
+  function handlePartChange(index: number, field: keyof PartDetail, value: string) {
+    setPartDetails((prev) =>
+      prev.map((p, i) => (i === index ? { ...p, [field]: value } : p))
+    );
+  }
+
   // Category search filtering
   const filteredGroups = useMemo(() => {
-    if (!categorySearch.trim()) return categoryGroups;
+    if (!categorySearch.trim()) return wizardCategoryGroups;
     const q = categorySearch.toLowerCase();
-    return categoryGroups
+    return wizardCategoryGroups
       .map((group) => ({
         ...group,
         items: group.items.filter(
@@ -166,6 +243,17 @@ export function OpprettJobbClient({ categories, repostData }: OpprettJobbClientP
     );
   }
 
+  // For AI chat: get selected slugs and toggle by slug
+  const selectedSlugs = useMemo(() => {
+    return selectedCategoryIds
+      .map((id) => idToCategory.get(id)?.slug)
+      .filter((s): s is string => !!s);
+  }, [selectedCategoryIds, idToCategory]);
+
+  function toggleSlugFromAi(slug: string) {
+    toggleCategory(slug);
+  }
+
   function selectedCountInGroup(group: CategoryGroup) {
     return group.items.filter((i) => {
       const id = slugToId.get(i.slug);
@@ -173,16 +261,27 @@ export function OpprettJobbClient({ categories, repostData }: OpprettJobbClientP
     }).length;
   }
 
+  // Step mapping: which logical step is at which number
+  const locationStep = isMultiPart ? 4 : 3;
+  const reviewStep = TOTAL_STEPS;
+  const partsStep = isMultiPart ? 3 : -1; // -1 = doesn't exist for single
+
   // Validation per step
   function canProceed(): boolean {
     switch (step) {
       case 1:
-        return selectedCategoryIds.length > 0;
+        if (selectedCategoryIds.length === 0) return false;
+        if (isCrossGroup && multiPartChoice === null) return false;
+        return true;
       case 2:
         return title.trim().length >= 5 && description.trim().length >= 20;
-      case 3:
-        return city.trim().length >= 1 && /^\d{4}$/.test(postalCode);
       default:
+        if (step === partsStep) {
+          return partDetails.every((p) => p.description.trim().length >= 10);
+        }
+        if (step === locationStep) {
+          return city.trim().length >= 1 && /^\d{4}$/.test(postalCode);
+        }
         return true;
     }
   }
@@ -199,7 +298,11 @@ export function OpprettJobbClient({ categories, repostData }: OpprettJobbClientP
       }
       return;
     }
-    if (step === 3 && !canProceed()) {
+    if (step === partsStep && !canProceed()) {
+      toast.error("Hver deljobb må ha en beskrivelse på minst 10 tegn.");
+      return;
+    }
+    if (step === locationStep && !canProceed()) {
       if (city.trim().length < 1) {
         toast.error("By er påkrevd.");
         return;
@@ -209,6 +312,10 @@ export function OpprettJobbClient({ categories, repostData }: OpprettJobbClientP
         return;
       }
       return;
+    }
+    // Sync part details when moving from step 2 to step 3 in multi-part mode
+    if (step === 2 && isMultiPart) {
+      syncPartDetails();
     }
     if (step < TOTAL_STEPS) {
       setStep((s) => s + 1);
@@ -221,31 +328,59 @@ export function OpprettJobbClient({ categories, repostData }: OpprettJobbClientP
 
   function handleSubmit() {
     startTransition(async () => {
-      const formData = new FormData();
-      formData.set("title", title.trim());
-      formData.set("description", description.trim());
-      formData.set("category_ids", JSON.stringify(selectedCategoryIds));
-      formData.set("city", city.trim());
-      formData.set("postal_code", postalCode.trim());
-      if (address.trim()) formData.set("address", address.trim());
-      if (budgetMin) formData.set("budget_min", budgetMin);
-      if (budgetMax) formData.set("budget_max", budgetMax);
-      if (deadline) formData.set("deadline", deadline);
+      if (isMultiPart) {
+        // Multi-part job creation
+        const result = await createMultiPartJob({
+          title: title.trim(),
+          description: description.trim(),
+          city: city.trim(),
+          postal_code: postalCode.trim(),
+          address: address.trim() || undefined,
+          deadline: deadline || undefined,
+          parts: partDetails.map((p) => ({
+            category_id: p.categoryId,
+            description: p.description.trim(),
+            budget_min: p.budgetMin ? parseFloat(p.budgetMin) : undefined,
+            budget_max: p.budgetMax ? parseFloat(p.budgetMax) : undefined,
+          })),
+          image_paths: images.map((img) => img.storagePath),
+        });
 
-      for (const img of images) {
-        formData.append("image_paths", img.storagePath);
-      }
+        if (result.error) {
+          toast.error(result.error);
+          return;
+        }
+        if (result.success && result.jobId) {
+          toast.success("Oppdraget er publisert!");
+          router.push(`/finn-jobber/${result.jobId}`);
+        }
+      } else {
+        // Single job creation (existing flow)
+        const formData = new FormData();
+        formData.set("title", title.trim());
+        formData.set("description", description.trim());
+        formData.set("category_ids", JSON.stringify(selectedCategoryIds));
+        formData.set("city", city.trim());
+        formData.set("postal_code", postalCode.trim());
+        if (address.trim()) formData.set("address", address.trim());
+        if (budgetMin) formData.set("budget_min", budgetMin);
+        if (budgetMax) formData.set("budget_max", budgetMax);
+        if (deadline) formData.set("deadline", deadline);
 
-      const result = await createJob(formData);
+        for (const img of images) {
+          formData.append("image_paths", img.storagePath);
+        }
 
-      if (result.error) {
-        toast.error(result.error);
-        return;
-      }
+        const result = await createJob(formData);
 
-      if (result.success && result.jobId) {
-        toast.success("Oppdraget er publisert!");
-        router.push(`/finn-jobber/${result.jobId}`);
+        if (result.error) {
+          toast.error(result.error);
+          return;
+        }
+        if (result.success && result.jobId) {
+          toast.success("Oppdraget er publisert!");
+          router.push(`/finn-jobber/${result.jobId}`);
+        }
       }
     });
   }
@@ -321,8 +456,72 @@ export function OpprettJobbClient({ categories, repostData }: OpprettJobbClientP
             <StepHeader
               icon={Briefcase}
               title="Hva slags jobb er det?"
-              subtitle="Velg alle kategorier som passer. Du kan velge flere."
+              subtitle={useAiChat
+                ? "Beskriv jobben din, så hjelper vi deg med å velge riktige kategorier."
+                : "Velg alle kategorier som passer. Du kan velge flere."}
             />
+
+            {/* AI Chat mode */}
+            {useAiChat && (
+              <>
+                <AiCategoryChat
+                  selectedSlugs={selectedSlugs}
+                  onToggleSlug={toggleSlugFromAi}
+                  onSwitchToManual={() => setUseAiChat(false)}
+                />
+
+                {/* Selected pills (also shown in AI mode) */}
+                {selectedCategoryIds.length > 0 && (
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    {selectedCategoryIds.map((id) => {
+                      const cat = categories.find((c) => c.id === id);
+                      if (!cat) return null;
+                      return (
+                        <button
+                          key={id}
+                          onClick={() =>
+                            setSelectedCategoryIds((prev) =>
+                              prev.filter((c) => c !== id)
+                            )
+                          }
+                          className="inline-flex items-center gap-1 rounded-full bg-coral-50 border border-coral-600/20 px-2.5 py-1 text-xs font-medium text-coral-700 transition-colors hover:bg-coral-100 cursor-pointer"
+                        >
+                          {cat.name}
+                          <X className="size-3" />
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
+
+                <p className="mt-3 text-xs text-dim">
+                  {selectedCategoryIds.length === 0
+                    ? "Velg minst 1 tjeneste for å fortsette"
+                    : `${selectedCategoryIds.length} tjeneste(r) valgt`}
+                </p>
+
+                {isCrossGroup && <MultiPartChoiceCards choice={multiPartChoice} onChange={setMultiPartChoice} />}
+
+                <StepNav
+                  onBack={handleBack}
+                  onNext={handleNext}
+                  nextDisabled={!canProceed()}
+                  isFirst
+                />
+              </>
+            )}
+
+            {/* Manual category picker mode */}
+            {!useAiChat && (
+              <>
+              {/* Switch to AI button */}
+              <button
+                onClick={() => setUseAiChat(true)}
+                className="mb-4 inline-flex items-center gap-1.5 rounded-full border border-edge bg-white px-3 py-1.5 text-xs font-medium text-navy-600 hover:border-navy-600/30 transition-colors cursor-pointer"
+              >
+                <Sparkles className="size-3.5" />
+                Bruk AI-assistent i stedet
+              </button>
 
             {/* Search */}
             <div className="relative">
@@ -467,12 +666,16 @@ export function OpprettJobbClient({ categories, repostData }: OpprettJobbClientP
                 : `${selectedCategoryIds.length} tjeneste(r) valgt`}
             </p>
 
+            {isCrossGroup && <MultiPartChoiceCards choice={multiPartChoice} onChange={setMultiPartChoice} />}
+
             <StepNav
               onBack={handleBack}
               onNext={handleNext}
               nextDisabled={!canProceed()}
               isFirst
             />
+            </>
+            )}
           </div>
         )}
 
@@ -557,83 +760,24 @@ export function OpprettJobbClient({ categories, repostData }: OpprettJobbClientP
           </div>
         )}
 
-        {/* ═══════════ Step 3: Location + Budget ═══════════ */}
-        {step === 3 && (
+        {/* ═══════════ Step 3 (multi only): Per-part details ═══════════ */}
+        {step === partsStep && isMultiPart && (
           <div className="animate-in fade-in slide-in-from-right-4 duration-300">
             <StepHeader
-              icon={MapPin}
-              title="Sted og budsjett"
-              subtitle="Hvor skal jobben utføres? Budsjett og frist er valgfritt."
+              icon={Layers}
+              title="Beskriv hver deljobb"
+              subtitle="Gi en beskrivelse og valgfritt budsjett for hver kategori."
             />
 
-            <div className="space-y-4">
-              <div className="overflow-hidden rounded-xl border border-edge bg-white">
-                <div className="flex h-1">
-                  <div className="flex-[3] bg-navy-600" />
-                  <div className="flex-1 bg-coral-500" />
-                </div>
-                <div className="p-5 space-y-5">
-                <PostalCodeInput
-                  postalCode={postalCode}
-                  cityName={city}
-                  onPostalCodeChange={(pc, cn) => {
-                    setPostalCode(pc);
-                    setCity(cn);
-                  }}
-                  autoFocus
+            <div className="flex flex-col gap-6 md:flex-row">
+              <div className="flex-1 min-w-0">
+                <PartDetailForm
+                  parts={partDetails}
+                  onPartChange={handlePartChange}
                 />
-                <div className="space-y-2">
-                  <Label htmlFor="address">Adresse (valgfritt)</Label>
-                  <Input
-                    id="address"
-                    placeholder="F.eks. Storgata 1"
-                    value={address}
-                    onChange={(e) => setAddress(e.target.value)}
-                  />
-                </div>
-                </div>
               </div>
-
-              <div className="overflow-hidden rounded-xl border border-edge bg-white">
-                <div className="flex h-1">
-                  <div className="flex-[3] bg-navy-600" />
-                  <div className="flex-1 bg-coral-500" />
-                </div>
-                <div className="p-5 space-y-5">
-                <div className="grid grid-cols-2 gap-4">
-                  <div className="space-y-2">
-                    <Label htmlFor="budget_min">Budsjett fra (kr)</Label>
-                    <Input
-                      id="budget_min"
-                      type="number"
-                      placeholder="F.eks. 5000"
-                      value={budgetMin}
-                      onChange={(e) => setBudgetMin(e.target.value)}
-                      min={0}
-                    />
-                  </div>
-                  <div className="space-y-2">
-                    <Label htmlFor="budget_max">Budsjett til (kr)</Label>
-                    <Input
-                      id="budget_max"
-                      type="number"
-                      placeholder="F.eks. 15000"
-                      value={budgetMax}
-                      onChange={(e) => setBudgetMax(e.target.value)}
-                      min={0}
-                    />
-                  </div>
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor="deadline">Ønsket frist (valgfritt)</Label>
-                  <Input
-                    id="deadline"
-                    type="date"
-                    value={deadline}
-                    onChange={(e) => setDeadline(e.target.value)}
-                  />
-                </div>
-                </div>
+              <div className="hidden md:block w-72 xl:w-80 shrink-0">
+                <PartSummaryPanel parts={partDetails} />
               </div>
             </div>
 
@@ -645,8 +789,117 @@ export function OpprettJobbClient({ categories, repostData }: OpprettJobbClientP
           </div>
         )}
 
-        {/* ═══════════ Step 4: Review ═══════════ */}
-        {step === 4 && (
+        {/* ═══════════ Location + Budget step ═══════════ */}
+        {step === locationStep && (
+          <div className="animate-in fade-in slide-in-from-right-4 duration-300">
+            <StepHeader
+              icon={MapPin}
+              title={isMultiPart ? "Sted og frist" : "Sted og budsjett"}
+              subtitle={isMultiPart
+                ? "Hvor skal jobben utføres? Frist er valgfritt."
+                : "Hvor skal jobben utføres? Budsjett og frist er valgfritt."}
+            />
+
+            <div className="flex flex-col gap-6 md:flex-row">
+              <div className="flex-1 min-w-0 space-y-4">
+                <div className="overflow-hidden rounded-xl border border-edge bg-white">
+                  <div className="flex h-1">
+                    <div className="flex-[3] bg-navy-600" />
+                    <div className="flex-1 bg-coral-500" />
+                  </div>
+                  <div className="p-5 space-y-5">
+                  <PostalCodeInput
+                    postalCode={postalCode}
+                    cityName={city}
+                    onPostalCodeChange={(pc, cn) => {
+                      setPostalCode(pc);
+                      setCity(cn);
+                    }}
+                    autoFocus
+                  />
+                  <div className="space-y-2">
+                    <Label htmlFor="address">Adresse (valgfritt)</Label>
+                    <Input
+                      id="address"
+                      placeholder="F.eks. Storgata 1"
+                      value={address}
+                      onChange={(e) => setAddress(e.target.value)}
+                    />
+                  </div>
+                  </div>
+                </div>
+
+                {!isMultiPart && (
+                  <div className="overflow-hidden rounded-xl border border-edge bg-white">
+                    <div className="flex h-1">
+                      <div className="flex-[3] bg-navy-600" />
+                      <div className="flex-1 bg-coral-500" />
+                    </div>
+                    <div className="p-5 space-y-5">
+                    <div className="grid grid-cols-2 gap-4">
+                      <div className="space-y-2">
+                        <Label htmlFor="budget_min">Budsjett fra (kr)</Label>
+                        <Input
+                          id="budget_min"
+                          type="number"
+                          placeholder="F.eks. 5000"
+                          value={budgetMin}
+                          onChange={(e) => setBudgetMin(e.target.value)}
+                          min={0}
+                        />
+                      </div>
+                      <div className="space-y-2">
+                        <Label htmlFor="budget_max">Budsjett til (kr)</Label>
+                        <Input
+                          id="budget_max"
+                          type="number"
+                          placeholder="F.eks. 15000"
+                          value={budgetMax}
+                          onChange={(e) => setBudgetMax(e.target.value)}
+                          min={0}
+                        />
+                      </div>
+                    </div>
+                    </div>
+                  </div>
+                )}
+
+                <div className="overflow-hidden rounded-xl border border-edge bg-white">
+                  <div className="flex h-1">
+                    <div className="flex-[3] bg-navy-600" />
+                    <div className="flex-1 bg-coral-500" />
+                  </div>
+                  <div className="p-5">
+                    <div className="space-y-2">
+                      <Label htmlFor="deadline">Ønsket frist (valgfritt)</Label>
+                      <Input
+                        id="deadline"
+                        type="date"
+                        value={deadline}
+                        onChange={(e) => setDeadline(e.target.value)}
+                      />
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {isMultiPart && (
+                <div className="hidden md:block w-72 xl:w-80 shrink-0">
+                  <PartSummaryPanel parts={partDetails} />
+                </div>
+              )}
+            </div>
+
+            <StepNav
+              onBack={handleBack}
+              onNext={handleNext}
+              nextDisabled={!canProceed()}
+            />
+          </div>
+        )}
+
+        {/* ═══════════ Review step ═══════════ */}
+        {step === reviewStep && (
           <div className="animate-in fade-in slide-in-from-right-4 duration-300">
             <StepHeader
               icon={CheckCircle}
@@ -720,8 +973,34 @@ export function OpprettJobbClient({ categories, repostData }: OpprettJobbClientP
                 </ReviewSection>
               )}
 
+              {/* Per-part details (multi-part only) */}
+              {isMultiPart && partDetails.length > 0 && (
+                <ReviewSection title={`Deljobber (${partDetails.length})`} onEdit={() => setStep(partsStep)}>
+                  <div className="space-y-3">
+                    {partDetails.map((part) => (
+                      <div key={part.categoryId} className="rounded-lg bg-page p-3">
+                        <div className="flex items-center gap-2 mb-1">
+                          <CategoryIcon slug={part.categorySlug} name={part.categoryName} size={20} className="shrink-0" />
+                          <p className="text-sm font-semibold text-ink">{part.categoryName}</p>
+                        </div>
+                        <p className="text-xs text-dim line-clamp-2">{part.description}</p>
+                        {(part.budgetMin || part.budgetMax) && (
+                          <p className="text-xs font-medium text-navy-600 mt-1">
+                            {part.budgetMin && part.budgetMax
+                              ? `${Number(part.budgetMin).toLocaleString("nb-NO")}–${Number(part.budgetMax).toLocaleString("nb-NO")} kr`
+                              : part.budgetMin
+                                ? `Fra ${Number(part.budgetMin).toLocaleString("nb-NO")} kr`
+                                : `Opp til ${Number(part.budgetMax).toLocaleString("nb-NO")} kr`}
+                          </p>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                </ReviewSection>
+              )}
+
               {/* Location */}
-              <ReviewSection title="Sted" onEdit={() => setStep(3)}>
+              <ReviewSection title="Sted" onEdit={() => setStep(locationStep)}>
                 <div className="flex items-center gap-2 text-sm text-ink">
                   <MapPin className="size-4 text-dim shrink-0" />
                   {city} {postalCode}
@@ -729,11 +1008,11 @@ export function OpprettJobbClient({ categories, repostData }: OpprettJobbClientP
                 </div>
               </ReviewSection>
 
-              {/* Budget + deadline */}
-              {(budgetMin || budgetMax || deadline) && (
+              {/* Budget + deadline (single-part only shows budget; multi-part shows only deadline) */}
+              {(!isMultiPart && (budgetMin || budgetMax || deadline)) && (
                 <ReviewSection
                   title="Budsjett og frist"
-                  onEdit={() => setStep(3)}
+                  onEdit={() => setStep(locationStep)}
                 >
                   <div className="space-y-2 text-sm text-ink">
                     {(budgetMin || budgetMax) && (
@@ -756,6 +1035,18 @@ export function OpprettJobbClient({ categories, repostData }: OpprettJobbClientP
                         })}
                       </div>
                     )}
+                  </div>
+                </ReviewSection>
+              )}
+              {isMultiPart && deadline && (
+                <ReviewSection title="Frist" onEdit={() => setStep(locationStep)}>
+                  <div className="flex items-center gap-2 text-sm text-ink">
+                    <CalendarDays className="size-4 text-dim shrink-0" />
+                    {new Date(deadline).toLocaleDateString("nb-NO", {
+                      day: "numeric",
+                      month: "long",
+                      year: "numeric",
+                    })}
                   </div>
                 </ReviewSection>
               )}
@@ -867,6 +1158,55 @@ function StepNav({
           Neste
           <ChevronRight className="size-4" />
         </Button>
+      </div>
+    </div>
+  );
+}
+
+function MultiPartChoiceCards({
+  choice,
+  onChange,
+}: {
+  choice: 'single' | 'multi' | null;
+  onChange: (v: 'single' | 'multi') => void;
+}) {
+  return (
+    <div className="mt-6">
+      <p className="text-sm font-semibold text-ink mb-3">
+        Hvordan vil du organisere oppdraget?
+      </p>
+      <div className="grid grid-cols-2 gap-3">
+        <button
+          type="button"
+          onClick={() => onChange('single')}
+          className={`rounded-[14px] border-2 p-4 text-left transition-all cursor-pointer ${
+            choice === 'single'
+              ? 'border-coral-600 bg-coral-50/50'
+              : 'border-edge bg-white hover:border-navy-600/20'
+          }`}
+        >
+          <span className="text-sm font-semibold text-ink">En jobb</span>
+          <p className="mt-1 text-xs text-dim leading-relaxed">
+            En bedrift tar hele oppdraget
+          </p>
+        </button>
+        <button
+          type="button"
+          onClick={() => onChange('multi')}
+          className={`rounded-[14px] border-2 p-4 text-left transition-all cursor-pointer ${
+            choice === 'multi'
+              ? 'border-coral-600 bg-coral-50/50'
+              : 'border-edge bg-white hover:border-navy-600/20'
+          }`}
+        >
+          <div className="flex items-center gap-1.5">
+            <Layers className="size-3.5 text-navy-600" />
+            <span className="text-sm font-semibold text-ink">Deljobber</span>
+          </div>
+          <p className="mt-1 text-xs text-dim leading-relaxed">
+            Ulike bedrifter per fagområde
+          </p>
+        </button>
       </div>
     </div>
   );

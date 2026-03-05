@@ -96,15 +96,15 @@ export default function GrunnleggerPage() {
   return (
     <>
       {/* ─── Hero ─── */}
-      <section className="pt-16 pb-20 px-4 sm:px-6 bg-slate-900 relative overflow-hidden">
+      <section className="pt-16 pb-20 px-4 sm:px-6 bg-navy-950 relative overflow-hidden">
         <div className="absolute inset-0">
-          <div className="absolute top-0 left-1/4 w-96 h-96 bg-slate-800/30 rounded-full blur-3xl" />
-          <div className="absolute bottom-0 right-1/3 w-96 h-96 bg-rose-600/10 rounded-full blur-3xl" />
+          <div className="absolute top-0 left-1/4 w-96 h-96 bg-navy-800/30 rounded-full blur-3xl" />
+          <div className="absolute bottom-0 right-1/3 w-96 h-96 bg-coral-600/10 rounded-full blur-3xl" />
         </div>
         <div className="max-w-4xl mx-auto text-center relative z-10">
           <RevealOnScroll>
             <div className="inline-flex items-center gap-2 bg-white/[0.07] backdrop-blur-sm border border-white/10 rounded-full px-4 py-1.5 mb-8">
-              <Crown className="size-4 text-rose-400" />
+              <Crown className="size-4 text-coral-400" />
               <span className="text-sm text-white/70 font-medium">
                 Begrenset til 50 plasser
               </span>
@@ -130,7 +130,7 @@ export default function GrunnleggerPage() {
               </span>
               <div className="w-full mt-3 h-2 bg-white/10 rounded-full overflow-hidden">
                 <div
-                  className="h-full bg-rose-600 rounded-full transition-all"
+                  className="h-full bg-coral-600 rounded-full transition-all"
                   style={{ width: `${(TAKEN_SPOTS / TOTAL_SPOTS) * 100}%` }}
                 />
               </div>
@@ -139,7 +139,7 @@ export default function GrunnleggerPage() {
             <div className="mt-10">
               <a
                 href="#soknad"
-                className="inline-flex items-center gap-2 bg-rose-600 text-white hover:bg-rose-700 px-7 py-3 rounded-lg font-medium transition-colors"
+                className="inline-flex items-center gap-2 bg-coral-600 text-white hover:bg-coral-700 px-7 py-3 rounded-lg font-medium transition-colors"
               >
                 Søk nå
                 <ArrowRight className="size-4" />
@@ -153,8 +153,8 @@ export default function GrunnleggerPage() {
       <section className="py-20 px-4 sm:px-6 bg-white">
         <div className="max-w-6xl mx-auto">
           <RevealOnScroll className="text-center mb-14">
-            <p className="text-sm font-semibold text-primary mb-2">Fordeler</p>
-            <h2 className="font-heading font-bold text-3xl md:text-4xl text-foreground">
+            <p className="text-sm font-semibold text-navy-600 mb-2">Fordeler</p>
+            <h2 className="font-heading font-bold text-3xl md:text-4xl text-ink">
               Hva du får som grunnlegger
             </h2>
           </RevealOnScroll>
@@ -163,15 +163,15 @@ export default function GrunnleggerPage() {
             {benefits.map((benefit) => (
               <StaggerChild
                 key={benefit.title}
-                className="bg-white rounded-xl p-8 border border-muted"
+                className="bg-white rounded-xl p-8 border border-edge"
               >
-                <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-5">
-                  <benefit.icon className="size-6 text-primary" />
+                <div className="w-12 h-12 rounded-xl bg-navy-600/10 flex items-center justify-center mb-5">
+                  <benefit.icon className="size-6 text-navy-600" />
                 </div>
-                <h3 className="font-semibold text-lg text-foreground mb-3">
+                <h3 className="font-semibold text-lg text-ink mb-3">
                   {benefit.title}
                 </h3>
-                <p className="text-sm text-muted-foreground leading-relaxed">
+                <p className="text-sm text-dim leading-relaxed">
                   {benefit.text}
                 </p>
               </StaggerChild>
@@ -181,18 +181,18 @@ export default function GrunnleggerPage() {
       </section>
 
       {/* ─── Signup Form ─── */}
-      <section id="soknad" className="py-20 px-4 sm:px-6 bg-secondary scroll-mt-8">
+      <section id="soknad" className="py-20 px-4 sm:px-6 bg-cream scroll-mt-8">
         <div className="max-w-2xl mx-auto">
           <RevealOnScroll className="text-center mb-10">
-            <h2 className="font-heading font-bold text-3xl md:text-4xl text-foreground mb-4">
+            <h2 className="font-heading font-bold text-3xl md:text-4xl text-ink mb-4">
               Søk om grunnleggerplass
             </h2>
-            <p className="text-muted-foreground">
+            <p className="text-dim">
               Fyll ut skjemaet under, så tar vi kontakt innen 2 virkedager.
             </p>
           </RevealOnScroll>
           <RevealOnScroll>
-            <div className="bg-white rounded-2xl border border-muted p-6 md:p-8">
+            <div className="bg-white rounded-2xl border border-edge p-6 md:p-8">
               <FoundingSignupForm />
             </div>
           </RevealOnScroll>
@@ -203,7 +203,7 @@ export default function GrunnleggerPage() {
       <section className="py-16 px-4 sm:px-6 bg-white">
         <div className="max-w-3xl mx-auto">
           <RevealOnScroll className="text-center mb-12">
-            <h2 className="font-heading font-bold text-3xl md:text-4xl text-foreground mb-4">
+            <h2 className="font-heading font-bold text-3xl md:text-4xl text-ink mb-4">
               Vanlige spørsmål
             </h2>
           </RevealOnScroll>
@@ -214,7 +214,7 @@ export default function GrunnleggerPage() {
                   <AccordionTrigger className="text-left text-base">
                     {item.question}
                   </AccordionTrigger>
-                  <AccordionContent className="text-muted-foreground leading-relaxed">
+                  <AccordionContent className="text-dim leading-relaxed">
                     {item.answer}
                   </AccordionContent>
                 </AccordionItem>

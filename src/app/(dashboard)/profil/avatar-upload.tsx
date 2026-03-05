@@ -134,7 +134,7 @@ export function AvatarUpload({
         className="hidden"
       />
 
-      <p className="text-xs text-muted-foreground">
+      <p className="text-xs text-dim">
         Klikk for å laste opp
       </p>
     </div>

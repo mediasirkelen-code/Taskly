@@ -124,16 +124,16 @@ const actionLabelMap: Record<string, string> = {
 function DashboardSkeleton() {
   return (
     <div className="space-y-6 animate-pulse">
-      <div className="h-8 w-64 rounded bg-muted" />
+      <div className="h-8 w-64 rounded bg-navy-100" />
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {Array.from({ length: 4 }).map((_, i) => (
-          <div key={i} className="h-28 rounded-xl bg-muted" />
+          <div key={i} className="h-28 rounded-xl bg-navy-100" />
         ))}
       </div>
-      <div className="h-48 rounded-xl bg-muted" />
+      <div className="h-48 rounded-xl bg-navy-100" />
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
-        <div className="h-72 rounded-xl bg-muted lg:col-span-2" />
-        <div className="h-72 rounded-xl bg-muted" />
+        <div className="h-72 rounded-xl bg-navy-100 lg:col-span-2" />
+        <div className="h-72 rounded-xl bg-navy-100" />
       </div>
     </div>
   );
@@ -181,8 +181,8 @@ export default function AdminDashboardPage() {
   return (
     <div className="space-y-6">
       {/* ---- Greeting ---- */}
-      <h1 className="text-2xl font-bold text-slate-900">
-        {greeting()} <span className="text-slate-700">&#x1f44b;</span>
+      <h1 className="text-2xl font-bold text-navy-950">
+        {greeting()} <span className="text-navy-600">&#x1f44b;</span>
       </h1>
 
       {/* ---- KPI cards ---- */}
@@ -216,33 +216,33 @@ export default function AdminDashboardPage() {
       </div>
 
       {/* ---- Revenue projection card ---- */}
-      <div className="rounded-xl border border-slate-900/6 bg-white p-6 shadow-sm">
-        <h2 className="mb-4 text-lg font-semibold text-slate-900">
+      <div className="rounded-xl border border-navy-950/6 bg-white p-6 shadow-sm">
+        <h2 className="mb-4 text-lg font-semibold text-navy-950">
           Inntektsprognose
         </h2>
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-3">
           <div>
-            <p className="text-xs text-gray-500">Åpne oppdrag (budsjett)</p>
-            <p className="mt-1 text-xl font-bold text-slate-900">
+            <p className="text-xs text-muted-navy">Åpne oppdrag (budsjett)</p>
+            <p className="mt-1 text-xl font-bold text-navy-950">
               {formatNOK(data.projection.openJobsBudgetTotal)}
             </p>
-            <p className="text-xs text-gray-400">
+            <p className="text-xs text-muted-navy">
               {data.projection.openJobsCount} oppdrag
             </p>
           </div>
           <div>
-            <p className="text-xs text-gray-500">Estimert provisjon (12 %)</p>
-            <p className="mt-1 text-xl font-bold text-rose-600">
+            <p className="text-xs text-muted-navy">Estimert provisjon (12 %)</p>
+            <p className="mt-1 text-xl font-bold text-coral-600">
               {formatNOK(data.projection.openJobsCommission)}
             </p>
-            <p className="text-xs text-gray-400">fra åpne oppdrag</p>
+            <p className="text-xs text-muted-navy">fra åpne oppdrag</p>
           </div>
           <div>
-            <p className="text-xs text-gray-500">I escrow (ventende)</p>
-            <p className="mt-1 text-xl font-bold text-slate-900">
+            <p className="text-xs text-muted-navy">I escrow (ventende)</p>
+            <p className="mt-1 text-xl font-bold text-navy-950">
               {formatNOK(data.projection.escrowPending)}
             </p>
-            <p className="text-xs text-gray-400">
+            <p className="text-xs text-muted-navy">
               {data.projection.escrowPendingCount} betalinger
             </p>
           </div>
@@ -252,8 +252,8 @@ export default function AdminDashboardPage() {
       {/* ---- Chart + Moderation sidebar ---- */}
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
         {/* Chart */}
-        <div className="rounded-xl border border-slate-900/6 bg-white p-6 shadow-sm lg:col-span-2">
-          <h2 className="mb-4 text-lg font-semibold text-slate-900">
+        <div className="rounded-xl border border-navy-950/6 bg-white p-6 shadow-sm lg:col-span-2">
+          <h2 className="mb-4 text-lg font-semibold text-navy-950">
             Inntekter siste 7 dager
           </h2>
           <div className="h-64">
@@ -296,22 +296,22 @@ export default function AdminDashboardPage() {
 
         {/* Moderation + AI panel */}
         <div className="space-y-4">
-          <div className="rounded-xl border border-slate-900/6 bg-white p-6 shadow-sm">
-            <h2 className="mb-4 text-lg font-semibold text-slate-900">
+          <div className="rounded-xl border border-navy-950/6 bg-white p-6 shadow-sm">
+            <h2 className="mb-4 text-lg font-semibold text-navy-950">
               Moderering
             </h2>
             <div className="space-y-3">
               <Link
                 href="/admin/oppdrag?status=pending"
-                className="flex items-center justify-between rounded-lg bg-amber-50 px-4 py-3 transition-colors hover:bg-amber-100"
+                className="flex items-center justify-between rounded-lg bg-coral-50 px-4 py-3 transition-colors hover:bg-coral-100"
               >
                 <div className="flex items-center gap-2">
-                  <AlertTriangle className="h-4 w-4 text-amber-600" />
-                  <span className="text-sm font-medium text-amber-900">
+                  <AlertTriangle className="h-4 w-4 text-coral-600" />
+                  <span className="text-sm font-medium text-coral-700">
                     Venter på godkjenning
                   </span>
                 </div>
-                <Badge className="bg-amber-200 text-amber-800">
+                <Badge className="bg-coral-100 text-coral-700">
                   {data.moderation.pending}
                 </Badge>
               </Link>
@@ -332,12 +332,12 @@ export default function AdminDashboardPage() {
             </div>
           </div>
 
-          <div className="rounded-xl border border-slate-900/6 bg-white p-6 shadow-sm">
+          <div className="rounded-xl border border-navy-950/6 bg-white p-6 shadow-sm">
             <div className="flex items-center gap-2">
-              <Sparkles className="h-4 w-4 text-slate-700" />
-              <h2 className="text-lg font-semibold text-slate-900">AI-innsikt</h2>
+              <Sparkles className="h-4 w-4 text-navy-600" />
+              <h2 className="text-lg font-semibold text-navy-950">AI-innsikt</h2>
             </div>
-            <p className="mt-2 text-sm text-gray-500">
+            <p className="mt-2 text-sm text-muted-navy">
               AI-drevet analyse og anbefalinger kommer snart. Denne modulen vil
               oppsummere trender, flagge risiko og foreslå handlinger.
             </p>
@@ -348,14 +348,14 @@ export default function AdminDashboardPage() {
       {/* ---- Recent registrations + Activity feed ---- */}
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-5">
         {/* Recent registrations */}
-        <div className="rounded-xl border border-slate-900/6 bg-white p-6 shadow-sm lg:col-span-3">
+        <div className="rounded-xl border border-navy-950/6 bg-white p-6 shadow-sm lg:col-span-3">
           <div className="mb-4 flex items-center justify-between">
-            <h2 className="text-lg font-semibold text-slate-900">
+            <h2 className="text-lg font-semibold text-navy-950">
               Siste registreringer
             </h2>
             <Link
               href="/admin/brukere"
-              className="text-sm font-medium text-slate-700 hover:underline"
+              className="text-sm font-medium text-navy-600 hover:underline"
             >
               Se alle
             </Link>
@@ -363,7 +363,7 @@ export default function AdminDashboardPage() {
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
-                <tr className="border-b border-gray-100 text-left text-xs text-gray-500">
+                <tr className="border-b border-navy-100 text-left text-xs text-muted-navy">
                   <th className="pb-2 font-medium">Bruker</th>
                   <th className="pb-2 font-medium">Rolle</th>
                   <th className="pb-2 font-medium text-right">Registrert</th>
@@ -373,11 +373,11 @@ export default function AdminDashboardPage() {
                 {data.recentUsers.map((user) => (
                   <tr
                     key={user.id}
-                    className="border-b border-gray-50 last:border-0"
+                    className="border-b border-navy-50 last:border-0"
                   >
                     <td className="py-3">
                       <div className="flex items-center gap-3">
-                        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-slate-700/10 text-xs font-semibold text-slate-700">
+                        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-navy-600/10 text-xs font-semibold text-navy-600">
                           {user.full_name
                             ? user.full_name
                                 .split(" ")
@@ -389,7 +389,7 @@ export default function AdminDashboardPage() {
                         </div>
                         <Link
                           href={`/admin/brukere/${user.id}`}
-                          className="font-medium text-slate-900 hover:underline"
+                          className="font-medium text-navy-950 hover:underline"
                         >
                           {user.full_name || "Uten navn"}
                         </Link>
@@ -403,14 +403,14 @@ export default function AdminDashboardPage() {
                         {roleLabelMap[user.role] || user.role}
                       </Badge>
                     </td>
-                    <td className="text-right text-gray-500">
+                    <td className="text-right text-muted-navy">
                       {relativeTime(user.created_at)} siden
                     </td>
                   </tr>
                 ))}
                 {data.recentUsers.length === 0 && (
                   <tr>
-                    <td colSpan={3} className="py-6 text-center text-gray-400">
+                    <td colSpan={3} className="py-6 text-center text-muted-navy">
                       Ingen brukere ennå
                     </td>
                   </tr>
@@ -421,37 +421,37 @@ export default function AdminDashboardPage() {
         </div>
 
         {/* Activity feed */}
-        <div className="rounded-xl border border-slate-900/6 bg-white p-6 shadow-sm lg:col-span-2">
-          <h2 className="mb-4 text-lg font-semibold text-slate-900">
+        <div className="rounded-xl border border-navy-950/6 bg-white p-6 shadow-sm lg:col-span-2">
+          <h2 className="mb-4 text-lg font-semibold text-navy-950">
             Aktivitetslogg
           </h2>
           <div className="space-y-3">
             {data.recentAudit.map((entry) => (
               <div
                 key={entry.id}
-                className="flex items-start gap-3 border-b border-gray-50 pb-3 last:border-0 last:pb-0"
+                className="flex items-start gap-3 border-b border-navy-50 pb-3 last:border-0 last:pb-0"
               >
-                <div className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-slate-700/10">
-                  <div className="h-1.5 w-1.5 rounded-full bg-slate-700" />
+                <div className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-navy-600/10">
+                  <div className="h-1.5 w-1.5 rounded-full bg-navy-600" />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <p className="text-sm text-slate-900">
+                  <p className="text-sm text-navy-950">
                     {actionLabelMap[entry.action] || entry.action}
                   </p>
-                  <p className="truncate text-xs text-gray-400">
+                  <p className="truncate text-xs text-muted-navy">
                     {entry.entity_type}
                     {entry.entity_id && (
                       <span> &middot; {entry.entity_id.slice(0, 8)}</span>
                     )}
                   </p>
                 </div>
-                <span className="shrink-0 text-xs text-gray-400">
+                <span className="shrink-0 text-xs text-muted-navy">
                   {relativeTime(entry.created_at)}
                 </span>
               </div>
             ))}
             {data.recentAudit.length === 0 && (
-              <p className="py-4 text-center text-sm text-gray-400">
+              <p className="py-4 text-center text-sm text-muted-navy">
                 Ingen aktivitet ennå
               </p>
             )}

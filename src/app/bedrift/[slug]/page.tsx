@@ -49,8 +49,8 @@ export async function generateMetadata({
 }
 
 const availabilityConfig = {
-  available: { label: "Tilgjengelig", className: "text-emerald-600" },
-  busy: { label: "Opptatt", className: "text-amber-600" },
+  available: { label: "Tilgjengelig", className: "text-navy-600" },
+  busy: { label: "Opptatt", className: "text-coral-600" },
   unavailable: { label: "Utilgjengelig", className: "text-red-600" },
 } as const;
 
@@ -156,7 +156,7 @@ export default async function BusinessProfilePage({ params }: PageProps) {
   }
 
   return (
-    <main className="min-h-screen bg-secondary">
+    <main className="min-h-screen bg-navy-50">
       <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6 lg:px-8">
         {/* Header Card */}
         <Card className="mb-6">
@@ -186,7 +186,7 @@ export default async function BusinessProfilePage({ params }: PageProps) {
                 )}
               </div>
 
-              <div className="mt-2 flex flex-col items-center gap-3 text-sm text-muted-foreground sm:flex-row">
+              <div className="mt-2 flex flex-col items-center gap-3 text-sm text-dim sm:flex-row">
                 {business.city && (
                   <span className="inline-flex items-center gap-1">
                     <MapPin className="h-4 w-4" />
@@ -210,31 +210,31 @@ export default async function BusinessProfilePage({ params }: PageProps) {
         <div className="mb-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
           <Card>
             <CardContent className="flex flex-col items-center py-4 text-center">
-              <Star className="mb-1 h-5 w-5 text-amber-500" />
+              <Star className="mb-1 h-5 w-5 text-coral-500" />
               <span className="text-2xl font-bold">
                 {business.avg_rating > 0
                   ? business.avg_rating.toFixed(1)
                   : "-"}
               </span>
-              <span className="text-xs text-muted-foreground">Vurdering</span>
+              <span className="text-xs text-dim">Vurdering</span>
             </CardContent>
           </Card>
 
           <Card>
             <CardContent className="flex flex-col items-center py-4 text-center">
-              <MessageSquare className="mb-1 h-5 w-5 text-primary" />
+              <MessageSquare className="mb-1 h-5 w-5 text-navy-600" />
               <span className="text-2xl font-bold">
                 {business.total_reviews}
               </span>
-              <span className="text-xs text-muted-foreground">Anmeldelser</span>
+              <span className="text-xs text-dim">Anmeldelser</span>
             </CardContent>
           </Card>
 
           <Card>
             <CardContent className="flex flex-col items-center py-4 text-center">
-              <Briefcase className="mb-1 h-5 w-5 text-primary" />
+              <Briefcase className="mb-1 h-5 w-5 text-navy-600" />
               <span className="text-2xl font-bold">{jobsCompleted}</span>
-              <span className="text-xs text-muted-foreground">
+              <span className="text-xs text-dim">
                 Jobber fullfort
               </span>
             </CardContent>
@@ -242,13 +242,13 @@ export default async function BusinessProfilePage({ params }: PageProps) {
 
           <Card>
             <CardContent className="flex flex-col items-center py-4 text-center">
-              <Clock className="mb-1 h-5 w-5 text-primary" />
+              <Clock className="mb-1 h-5 w-5 text-navy-600" />
               <span className="text-2xl font-bold">
                 {avgResponseHours > 0
                   ? formatResponseTime(avgResponseHours)
                   : "-"}
               </span>
-              <span className="text-xs text-muted-foreground">Responstid</span>
+              <span className="text-xs text-dim">Responstid</span>
             </CardContent>
           </Card>
         </div>
@@ -260,14 +260,14 @@ export default async function BusinessProfilePage({ params }: PageProps) {
               <h2 className="mb-3 text-lg font-semibold">Om bedriften</h2>
 
               {business.description && (
-                <p className="mb-4 whitespace-pre-line text-sm leading-relaxed text-muted-foreground">
+                <p className="mb-4 whitespace-pre-line text-sm leading-relaxed text-dim">
                   {business.description}
                 </p>
               )}
 
               {categories.length > 0 && (
                 <div>
-                  <h3 className="mb-2 text-sm font-medium text-muted-foreground">
+                  <h3 className="mb-2 text-sm font-medium text-dim">
                     Tjenester
                   </h3>
                   <div className="flex flex-wrap gap-2">
@@ -289,7 +289,7 @@ export default async function BusinessProfilePage({ params }: PageProps) {
             <h2 className="text-lg font-semibold">
               Interessert i denne bedriften?
             </h2>
-            <p className="text-sm text-muted-foreground">
+            <p className="text-sm text-dim">
               Ta kontakt for a diskutere ditt prosjekt eller fa et tilbud.
             </p>
             <ContactButton businessSlug={business.slug!} />
@@ -308,7 +308,7 @@ export default async function BusinessProfilePage({ params }: PageProps) {
           ) : (
             <Card>
               <CardContent className="py-8 text-center">
-                <p className="text-sm text-muted-foreground">
+                <p className="text-sm text-dim">
                   Ingen anmeldelser enna.
                 </p>
               </CardContent>

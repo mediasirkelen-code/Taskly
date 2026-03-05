@@ -14,6 +14,8 @@ import {
   FileText,
   MapPin,
 } from "lucide-react";
+import { HeroRotatingWord } from "@/components/hero-rotating-word";
+import { CornerFlag } from "@/components/ui/corner-flag";
 import { RevealOnScroll } from "@/components/animations/RevealOnScroll";
 import {
   StaggerChildren,
@@ -94,63 +96,73 @@ export default function Home() {
   return (
     <>
       {/* ─── Section 1: Hero ─── */}
-      <section className="relative overflow-hidden bg-navy-950 pb-16">
-        <div className="relative mx-auto max-w-4xl px-4 py-20 sm:px-6 sm:py-28 lg:px-8 lg:py-36 text-center">
-          <RevealOnScroll>
-            <h1 className="text-5xl font-extrabold tracking-tight text-white sm:text-6xl lg:text-7xl lg:leading-[1.05]">
-              Finn den rette{" "}
-              <span className="text-coral-600">håndverkeren</span>
-            </h1>
-            <p className="mt-5 mx-auto max-w-2xl text-xl text-navy-200 leading-relaxed">
-              Beskriv jobben du trenger hjelp med og motta anbud fra
-              kvalifiserte håndverkere i ditt nærområde — helt gratis.
-            </p>
+      <section className="relative overflow-hidden bg-navy-950 pb-[70px]">
+        {/* Background image */}
+        <Image
+          src="/illustrations/hero-tools-v2.png"
+          alt=""
+          fill
+          priority
+          className="object-cover pointer-events-none"
+        />
+        {/* Dark overlay for text readability */}
+        <div className="absolute inset-0 bg-navy-950/65 pointer-events-none" />
 
-            {/* Search bar */}
-            <form
-              action="/opprett-jobb"
-              method="GET"
-              className="mt-8 mx-auto flex max-w-xl items-center gap-0 rounded-[14px] bg-white p-2 shadow-2xl shadow-black/20"
-            >
-              <div className="flex flex-1 items-center gap-2.5 pl-4">
-                <Search className="size-5 shrink-0 text-hp-muted" />
-                <input
-                  type="text"
-                  name="beskrivelse"
-                  placeholder="Hva trenger du hjelp med?"
-                  className="w-full bg-transparent text-base text-navy-950 outline-none placeholder:text-hp-muted"
-                />
-              </div>
-              <Button
-                type="submit"
-                className="h-11 shrink-0 rounded-[10px] px-6 bg-coral-600 text-white font-bold hover:bg-coral-500 shadow-[0_4px_14px_rgba(208,90,78,0.25)]"
-              >
-                <Search className="size-4" />
-                <span className="hidden sm:inline">Søk</span>
-              </Button>
-            </form>
+        <div className="relative mx-auto max-w-4xl px-4 pt-32 pb-14 sm:px-6 sm:pt-40 sm:pb-16 lg:px-8 lg:pt-44 lg:pb-20 text-center">
+          <h1 className="text-5xl font-extrabold tracking-tight text-white sm:text-6xl lg:text-7xl lg:leading-[1.05]">
+            Finn den perfekte{" "}
+            <HeroRotatingWord />
+            {" "}for jobben
+          </h1>
+          <p className="mt-5 mx-auto max-w-2xl text-xl text-navy-200 leading-relaxed">
+            Beskriv jobben du trenger hjelp med og motta anbud fra
+            kvalifiserte håndverkere i ditt nærområde — helt gratis.
+          </p>
 
-            {/* Category pills */}
-            <div className="mt-6 flex flex-wrap justify-center gap-2.5">
-              {["Baderom", "Maling", "Elektriker", "Snekker", "Kjøkken", "Rørlegger"].map((cat) => (
-                <Link
-                  key={cat}
-                  href={`/opprett-jobb?kategori=${cat.toLowerCase()}`}
-                  className="rounded-full border border-white/20 bg-white/10 px-5 py-2.5 text-base font-medium text-navy-200 transition-colors hover:bg-white/20 hover:text-white"
-                >
-                  {cat}
-                </Link>
-              ))}
+          {/* Search bar */}
+          <form
+            action="/opprett-jobb"
+            method="GET"
+            className="mt-8 mx-auto flex max-w-xl items-center gap-0 rounded-[14px] bg-white p-2 shadow-2xl shadow-black/20"
+          >
+            <div className="flex flex-1 items-center gap-2.5 pl-4">
+              <Search className="size-5 shrink-0 text-muted-navy" />
+              <input
+                type="text"
+                name="beskrivelse"
+                placeholder="Hva trenger du hjelp med?"
+                className="w-full bg-transparent text-base text-navy-950 outline-none placeholder:text-muted-navy"
+              />
             </div>
-          </RevealOnScroll>
+            <Button
+              type="submit"
+              className="h-11 shrink-0 rounded-[10px] px-6 bg-coral-600 text-white font-bold hover:bg-coral-500 shadow-[0_4px_14px_rgba(208,90,78,0.25)]"
+            >
+              <Search className="size-4" />
+              <span className="hidden sm:inline">Søk</span>
+            </Button>
+          </form>
+
+          {/* Category pills */}
+          <div className="mt-10 flex flex-wrap justify-center gap-2.5">
+            {["Baderom", "Maling", "Elektriker", "Snekker", "Kjøkken", "Rørlegger", "Gulvlegging", "Flislegging", "Takarbeid", "Hagearbeid", "Vinduer", "Fasade"].map((cat) => (
+              <Link
+                key={cat}
+                href={`/opprett-jobb?kategori=${cat.toLowerCase()}`}
+                className="rounded-full border border-white/20 bg-white/10 px-5 py-2.5 text-lg font-bold text-navy-200 transition-colors hover:bg-coral-600 hover:border-coral-600 hover:text-white"
+              >
+                {cat}
+              </Link>
+            ))}
+          </div>
         </div>
 
         {/* Curved cream transition */}
-        <div className="absolute bottom-0 left-0 right-0 h-16 bg-hp-cream rounded-t-[32px]" />
+        <div className="absolute bottom-0 left-0 right-0 h-20 bg-cream rounded-t-[32px]" />
       </section>
 
       {/* ─── Section 2: Trusted Partners ─── */}
-      <section className="bg-white border-b border-sandstone">
+      <section className="bg-cream border-b border-sandstone">
         <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
           <div className="flex flex-wrap items-center justify-between gap-y-8">
             {[
@@ -175,7 +187,7 @@ export default function Home() {
       </section>
 
       {/* ─── Section 3: Popular Categories ─── */}
-      <section className="bg-hp-cream">
+      <section className="bg-cream">
         <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
           <RevealOnScroll>
             <div className="flex items-end justify-between mb-10">
@@ -183,7 +195,7 @@ export default function Home() {
                 <h2 className="text-2xl font-bold text-navy-950 sm:text-3xl">
                   Populære tjenester
                 </h2>
-                <p className="mt-2 text-hp-muted">
+                <p className="mt-2 text-muted-navy">
                   Utforsk de mest etterspurte kategoriene
                 </p>
               </div>
@@ -230,7 +242,7 @@ export default function Home() {
       </section>
 
       {/* ─── Section 4: How It Works ─── */}
-      <section id="slik-fungerer-det" className="bg-hp-cream overflow-hidden">
+      <section id="slik-fungerer-det" className="bg-cream overflow-hidden">
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
           <RevealOnScroll className="text-center mb-16">
             <p className="text-sm font-semibold text-coral-600 mb-2">
@@ -284,7 +296,7 @@ export default function Home() {
                   </div>
 
                   <h3 className="text-lg font-bold text-navy-950">{step.title}</h3>
-                  <p className="mt-2 text-sm text-hp-muted leading-relaxed max-w-xs">
+                  <p className="mt-2 text-sm text-muted-navy leading-relaxed max-w-xs">
                     {step.description}
                   </p>
                 </StaggerChild>
@@ -306,7 +318,7 @@ export default function Home() {
       </section>
 
       {/* ─── Section 5: Trust Cards ─── */}
-      <section className="bg-hp-cream">
+      <section className="bg-cream">
         <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
           <RevealOnScroll className="text-center mb-12">
             <p className="text-sm font-semibold text-coral-600 mb-2">
@@ -320,7 +332,8 @@ export default function Home() {
           <StaggerChildren className="grid gap-6 md:grid-cols-3">
             {trustCards.map((card) => (
               <StaggerChild key={card.title}>
-                <div className="rounded-[14px] border border-sandstone bg-white p-8 text-center transition-all hover:border-coral-600/40 hover:shadow-md hover:shadow-coral-600/10">
+                <div className="relative overflow-hidden rounded-[14px] border border-sandstone bg-white p-8 text-center transition-all hover:border-coral-600/40 hover:shadow-md hover:shadow-coral-600/10">
+                  <CornerFlag size="sm" />
                   <Image
                     src={card.illustration}
                     alt={card.title}
@@ -329,7 +342,7 @@ export default function Home() {
                     className="mx-auto mb-4 h-20 w-20"
                   />
                   <h3 className="text-lg font-bold text-navy-950">{card.title}</h3>
-                  <p className="mt-2 text-sm text-hp-muted leading-relaxed">
+                  <p className="mt-2 text-sm text-muted-navy leading-relaxed">
                     {card.text}
                   </p>
                 </div>
@@ -358,7 +371,7 @@ export default function Home() {
                   />
                 ))}
               </div>
-              <span className="text-sm text-hp-muted">
+              <span className="text-sm text-muted-navy">
                 4.8 av 5 — basert på 1 200+ anmeldelser
               </span>
             </div>
@@ -367,7 +380,7 @@ export default function Home() {
           <StaggerChildren className="grid gap-6 md:grid-cols-3">
             {reviews.map((review) => (
               <StaggerChild key={review.name}>
-                <div className="rounded-[14px] border border-sandstone bg-hp-cream p-7">
+                <div className="rounded-[14px] border border-sandstone bg-cream p-7">
                   <span className="block text-5xl font-serif text-navy-950/10 leading-none select-none">
                     &ldquo;
                   </span>
@@ -393,10 +406,10 @@ export default function Home() {
                       </div>
                       <div>
                         <p className="text-sm font-semibold text-navy-950">{review.name}</p>
-                        <p className="text-xs text-hp-muted">{review.location}</p>
+                        <p className="text-xs text-muted-navy">{review.location}</p>
                       </div>
                     </div>
-                    <span className="rounded-full bg-white border border-sandstone px-3 py-1 text-xs font-medium text-hp-muted">
+                    <span className="rounded-full bg-white border border-sandstone px-3 py-1 text-xs font-medium text-muted-navy">
                       {review.service}
                     </span>
                   </div>
@@ -408,7 +421,7 @@ export default function Home() {
       </section>
 
       {/* ─── Section 7: Mid-page CTA ─── */}
-      <section className="bg-hp-cream">
+      <section className="bg-cream">
         <div className="mx-auto max-w-5xl px-4 py-14 sm:px-6 lg:px-8">
           <RevealOnScroll>
             <div className="relative overflow-hidden rounded-[18px] bg-navy-950 px-8 py-14 sm:px-14 text-center">
@@ -424,11 +437,11 @@ export default function Home() {
 
               <div className="relative mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-center">
                 <div className="relative flex-1 sm:max-w-md">
-                  <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-hp-muted" />
+                  <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-navy" />
                   <input
                     type="text"
                     placeholder="Hva trenger du hjelp med?"
-                    className="h-12 w-full rounded-[10px] border-0 bg-white pl-10 pr-4 text-sm text-navy-950 outline-none placeholder:text-hp-muted focus:ring-2 focus:ring-coral-600/30"
+                    className="h-12 w-full rounded-[10px] border-0 bg-white pl-10 pr-4 text-sm text-navy-950 outline-none placeholder:text-muted-navy focus:ring-2 focus:ring-coral-600/30"
                   />
                 </div>
                 <Button
@@ -458,7 +471,7 @@ export default function Home() {
                 <h2 className="text-3xl font-bold text-navy-950 sm:text-4xl">
                   Inspirasjon og tips
                 </h2>
-                <p className="mt-2 text-hp-muted">
+                <p className="mt-2 text-muted-navy">
                   Nyttige artikler for ditt neste prosjekt
                 </p>
               </div>
@@ -490,7 +503,7 @@ export default function Home() {
                     <h3 className="mt-2 text-base font-bold text-navy-950 group-hover:text-coral-600 transition-colors">
                       {post.title}
                     </h3>
-                    <p className="mt-2 text-sm text-hp-muted line-clamp-2 flex-1">
+                    <p className="mt-2 text-sm text-muted-navy line-clamp-2 flex-1">
                       {post.excerpt}
                     </p>
                     <span className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-coral-600">
@@ -505,7 +518,7 @@ export default function Home() {
       </section>
 
       {/* ─── Section 9: Business CTA ─── */}
-      <section className="bg-hp-cream">
+      <section className="bg-cream">
         <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
           <div className="overflow-hidden rounded-[18px] bg-gradient-to-br from-navy-950 to-navy-800 text-white">
             <div className="grid items-center gap-12 p-10 sm:p-14 lg:grid-cols-2 lg:gap-16">

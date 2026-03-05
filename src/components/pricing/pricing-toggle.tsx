@@ -20,14 +20,14 @@ export function PricingToggle({
   }
 
   return (
-    <div className="inline-flex items-center rounded-full bg-secondary p-1">
+    <div className="inline-flex items-center rounded-full bg-navy-100 p-1">
       <button
         onClick={() => toggle("monthly")}
         className={cn(
           "rounded-full px-5 py-2 text-sm font-medium transition-all cursor-pointer",
           interval === "monthly"
-            ? "bg-white text-foreground shadow-sm"
-            : "text-muted-foreground hover:text-foreground"
+            ? "bg-white text-ink shadow-sm"
+            : "text-dim hover:text-ink"
         )}
       >
         Månedlig
@@ -37,12 +37,12 @@ export function PricingToggle({
         className={cn(
           "rounded-full px-5 py-2 text-sm font-medium transition-all cursor-pointer",
           interval === "yearly"
-            ? "bg-white text-foreground shadow-sm"
-            : "text-muted-foreground hover:text-foreground"
+            ? "bg-white text-ink shadow-sm"
+            : "text-dim hover:text-ink"
         )}
       >
         Årlig
-        <span className="ml-1.5 text-xs font-semibold text-rose-600">
+        <span className="ml-1.5 text-xs font-semibold text-coral-600">
           Spar 20%
         </span>
       </button>

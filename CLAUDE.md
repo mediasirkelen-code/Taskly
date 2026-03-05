@@ -130,7 +130,16 @@ All Zod schemas with Norwegian error messages. Key schemas: `registerSchema`, `l
 - Color: `text-primary` default, `text-muted-foreground` for inactive
 - Sizes: `size-4` (inline), `size-5` (buttons)
 
-**Legacy icons/illustrations:** `public/icons/` and `public/illustrations/` contain paper-craft assets from earlier brand iteration. Still used in some sections but the paper-craft style is being phased out.
+**Hero/banner images — current style:**
+- **Style:** Top-down flat lay photography of tools/materials on a dark navy charcoal surface
+- **Lighting:** Moody dark from above with subtle warm highlights on metal surfaces
+- **Composition:** Tools arranged around edges, center left clear for text overlay
+- **Format:** 1536x1024 PNG, `hero` preset
+- **Reference:** `generated-images/hero-variations/` contains 10 approved variations
+- **Prompt template:** See `.prompt.txt` sidecar files in that directory
+- Generate category-specific variants by swapping general tools for category-relevant items (e.g. bathroom fixtures for baderom, electrical components for elektriker)
+
+**Legacy icons/illustrations:** `public/icons/` and `public/illustrations/` contain paper-craft assets from earlier brand iteration. Being phased out in favor of the flat-lay photography style above.
 
 ### Key Patterns
 

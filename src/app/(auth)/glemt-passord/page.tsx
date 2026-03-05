@@ -32,24 +32,24 @@ export default function ForgotPasswordPage() {
     <div>
       <Link
         href="/logg-inn"
-        className="text-sm text-muted-foreground hover:text-foreground mb-6 flex items-center gap-1"
+        className="text-sm text-dim hover:text-ink mb-6 flex items-center gap-1"
       >
         <ArrowLeft className="h-3 w-3" /> Tilbake til innlogging
       </Link>
 
       <h2 className="text-2xl font-bold mb-2">Glemt passord</h2>
-      <p className="text-muted-foreground mb-6">
+      <p className="text-dim mb-6">
         Skriv inn e-postadressen din, så sender vi deg en lenke for å
         tilbakestille passordet.
       </p>
 
       {error && (
-        <div className="bg-destructive/10 text-destructive text-sm p-3 rounded-md mb-4">
+        <div className="bg-red-600/10 text-red-600 text-sm p-3 rounded-md mb-4">
           {error}
         </div>
       )}
       {success && (
-        <div className="bg-slate-50 text-slate-700 text-sm p-3 rounded-md mb-4">
+        <div className="bg-navy-50 text-navy-600 text-sm p-3 rounded-md mb-4">
           {success}
         </div>
       )}

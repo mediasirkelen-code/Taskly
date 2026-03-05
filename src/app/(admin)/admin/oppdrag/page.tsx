@@ -117,8 +117,8 @@ export default function OppdragPage() {
       label: "Oppdrag",
       render: (row) => (
         <div className="min-w-0">
-          <p className="truncate font-medium text-gray-900">{row.title}</p>
-          <p className="truncate text-xs text-gray-500">
+          <p className="truncate font-medium text-navy-950">{row.title}</p>
+          <p className="truncate text-xs text-muted-navy">
             {row.profiles?.full_name || "Ukjent bruker"}
           </p>
         </div>
@@ -128,7 +128,7 @@ export default function OppdragPage() {
       key: "budget",
       label: "Budsjett",
       render: (row) => (
-        <span className="text-gray-700">
+        <span className="text-navy-700">
           {formatBudget(row.budget_min, row.budget_max)}
         </span>
       ),
@@ -140,10 +140,10 @@ export default function OppdragPage() {
         <Badge
           className={cn(
             "text-xs",
-            row.status === "open" && "bg-slate-100 text-slate-700",
-            row.status === "in_progress" && "bg-yellow-100 text-yellow-700",
-            row.status === "completed" && "bg-green-100 text-green-700",
-            row.status === "cancelled" && "bg-gray-100 text-gray-600"
+            row.status === "open" && "bg-navy-100 text-navy-600",
+            row.status === "in_progress" && "bg-coral-100 text-coral-700",
+            row.status === "completed" && "bg-navy-100 text-navy-700",
+            row.status === "cancelled" && "bg-navy-100 text-muted-navy"
           )}
         >
           {STATUS_LABELS[row.status] || row.status}
@@ -157,8 +157,8 @@ export default function OppdragPage() {
         <Badge
           className={cn(
             "text-xs",
-            row.moderation_status === "approved" && "bg-green-100 text-green-700",
-            row.moderation_status === "pending" && "bg-yellow-100 text-yellow-700",
+            row.moderation_status === "approved" && "bg-navy-100 text-navy-700",
+            row.moderation_status === "pending" && "bg-coral-100 text-coral-700",
             row.moderation_status === "rejected" && "bg-red-100 text-red-700",
             row.moderation_status === "flagged" && "bg-orange-100 text-orange-700"
           )}
@@ -171,7 +171,7 @@ export default function OppdragPage() {
       key: "created_at",
       label: "Opprettet",
       render: (row) => (
-        <span className="text-gray-500">
+        <span className="text-muted-navy">
           {new Date(row.created_at).toLocaleDateString("nb-NO")}
         </span>
       ),
@@ -181,27 +181,27 @@ export default function OppdragPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-gray-900">Oppdrag</h1>
-        <p className="mt-1 text-sm text-gray-500">
+        <h1 className="text-2xl font-bold text-navy-950">Oppdrag</h1>
+        <p className="mt-1 text-sm text-muted-navy">
           Administrer og moderer alle oppdrag pa plattformen
         </p>
       </div>
 
       {/* Search */}
       <div className="relative max-w-md">
-        <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" />
+        <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-navy" />
         <input
           type="text"
           placeholder="Sok etter tittel..."
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          className="w-full rounded-lg border border-gray-200 bg-white py-2 pl-10 pr-4 text-sm text-gray-900 placeholder:text-gray-400 focus:border-slate-500 focus:outline-none focus:ring-1 focus:ring-slate-500"
+          className="w-full rounded-lg border border-navy-200 bg-white py-2 pl-10 pr-4 text-sm text-navy-950 placeholder:text-muted-navy focus:border-navy-500 focus:outline-none focus:ring-1 focus:ring-navy-500"
         />
       </div>
 
       {/* Moderation filter */}
       <div className="flex items-center gap-2">
-        <span className="text-sm font-medium text-gray-500">Moderering:</span>
+        <span className="text-sm font-medium text-muted-navy">Moderering:</span>
         <div className="flex gap-1">
           {MODERATION_FILTERS.map((f) => (
             <button
@@ -210,8 +210,8 @@ export default function OppdragPage() {
               className={cn(
                 "rounded-full px-3 py-1 text-sm font-medium transition-colors",
                 moderationFilter === f.value
-                  ? "bg-slate-700 text-white"
-                  : "text-gray-600 hover:bg-gray-100"
+                  ? "bg-navy-600 text-white"
+                  : "text-navy-500 hover:bg-navy-50"
               )}
             >
               {f.label}
@@ -223,7 +223,7 @@ export default function OppdragPage() {
       {/* Table */}
       {loading ? (
         <div className="flex items-center justify-center py-12">
-          <div className="h-8 w-8 animate-spin rounded-full border-4 border-gray-200 border-t-slate-600" />
+          <div className="h-8 w-8 animate-spin rounded-full border-4 border-navy-200 border-t-navy-600" />
         </div>
       ) : (
         <AdminDataTable
