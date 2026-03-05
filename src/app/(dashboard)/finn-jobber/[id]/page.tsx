@@ -12,13 +12,11 @@ import {
   Clock,
   Users,
   ArrowLeft,
-  MessageSquare,
   Layers,
   Lock,
 } from "lucide-react";
 import Link from "next/link";
-import { Button } from "@/components/ui/button";
-import { AskQuestionButton } from "./ask-question-button";
+import { BidCtaSection } from "./bid-cta-section";
 
 export async function generateMetadata({
   params,
@@ -119,14 +117,6 @@ export default async function JobDetailPage({
     .eq("job_id", id)
     .order("sort_order");
 
-  // Check if business already bid
-  const { data: existingBid } = await supabase
-    .from("bids")
-    .select("id, amount, description, estimated_days, status, created_at")
-    .eq("job_id", id)
-    .eq("business_id", business.id)
-    .maybeSingle();
-
   // Fetch existing conversation for this job+business
   const { data: existingConversation } = await supabase
     .from("conversations")
@@ -134,6 +124,46 @@ export default async function JobDetailPage({
     .eq("job_id", id)
     .eq("business_id", business.id)
     .maybeSingle();
+
+  // Fetch all bids by this business on this job (for multi-part awareness)
+  const { data: existingBids } = await supabase
+    .from("bids")
+    .select("id, job_part_id")
+    .eq("job_id", id)
+    .eq("business_id", business.id);
+
+  const existingBidPartIds = new Set(
+    (existingBids ?? [])
+      .map((b: { job_part_id: string | null }) => b.job_part_id)
+      .filter((id): id is string => id !== null)
+  );
+  const hasAnyBid = (existingBids ?? []).length > 0;
+
+  // Compute matching parts for the bid wizard (business has matching category AND no existing bid)
+  const matchingPartsForWizard = job.is_multi_part
+    ? jobParts
+        .filter(
+          (p) =>
+            businessCategoryIds.has(p.category_id) &&
+            !existingBidPartIds.has(p.id)
+        )
+        .map((p) => {
+          const cat = p.categories as unknown as { name: string; slug: string };
+          return {
+            id: p.id,
+            category_id: p.category_id,
+            categoryName: cat?.name ?? "",
+            categorySlug: cat?.slug ?? "",
+            description: p.description,
+            budget_min: p.budget_min,
+            budget_max: p.budget_max,
+          };
+        })
+    : [];
+
+  const canBid = job.is_multi_part
+    ? matchingPartsForWizard.length > 0
+    : !hasAnyBid;
 
   // Check bookmark status
   const { data: bookmark } = await supabase
@@ -354,30 +384,20 @@ export default async function JobDetailPage({
 
               <Separator />
 
-              {isOwnJob ? (
-                <p className="text-sm text-dim text-center py-2">
-                  Dette er ditt eget oppdrag
-                </p>
-              ) : existingConversation ? (
-                <div className="space-y-2">
-                  <Button asChild className="w-full">
-                    <Link href={`/meldinger/${existingConversation.id}`}>
-                      <MessageSquare className="mr-2 h-4 w-4" />
-                      Send melding
-                    </Link>
-                  </Button>
-                  <p className="text-xs text-dim text-center">
-                    Send melding for å snakke om bud
-                  </p>
-                </div>
-              ) : (
-                <div className="space-y-2">
-                  <AskQuestionButton jobId={job.id} />
-                  <p className="text-xs text-dim text-center">
-                    Send melding for å snakke om bud
-                  </p>
-                </div>
-              )}
+              <BidCtaSection
+                job={{
+                  id: job.id,
+                  title: job.title,
+                  budget_min: job.budget_min,
+                  budget_max: job.budget_max,
+                  is_multi_part: job.is_multi_part,
+                }}
+                matchingParts={matchingPartsForWizard}
+                canBid={canBid}
+                hasAnyBid={hasAnyBid}
+                isOwnJob={isOwnJob}
+                existingConversationId={existingConversation?.id ?? null}
+              />
             </CardContent>
           </Card>
         </div>
