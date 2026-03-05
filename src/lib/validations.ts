@@ -61,6 +61,18 @@ export const bidSchema = z.object({
   estimated_days: z.coerce.number().min(1, "Estimert tid må være minst 1 dag").optional(),
 });
 
+export const wizardBidSchema = z.object({
+  jobId: z.string().uuid("Ugyldig jobb-ID"),
+  bids: z.array(z.object({
+    jobPartId: z.string().uuid("Ugyldig deljobb-ID").optional(),
+    amount: z.coerce.number().min(1, "Beløp må være minst 1 kr"),
+    description: z.string().min(10, "Beskrivelse må være minst 10 tegn").max(1000, "Beskrivelse kan ikke være lengre enn 1000 tegn"),
+    estimatedDays: z.coerce.number().min(1, "Estimert tid må være minst 1 dag").optional(),
+  })).min(1, "Minst ett anbud er påkrevd"),
+});
+
+export type WizardBidInput = z.infer<typeof wizardBidSchema>;
+
 export const reviewSchema = z.object({
   rating: z.coerce.number().min(1, "Rating må være mellom 1 og 5").max(5, "Rating må være mellom 1 og 5"),
   comment: z.string().max(1000, "Kommentar kan ikke være lengre enn 1000 tegn").optional(),

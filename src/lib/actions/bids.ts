@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
-import { bidSchema } from "@/lib/validations";
+import { bidSchema, wizardBidSchema } from "@/lib/validations";
 
 export async function submitBid(jobId: string, formData: FormData, jobPartId?: string) {
   const supabase = await createClient();
@@ -464,4 +464,245 @@ export async function submitBidFromChat(input: {
 
   revalidatePath("/meldinger", "layout");
   return { success: true };
+}
+
+export async function submitWizardBid(input: {
+  jobId: string;
+  bids: Array<{
+    jobPartId?: string;
+    amount: number;
+    description: string;
+    estimatedDays?: number;
+  }>;
+}) {
+  const supabase = await createClient();
+  if (!supabase) return { error: "Ikke autentisert" };
+
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user) return { error: "Ikke autentisert" };
+
+  // Validate input
+  const parsed = wizardBidSchema.safeParse(input);
+  if (!parsed.success) {
+    return { error: parsed.error.issues[0].message };
+  }
+
+  const { jobId, bids } = parsed.data;
+
+  // Get business for current user
+  const { data: business } = await supabase
+    .from("businesses")
+    .select("id")
+    .eq("profile_id", user.id)
+    .single();
+
+  if (!business) return { error: "Ingen bedriftsprofil funnet" };
+
+  // Verify job exists and is open
+  const { data: job } = await supabase
+    .from("jobs")
+    .select("id, status, consumer_id, is_multi_part")
+    .eq("id", jobId)
+    .single();
+
+  if (!job) return { error: "Oppdraget finnes ikke" };
+  if (job.status !== "open" && job.status !== "in_progress") {
+    return { error: "Oppdraget er ikke lenger åpent for anbud" };
+  }
+
+  // For multi-part bids, validate each part
+  for (const bid of bids) {
+    if (bid.jobPartId) {
+      // Verify part belongs to job and is open
+      const { data: part } = await supabase
+        .from("job_parts")
+        .select("id, status, category_id")
+        .eq("id", bid.jobPartId)
+        .eq("job_id", jobId)
+        .single();
+
+      if (!part) return { error: "Deljobben finnes ikke" };
+      if (part.status !== "open") {
+        return { error: "Denne deljobben er ikke lenger åpen for anbud" };
+      }
+
+      // Category restriction: business must have matching category
+      const { data: catMatch } = await supabase
+        .from("business_categories")
+        .select("category_id")
+        .eq("business_id", business.id)
+        .eq("category_id", part.category_id)
+        .maybeSingle();
+
+      if (!catMatch) {
+        return { error: "Ditt fagområde dekker ikke denne deljobben" };
+      }
+
+      // Check for duplicate bid on this part
+      const { data: existingBid } = await supabase
+        .from("bids")
+        .select("id")
+        .eq("job_id", jobId)
+        .eq("business_id", business.id)
+        .eq("job_part_id", bid.jobPartId)
+        .maybeSingle();
+
+      if (existingBid) {
+        return { error: "Du har allerede gitt anbud på denne deljobben" };
+      }
+    } else {
+      // Non-part bid: check for duplicate
+      const { data: existingBid } = await supabase
+        .from("bids")
+        .select("id")
+        .eq("job_id", jobId)
+        .eq("business_id", business.id)
+        .is("job_part_id", null)
+        .maybeSingle();
+
+      if (existingBid) {
+        return { error: "Du har allerede gitt anbud på denne jobben" };
+      }
+    }
+  }
+
+  // Build bid rows for batch insert
+  const bidRows = bids.map((bid) => ({
+    job_id: jobId,
+    job_part_id: bid.jobPartId ?? null,
+    business_id: business.id,
+    amount: bid.amount,
+    description: bid.description,
+    estimated_days: bid.estimatedDays ?? null,
+  }));
+
+  // Insert all bids at once
+  const { data: insertedBids, error: insertError } = await supabase
+    .from("bids")
+    .insert(bidRows)
+    .select("id, job_part_id, amount, description, estimated_days");
+
+  if (insertError || !insertedBids) {
+    console.error("submitWizardBid insert error:", insertError);
+    return { error: "Kunne ikke sende anbud. Prøv igjen." };
+  }
+
+  // Find or create conversation
+  let conversationId: string | null = null;
+  try {
+    const { data: existingConv } = await supabase
+      .from("conversations")
+      .select("id")
+      .eq("job_id", jobId)
+      .eq("consumer_id", job.consumer_id)
+      .eq("business_id", business.id)
+      .maybeSingle();
+
+    if (existingConv) {
+      conversationId = existingConv.id;
+    } else {
+      const { data: newConv } = await supabase
+        .from("conversations")
+        .insert({
+          job_id: jobId,
+          consumer_id: job.consumer_id,
+          business_id: business.id,
+        })
+        .select("id")
+        .single();
+      conversationId = newConv?.id ?? null;
+    }
+
+    if (conversationId) {
+      // If multiple bids, insert a bid_summary message
+      if (insertedBids.length > 1) {
+        // Fetch category names for each part
+        const partIds = insertedBids
+          .map((b) => b.job_part_id)
+          .filter((id): id is string => id !== null);
+
+        let partCategoryMap: Record<string, string> = {};
+        if (partIds.length > 0) {
+          const { data: parts } = await supabase
+            .from("job_parts")
+            .select("id, category_id, categories!job_parts_category_id_fkey(name)")
+            .in("id", partIds);
+
+          if (parts) {
+            for (const part of parts) {
+              const cat = part.categories as unknown as { name: string } | null;
+              partCategoryMap[part.id] = cat?.name ?? "Ukjent kategori";
+            }
+          }
+        }
+
+        const totalAmount = insertedBids.reduce((sum, b) => sum + b.amount, 0);
+        const bidSummaryContent = JSON.stringify({
+          totalAmount,
+          bidCount: insertedBids.length,
+          bids: insertedBids.map((b) => ({
+            partName: b.job_part_id
+              ? partCategoryMap[b.job_part_id] ?? "Ukjent kategori"
+              : "Hovedjobb",
+            amount: b.amount,
+          })),
+        });
+
+        await supabase.from("messages").insert({
+          conversation_id: conversationId,
+          sender_id: user.id,
+          content: bidSummaryContent,
+          message_type: "bid_summary",
+        });
+      }
+
+      // Insert individual bid messages
+      // Fetch category names for parts if not already fetched
+      let partCategoryNames: Record<string, string> = {};
+      const allPartIds = insertedBids
+        .map((b) => b.job_part_id)
+        .filter((id): id is string => id !== null);
+
+      if (allPartIds.length > 0) {
+        const { data: parts } = await supabase
+          .from("job_parts")
+          .select("id, category_id, categories!job_parts_category_id_fkey(name)")
+          .in("id", allPartIds);
+
+        if (parts) {
+          for (const part of parts) {
+            const cat = part.categories as unknown as { name: string } | null;
+            partCategoryNames[part.id] = cat?.name ?? "Ukjent kategori";
+          }
+        }
+      }
+
+      const bidMessages = insertedBids.map((b) => ({
+        conversation_id: conversationId!,
+        sender_id: user.id,
+        content: JSON.stringify({
+          bidId: b.id,
+          amount: b.amount,
+          estimatedDays: b.estimated_days ?? null,
+          description: b.description,
+          partCategoryName: b.job_part_id
+            ? partCategoryNames[b.job_part_id] ?? "Ukjent kategori"
+            : null,
+        }),
+        message_type: "bid",
+      }));
+
+      await supabase.from("messages").insert(bidMessages);
+    }
+  } catch (convError) {
+    console.error("submitWizardBid conversation error:", convError);
+  }
+
+  revalidatePath(`/finn-jobber/${jobId}`);
+  revalidatePath("/mine-anbud");
+  revalidatePath("/meldinger");
+  revalidatePath("/dashboard");
+  return { success: true, conversationId };
 }
