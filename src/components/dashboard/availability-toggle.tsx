@@ -16,19 +16,19 @@ const STATUS_OPTIONS = [
     value: "available",
     label: "Tilgjengelig",
     description: "Synlig for nye oppdrag",
-    color: "bg-emerald-500",
+    color: "bg-navy-600",
   },
   {
     value: "busy",
     label: "Opptatt",
     description: "Tar ikke nye oppdrag nå",
-    color: "bg-amber-500",
+    color: "bg-coral-500",
   },
   {
     value: "unavailable",
     label: "Utilgjengelig",
     description: "Skjult fra søk",
-    color: "bg-red-500",
+    color: "bg-destructive",
   },
 ] as const;
 
@@ -60,12 +60,12 @@ export function AvailabilityToggle({
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
-        className="flex items-center gap-2 rounded-md px-3 py-1.5 text-sm hover:bg-secondary transition-colors outline-none w-full"
+        className="flex items-center gap-2 rounded-md px-3 py-1.5 text-sm hover:bg-navy-100 transition-colors outline-none w-full"
         disabled={isPending}
       >
         <span className={`h-2 w-2 rounded-full ${current.color}`} />
         <span className="font-medium">{current.label}</span>
-        <ChevronDown className="ml-auto h-3.5 w-3.5 text-muted-foreground" />
+        <ChevronDown className="ml-auto h-3.5 w-3.5 text-dim" />
       </DropdownMenuTrigger>
       <DropdownMenuContent align="start" className="w-64">
         {STATUS_OPTIONS.map((option) => (
@@ -79,7 +79,7 @@ export function AvailabilityToggle({
             />
             <div>
               <div className="font-medium">{option.label}</div>
-              <div className="text-xs text-muted-foreground">
+              <div className="text-xs text-dim">
                 {option.description}
               </div>
             </div>

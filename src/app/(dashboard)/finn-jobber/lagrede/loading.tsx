@@ -2,7 +2,7 @@ import { JobGridSkeleton } from "@/components/jobs/job-card-skeleton";
 
 function Skeleton({ className }: { className?: string }) {
   return (
-    <div className={`animate-pulse rounded-md bg-muted ${className ?? ""}`} />
+    <div className={`animate-pulse rounded-md bg-navy-100 ${className ?? ""}`} />
   );
 }
 

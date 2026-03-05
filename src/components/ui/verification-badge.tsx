@@ -5,20 +5,20 @@ const CONFIG = {
   verified: {
     icon: ShieldCheck,
     label: "Verifisert bedrift",
-    className: "bg-emerald-50 text-emerald-700 border-emerald-200",
-    iconClassName: "text-emerald-600",
+    className: "bg-navy-50 text-navy-700 border-navy-200",
+    iconClassName: "text-navy-600",
   },
   pending: {
     icon: Clock,
     label: "Venter på verifisering",
-    className: "bg-amber-50 text-amber-700 border-amber-200",
-    iconClassName: "text-amber-500",
+    className: "bg-coral-50 text-coral-700 border-coral-200",
+    iconClassName: "text-coral-600",
   },
   rejected: {
     icon: ShieldX,
     label: "Verifisering avvist",
-    className: "bg-red-50 text-red-700 border-red-200",
-    iconClassName: "text-red-500",
+    className: "bg-coral-50 text-coral-700 border-coral-200",
+    iconClassName: "text-coral-600",
   },
 } as const;
 
@@ -47,7 +47,7 @@ export function VerificationBadge({
 
   return (
     <div
-      className={`flex items-center gap-2 rounded-lg border px-3 py-2 text-sm font-medium ${config.className}`}
+      className={`flex items-center gap-2 rounded-[10px] border px-3 py-2 text-sm font-medium ${config.className}`}
     >
       <Icon className={`h-4 w-4 ${config.iconClassName}`} />
       {config.label}

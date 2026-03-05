@@ -1,6 +1,6 @@
 function Skeleton({ className }: { className?: string }) {
   return (
-    <div className={`animate-pulse rounded-md bg-muted ${className ?? ""}`} />
+    <div className={`animate-pulse rounded-md bg-navy-100 ${className ?? ""}`} />
   );
 }
 
@@ -34,8 +34,8 @@ export default function JobDetailLoading() {
         </div>
 
         <div className="w-full lg:w-80 xl:w-96 space-y-4">
-          <Skeleton className="h-24 rounded-xl" />
-          <Skeleton className="h-48 rounded-xl" />
+          <Skeleton className="h-24 rounded-[14px]" />
+          <Skeleton className="h-48 rounded-[14px]" />
         </div>
       </div>
     </div>

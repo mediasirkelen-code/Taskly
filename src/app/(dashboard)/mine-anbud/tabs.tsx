@@ -31,7 +31,7 @@ export function MineAnbudTabs({
   };
 
   return (
-    <div className="flex gap-1 rounded-lg bg-muted p-1">
+    <div className="flex gap-1 rounded-lg bg-navy-100 p-[3px]">
       {TAB_OPTIONS.map((tab) => {
         const count = counts[tab.value as keyof typeof counts];
         return (
@@ -39,10 +39,10 @@ export function MineAnbudTabs({
             key={tab.value}
             onClick={() => handleTabChange(tab.value)}
             className={cn(
-              "flex items-center gap-1.5 rounded-md px-3 py-1.5 text-sm font-medium transition-colors",
+              "flex items-center gap-1.5 rounded-[6px] px-3 py-1.5 text-sm font-medium transition-colors",
               activeStatus === tab.value
-                ? "bg-background text-foreground shadow-sm"
-                : "text-muted-foreground hover:text-foreground"
+                ? "bg-page text-ink shadow-sm"
+                : "text-dim hover:text-ink"
             )}
           >
             {tab.label}
@@ -51,8 +51,8 @@ export function MineAnbudTabs({
                 className={cn(
                   "rounded-full px-1.5 py-0.5 text-xs",
                   activeStatus === tab.value
-                    ? "bg-primary/10 text-primary"
-                    : "bg-muted-foreground/10"
+                    ? "bg-navy-600/10 text-navy-600"
+                    : "bg-navy-100"
                 )}
               >
                 {count}

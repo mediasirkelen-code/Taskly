@@ -68,11 +68,11 @@ export function ReviewSection({
           <h3 className="text-lg font-semibold">Din vurdering</h3>
           <StarRating rating={submitted.rating} readonly size="md" />
           {submitted.comment && (
-            <p className="text-muted-foreground whitespace-pre-wrap">
+            <p className="text-dim whitespace-pre-wrap">
               {submitted.comment}
             </p>
           )}
-          <p className="text-xs text-muted-foreground">
+          <p className="text-xs text-dim">
             {new Date(submitted.created_at).toLocaleDateString("nb-NO", {
               day: "numeric",
               month: "long",
@@ -85,11 +85,11 @@ export function ReviewSection({
   }
 
   return (
-    <Card className="p-0 border-slate-200 bg-slate-50">
+    <Card className="p-0 border-sandstone bg-navy-50">
       <CardContent className="p-5 space-y-4">
         <div>
           <h3 className="text-lg font-semibold">Gi en vurdering</h3>
-          <p className="text-sm text-muted-foreground">
+          <p className="text-sm text-dim">
             Hvordan var opplevelsen med {businessName}?
           </p>
         </div>

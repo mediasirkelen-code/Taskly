@@ -88,13 +88,13 @@ export default async function SavedJobsPage() {
       <div className="flex items-center gap-3">
         <Link
           href="/finn-jobber"
-          className="text-muted-foreground hover:text-foreground transition-colors"
+          className="text-dim hover:text-ink transition-colors"
         >
           <ArrowLeft className="h-5 w-5" />
         </Link>
         <div>
           <h1 className="text-2xl font-bold">Lagrede jobber</h1>
-          <p className="text-sm text-muted-foreground">
+          <p className="text-sm text-dim">
             {jobs.length} lagrede oppdrag
           </p>
         </div>
@@ -103,12 +103,12 @@ export default async function SavedJobsPage() {
       {jobs.length > 0 ? (
         <JobGrid jobs={jobs} />
       ) : (
-        <div className="rounded-2xl border border-dashed p-12 text-center">
-          <Bookmark className="mx-auto h-12 w-12 text-muted-foreground/50" />
+        <div className="rounded-[14px] border border-dashed p-12 text-center">
+          <Bookmark className="mx-auto h-12 w-12 text-dim/50" />
           <h3 className="mt-4 text-lg font-semibold">
             Ingen lagrede oppdrag
           </h3>
-          <p className="mt-1 text-sm text-muted-foreground">
+          <p className="mt-1 text-sm text-dim">
             Klikk på bokmerke-ikonet på en jobb for å lagre den her.
           </p>
           <Button asChild className="mt-4">

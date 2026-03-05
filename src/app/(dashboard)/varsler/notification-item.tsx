@@ -32,38 +32,38 @@ const ICON_MAP: Record<
 > = {
   new_bid: {
     icon: Gavel,
-    bgClass: "bg-slate-50",
-    textClass: "text-slate-600",
+    bgClass: "bg-navy-50",
+    textClass: "text-navy-600",
   },
   message: {
     icon: MessageSquare,
-    bgClass: "bg-slate-50",
-    textClass: "text-slate-600",
+    bgClass: "bg-navy-50",
+    textClass: "text-navy-600",
   },
   bid_accepted: {
     icon: CheckCircle,
-    bgClass: "bg-green-50",
-    textClass: "text-green-600",
+    bgClass: "bg-navy-100",
+    textClass: "text-navy-600",
   },
   review: {
     icon: Star,
-    bgClass: "bg-amber-50",
-    textClass: "text-amber-600",
+    bgClass: "bg-coral-50",
+    textClass: "text-coral-700",
   },
   payment: {
     icon: CreditCard,
-    bgClass: "bg-emerald-50",
-    textClass: "text-emerald-600",
+    bgClass: "bg-navy-100",
+    textClass: "text-navy-600",
   },
   job_match: {
     icon: Sparkles,
-    bgClass: "bg-purple-50",
-    textClass: "text-purple-600",
+    bgClass: "bg-coral-100",
+    textClass: "text-coral-700",
   },
   verification: {
     icon: ShieldCheck,
-    bgClass: "bg-sky-50",
-    textClass: "text-sky-600",
+    bgClass: "bg-navy-50",
+    textClass: "text-navy-600",
   },
 };
 
@@ -138,16 +138,16 @@ export function NotificationItem({
       onClick={handleClick}
       disabled={isPending}
       className={cn(
-        "group flex w-full items-start gap-3.5 rounded-lg px-4 py-3.5 text-left transition-colors",
+        "group flex w-full items-start gap-3.5 rounded-[10px] px-4 py-3.5 text-left transition-colors",
         isUnread
-          ? "bg-primary/[0.04] hover:bg-primary/[0.07]"
-          : "hover:bg-background"
+          ? "bg-navy-600/[0.04] hover:bg-navy-600/[0.07]"
+          : "hover:bg-page"
       )}
     >
       {/* Icon */}
       <div
         className={cn(
-          "mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg",
+          "mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px]",
           bgClass
         )}
       >
@@ -161,8 +161,8 @@ export function NotificationItem({
             className={cn(
               "text-sm leading-snug",
               isUnread
-                ? "font-semibold text-foreground"
-                : "font-normal text-foreground/80"
+                ? "font-semibold text-ink"
+                : "font-normal text-ink/80"
             )}
           >
             {notification.title}
@@ -170,19 +170,19 @@ export function NotificationItem({
           <div className="flex shrink-0 items-center gap-2 pt-0.5">
             <span
               className={cn(
-                "text-xs text-muted-foreground",
+                "text-xs text-dim",
                 isUnread && "font-medium"
               )}
             >
               {formatTimeAgo(notification.created_at)}
             </span>
             {isUnread && (
-              <span className="h-2 w-2 rounded-full bg-primary" />
+              <span className="h-2 w-2 rounded-full bg-navy-600" />
             )}
           </div>
         </div>
         {notification.body && (
-          <p className="mt-0.5 line-clamp-1 text-[13px] leading-relaxed text-muted-foreground">
+          <p className="mt-0.5 line-clamp-1 text-[13px] leading-relaxed text-dim">
             {notification.body}
           </p>
         )}

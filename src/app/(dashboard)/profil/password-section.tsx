@@ -65,7 +65,7 @@ export function PasswordSection() {
           aria-invalid={!!errors.password}
         />
         {errors.password && (
-          <p className="text-xs text-destructive">{errors.password}</p>
+          <p className="text-xs text-coral-700">{errors.password}</p>
         )}
       </div>
 
@@ -80,7 +80,7 @@ export function PasswordSection() {
           aria-invalid={!!errors.confirmPassword}
         />
         {errors.confirmPassword && (
-          <p className="text-xs text-destructive">{errors.confirmPassword}</p>
+          <p className="text-xs text-coral-700">{errors.confirmPassword}</p>
         )}
       </div>
 

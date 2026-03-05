@@ -14,13 +14,14 @@ type BidCardProps = {
   status: string;
   isOwn: boolean;
   conversationId: string;
+  partCategoryName?: string;
 };
 
 const statusConfig: Record<string, { label: string; className: string }> = {
-  pending: { label: "Venter", className: "bg-amber-100 text-amber-800" },
-  accepted: { label: "Akseptert", className: "bg-emerald-100 text-emerald-800" },
-  rejected: { label: "Avslått", className: "bg-red-100 text-red-800" },
-  withdrawn: { label: "Trukket", className: "bg-muted text-muted-foreground" },
+  pending: { label: "Venter", className: "bg-coral-100 text-coral-700" },
+  accepted: { label: "Akseptert", className: "bg-navy-100 text-navy-800" },
+  rejected: { label: "Avslått", className: "bg-coral-100 text-coral-700" },
+  withdrawn: { label: "Trukket", className: "bg-navy-100 text-dim" },
 };
 
 export function BidCard({
@@ -30,6 +31,7 @@ export function BidCard({
   description,
   status,
   isOwn,
+  partCategoryName,
 }: BidCardProps) {
   const [isPending, startTransition] = useTransition();
   const config = statusConfig[status] ?? statusConfig.pending;
@@ -47,11 +49,11 @@ export function BidCard({
   }
 
   return (
-    <div className="my-1 max-w-sm rounded-xl border bg-background p-4 shadow-sm">
+    <div className="my-1 max-w-sm rounded-[14px] border bg-page p-4 shadow-sm">
       {/* Header */}
       <div className="flex items-center justify-between gap-2">
-        <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
-          Anbud
+        <p className="text-xs font-medium uppercase tracking-wide text-dim">
+          {partCategoryName ? `Anbud — ${partCategoryName}` : "Anbud"}
         </p>
         <span
           className={cn(
@@ -68,7 +70,7 @@ export function BidCard({
 
       {/* Estimated days */}
       {estimatedDays && (
-        <div className="mt-1 flex items-center gap-1.5 text-sm text-muted-foreground">
+        <div className="mt-1 flex items-center gap-1.5 text-sm text-dim">
           <Calendar className="h-3.5 w-3.5" />
           <span>Estimert {estimatedDays} dager</span>
         </div>
@@ -76,7 +78,7 @@ export function BidCard({
 
       {/* Description */}
       {description && (
-        <p className="mt-2 text-sm text-muted-foreground line-clamp-3">
+        <p className="mt-2 text-sm text-dim line-clamp-3">
           {description}
         </p>
       )}

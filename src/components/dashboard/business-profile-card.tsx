@@ -37,7 +37,7 @@ export function BusinessProfileCard({
   const completeness = business.completeness ?? 100;
 
   return (
-    <Card className="p-0">
+    <Card className="border-sandstone p-0">
       <CardContent className="p-5">
         <div className="flex items-start gap-4">
           <Avatar className="h-14 w-14">
@@ -49,8 +49,8 @@ export function BusinessProfileCard({
           <div className="min-w-0 flex-1">
             <h3 className="truncate font-semibold">{business.company_name}</h3>
             {business.total_reviews > 0 && (
-              <div className="mt-0.5 flex items-center gap-1 text-sm text-muted-foreground">
-                <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
+              <div className="mt-0.5 flex items-center gap-1 text-sm text-dim">
+                <Star className="h-3.5 w-3.5 fill-coral-500 text-coral-500" />
                 <span>{Number(business.avg_rating).toFixed(1)}</span>
                 <span>({business.total_reviews})</span>
               </div>
@@ -67,7 +67,7 @@ export function BusinessProfileCard({
         {verificationStatus === "none" && (
           <Link
             href="/profil"
-            className="mt-3 block rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs font-medium text-amber-700 hover:bg-amber-100 transition-colors"
+            className="mt-3 block rounded-[10px] border border-coral-200 bg-coral-50 px-3 py-2 text-xs font-medium text-coral-700 hover:bg-coral-100 transition-colors"
           >
             Legg til org.nr. for å bli verifisert
           </Link>
@@ -75,7 +75,7 @@ export function BusinessProfileCard({
 
         {/* Stats mini-row */}
         {(business.jobs_completed !== undefined || business.avg_response_hours !== undefined) && (
-          <div className="mt-3 flex items-center gap-4 text-xs text-muted-foreground">
+          <div className="mt-3 flex items-center gap-4 text-xs text-dim">
             {business.jobs_completed !== undefined && business.jobs_completed > 0 && (
               <span className="flex items-center gap-1">
                 <Briefcase className="h-3.5 w-3.5" />
@@ -95,14 +95,14 @@ export function BusinessProfileCard({
         {completeness < 100 && (
           <div className="mt-3">
             <div className="flex items-center justify-between text-xs">
-              <span className="text-muted-foreground">Profil {completeness}% komplett</span>
-              <Link href="/profil" className="text-primary hover:underline">
+              <span className="text-dim">Profil {completeness}% komplett</span>
+              <Link href="/profil" className="text-navy-600 hover:underline">
                 Fullfør
               </Link>
             </div>
-            <div className="mt-1.5 h-1.5 rounded-full bg-muted">
+            <div className="mt-1.5 h-1.5 rounded-full bg-navy-100">
               <div
-                className="h-full rounded-full bg-primary transition-all"
+                className="h-full rounded-full bg-navy-600 transition-all"
                 style={{ width: `${completeness}%` }}
               />
             </div>
@@ -124,7 +124,7 @@ export function BusinessProfileCard({
         <div className="mt-4 flex items-center gap-4">
           <Link
             href="/profil"
-            className="flex items-center gap-1.5 text-sm text-primary hover:underline"
+            className="flex items-center gap-1.5 text-sm text-navy-600 hover:underline"
           >
             <Pencil className="h-3.5 w-3.5" />
             Rediger profil
@@ -132,7 +132,7 @@ export function BusinessProfileCard({
           {business.slug && (
             <Link
               href={`/bedrift/${business.slug}`}
-              className="flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors"
+              className="flex items-center gap-1.5 text-sm text-dim hover:text-ink transition-colors"
             >
               <ExternalLink className="h-3.5 w-3.5" />
               Se offentlig profil

@@ -28,16 +28,16 @@ export function SidebarNav({ items }: { items: NavItem[] }) {
             key={href}
             href={href}
             className={cn(
-              "flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium transition-colors",
+              "flex items-center gap-2.5 rounded-[10px] px-3 py-2 text-sm transition-colors",
               isActive
-                ? "bg-primary/8 text-primary"
-                : "text-muted-foreground hover:bg-secondary hover:text-foreground"
+                ? "bg-navy-600/8 text-navy-600 font-semibold"
+                : "text-dim hover:bg-navy-100 hover:text-ink"
             )}
           >
             <Icon className="h-4 w-4 shrink-0" />
             {label}
             {badge !== undefined && badge > 0 && (
-              <span className="ml-auto flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1.5 text-[11px] font-semibold leading-none text-primary-foreground">
+              <span className="ml-auto flex h-5 min-w-5 items-center justify-center rounded-full bg-navy-600 px-1.5 text-[11px] font-semibold leading-none text-white">
                 {badge > 99 ? "99+" : badge}
               </span>
             )}

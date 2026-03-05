@@ -170,10 +170,10 @@ export function ImageUploadZone({
           onDragLeave={handleDragLeave}
           onDrop={handleDrop}
           className={cn(
-            "flex flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed p-6 text-center transition-colors cursor-pointer",
+            "flex flex-col items-center justify-center gap-2 rounded-[14px] border-2 border-dashed p-6 text-center transition-colors cursor-pointer",
             isDragging
-              ? "border-primary bg-slate-50"
-              : "border-muted bg-background hover:border-primary/40 hover:bg-slate-50/50",
+              ? "border-navy-600 bg-navy-50"
+              : "border-navy-100 bg-page hover:border-navy-600/40 hover:bg-navy-50/50",
             isUploading && "pointer-events-none opacity-60"
           )}
         >
@@ -188,17 +188,17 @@ export function ImageUploadZone({
 
           {isUploading ? (
             <>
-              <Loader2 className="h-8 w-8 animate-spin text-primary" />
-              <p className="text-sm text-muted-foreground">Laster opp...</p>
+              <Loader2 className="h-8 w-8 animate-spin text-navy-600" />
+              <p className="text-sm text-dim">Laster opp...</p>
             </>
           ) : (
             <>
-              <Upload className="h-8 w-8 text-muted-foreground" />
+              <Upload className="h-8 w-8 text-dim" />
               <div>
-                <p className="text-sm font-medium text-foreground">
+                <p className="text-sm font-medium text-ink">
                   Dra og slipp bilder her
                 </p>
-                <p className="text-xs text-muted-foreground mt-1">
+                <p className="text-xs text-dim mt-1">
                   eller klikk for å velge filer (JPEG, PNG, WebP, maks 5MB)
                 </p>
               </div>
@@ -208,7 +208,7 @@ export function ImageUploadZone({
       )}
 
       {/* Count indicator */}
-      <p className="text-xs text-muted-foreground">
+      <p className="text-xs text-dim">
         {images.length}/{maxImages} bilder
       </p>
 
@@ -218,7 +218,7 @@ export function ImageUploadZone({
           {images.map((img, index) => (
             <div
               key={img.storagePath}
-              className="group relative aspect-square overflow-hidden rounded-lg border border-muted bg-background"
+              className="group relative aspect-square overflow-hidden rounded-lg border border-navy-100 bg-page"
             >
               <Image
                 src={img.previewUrl}
@@ -245,9 +245,9 @@ export function ImageUploadZone({
             Array.from({ length: maxImages - images.length }).map((_, i) => (
               <div
                 key={`placeholder-${i}`}
-                className="flex aspect-square items-center justify-center rounded-lg border border-dashed border-muted bg-background/50"
+                className="flex aspect-square items-center justify-center rounded-lg border border-dashed border-navy-100 bg-page/50"
               >
-                <ImageIcon className="h-5 w-5 text-muted" />
+                <ImageIcon className="h-5 w-5 text-navy-100" />
               </div>
             ))}
         </div>

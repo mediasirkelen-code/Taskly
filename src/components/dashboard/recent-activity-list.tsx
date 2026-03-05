@@ -11,23 +11,23 @@ type ActivityItem = {
 export function RecentActivityList({ items }: { items: ActivityItem[] }) {
   if (!items.length) {
     return (
-      <Card className="p-0">
+      <Card className="border-sandstone p-0">
         <CardHeader className="p-5 pb-3">
-          <CardTitle className="text-sm font-medium text-muted-foreground">
+          <CardTitle className="text-sm font-medium text-dim">
             Nylig aktivitet
           </CardTitle>
         </CardHeader>
         <CardContent className="px-5 pb-5">
-          <p className="text-sm text-muted-foreground">Ingen aktivitet ennå</p>
+          <p className="text-sm text-dim">Ingen aktivitet ennå</p>
         </CardContent>
       </Card>
     );
   }
 
   return (
-    <Card className="p-0">
+    <Card className="border-sandstone p-0">
       <CardHeader className="p-5 pb-3">
-        <CardTitle className="text-sm font-medium text-muted-foreground">
+        <CardTitle className="text-sm font-medium text-dim">
           Nylig aktivitet
         </CardTitle>
       </CardHeader>
@@ -53,7 +53,7 @@ export function RecentActivityList({ items }: { items: ActivityItem[] }) {
                   <p className="truncate text-sm font-medium">
                     {item.consumer_name || "Ukjent bruker"}
                   </p>
-                  <p className="text-xs text-muted-foreground">{item.action}</p>
+                  <p className="text-xs text-dim">{item.action}</p>
                 </div>
               </li>
             );

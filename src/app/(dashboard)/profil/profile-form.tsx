@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
+import { useRouter } from "next/navigation";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
@@ -60,6 +61,7 @@ export function ProfileForm({
   business,
   businessCategories = [],
 }: ProfileFormProps) {
+  const router = useRouter();
   const isBusiness = !!business;
 
   // Personal info state
@@ -144,6 +146,7 @@ export function ProfileForm({
         return;
       }
       toast.success("Profil oppdatert!");
+      router.refresh();
     } finally {
       setSavingPersonal(false);
     }
@@ -186,6 +189,7 @@ export function ProfileForm({
         return;
       }
       toast.success("Bedriftsprofil oppdatert!");
+      router.refresh();
     } finally {
       setSavingBusiness(false);
     }
@@ -221,7 +225,7 @@ export function ProfileForm({
             disabled
             className="opacity-60"
           />
-          <p className="text-xs text-muted-foreground">
+          <p className="text-xs text-dim">
             E-postadressen kan ikke endres.
           </p>
         </div>
@@ -285,21 +289,21 @@ export function ProfileForm({
                 inputMode="numeric"
               />
               {brregLooking && (
-                <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
+                <p className="flex items-center gap-1.5 text-xs text-dim">
                   <Loader2 className="size-3.5 animate-spin" />
                   Sjekker i Brønnøysundregistrene...
                 </p>
               )}
               {brregError && (
-                <p className="text-xs text-destructive">{brregError}</p>
+                <p className="text-xs text-coral-700">{brregError}</p>
               )}
               {verificationStatus === "none" && !business.org_number && (
-                <div className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-700">
+                <div className="rounded-lg border border-coral-200 bg-coral-50 px-3 py-2 text-xs text-coral-700">
                   Legg til org.nr. for å øke tilliten og bli verifisert.
                 </div>
               )}
               {verificationStatus === "rejected" && business.rejection_reason && (
-                <div className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-700">
+                <div className="rounded-[10px] border border-coral-200 bg-coral-50 px-3 py-2 text-xs text-coral-700">
                   <p className="font-medium">Avvisningsgrunn:</p>
                   <p>{business.rejection_reason}</p>
                 </div>
@@ -315,7 +319,7 @@ export function ProfileForm({
                   className="opacity-70"
                 />
                 <div className="absolute right-3 top-1/2 -translate-y-1/2">
-                  <Lock className="size-4 text-muted-foreground" />
+                  <Lock className="size-4 text-dim" />
                 </div>
               </div>
               <div className="mt-1">
@@ -366,7 +370,7 @@ export function ProfileForm({
 
         {/* Search */}
         <div className="relative">
-          <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+          <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-dim" />
           <Input
             value={categorySearch}
             onChange={(e) => setCategorySearch(e.target.value)}
@@ -377,7 +381,7 @@ export function ProfileForm({
             <button
               type="button"
               onClick={() => setCategorySearch("")}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground cursor-pointer"
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-dim hover:text-ink cursor-pointer"
             >
               <X className="size-4" />
             </button>
@@ -396,7 +400,7 @@ export function ProfileForm({
                   key={slug}
                   type="button"
                   onClick={() => toggleCategory(slug)}
-                  className="inline-flex items-center gap-1 rounded-full bg-primary/10 px-2.5 py-1 text-xs font-medium text-primary transition-colors hover:bg-primary/20 cursor-pointer"
+                  className="inline-flex items-center gap-1 rounded-full bg-navy-600/10 px-2.5 py-1 text-xs font-medium text-navy-600 transition-colors hover:bg-navy-600/20 cursor-pointer"
                 >
                   {cat?.name}
                   <X className="size-3" />
@@ -414,29 +418,29 @@ export function ProfileForm({
             return (
               <div
                 key={group.title}
-                className="overflow-hidden rounded-xl border border-muted bg-white transition-shadow hover:shadow-sm"
+                className="overflow-hidden rounded-[14px] border border-navy-100 bg-white transition-shadow hover:shadow-sm"
               >
                 <button
                   type="button"
                   onClick={() => toggleGroup(group.title)}
-                  className="flex w-full items-center justify-between px-4 py-3 text-left transition-colors hover:bg-background cursor-pointer"
+                  className="flex w-full items-center justify-between px-4 py-3 text-left transition-colors hover:bg-page cursor-pointer"
                 >
                   <div className="flex items-center gap-3">
-                    <span className="text-sm font-semibold text-foreground">
+                    <span className="text-sm font-semibold text-ink">
                       {group.title}
                     </span>
                     {selectedCount > 0 && (
-                      <span className="flex size-5 items-center justify-center rounded-full bg-primary text-[10px] font-bold text-white">
+                      <span className="flex size-5 items-center justify-center rounded-full bg-navy-600 text-[10px] font-bold text-white">
                         {selectedCount}
                       </span>
                     )}
                   </div>
                   <div className="flex items-center gap-2">
-                    <span className="text-xs text-muted-foreground">
+                    <span className="text-xs text-dim">
                       {group.items.length}
                     </span>
                     <ChevronDown
-                      className={`size-4 text-muted-foreground transition-transform duration-200 ${
+                      className={`size-4 text-dim transition-transform duration-200 ${
                         isExpanded ? "rotate-180" : ""
                       }`}
                     />
@@ -444,7 +448,7 @@ export function ProfileForm({
                 </button>
 
                 {isExpanded && (
-                  <div className="border-t border-muted bg-background/50 px-3 py-3">
+                  <div className="border-t border-navy-100 bg-page/50 px-3 py-3">
                     <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
                       {group.items.map((cat) => {
                         const isSelected = selectedCategories.includes(
@@ -457,8 +461,8 @@ export function ProfileForm({
                             onClick={() => toggleCategory(cat.slug)}
                             className={`group flex items-center gap-2.5 rounded-lg border-2 p-2.5 text-left transition-all cursor-pointer ${
                               isSelected
-                                ? "border-primary bg-slate-50 shadow-sm"
-                                : "border-transparent bg-white hover:border-muted hover:shadow-sm"
+                                ? "border-navy-600 bg-navy-50 shadow-sm"
+                                : "border-transparent bg-white hover:border-navy-100 hover:shadow-sm"
                             }`}
                           >
                             <CategoryIcon
@@ -470,14 +474,14 @@ export function ProfileForm({
                             <span
                               className={`text-xs font-medium leading-tight ${
                                 isSelected
-                                  ? "text-primary"
-                                  : "text-foreground"
+                                  ? "text-navy-600"
+                                  : "text-ink"
                               }`}
                             >
                               {cat.name}
                             </span>
                             {isSelected && (
-                              <Check className="ml-auto size-3.5 shrink-0 text-primary" />
+                              <Check className="ml-auto size-3.5 shrink-0 text-navy-600" />
                             )}
                           </button>
                         );
@@ -491,12 +495,12 @@ export function ProfileForm({
         </div>
 
         {filteredGroups.length === 0 && (
-          <p className="text-center text-sm text-muted-foreground">
+          <p className="text-center text-sm text-dim">
             Ingen tjenester matcher &ldquo;{categorySearch}&rdquo;
           </p>
         )}
 
-        <p className="text-xs text-muted-foreground">
+        <p className="text-xs text-dim">
           {selectedCategories.length === 0
             ? "Velg minst 1 tjeneste"
             : `${selectedCategories.length} tjeneste(r) valgt`}

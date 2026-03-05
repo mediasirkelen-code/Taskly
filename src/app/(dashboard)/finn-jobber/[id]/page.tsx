@@ -6,19 +6,19 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { BookmarkButton } from "@/components/jobs/bookmark-button";
-import { BidStatusBadge } from "@/components/jobs/bid-status-badge";
 import {
   MapPin,
   Calendar,
   Clock,
   Users,
   ArrowLeft,
+  MessageSquare,
+  Layers,
+  Lock,
 } from "lucide-react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { JobDetailBidSection } from "./bid-section";
 import { AskQuestionButton } from "./ask-question-button";
-import type { BidStatus } from "@/types/database";
 
 export async function generateMetadata({
   params,
@@ -62,6 +62,16 @@ export default async function JobDetailPage({
 
   if (!business) redirect("/registrer-bedrift");
 
+  // Fetch business categories for bid restriction on multi-part jobs
+  const { data: businessCategories } = await supabase
+    .from("business_categories")
+    .select("category_id")
+    .eq("business_id", business.id);
+
+  const businessCategoryIds = new Set(
+    (businessCategories ?? []).map((bc: { category_id: string }) => bc.category_id)
+  );
+
   // Fetch job with relations
   const { data: job } = await supabase
     .from("jobs")
@@ -69,7 +79,7 @@ export default async function JobDetailPage({
       `
       id, title, description, city, postal_code, address,
       budget_min, budget_max, deadline, status, created_at,
-      category_id,
+      category_id, is_multi_part,
       categories(name, slug),
       profiles!consumer_id(id, full_name, avatar_url, created_at),
       bids(count)
@@ -79,6 +89,28 @@ export default async function JobDetailPage({
     .single();
 
   if (!job) notFound();
+
+  // Fetch job parts if multi-part
+  let jobParts: Array<{
+    id: string;
+    category_id: string;
+    description: string;
+    budget_min: number | null;
+    budget_max: number | null;
+    status: string;
+    sort_order: number;
+    categories: { name: string; slug: string };
+  }> = [];
+
+  if (job.is_multi_part) {
+    const { data: parts } = await supabase
+      .from("job_parts")
+      .select("id, category_id, description, budget_min, budget_max, status, sort_order, categories(name, slug)")
+      .eq("job_id", id)
+      .order("sort_order");
+
+    jobParts = (parts ?? []) as typeof jobParts;
+  }
 
   // Fetch images
   const { data: images } = await supabase
@@ -152,7 +184,7 @@ export default async function JobDetailPage({
       {/* Back link */}
       <Link
         href="/finn-jobber"
-        className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors"
+        className="inline-flex items-center gap-1.5 text-sm text-dim hover:text-ink transition-colors"
       >
         <ArrowLeft className="h-4 w-4" />
         Tilbake til jobber
@@ -160,83 +192,133 @@ export default async function JobDetailPage({
 
       <div className="flex flex-col gap-6 lg:flex-row">
         {/* Main content */}
-        <div className="flex-1 min-w-0 space-y-6">
-          {/* Title + meta */}
-          <div>
-            <div className="flex items-start justify-between gap-4">
-              <h1 className="text-2xl font-bold">{job.title}</h1>
-              <BookmarkButton
-                jobId={job.id}
-                initialBookmarked={!!bookmark}
-              />
-            </div>
-            <div className="mt-2 flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
-              <span className="flex items-center gap-1">
-                <Calendar className="h-4 w-4" />
-                Lagt ut{" "}
-                {new Date(job.created_at).toLocaleDateString("nb-NO", {
-                  day: "numeric",
-                  month: "long",
-                  year: "numeric",
-                })}
-              </span>
-              {job.deadline && (
+        <Card className="flex-1 min-w-0 p-0">
+          <CardContent className="p-6 space-y-6">
+            {/* Title + meta */}
+            <div>
+              <div className="flex items-start justify-between gap-4">
+                <h1 className="text-2xl font-bold">{job.title}</h1>
+                <BookmarkButton
+                  jobId={job.id}
+                  initialBookmarked={!!bookmark}
+                />
+              </div>
+              <div className="mt-2 flex flex-wrap items-center gap-3 text-sm text-dim">
                 <span className="flex items-center gap-1">
-                  <Clock className="h-4 w-4" />
-                  Frist{" "}
-                  {new Date(job.deadline).toLocaleDateString("nb-NO", {
+                  <Calendar className="h-4 w-4" />
+                  Lagt ut{" "}
+                  {new Date(job.created_at).toLocaleDateString("nb-NO", {
                     day: "numeric",
                     month: "long",
+                    year: "numeric",
                   })}
                 </span>
-              )}
+                {job.deadline && (
+                  <span className="flex items-center gap-1">
+                    <Clock className="h-4 w-4" />
+                    Frist{" "}
+                    {new Date(job.deadline).toLocaleDateString("nb-NO", {
+                      day: "numeric",
+                      month: "long",
+                    })}
+                  </span>
+                )}
+              </div>
             </div>
-          </div>
 
-          {/* Images */}
-          {images && images.length > 0 && (
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-              {images.map((img: { id: string; storage_path: string; sort_order: number }) => (
-                <div
-                  key={img.id}
-                  className="relative aspect-[4/3] overflow-hidden rounded-xl bg-muted"
-                >
-                  <Image
-                    src={`${supabaseUrl}/storage/v1/object/public/job-images/${img.storage_path}`}
-                    alt="Bilde av oppdrag"
-                    fill
-                    className="object-cover"
-                    sizes="(max-width: 640px) 50vw, 33vw"
-                  />
-                </div>
-              ))}
-            </div>
-          )}
-
-          {/* Description */}
-          <div>
-            <h2 className="text-lg font-semibold">Beskrivelse</h2>
-            <p className="mt-2 whitespace-pre-wrap text-muted-foreground leading-relaxed">
-              {job.description}
-            </p>
-          </div>
-
-          {/* Detail badges */}
-          <div className="flex flex-wrap gap-2">
-            <Badge variant="secondary">{categories?.name}</Badge>
-            {job.city && (
-              <Badge variant="outline">
-                <MapPin className="mr-1 h-3 w-3" />
-                {job.city}
-                {job.postal_code && `, ${job.postal_code}`}
-              </Badge>
+            {/* Images */}
+            {images && images.length > 0 && (
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+                {images.map((img: { id: string; storage_path: string; sort_order: number }) => (
+                  <div
+                    key={img.id}
+                    className="relative aspect-[4/3] overflow-hidden rounded-[14px] bg-navy-100"
+                  >
+                    <Image
+                      src={`${supabaseUrl}/storage/v1/object/public/job-images/${img.storage_path}`}
+                      alt="Bilde av oppdrag"
+                      fill
+                      className="object-cover"
+                      sizes="(max-width: 640px) 50vw, 33vw"
+                    />
+                  </div>
+                ))}
+              </div>
             )}
-            <Badge variant="outline">
-              <Users className="mr-1 h-3 w-3" />
-              {bidCount} anbud
-            </Badge>
-          </div>
-        </div>
+
+            {/* Description */}
+            <div>
+              <h2 className="text-lg font-semibold">Beskrivelse</h2>
+              <p className="mt-2 whitespace-pre-wrap text-dim leading-relaxed">
+                {job.description}
+              </p>
+            </div>
+
+            {/* Job parts (multi-part) */}
+            {job.is_multi_part && jobParts.length > 0 && (
+              <div>
+                <div className="flex items-center gap-2 mb-3">
+                  <Layers className="h-5 w-5 text-navy-600" />
+                  <h2 className="text-lg font-semibold">Deljobber ({jobParts.length})</h2>
+                </div>
+                <div className="space-y-2">
+                  {jobParts.map((part) => {
+                    const partCat = part.categories as unknown as { name: string; slug: string };
+                    const canBidOnPart = businessCategoryIds.has(part.category_id);
+                    const fmt = (n: number) => n.toLocaleString("nb-NO", { maximumFractionDigits: 0 });
+                    return (
+                      <div key={part.id} className={`rounded-[14px] border border-edge bg-page p-4 ${!canBidOnPart ? 'opacity-60' : ''}`}>
+                        <div className="flex items-start justify-between gap-3">
+                          <div>
+                            <Badge variant="secondary" className="text-xs mb-2">{partCat?.name}</Badge>
+                            <p className="text-sm text-dim whitespace-pre-wrap">{part.description}</p>
+                            {!canBidOnPart && (
+                              <p className="mt-2 flex items-center gap-1 text-xs text-muted-navy">
+                                <Lock className="size-3" />
+                                Ikke innenfor ditt fagområde
+                              </p>
+                            )}
+                          </div>
+                          {(part.budget_min || part.budget_max) && (
+                            <p className="text-sm font-bold text-navy-600 shrink-0">
+                              {part.budget_min && part.budget_max
+                                ? `${fmt(part.budget_min)}–${fmt(part.budget_max)} kr`
+                                : part.budget_min
+                                  ? `Fra ${fmt(part.budget_min)} kr`
+                                  : `Inntil ${fmt(part.budget_max!)} kr`}
+                            </p>
+                          )}
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+
+            {/* Detail badges */}
+            <div className="flex flex-wrap gap-2">
+              {job.is_multi_part && (
+                <Badge className="bg-navy-100 text-navy-800 border-navy-200 text-xs">
+                  <Layers className="mr-1 h-3 w-3" />
+                  {jobParts.length} deler
+                </Badge>
+              )}
+              <Badge variant="secondary">{categories?.name}</Badge>
+              {job.city && (
+                <Badge variant="outline">
+                  <MapPin className="mr-1 h-3 w-3" />
+                  {job.city}
+                  {job.postal_code && `, ${job.postal_code}`}
+                </Badge>
+              )}
+              <Badge variant="outline">
+                <Users className="mr-1 h-3 w-3" />
+                {bidCount} anbud
+              </Badge>
+            </div>
+          </CardContent>
+        </Card>
 
         {/* Sidebar */}
         <div className="w-full space-y-4 lg:w-80 xl:w-96">
@@ -252,7 +334,7 @@ export default async function JobDetailPage({
                   <p className="font-semibold">
                     {consumer.full_name || "Anonym bruker"}
                   </p>
-                  <p className="text-xs text-muted-foreground">
+                  <p className="text-xs text-dim">
                     Medlem siden {memberSince}
                   </p>
                 </div>
@@ -264,8 +346,8 @@ export default async function JobDetailPage({
           <Card className="p-0">
             <CardContent className="p-5 space-y-4">
               <div>
-                <p className="text-sm text-muted-foreground">Budsjett</p>
-                <p className="text-2xl font-bold text-primary">
+                <p className="text-sm text-dim">Budsjett</p>
+                <p className="text-2xl font-bold text-navy-600">
                   {formatBudget(job.budget_min, job.budget_max)}
                 </p>
               </div>
@@ -273,47 +355,27 @@ export default async function JobDetailPage({
               <Separator />
 
               {isOwnJob ? (
-                <p className="text-sm text-muted-foreground text-center py-2">
+                <p className="text-sm text-dim text-center py-2">
                   Dette er ditt eget oppdrag
                 </p>
-              ) : existingBid ? (
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between">
-                    <p className="text-sm font-medium">Ditt anbud</p>
-                    <BidStatusBadge status={existingBid.status as BidStatus} />
-                  </div>
-                  <div className="rounded-lg bg-muted/50 p-3 text-sm space-y-1">
-                    <p>
-                      <span className="font-medium">Belop:</span>{" "}
-                      {Number(existingBid.amount).toLocaleString("nb-NO")} kr
-                    </p>
-                    {existingBid.estimated_days && (
-                      <p>
-                        <span className="font-medium">Estimert:</span>{" "}
-                        {existingBid.estimated_days} dager
-                      </p>
-                    )}
-                    {existingBid.description && (
-                      <p className="text-muted-foreground">
-                        {existingBid.description}
-                      </p>
-                    )}
-                  </div>
-                  {existingConversation && (
-                    <Button variant="outline" asChild className="w-full">
-                      <Link href={`/meldinger/${existingConversation.id}`}>
-                        Gaa til samtale
-                      </Link>
-                    </Button>
-                  )}
+              ) : existingConversation ? (
+                <div className="space-y-2">
+                  <Button asChild className="w-full">
+                    <Link href={`/meldinger/${existingConversation.id}`}>
+                      <MessageSquare className="mr-2 h-4 w-4" />
+                      Send melding
+                    </Link>
+                  </Button>
+                  <p className="text-xs text-dim text-center">
+                    Send melding for å snakke om bud
+                  </p>
                 </div>
               ) : (
                 <div className="space-y-2">
-                  <JobDetailBidSection
-                    jobId={job.id}
-                    jobTitle={job.title}
-                  />
                   <AskQuestionButton jobId={job.id} />
+                  <p className="text-xs text-dim text-center">
+                    Send melding for å snakke om bud
+                  </p>
                 </div>
               )}
             </CardContent>

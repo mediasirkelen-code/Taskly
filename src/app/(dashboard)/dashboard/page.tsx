@@ -5,7 +5,6 @@ import { StatCard } from "@/components/dashboard/stat-card";
 import { JobGrid } from "@/components/jobs/job-grid";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Card, CardContent } from "@/components/ui/card";
 import {
   Gavel, FileText, CheckCircle, Clock, ArrowRight, Sparkles,
   Briefcase, PlusCircle, MapPin, MessageSquare,
@@ -157,7 +156,7 @@ export default async function DashboardPage() {
     <div className="space-y-8">
       <div>
         <h1 className="text-2xl font-bold">Dashboard</h1>
-        <p className="text-muted-foreground">
+        <p className="text-dim">
           Oversikt over dine oppdrag og anbud
         </p>
       </div>
@@ -191,7 +190,7 @@ export default async function DashboardPage() {
         <section>
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center gap-2">
-              <Sparkles className="h-5 w-5 text-primary" />
+              <Sparkles className="h-5 w-5 text-navy-600" />
               <h2 className="text-lg font-semibold">Oppdrag for deg</h2>
             </div>
             <Button variant="ghost" size="sm" asChild>
@@ -223,12 +222,12 @@ export default async function DashboardPage() {
 
       {/* Empty state */}
       {matchedJobs.length === 0 && latestJobs.length === 0 && (
-        <div className="rounded-2xl border border-dashed p-12 text-center">
-          <FileText className="mx-auto h-12 w-12 text-muted-foreground/50" />
+        <div className="rounded-[14px] border border-dashed p-12 text-center">
+          <FileText className="mx-auto h-12 w-12 text-dim/50" />
           <h3 className="mt-4 text-lg font-semibold">
             Ingen oppdrag ennå
           </h3>
-          <p className="mt-1 text-sm text-muted-foreground">
+          <p className="mt-1 text-sm text-dim">
             Det finnes ingen åpne oppdrag i dine kategorier akkurat nå.
           </p>
           <Button asChild className="mt-4">
@@ -289,7 +288,7 @@ async function ConsumerDashboard({ userId }: { userId: string }) {
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-2xl font-bold">Oversikt</h1>
-          <p className="text-muted-foreground">Dine oppdrag og anbud</p>
+          <p className="text-dim">Dine oppdrag og anbud</p>
         </div>
         <Button asChild>
           <Link href="/opprett-jobb">
@@ -318,49 +317,56 @@ async function ConsumerDashboard({ userId }: { userId: string }) {
               </Link>
             </Button>
           </div>
-          <div className="flex flex-col gap-3">
+          <div className="grid gap-4 sm:grid-cols-2">
             {activeJobs.map((job) => {
               const cats = job.categories as unknown as { name: string } | null;
               const bids = job.bids as unknown as { count: number }[];
               const bidCount = bids?.[0]?.count ?? 0;
               return (
-                <Link key={job.id} href={`/mine-jobber/${job.id}`}>
-                  <Card className="p-0 transition-shadow hover:shadow-md">
-                    <CardContent className="flex items-center justify-between p-4">
-                      <div className="min-w-0 flex-1">
-                        <p className="font-semibold truncate">{job.title}</p>
-                        <div className="mt-1 flex items-center gap-2 text-xs text-muted-foreground">
-                          {cats?.name && <Badge variant="secondary" className="text-xs">{cats.name}</Badge>}
-                          {job.city && (
-                            <span className="flex items-center gap-1">
-                              <MapPin className="h-3 w-3" />{job.city}
-                            </span>
-                          )}
-                        </div>
-                      </div>
-                      <div className="flex items-center gap-3 shrink-0">
-                        <Badge variant={job.status === "open" ? "default" : "secondary"}>
-                          {job.status === "open" ? "Åpen" : "I gang"}
-                        </Badge>
-                        {bidCount > 0 && (
-                          <span className="flex items-center gap-1 text-sm font-medium text-primary">
-                            <Gavel className="h-3.5 w-3.5" />
-                            {bidCount}
+                <Link
+                  key={job.id}
+                  href={`/mine-jobber/${job.id}`}
+                  className="group block overflow-hidden rounded-[14px] border bg-white shadow-sm transition-all hover:border-coral-600 hover:shadow-md hover:shadow-coral-600/10"
+                >
+                  {/* Split top bar — 3:1 navy/coral */}
+                  <div className="flex h-1">
+                    <div className="flex-[3] bg-navy-600" />
+                    <div className="flex-1 bg-coral-500" />
+                  </div>
+                  <div className="flex items-center justify-between px-5 py-4">
+                    <div className="min-w-0 flex-1">
+                      <p className="font-semibold truncate group-hover:text-navy-600 transition-colors">{job.title}</p>
+                      <div className="mt-1.5 flex items-center gap-2 text-xs text-dim">
+                        {cats?.name && <Badge variant="secondary" className="text-xs">{cats.name}</Badge>}
+                        {job.city && (
+                          <span className="flex items-center gap-1">
+                            <MapPin className="h-3 w-3" />{job.city}
                           </span>
                         )}
                       </div>
-                    </CardContent>
-                  </Card>
+                    </div>
+                    <div className="flex items-center gap-3 shrink-0">
+                      <Badge variant={job.status === "open" ? "default" : "secondary"}>
+                        {job.status === "open" ? "Åpen" : "I gang"}
+                      </Badge>
+                      {bidCount > 0 && (
+                        <span className="flex items-center gap-1 text-sm font-medium text-navy-600">
+                          <Gavel className="h-3.5 w-3.5" />
+                          {bidCount}
+                        </span>
+                      )}
+                    </div>
+                  </div>
                 </Link>
               );
             })}
           </div>
         </section>
       ) : (
-        <div className="rounded-2xl border border-dashed p-12 text-center">
-          <Briefcase className="mx-auto h-12 w-12 text-muted-foreground/50" />
+        <div className="rounded-[14px] border border-dashed p-12 text-center">
+          <Briefcase className="mx-auto h-12 w-12 text-dim/50" />
           <h3 className="mt-4 text-lg font-semibold">Ingen aktive jobber</h3>
-          <p className="mt-1 text-sm text-muted-foreground">
+          <p className="mt-1 text-sm text-dim">
             Legg ut en jobb for å få tilbud fra håndverkere.
           </p>
           <Button asChild className="mt-4">

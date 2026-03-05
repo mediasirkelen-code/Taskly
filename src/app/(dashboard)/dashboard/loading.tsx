@@ -2,7 +2,7 @@ import { JobGridSkeleton } from "@/components/jobs/job-card-skeleton";
 
 function Skeleton({ className }: { className?: string }) {
   return (
-    <div className={`animate-pulse rounded-md bg-muted ${className ?? ""}`} />
+    <div className={`animate-pulse rounded-md bg-navy-100 ${className ?? ""}`} />
   );
 }
 
@@ -16,7 +16,7 @@ export default function DashboardLoading() {
 
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         {[1, 2, 3, 4].map((i) => (
-          <Skeleton key={i} className="h-20 rounded-xl" />
+          <Skeleton key={i} className="h-20 rounded-[14px]" />
         ))}
       </div>
 

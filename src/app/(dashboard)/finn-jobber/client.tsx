@@ -178,7 +178,7 @@ export function FinnJobberClient({
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-2xl font-bold">Finn jobber</h1>
-          <p className="text-sm text-muted-foreground">
+          <p className="text-sm text-dim">
             {filteredJobs.length} oppdrag funnet
           </p>
         </div>
@@ -191,14 +191,14 @@ export function FinnJobberClient({
       </div>
 
       {/* Tab switcher */}
-      <div className="flex items-center gap-1 rounded-lg bg-muted p-1 w-fit">
+      <div className="flex items-center gap-1 rounded-lg bg-navy-100 p-1 w-fit">
         <button
           onClick={() => handleVisningChange("anbefalt")}
           className={cn(
             "inline-flex items-center gap-2 rounded-md px-4 py-2 text-sm font-medium transition-colors",
             isRecommendedView
-              ? "bg-background text-foreground shadow-sm"
-              : "text-muted-foreground hover:text-foreground"
+              ? "bg-page text-ink shadow-sm"
+              : "text-dim hover:text-ink"
           )}
         >
           <Sparkles className="h-4 w-4" />
@@ -209,8 +209,8 @@ export function FinnJobberClient({
           className={cn(
             "inline-flex items-center gap-2 rounded-md px-4 py-2 text-sm font-medium transition-colors",
             !isRecommendedView
-              ? "bg-background text-foreground shadow-sm"
-              : "text-muted-foreground hover:text-foreground"
+              ? "bg-page text-ink shadow-sm"
+              : "text-dim hover:text-ink"
           )}
         >
           Alle oppdrag
@@ -250,8 +250,8 @@ export function FinnJobberClient({
         {paginatedJobs.length > 0 ? (
           <JobGrid jobs={paginatedJobs} />
         ) : (
-          <div className="rounded-2xl border border-dashed p-12 text-center">
-            <p className="text-muted-foreground">
+          <div className="rounded-[14px] border border-dashed p-12 text-center">
+            <p className="text-dim">
               Ingen oppdrag funnet med valgte filtre.
             </p>
             <Button variant="ghost" onClick={handleReset} className="mt-3">

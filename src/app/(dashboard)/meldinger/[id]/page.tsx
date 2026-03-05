@@ -23,14 +23,14 @@ const statusLabel: Record<string, string> = {
 };
 
 const statusColors: Record<string, string> = {
-  open: "bg-emerald-100 text-emerald-800",
-  in_progress: "bg-amber-100 text-amber-800",
-  completed: "bg-muted text-foreground",
-  cancelled: "bg-red-100 text-red-800",
-  accepted: "bg-emerald-100 text-emerald-800",
-  rejected: "bg-red-100 text-red-800",
-  pending: "bg-amber-100 text-amber-800",
-  withdrawn: "bg-muted text-muted-foreground",
+  open: "bg-navy-100 text-navy-800",
+  in_progress: "bg-coral-100 text-coral-700",
+  completed: "bg-navy-100 text-ink",
+  cancelled: "bg-coral-100 text-coral-700",
+  accepted: "bg-navy-100 text-navy-800",
+  rejected: "bg-coral-100 text-coral-700",
+  pending: "bg-coral-100 text-coral-700",
+  withdrawn: "bg-navy-100 text-dim",
 };
 
 function StatusBadge({ status }: { status: string }) {
@@ -38,7 +38,7 @@ function StatusBadge({ status }: { status: string }) {
     <span
       className={cn(
         "inline-flex shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold",
-        statusColors[status] ?? "bg-muted text-muted-foreground"
+        statusColors[status] ?? "bg-navy-100 text-dim"
       )}
     >
       {statusLabel[status] ?? status}
@@ -200,10 +200,10 @@ export default async function ConversationPage({
       {/* Chat column */}
       <div className="flex flex-1 min-w-0 flex-col">
         {/* Chat header */}
-        <div className="flex items-center gap-3 border-b bg-background px-4 py-3">
+        <div className="flex items-center gap-3 border-b bg-page px-4 py-3">
           <Link
             href="/meldinger"
-            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg hover:bg-muted transition-colors lg:hidden"
+            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg hover:bg-navy-100 transition-colors lg:hidden"
             aria-label="Tilbake til samtaler"
           >
             <ArrowLeft className="h-4 w-4" />
@@ -222,7 +222,7 @@ export default async function ConversationPage({
               )}
             </div>
             {job && (
-              <p className="truncate text-xs text-muted-foreground">
+              <p className="truncate text-xs text-dim">
                 {job.title}
               </p>
             )}
@@ -231,7 +231,7 @@ export default async function ConversationPage({
           <Sheet>
             <SheetTrigger asChild>
               <button
-                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-muted-foreground hover:bg-muted transition-colors xl:hidden"
+                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-dim hover:bg-navy-100 transition-colors xl:hidden"
                 aria-label="Vis detaljer"
               >
                 <Info className="h-5 w-5" />
@@ -242,7 +242,7 @@ export default async function ConversationPage({
             </SheetContent>
           </Sheet>
           <button
-            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-muted-foreground hover:bg-muted transition-colors"
+            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-dim hover:bg-navy-100 transition-colors"
             aria-label="Flere valg"
           >
             <MoreHorizontal className="h-5 w-5" />

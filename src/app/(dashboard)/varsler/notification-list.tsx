@@ -61,10 +61,10 @@ export function NotificationList({
 
   if (notifications.length === 0) {
     return (
-      <div className="rounded-2xl border border-dashed p-12 text-center">
-        <Bell className="mx-auto h-12 w-12 text-muted-foreground/50" />
+      <div className="rounded-[14px] border border-dashed p-12 text-center">
+        <Bell className="mx-auto h-12 w-12 text-dim/50" />
         <h3 className="mt-4 text-lg font-semibold">Ingen varsler enn&aring;</h3>
-        <p className="mt-1 text-sm text-muted-foreground">
+        <p className="mt-1 text-sm text-dim">
           Du vil se varsler her n&aring;r det skjer noe nytt.
         </p>
       </div>
@@ -72,7 +72,7 @@ export function NotificationList({
   }
 
   return (
-    <Card className="divide-y p-0">
+    <Card className="border-sandstone divide-y p-0">
       {notifications.map((notification) => (
         <NotificationItem key={notification.id} notification={notification} />
       ))}

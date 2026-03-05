@@ -225,7 +225,7 @@ export function EditJobForm({ job, categories }: EditJobFormProps) {
     <div className="space-y-6">
       <Link
         href={`/mine-jobber/${job.id}`}
-        className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors"
+        className="inline-flex items-center gap-1.5 text-sm text-dim hover:text-ink transition-colors"
       >
         <ArrowLeft className="h-4 w-4" />
         Tilbake til jobb
@@ -235,13 +235,13 @@ export function EditJobForm({ job, categories }: EditJobFormProps) {
 
       {/* Bids banner */}
       {hasBids && (
-        <div className="flex items-start gap-3 rounded-xl border border-amber-200 bg-amber-50 px-5 py-4">
-          <AlertTriangle className="h-5 w-5 text-amber-600 shrink-0 mt-0.5" />
+        <div className="flex items-start gap-3 rounded-[10px] border border-coral-200 bg-coral-50 px-5 py-4">
+          <AlertTriangle className="h-5 w-5 text-coral-600 shrink-0 mt-0.5" />
           <div>
-            <p className="text-sm font-semibold text-amber-800">
+            <p className="text-sm font-semibold text-coral-700">
               Denne jobben har mottatt bud
             </p>
-            <p className="text-sm text-amber-700 mt-0.5">
+            <p className="text-sm text-coral-700 mt-0.5">
               Kun beskrivelse og bilder kan endres.
             </p>
           </div>
@@ -261,7 +261,7 @@ export function EditJobForm({ job, categories }: EditJobFormProps) {
                 return (
                   <span
                     key={id}
-                    className="inline-flex items-center gap-1.5 rounded-full bg-slate-50 border border-primary/20 px-3 py-1 text-xs font-medium text-primary"
+                    className="inline-flex items-center gap-1.5 rounded-full bg-navy-50 border border-navy-600/20 px-3 py-1 text-xs font-medium text-navy-600"
                   >
                     <CategoryIcon
                       slug={cat.slug}
@@ -273,7 +273,7 @@ export function EditJobForm({ job, categories }: EditJobFormProps) {
                   </span>
                 );
               })}
-              <p className="w-full text-xs text-muted-foreground mt-1">
+              <p className="w-full text-xs text-dim mt-1">
                 Kategorier kan ikke endres etter at bud er mottatt.
               </p>
             </div>
@@ -281,7 +281,7 @@ export function EditJobForm({ job, categories }: EditJobFormProps) {
             <>
               {/* Search */}
               <div className="relative">
-                <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+                <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-dim" />
                 <Input
                   value={categorySearch}
                   onChange={(e) => setCategorySearch(e.target.value)}
@@ -291,7 +291,7 @@ export function EditJobForm({ job, categories }: EditJobFormProps) {
                 {categorySearch && (
                   <button
                     onClick={() => setCategorySearch("")}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground cursor-pointer"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-dim hover:text-ink cursor-pointer"
                   >
                     <X className="size-4" />
                   </button>
@@ -312,7 +312,7 @@ export function EditJobForm({ job, categories }: EditJobFormProps) {
                             prev.filter((c) => c !== id)
                           )
                         }
-                        className="inline-flex items-center gap-1 rounded-full bg-primary/10 px-2.5 py-1 text-xs font-medium text-primary transition-colors hover:bg-primary/20 cursor-pointer"
+                        className="inline-flex items-center gap-1 rounded-full bg-navy-600/10 px-2.5 py-1 text-xs font-medium text-navy-600 transition-colors hover:bg-navy-600/20 cursor-pointer"
                       >
                         {cat.name}
                         <X className="size-3" />
@@ -330,28 +330,28 @@ export function EditJobForm({ job, categories }: EditJobFormProps) {
                   return (
                     <div
                       key={group.title}
-                      className="overflow-hidden rounded-xl border border-muted bg-white transition-shadow hover:shadow-sm"
+                      className="overflow-hidden rounded-[14px] border border-navy-100 bg-white transition-shadow hover:shadow-sm"
                     >
                       <button
                         onClick={() => toggleGroup(group.title)}
-                        className="flex w-full items-center justify-between px-4 py-3 text-left transition-colors hover:bg-background cursor-pointer"
+                        className="flex w-full items-center justify-between px-4 py-3 text-left transition-colors hover:bg-page cursor-pointer"
                       >
                         <div className="flex items-center gap-3">
-                          <span className="text-sm font-semibold text-foreground">
+                          <span className="text-sm font-semibold text-ink">
                             {group.title}
                           </span>
                           {selectedCount > 0 && (
-                            <span className="flex size-5 items-center justify-center rounded-full bg-primary text-[10px] font-bold text-white">
+                            <span className="flex size-5 items-center justify-center rounded-full bg-navy-600 text-[10px] font-bold text-white">
                               {selectedCount}
                             </span>
                           )}
                         </div>
                         <div className="flex items-center gap-2">
-                          <span className="text-xs text-muted-foreground">
+                          <span className="text-xs text-dim">
                             {group.items.length}
                           </span>
                           <ChevronDown
-                            className={`size-4 text-muted-foreground transition-transform duration-200 ${
+                            className={`size-4 text-dim transition-transform duration-200 ${
                               isExpanded ? "rotate-180" : ""
                             }`}
                           />
@@ -359,7 +359,7 @@ export function EditJobForm({ job, categories }: EditJobFormProps) {
                       </button>
 
                       {isExpanded && (
-                        <div className="border-t border-muted bg-background/50 px-3 py-3">
+                        <div className="border-t border-navy-100 bg-page/50 px-3 py-3">
                           <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
                             {group.items.map((cat) => {
                               const catId = slugToId.get(cat.slug);
@@ -372,8 +372,8 @@ export function EditJobForm({ job, categories }: EditJobFormProps) {
                                   onClick={() => toggleCategory(cat.slug)}
                                   className={`group flex items-center gap-2.5 rounded-lg border-2 p-2.5 text-left transition-all cursor-pointer ${
                                     isSelected
-                                      ? "border-primary bg-slate-50 shadow-sm"
-                                      : "border-transparent bg-white hover:border-muted hover:shadow-sm"
+                                      ? "border-navy-600 bg-navy-50 shadow-sm"
+                                      : "border-transparent bg-white hover:border-navy-100 hover:shadow-sm"
                                   }`}
                                 >
                                   <CategoryIcon
@@ -385,14 +385,14 @@ export function EditJobForm({ job, categories }: EditJobFormProps) {
                                   <span
                                     className={`text-xs font-medium leading-tight ${
                                       isSelected
-                                        ? "text-primary"
-                                        : "text-foreground"
+                                        ? "text-navy-600"
+                                        : "text-ink"
                                     }`}
                                   >
                                     {cat.name}
                                   </span>
                                   {isSelected && (
-                                    <Check className="ml-auto size-3.5 shrink-0 text-primary" />
+                                    <Check className="ml-auto size-3.5 shrink-0 text-navy-600" />
                                   )}
                                 </button>
                               );
@@ -406,12 +406,12 @@ export function EditJobForm({ job, categories }: EditJobFormProps) {
               </div>
 
               {filteredGroups.length === 0 && (
-                <p className="text-center text-sm text-muted-foreground">
+                <p className="text-center text-sm text-dim">
                   Ingen tjenester matcher &ldquo;{categorySearch}&rdquo;
                 </p>
               )}
 
-              <p className="text-xs text-muted-foreground">
+              <p className="text-xs text-dim">
                 {selectedCategoryIds.length === 0
                   ? "Velg minst 1 tjeneste"
                   : `${selectedCategoryIds.length} tjeneste(r) valgt`}
@@ -428,7 +428,7 @@ export function EditJobForm({ job, categories }: EditJobFormProps) {
 
           <div className="space-y-2">
             <Label htmlFor="title">
-              Tittel <span className="text-destructive">*</span>
+              Tittel <span className="text-coral-600">*</span>
             </Label>
             <Input
               id="title"
@@ -438,7 +438,7 @@ export function EditJobForm({ job, categories }: EditJobFormProps) {
               maxLength={100}
               disabled={hasBids}
             />
-            <p className="text-xs text-muted-foreground">
+            <p className="text-xs text-dim">
               {title.length}/100
               {hasBids && " — Kan ikke endres etter mottatt bud"}
             </p>
@@ -446,7 +446,7 @@ export function EditJobForm({ job, categories }: EditJobFormProps) {
 
           <div className="space-y-2">
             <Label htmlFor="description">
-              Beskrivelse <span className="text-destructive">*</span>
+              Beskrivelse <span className="text-coral-600">*</span>
             </Label>
             <Textarea
               id="description"
@@ -456,7 +456,7 @@ export function EditJobForm({ job, categories }: EditJobFormProps) {
               maxLength={2000}
               className="min-h-36"
             />
-            <p className="text-xs text-muted-foreground">
+            <p className="text-xs text-dim">
               {description.length}/2000
             </p>
           </div>
@@ -490,7 +490,7 @@ export function EditJobForm({ job, categories }: EditJobFormProps) {
           </div>
 
           {hasBids && (
-            <p className="text-xs text-muted-foreground">
+            <p className="text-xs text-dim">
               Sted kan ikke endres etter mottatt bud.
             </p>
           )}
@@ -541,7 +541,7 @@ export function EditJobForm({ job, categories }: EditJobFormProps) {
           </div>
 
           {hasBids && (
-            <p className="text-xs text-muted-foreground">
+            <p className="text-xs text-dim">
               Budsjett og frist kan ikke endres etter mottatt bud.
             </p>
           )}
@@ -556,12 +556,12 @@ export function EditJobForm({ job, categories }: EditJobFormProps) {
           {/* Existing images */}
           {existingImages.length > 0 && (
             <div className="space-y-2">
-              <p className="text-sm text-muted-foreground">Eksisterende bilder</p>
+              <p className="text-sm text-dim">Eksisterende bilder</p>
               <div className="grid grid-cols-3 gap-3 sm:grid-cols-5">
                 {existingImages.map((img, index) => (
                   <div
                     key={img.id}
-                    className="group relative aspect-square overflow-hidden rounded-lg border border-muted bg-background"
+                    className="group relative aspect-square overflow-hidden rounded-lg border border-navy-100 bg-page"
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
@@ -589,7 +589,7 @@ export function EditJobForm({ job, categories }: EditJobFormProps) {
           {/* Upload new images */}
           {totalImageCount < maxImages && (
             <div>
-              <p className="text-sm text-muted-foreground mb-2">Legg til nye bilder</p>
+              <p className="text-sm text-dim mb-2">Legg til nye bilder</p>
               <ImageUploadZone
                 images={newImages}
                 onImagesChange={setNewImages}
@@ -599,7 +599,7 @@ export function EditJobForm({ job, categories }: EditJobFormProps) {
           )}
 
           {totalImageCount >= maxImages && (
-            <p className="text-xs text-muted-foreground">
+            <p className="text-xs text-dim">
               Maks {maxImages} bilder. Slett eksisterende bilder for \u00e5 legge til nye.
             </p>
           )}

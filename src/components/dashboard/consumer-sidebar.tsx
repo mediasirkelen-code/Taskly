@@ -52,7 +52,7 @@ export function ConsumerSidebar({
   return (
     <aside className="w-full space-y-3 lg:w-72 xl:w-80">
       {/* Profile card */}
-      <Card className="p-0">
+      <Card className="border-sandstone p-0">
         <CardContent className="p-5">
           <div className="flex items-center gap-3">
             <Avatar className="h-12 w-12">
@@ -63,7 +63,7 @@ export function ConsumerSidebar({
               <p className="truncate font-semibold">
                 {profile.full_name || "Bruker"}
               </p>
-              <p className="text-xs text-muted-foreground">
+              <p className="text-xs text-dim">
                 {profile.job_count}{" "}
                 {profile.job_count === 1 ? "jobb" : "jobber"} lagt ut
               </p>
@@ -73,7 +73,7 @@ export function ConsumerSidebar({
       </Card>
 
       {/* Navigation */}
-      <Card className="p-0">
+      <Card className="border-sandstone p-0">
         <CardContent className="p-2">
           <SidebarNav items={navItems} />
         </CardContent>
