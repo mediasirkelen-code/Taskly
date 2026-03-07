@@ -90,13 +90,13 @@ function CategoryPopover({
           className={cn(
             "h-10 gap-2 px-3.5 font-normal",
             activeCategories.length > 0 &&
-              "border-primary/50 bg-primary/5 text-primary"
+              "border-navy-600/50 bg-navy-600/5 text-navy-600"
           )}
         >
           <Tag className="h-4 w-4 shrink-0" />
           <span className="truncate max-w-[120px] sm:max-w-none">{label}</span>
           {activeCategories.length > 0 && (
-            <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1 text-[11px] font-semibold text-primary-foreground">
+            <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-navy-600 px-1 text-[11px] font-semibold text-white">
               {activeCategories.length}
             </span>
           )}
@@ -107,7 +107,7 @@ function CategoryPopover({
         {/* Search */}
         <div className="border-b p-3">
           <div className="relative">
-            <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+            <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-dim" />
             <Input
               placeholder="Søk kategori..."
               value={search}
@@ -124,8 +124,8 @@ function CategoryPopover({
             <button
               onClick={onClearAll}
               className={cn(
-                "flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm transition-colors hover:bg-accent touch-manipulation",
-                activeCategories.length === 0 && "font-medium text-primary"
+                "flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm transition-colors hover:bg-navy-50 touch-manipulation",
+                activeCategories.length === 0 && "font-medium text-navy-600"
               )}
             >
               <FilterCheckbox checked={activeCategories.length === 0} />
@@ -143,8 +143,8 @@ function CategoryPopover({
                     key={cat.slug}
                     onClick={() => onToggleCategory(cat.slug)}
                     className={cn(
-                      "flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm transition-colors hover:bg-accent touch-manipulation",
-                      isActive && "font-medium text-primary"
+                      "flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm transition-colors hover:bg-navy-50 touch-manipulation",
+                      isActive && "font-medium text-navy-600"
                     )}
                   >
                     <FilterCheckbox checked={isActive} />
@@ -153,7 +153,7 @@ function CategoryPopover({
                 );
               })}
               {searchResults.length === 0 && (
-                <p className="px-3 py-6 text-center text-sm text-muted-foreground">
+                <p className="px-3 py-6 text-center text-sm text-dim">
                   Ingen treff for &ldquo;{search}&rdquo;
                 </p>
               )}
@@ -163,7 +163,7 @@ function CategoryPopover({
           {/* Browse mode: grouped + collapsible */}
           {!searchResults && (
             <>
-              <div className="mx-3 my-1.5 h-px bg-border" />
+              <div className="mx-3 my-1.5 h-px bg-edge" />
 
               {groups.map((group) => {
                 const isExpanded = expanded === group.title;
@@ -178,29 +178,29 @@ function CategoryPopover({
                         setExpanded(isExpanded ? null : group.title)
                       }
                       className={cn(
-                        "flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors hover:bg-accent touch-manipulation",
-                        selectedInGroup > 0 && "text-primary"
+                        "flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors hover:bg-navy-50 touch-manipulation",
+                        selectedInGroup > 0 && "text-navy-600"
                       )}
                     >
                       {isExpanded ? (
-                        <ChevronDown className="h-4 w-4 shrink-0 text-muted-foreground" />
+                        <ChevronDown className="h-4 w-4 shrink-0 text-dim" />
                       ) : (
-                        <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" />
+                        <ChevronRight className="h-4 w-4 shrink-0 text-dim" />
                       )}
                       <span className="flex-1 text-left">{group.title}</span>
                       {selectedInGroup > 0 && (
-                        <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-primary/15 px-1.5 text-[11px] font-semibold text-primary">
+                        <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-navy-600/15 px-1.5 text-[11px] font-semibold text-navy-600">
                           {selectedInGroup}
                         </span>
                       )}
-                      <span className="text-[11px] text-muted-foreground">
+                      <span className="text-[11px] text-dim">
                         {group.items.length}
                       </span>
                     </button>
 
                     {/* Expanded category items */}
                     {isExpanded && (
-                      <div className="ml-5 border-l-2 border-border/60 pl-3 mb-1">
+                      <div className="ml-5 border-l-2 border-edge/60 pl-3 mb-1">
                         {group.items.map((item) => {
                           const isActive = activeCategories.includes(item.slug);
                           return (
@@ -208,8 +208,8 @@ function CategoryPopover({
                               key={item.slug}
                               onClick={() => onToggleCategory(item.slug)}
                               className={cn(
-                                "flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm transition-colors hover:bg-accent touch-manipulation",
-                                isActive && "font-medium text-primary"
+                                "flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm transition-colors hover:bg-navy-50 touch-manipulation",
+                                isActive && "font-medium text-navy-600"
                               )}
                             >
                               <FilterCheckbox checked={isActive} />
@@ -229,12 +229,12 @@ function CategoryPopover({
         {/* Footer */}
         {activeCategories.length > 0 && (
           <div className="border-t px-3 py-2.5 flex items-center justify-between">
-            <span className="text-xs text-muted-foreground">
+            <span className="text-xs text-dim">
               {activeCategories.length} valgt
             </span>
             <button
               onClick={onClearAll}
-              className="text-xs font-medium text-primary hover:text-primary/80 transition-colors touch-manipulation"
+              className="text-xs font-medium text-navy-600 hover:text-navy-600/80 transition-colors touch-manipulation"
             >
               Nullstill
             </button>
@@ -326,7 +326,7 @@ function RegionPopover({
           className={cn(
             "h-10 gap-2 px-3.5 font-normal",
             activeRegion !== "alle" &&
-              "border-primary/50 bg-primary/5 text-primary"
+              "border-navy-600/50 bg-navy-600/5 text-navy-600"
           )}
         >
           <MapPin className="h-4 w-4 shrink-0" />
@@ -343,18 +343,18 @@ function RegionPopover({
               setOpen(false);
             }}
             className={cn(
-              "flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors hover:bg-accent touch-manipulation",
-              activeRegion === "alle" && "text-primary"
+              "flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors hover:bg-navy-50 touch-manipulation",
+              activeRegion === "alle" && "text-navy-600"
             )}
           >
             <FilterCheckbox checked={activeRegion === "alle"} />
             <span className="flex-1 text-left">Hele Norge</span>
-            <span className="text-[11px] text-muted-foreground">
+            <span className="text-[11px] text-dim">
               {totalJobs}
             </span>
           </button>
 
-          <div className="mx-3 my-1.5 h-px bg-border" />
+          <div className="mx-3 my-1.5 h-px bg-edge" />
 
           {/* Fylker */}
           {FYLKER.map((fylke) => {
@@ -372,14 +372,14 @@ function RegionPopover({
                   <button
                     onClick={() => handleSelectFylke(fylke.slug)}
                     className={cn(
-                      "flex flex-1 items-center gap-3 rounded-lg px-3 py-2.5 text-sm transition-colors hover:bg-accent touch-manipulation",
-                      (isFylkeActive || hasActiveKommune) && "font-medium text-primary"
+                      "flex flex-1 items-center gap-3 rounded-lg px-3 py-2.5 text-sm transition-colors hover:bg-navy-50 touch-manipulation",
+                      (isFylkeActive || hasActiveKommune) && "font-medium text-navy-600"
                     )}
                   >
                     <FilterCheckbox checked={isFylkeActive} />
                     <span className="flex-1 text-left">{fylke.name}</span>
                     {fylkeJobCount > 0 && (
-                      <span className="text-[11px] text-muted-foreground">
+                      <span className="text-[11px] text-dim">
                         {fylkeJobCount}
                       </span>
                     )}
@@ -389,7 +389,7 @@ function RegionPopover({
                       setExpanded(isExpanded ? null : fylke.slug)
                     }
                     aria-label={isExpanded ? `Skjul kommuner i ${fylke.name}` : `Vis kommuner i ${fylke.name}`}
-                    className="shrink-0 mr-1.5 flex h-8 w-8 items-center justify-center rounded-lg text-muted-foreground hover:bg-accent hover:text-foreground transition-colors touch-manipulation"
+                    className="shrink-0 mr-1.5 flex h-8 w-8 items-center justify-center rounded-lg text-dim hover:bg-navy-50 hover:text-ink transition-colors touch-manipulation"
                   >
                     {isExpanded ? (
                       <ChevronDown className="h-4 w-4" />
@@ -401,7 +401,7 @@ function RegionPopover({
 
                 {/* Kommuner */}
                 {isExpanded && (
-                  <div className="ml-5 border-l-2 border-border/60 pl-3 mb-1">
+                  <div className="ml-5 border-l-2 border-edge/60 pl-3 mb-1">
                     {fylke.kommuner.map((kommune) => {
                       const kSlug = kommune
                         .toLowerCase()
@@ -413,14 +413,14 @@ function RegionPopover({
                           key={kommune}
                           onClick={() => handleSelectKommune(kommune)}
                           className={cn(
-                            "flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm transition-colors hover:bg-accent touch-manipulation",
-                            isKActive && "font-medium text-primary"
+                            "flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm transition-colors hover:bg-navy-50 touch-manipulation",
+                            isKActive && "font-medium text-navy-600"
                           )}
                         >
                           <FilterCheckbox checked={isKActive} />
                           <span className="flex-1 text-left">{kommune}</span>
                           {kJobCount > 0 && (
-                            <span className="text-[11px] text-muted-foreground">
+                            <span className="text-[11px] text-dim">
                               {kJobCount}
                             </span>
                           )}
@@ -446,7 +446,7 @@ function FilterCheckbox({ checked }: { checked: boolean }) {
       className={cn(
         "flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded border-[1.5px] transition-colors",
         checked
-          ? "border-primary bg-primary text-primary-foreground"
+          ? "border-navy-600 bg-navy-600 text-white"
           : "border-muted-foreground/40"
       )}
     >
@@ -538,7 +538,7 @@ export function FilterBar({
         {/* Sort */}
         <Select value={sort} onValueChange={onSortChange}>
           <SelectTrigger className="h-10 w-auto min-w-[150px]">
-            <ArrowUpDown className="h-4 w-4 shrink-0 text-muted-foreground" />
+            <ArrowUpDown className="h-4 w-4 shrink-0 text-dim" />
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
@@ -552,7 +552,7 @@ export function FilterBar({
           </SelectContent>
         </Select>
 
-        <div className="h-6 w-px bg-border hidden sm:block" />
+        <div className="h-6 w-px bg-edge hidden sm:block" />
 
         {/* Category (searchable popover) */}
         <CategoryPopover
@@ -569,11 +569,11 @@ export function FilterBar({
           jobs={allJobs}
         />
 
-        <div className="h-6 w-px bg-border hidden sm:block" />
+        <div className="h-6 w-px bg-edge hidden sm:block" />
 
         {/* Budget pills — few options, keep as chips */}
         <div className="flex items-center gap-2 overflow-x-auto scrollbar-hide">
-          <span className="text-xs font-medium text-muted-foreground shrink-0 hidden sm:block">
+          <span className="text-xs font-medium text-dim shrink-0 hidden sm:block">
             Budsjett:
           </span>
           {BUDGET_OPTIONS.map((opt) => {
@@ -585,7 +585,7 @@ export function FilterBar({
                 className={cn(
                   "shrink-0 rounded-full px-3.5 py-2 text-xs font-medium transition-colors cursor-pointer touch-manipulation",
                   isActive
-                    ? "bg-primary text-primary-foreground shadow-sm"
+                    ? "bg-navy-600 text-white shadow-sm"
                     : "bg-secondary text-secondary-foreground hover:bg-secondary/80"
                 )}
               >
@@ -599,12 +599,12 @@ export function FilterBar({
       {/* Row 2: Active filter badges + reset */}
       {activeTags.length > 0 && (
         <div className="flex flex-wrap items-center gap-2">
-          <span className="text-xs text-muted-foreground">Aktive filtre:</span>
+          <span className="text-xs text-dim">Aktive filtre:</span>
           {activeTags.map((tag) => (
             <button
               key={tag.key}
               onClick={tag.onRemove}
-              className="inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-3 py-1.5 text-xs font-medium text-primary hover:bg-primary/15 transition-colors cursor-pointer touch-manipulation"
+              className="inline-flex items-center gap-1.5 rounded-full bg-navy-600/10 px-3 py-1.5 text-xs font-medium text-navy-600 hover:bg-navy-600/15 transition-colors cursor-pointer touch-manipulation"
             >
               {tag.label}
               <X className="h-3.5 w-3.5" />
@@ -612,7 +612,7 @@ export function FilterBar({
           ))}
           <button
             onClick={onResetAll}
-            className="text-xs text-muted-foreground hover:text-foreground transition-colors underline underline-offset-2 ml-1 touch-manipulation"
+            className="text-xs text-dim hover:text-ink transition-colors underline underline-offset-2 ml-1 touch-manipulation"
           >
             Nullstill alle
           </button>

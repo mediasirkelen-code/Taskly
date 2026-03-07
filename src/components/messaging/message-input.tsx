@@ -47,16 +47,16 @@ export function MessageInput({
   }
 
   return (
-    <div className="border-t bg-background px-4 pb-4 pt-3">
+    <div className="border-t bg-page px-4 pb-4 pt-3">
       <div className="flex items-end gap-2">
         <button
           type="button"
-          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
+          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-dim hover:text-ink hover:bg-navy-100 transition-colors"
           aria-label="Legg ved fil"
         >
           <Paperclip className="h-5 w-5" />
         </button>
-        <div className="flex flex-1 items-end gap-2 rounded-2xl border bg-muted/30 px-3 py-2 transition-colors focus-within:border-primary/40 focus-within:ring-2 focus-within:ring-primary/10">
+        <div className="flex flex-1 items-end gap-2 rounded-2xl border bg-navy-50/30 px-3 py-2 transition-colors focus-within:border-navy-600/40 focus-within:ring-2 focus-within:ring-navy-600/10">
           <Textarea
             value={content}
             onChange={(e) => {
@@ -73,7 +73,7 @@ export function MessageInput({
           />
           <button
             type="button"
-            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-muted-foreground hover:text-foreground transition-colors"
+            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-dim hover:text-ink transition-colors"
             aria-label="Emoji"
           >
             <Smile className="h-5 w-5" />
@@ -85,8 +85,8 @@ export function MessageInput({
           className={cn(
             "flex h-9 shrink-0 items-center gap-1.5 rounded-full px-4 text-sm font-medium transition-all duration-200",
             content.trim() && !isOverLimit
-              ? "bg-primary text-primary-foreground hover:bg-primary/90 active:scale-95"
-              : "bg-muted text-muted-foreground/50"
+              ? "bg-navy-600 text-white hover:bg-navy-600/90 active:scale-95"
+              : "bg-navy-100 text-dim/50"
           )}
         >
           {isPending ? (
@@ -102,7 +102,7 @@ export function MessageInput({
       {isNearLimit && (
         <p className={cn(
           "mt-1.5 text-right text-[11px] font-medium",
-          isOverLimit ? "text-red-500" : "text-amber-500"
+          isOverLimit ? "text-destructive" : "text-coral-600"
         )}>
           {charCount}/{MAX_LENGTH}
         </p>

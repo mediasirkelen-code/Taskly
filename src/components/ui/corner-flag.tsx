@@ -31,7 +31,7 @@ export function CornerFlag({
         }}
         aria-hidden="true"
       />
-      <div className={cn("absolute", s.iconPos)}>
+      <div className={cn("absolute", s.iconPos)} aria-hidden="true">
         {icon ?? <Check className={cn(s.iconSize, "text-white")} strokeWidth={2.5} />}
       </div>
     </>

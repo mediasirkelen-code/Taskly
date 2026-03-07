@@ -4,17 +4,12 @@ import { Button } from "@/components/ui/button";
 import {
   Search,
   CheckCircle,
-  ShieldCheck,
   Star,
   ArrowRight,
-  Users,
   Briefcase,
   TrendingUp,
   Award,
-  FileText,
-  MapPin,
 } from "lucide-react";
-import { HeroRotatingWord } from "@/components/hero-rotating-word";
 import { CornerFlag } from "@/components/ui/corner-flag";
 import { RevealOnScroll } from "@/components/animations/RevealOnScroll";
 import {
@@ -24,6 +19,7 @@ import {
 
 import { allCategories } from "@/data/categories";
 import { CategoryIcon } from "@/components/ui/category-icon";
+import { HeroSection } from "@/components/hero/hero-section";
 
 const popularCategories = allCategories.filter((c) =>
   ["baderom", "kjokken", "maling", "elektriker", "rorlegger", "snekker", "gulvlegging", "hagearbeid"].includes(c.slug)
@@ -96,70 +92,7 @@ export default function Home() {
   return (
     <>
       {/* ─── Section 1: Hero ─── */}
-      <section className="relative overflow-hidden bg-navy-950 pb-[70px]">
-        {/* Background image */}
-        <Image
-          src="/illustrations/hero-tools-v2.png"
-          alt=""
-          fill
-          priority
-          className="object-cover pointer-events-none"
-        />
-        {/* Dark overlay for text readability */}
-        <div className="absolute inset-0 bg-navy-950/65 pointer-events-none" />
-
-        <div className="relative mx-auto max-w-4xl px-4 pt-32 pb-14 sm:px-6 sm:pt-40 sm:pb-16 lg:px-8 lg:pt-44 lg:pb-20 text-center">
-          <h1 className="text-5xl font-extrabold tracking-tight text-white sm:text-6xl lg:text-7xl lg:leading-[1.05]">
-            Finn den perfekte{" "}
-            <HeroRotatingWord />
-            {" "}for jobben
-          </h1>
-          <p className="mt-5 mx-auto max-w-2xl text-xl text-navy-200 leading-relaxed">
-            Beskriv jobben du trenger hjelp med og motta anbud fra
-            kvalifiserte håndverkere i ditt nærområde — helt gratis.
-          </p>
-
-          {/* Search bar */}
-          <form
-            action="/opprett-jobb"
-            method="GET"
-            className="mt-8 mx-auto flex max-w-xl items-center gap-0 rounded-[14px] bg-white p-2 shadow-2xl shadow-black/20"
-          >
-            <div className="flex flex-1 items-center gap-2.5 pl-4">
-              <Search className="size-5 shrink-0 text-muted-navy" />
-              <input
-                type="text"
-                name="beskrivelse"
-                placeholder="Hva trenger du hjelp med?"
-                className="w-full bg-transparent text-base text-navy-950 outline-none placeholder:text-muted-navy"
-              />
-            </div>
-            <Button
-              type="submit"
-              className="h-11 shrink-0 rounded-[10px] px-6 bg-coral-600 text-white font-bold hover:bg-coral-500 shadow-[0_4px_14px_rgba(208,90,78,0.25)]"
-            >
-              <Search className="size-4" />
-              <span className="hidden sm:inline">Søk</span>
-            </Button>
-          </form>
-
-          {/* Category pills */}
-          <div className="mt-10 flex flex-wrap justify-center gap-2.5">
-            {["Baderom", "Maling", "Elektriker", "Snekker", "Kjøkken", "Rørlegger", "Gulvlegging", "Flislegging", "Takarbeid", "Hagearbeid", "Vinduer", "Fasade"].map((cat) => (
-              <Link
-                key={cat}
-                href={`/opprett-jobb?kategori=${cat.toLowerCase()}`}
-                className="rounded-full border border-white/20 bg-white/10 px-5 py-2.5 text-lg font-bold text-navy-200 transition-colors hover:bg-coral-600 hover:border-coral-600 hover:text-white"
-              >
-                {cat}
-              </Link>
-            ))}
-          </div>
-        </div>
-
-        {/* Curved cream transition */}
-        <div className="absolute bottom-0 left-0 right-0 h-20 bg-cream rounded-t-[32px]" />
-      </section>
+      <HeroSection />
 
       {/* ─── Section 2: Trusted Partners ─── */}
       <section className="bg-cream border-b border-sandstone">
@@ -201,7 +134,7 @@ export default function Home() {
               </div>
               <Link
                 href="/tjenester"
-                className="hidden sm:flex items-center gap-1 text-sm font-medium text-coral-600 hover:underline"
+                className="hidden sm:flex items-center gap-1 text-sm font-medium text-coral-700 hover:underline"
               >
                 Se alle <ArrowRight className="size-4" />
               </Link>
@@ -233,7 +166,7 @@ export default function Home() {
           <div className="mt-6 text-center sm:hidden">
             <Link
               href="/tjenester"
-              className="inline-flex items-center gap-1 text-sm font-medium text-coral-600 hover:underline"
+              className="inline-flex items-center gap-1 text-sm font-medium text-coral-700 hover:underline"
             >
               Se alle kategorier <ArrowRight className="size-4" />
             </Link>
@@ -245,7 +178,7 @@ export default function Home() {
       <section id="slik-fungerer-det" className="bg-cream overflow-hidden">
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
           <RevealOnScroll className="text-center mb-16">
-            <p className="text-sm font-semibold text-coral-600 mb-2">
+            <p className="text-sm font-semibold text-coral-700 mb-2">
               Enklere enn du tror
             </p>
             <h2 className="text-3xl font-bold text-navy-950 sm:text-4xl">
@@ -321,7 +254,7 @@ export default function Home() {
       <section className="bg-cream">
         <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
           <RevealOnScroll className="text-center mb-12">
-            <p className="text-sm font-semibold text-coral-600 mb-2">
+            <p className="text-sm font-semibold text-coral-700 mb-2">
               Trygt valg
             </p>
             <h2 className="text-3xl font-bold text-navy-950 sm:text-4xl">
@@ -356,7 +289,7 @@ export default function Home() {
       <section className="bg-white">
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
           <RevealOnScroll className="text-center mb-14">
-            <p className="text-sm font-semibold text-coral-600 mb-2">
+            <p className="text-sm font-semibold text-coral-700 mb-2">
               Ekte tilbakemeldinger
             </p>
             <h2 className="text-3xl font-bold text-navy-950 sm:text-4xl">
@@ -441,6 +374,7 @@ export default function Home() {
                   <input
                     type="text"
                     placeholder="Hva trenger du hjelp med?"
+                    aria-label="Hva trenger du hjelp med?"
                     className="h-12 w-full rounded-[10px] border-0 bg-white pl-10 pr-4 text-sm text-navy-950 outline-none placeholder:text-muted-navy focus:ring-2 focus:ring-coral-600/30"
                   />
                 </div>
@@ -465,7 +399,7 @@ export default function Home() {
           <RevealOnScroll>
             <div className="flex items-end justify-between mb-10">
               <div>
-                <p className="text-sm font-semibold text-coral-600 mb-2">
+                <p className="text-sm font-semibold text-coral-700 mb-2">
                   Kunnskap
                 </p>
                 <h2 className="text-3xl font-bold text-navy-950 sm:text-4xl">
@@ -477,7 +411,7 @@ export default function Home() {
               </div>
               <Link
                 href="/blogg"
-                className="hidden sm:flex items-center gap-1 text-sm font-medium text-coral-600 hover:underline"
+                className="hidden sm:flex items-center gap-1 text-sm font-medium text-coral-700 hover:underline"
               >
                 Vis alle artikler <ArrowRight className="size-4" />
               </Link>
@@ -487,7 +421,7 @@ export default function Home() {
           <StaggerChildren className="grid gap-6 md:grid-cols-3">
             {blogPosts.map((post) => (
               <StaggerChild key={post.title}>
-                <article className="group overflow-hidden rounded-[14px] border border-sandstone bg-white transition-all hover:border-coral-600/40 hover:shadow-lg cursor-pointer flex flex-col h-full">
+                <article className="group overflow-hidden rounded-[14px] border border-edge bg-white transition-all hover:border-coral-600 hover:shadow-md hover:shadow-coral-600/10 cursor-pointer flex flex-col h-full">
                   <div className="relative h-48 overflow-hidden">
                     <Image
                       src={post.image}
@@ -497,7 +431,7 @@ export default function Home() {
                     />
                   </div>
                   <div className="p-5 flex-1 flex flex-col">
-                    <span className="inline-block self-start rounded-full bg-coral-100 px-3 py-1 text-xs font-semibold text-coral-600">
+                    <span className="inline-block self-start rounded-full bg-coral-100 px-3 py-1 text-xs font-semibold text-coral-700">
                       {post.category}
                     </span>
                     <h3 className="mt-2 text-base font-bold text-navy-950 group-hover:text-coral-600 transition-colors">
@@ -506,7 +440,7 @@ export default function Home() {
                     <p className="mt-2 text-sm text-muted-navy line-clamp-2 flex-1">
                       {post.excerpt}
                     </p>
-                    <span className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-coral-600">
+                    <span className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-coral-700">
                       Les mer <ArrowRight className="size-3.5" />
                     </span>
                   </div>
@@ -560,7 +494,7 @@ export default function Home() {
                   <StaggerChild key={stat.label}>
                     <div className="rounded-[14px] border border-white/10 bg-white/[0.06] p-6 backdrop-blur-sm">
                       <stat.icon className="size-5 text-coral-500 mb-3" />
-                      <p className="text-3xl font-extrabold tracking-tight text-coral-600">{stat.value}</p>
+                      <p className="text-3xl font-extrabold tracking-tight text-coral-500">{stat.value}</p>
                       <p className="mt-1 text-sm text-navy-400">{stat.label}</p>
                     </div>
                   </StaggerChild>

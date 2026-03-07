@@ -29,12 +29,12 @@ export function ContactForm() {
 
   if (submitted) {
     return (
-      <div className="rounded-xl border border-muted bg-white p-6">
+      <div className="rounded-[14px] border border-edge bg-white p-6">
         <div className="py-12 text-center">
-          <h3 className="text-xl font-semibold text-foreground">
+          <h3 className="text-xl font-semibold text-navy-950">
             Takk for din henvendelse!
           </h3>
-          <p className="mt-2 text-muted-foreground">
+          <p className="mt-2 text-dim">
             Vi har mottatt meldingen din og svarer deg så snart som mulig.
           </p>
         </div>
@@ -43,7 +43,7 @@ export function ContactForm() {
   }
 
   return (
-    <div className="rounded-xl border border-muted bg-white p-6">
+    <div className="rounded-[14px] border border-edge bg-white p-6">
       <form onSubmit={handleSubmit} className="space-y-6">
         <div className="space-y-2">
           <Label htmlFor="name">Navn</Label>

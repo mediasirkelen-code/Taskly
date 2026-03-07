@@ -209,7 +209,7 @@ export function ServiceAreaSelector({
       {/* Search */}
       <div ref={containerRef} className="relative">
         <div className="relative">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-dim" />
           <Input
             placeholder="Søk postnummer eller sted..."
             value={query}
@@ -226,17 +226,17 @@ export function ServiceAreaSelector({
         {isOpen && query.length >= 2 && (
           <div className="absolute z-50 mt-1 w-full rounded-md border bg-popover shadow-md max-h-64 overflow-y-auto">
             {isLoading ? (
-              <p className="px-3 py-2 text-sm text-muted-foreground">
+              <p className="px-3 py-2 text-sm text-dim">
                 Søker...
               </p>
             ) : results.length === 0 ? (
-              <p className="px-3 py-2 text-sm text-muted-foreground">
+              <p className="px-3 py-2 text-sm text-dim">
                 Ingen treff
               </p>
             ) : (
               results.map((group) => (
                 <div key={group.municipality}>
-                  <div className="px-3 py-1.5 text-xs font-semibold text-muted-foreground bg-muted/50 flex items-center gap-1.5">
+                  <div className="px-3 py-1.5 text-xs font-semibold text-dim bg-navy-50 flex items-center gap-1.5">
                     <MapPin className="size-3" />
                     {group.municipality} kommune
                   </div>
@@ -244,7 +244,7 @@ export function ServiceAreaSelector({
                     <button
                       key={code.postal_code}
                       type="button"
-                      className="w-full text-left px-3 py-1.5 text-sm hover:bg-accent transition-colors"
+                      className="w-full text-left px-3 py-1.5 text-sm hover:bg-navy-50 transition-colors"
                       onClick={() => {
                         addSingle(code);
                         setIsOpen(false);
@@ -256,7 +256,7 @@ export function ServiceAreaSelector({
                   ))}
                   <button
                     type="button"
-                    className="w-full text-left px-3 py-1.5 text-sm font-medium text-primary hover:bg-accent transition-colors"
+                    className="w-full text-left px-3 py-1.5 text-sm font-medium text-navy-600 hover:bg-navy-50 transition-colors"
                     onClick={() => {
                       addMunicipality(group.municipality);
                       setIsOpen(false);
@@ -274,7 +274,7 @@ export function ServiceAreaSelector({
 
       {/* Selected areas */}
       {selectedPostalCodes.length === 0 && (
-        <p className="text-sm text-muted-foreground">
+        <p className="text-sm text-dim">
           Legg til minst ett tjenesteområde
         </p>
       )}

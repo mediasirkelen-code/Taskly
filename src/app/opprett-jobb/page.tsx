@@ -1,6 +1,5 @@
 import { Suspense } from "react";
-import { redirect } from "next/navigation";
-import { createClient } from "@/lib/supabase/server";
+import { createClient, createServiceClient } from "@/lib/supabase/server";
 import { OpprettJobbClient } from "./client";
 import { getJobForRepost } from "@/lib/actions/jobs";
 
@@ -17,30 +16,30 @@ export default async function OpprettJobbPage({
 }) {
   const supabase = await createClient();
 
-  if (!supabase) {
-    redirect("/logg-inn");
+  let user = null;
+  if (supabase) {
+    const { data } = await supabase.auth.getUser();
+    user = data.user;
   }
 
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-
-  if (!user) {
-    redirect("/logg-inn");
-  }
-
-  const { data: categories } = await supabase
+  // Use service client for category fetching (available without auth)
+  const serviceClient = await createServiceClient();
+  const { data: categories } = await serviceClient
     .from("categories")
     .select("id, name, slug, icon")
     .eq("is_active", true)
     .order("sort_order");
 
   const { from } = await searchParams;
-  const repostData = from ? await getJobForRepost(from) : null;
+  const repostData = user && from ? await getJobForRepost(from) : null;
 
   return (
     <Suspense fallback={<div className="min-h-[80vh]" />}>
-      <OpprettJobbClient categories={categories ?? []} repostData={repostData} />
+      <OpprettJobbClient
+        categories={categories ?? []}
+        repostData={repostData}
+        isAuthenticated={!!user}
+      />
     </Suspense>
   );
 }

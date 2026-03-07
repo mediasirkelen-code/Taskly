@@ -29,7 +29,7 @@ export function CTASection({
             {title}
           </h2>
           <p
-            className={`mt-4 text-lg ${isDark ? "text-white/70" : "text-dim"}`}
+            className={`mt-4 text-lg ${isDark ? "text-navy-200" : "text-dim"}`}
           >
             {description}
           </p>

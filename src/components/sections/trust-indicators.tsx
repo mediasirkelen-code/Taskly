@@ -41,7 +41,7 @@ export function TrustIndicators() {
         <StaggerChildren className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {indicators.map((item) => (
             <StaggerChild key={item.title}>
-              <div className="flex flex-col items-center text-center rounded-xl border border-navy-100 bg-white p-6 h-full">
+              <div className="flex flex-col items-center text-center rounded-[14px] border border-navy-100 bg-white p-6 h-full">
                 <Image
                   src={item.illustration}
                   alt={item.title}

@@ -93,7 +93,7 @@ export default function OmOssPage() {
             {values.map((value) => (
               <StaggerChild
                 key={value.title}
-                className="rounded-xl border border-edge bg-white p-6 text-center"
+                className="rounded-[14px] border border-sandstone bg-white p-6 text-center"
               >
                 <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-navy-600/10 text-navy-600">
                   <value.icon className="size-6" />
@@ -120,7 +120,7 @@ export default function OmOssPage() {
             {team.map((member) => (
               <StaggerChild
                 key={member.name}
-                className="rounded-xl border border-edge bg-white p-6 text-center"
+                className="rounded-[14px] border border-edge bg-white p-6 text-center"
               >
                 <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-navy-600/10 text-xl font-bold text-navy-600">
                   {member.initials}
@@ -139,7 +139,7 @@ export default function OmOssPage() {
       <section className="bg-navy-50">
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
           <StaggerChildren className="grid gap-8 md:grid-cols-2">
-            <StaggerChild className="rounded-xl border border-edge bg-white p-8 text-center">
+            <StaggerChild className="rounded-[14px] border border-edge bg-white p-8 text-center">
               <h3 className="text-xl font-bold">Trenger du hjelp?</h3>
               <p className="mt-2 text-dim">
                 Beskriv jobben du trenger gjort og motta anbud fra kvalifiserte
@@ -151,7 +151,7 @@ export default function OmOssPage() {
                 </Button>
               </div>
             </StaggerChild>
-            <StaggerChild className="rounded-xl border border-edge bg-white p-8 text-center">
+            <StaggerChild className="rounded-[14px] border border-edge bg-white p-8 text-center">
               <h3 className="text-xl font-bold">Er du håndverker?</h3>
               <p className="mt-2 text-dim">
                 Registrer bedriften din på Taskly og få tilgang til tusenvis av

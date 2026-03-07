@@ -80,7 +80,7 @@ export function PartDetailForm({ parts, onPartChange }: PartDetailFormProps) {
               <div className="border-t border-edge px-4 py-4 space-y-4 animate-in fade-in slide-in-from-top-2 duration-200">
                 <div className="space-y-2">
                   <Label htmlFor={`part-desc-${index}`}>
-                    Beskrivelse <span className="text-red-600">*</span>
+                    Beskrivelse <span className="text-coral-700">*</span>
                   </Label>
                   <Textarea
                     id={`part-desc-${index}`}

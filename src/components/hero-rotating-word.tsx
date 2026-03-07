@@ -30,7 +30,7 @@ export function HeroRotatingWord() {
   const longest = words.reduce((a, b) => (a.length > b.length ? a : b));
 
   return (
-    <span className="relative inline-block text-coral-600">
+    <span className="relative inline-block text-coral-500">
       {/* Invisible longest word to reserve width */}
       <span className="invisible">{longest}</span>
       {/* Visible rotating word, absolutely positioned on top */}

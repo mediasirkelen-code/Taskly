@@ -480,7 +480,7 @@ export function OpprettJobbClient({ categories, repostData, isAuthenticated }: O
       {/* ── Content ── */}
       <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6 sm:py-14">
         {/* ── Step indicator ── */}
-        <div className="mb-8 overflow-hidden rounded-xl border border-edge bg-white">
+        <div className="mb-8 overflow-hidden rounded-[14px] border border-sandstone bg-white">
           <div className="flex items-center justify-between px-4 py-4 sm:px-6">
             {STEP_META.map((s, i) => {
               const stepNum = i + 1;
@@ -597,7 +597,7 @@ export function OpprettJobbClient({ categories, repostData, isAuthenticated }: O
               {/* Switch to AI button */}
               <button
                 onClick={() => setUseAiChat(true)}
-                className="mb-4 inline-flex items-center gap-1.5 rounded-full border border-edge bg-white px-3 py-1.5 text-xs font-medium text-navy-600 hover:border-navy-600/30 transition-colors cursor-pointer"
+                className="mb-4 inline-flex items-center gap-1.5 rounded-full border border-sandstone bg-white px-3 py-1.5 text-xs font-medium text-navy-600 hover:border-navy-600/30 transition-colors cursor-pointer"
               >
                 <Sparkles className="size-3.5" />
                 Bruk AI-assistent i stedet
@@ -654,7 +654,7 @@ export function OpprettJobbClient({ categories, repostData, isAuthenticated }: O
                 return (
                   <div
                     key={group.title}
-                    className="overflow-hidden rounded-xl border border-edge bg-white transition-shadow hover:shadow-sm"
+                    className="overflow-hidden rounded-[14px] border border-sandstone bg-white transition-shadow hover:shadow-sm"
                   >
                     <button
                       onClick={() => toggleGroup(group.title)}
@@ -683,7 +683,7 @@ export function OpprettJobbClient({ categories, repostData, isAuthenticated }: O
                     </button>
 
                     {isExpanded && (
-                      <div className="border-t border-edge bg-page/50 px-3 py-3">
+                      <div className="border-t border-sandstone bg-page/50 px-3 py-3">
                         <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
                           {group.items.map((cat) => {
                             const catId = slugToId.get(cat.slug);
@@ -697,7 +697,7 @@ export function OpprettJobbClient({ categories, repostData, isAuthenticated }: O
                               <button
                                 key={cat.slug}
                                 onClick={() => toggleCategory(cat.slug)}
-                                className={`group flex items-center gap-3 rounded-lg border-2 px-3 py-3 text-left transition-all cursor-pointer ${
+                                className={`group flex items-center gap-3 rounded-[14px] border-2 px-3 py-3 text-left transition-all cursor-pointer ${
                                   isSelected
                                     ? "border-coral-600 bg-coral-50 shadow-sm shadow-coral-600/10"
                                     : isPreHighlighted
@@ -721,7 +721,7 @@ export function OpprettJobbClient({ categories, repostData, isAuthenticated }: O
                                   {cat.name}
                                 </span>
                                 {isSelected && (
-                                  <Check className="ml-auto size-3.5 shrink-0 text-coral-600" />
+                                  <Check className="ml-auto size-3.5 shrink-0 text-coral-700" />
                                 )}
                               </button>
                             );
@@ -769,11 +769,11 @@ export function OpprettJobbClient({ categories, repostData, isAuthenticated }: O
             />
 
             <div className="space-y-4">
-              <div className="overflow-hidden rounded-xl border border-edge bg-white">
+              <div className="overflow-hidden rounded-[14px] border border-sandstone bg-white">
                 <div className="p-5 space-y-5">
                 <div className="space-y-2">
                   <Label htmlFor="title">
-                    Tittel <span className="text-red-600">*</span>
+                    Tittel <span className="text-destructive">*</span>
                   </Label>
                   <Input
                     id="title"
@@ -790,7 +790,7 @@ export function OpprettJobbClient({ categories, repostData, isAuthenticated }: O
 
                 <div className="space-y-2">
                   <Label htmlFor="description">
-                    Beskrivelse <span className="text-red-600">*</span>
+                    Beskrivelse <span className="text-destructive">*</span>
                   </Label>
                   <Textarea
                     id="description"
@@ -807,7 +807,7 @@ export function OpprettJobbClient({ categories, repostData, isAuthenticated }: O
                 </div>
               </div>
 
-              <div className="overflow-hidden rounded-xl border border-edge bg-white">
+              <div className="overflow-hidden rounded-[14px] border border-sandstone bg-white">
                 <div className="p-5">
                   <Label className="mb-3 block">
                     Bilder{" "}
@@ -874,7 +874,7 @@ export function OpprettJobbClient({ categories, repostData, isAuthenticated }: O
 
             <div className="flex flex-col gap-6 md:flex-row">
               <div className="flex-1 min-w-0 space-y-4">
-                <div className="overflow-hidden rounded-xl border border-edge bg-white">
+                <div className="overflow-hidden rounded-[14px] border border-sandstone bg-white">
                   <div className="p-5 space-y-5">
                   <PostalCodeInput
                     postalCode={postalCode}
@@ -898,7 +898,7 @@ export function OpprettJobbClient({ categories, repostData, isAuthenticated }: O
                 </div>
 
                 {!isMultiPart && (
-                  <div className="overflow-hidden rounded-xl border border-edge bg-white">
+                  <div className="overflow-hidden rounded-[14px] border border-sandstone bg-white">
                     <div className="p-5 space-y-5">
                     <div className="grid grid-cols-2 gap-4">
                       <div className="space-y-2">
@@ -928,7 +928,7 @@ export function OpprettJobbClient({ categories, repostData, isAuthenticated }: O
                   </div>
                 )}
 
-                <div className="overflow-hidden rounded-xl border border-edge bg-white">
+                <div className="overflow-hidden rounded-[14px] border border-sandstone bg-white">
                   <div className="p-5">
                     <div className="space-y-2">
                       <Label htmlFor="deadline">Ønsket frist (valgfritt)</Label>
@@ -1018,7 +1018,7 @@ export function OpprettJobbClient({ categories, repostData, isAuthenticated }: O
                     {images.map((img, index) => (
                       <div
                         key={img.storagePath}
-                        className="relative aspect-square overflow-hidden rounded-lg border border-edge"
+                        className="relative aspect-square overflow-hidden rounded-[10px] border border-sandstone"
                       >
                         <Image
                           src={img.previewUrl}
@@ -1038,7 +1038,7 @@ export function OpprettJobbClient({ categories, repostData, isAuthenticated }: O
                 <ReviewSection title={`Deljobber (${partDetails.length})`} onEdit={() => setStep(partsStep)}>
                   <div className="space-y-3">
                     {partDetails.map((part) => (
-                      <div key={part.categoryId} className="rounded-lg bg-page p-3">
+                      <div key={part.categoryId} className="rounded-[14px] bg-page p-3">
                         <div className="flex items-center gap-2 mb-1">
                           <CategoryIcon slug={part.categorySlug} name={part.categoryName} size={20} className="shrink-0" />
                           <p className="text-sm font-semibold text-ink">{part.categoryName}</p>
@@ -1160,7 +1160,7 @@ export function OpprettJobbClient({ categories, repostData, isAuthenticated }: O
 
               {/* Inline email field for unauthenticated users */}
               {!isAuthenticated && showEmailField && (
-                <div className="animate-in fade-in slide-in-from-top-2 duration-200 overflow-hidden rounded-xl border border-edge bg-white p-5 space-y-3">
+                <div className="animate-in fade-in slide-in-from-top-2 duration-200 overflow-hidden rounded-[14px] border border-sandstone bg-white p-5 space-y-3">
                   <p className="text-sm text-ink">
                     Vi oppretter en konto for deg. Du far e-post for a sette passord.
                   </p>
@@ -1300,7 +1300,7 @@ function MultiPartChoiceCards({
           className={`rounded-[14px] border-2 p-4 text-left transition-all cursor-pointer ${
             choice === 'single'
               ? 'border-coral-600 bg-coral-50/50'
-              : 'border-edge bg-white hover:border-navy-600/20'
+              : 'border-sandstone bg-white hover:border-navy-600/20'
           }`}
         >
           <span className="text-sm font-semibold text-ink">En jobb</span>
@@ -1314,7 +1314,7 @@ function MultiPartChoiceCards({
           className={`rounded-[14px] border-2 p-4 text-left transition-all cursor-pointer ${
             choice === 'multi'
               ? 'border-coral-600 bg-coral-50/50'
-              : 'border-edge bg-white hover:border-navy-600/20'
+              : 'border-sandstone bg-white hover:border-navy-600/20'
           }`}
         >
           <div className="flex items-center gap-1.5">
@@ -1340,8 +1340,8 @@ function ReviewSection({
   children: React.ReactNode;
 }) {
   return (
-    <div className="rounded-xl border border-edge bg-white overflow-hidden">
-      <div className="flex items-center justify-between bg-page px-5 py-3 border-b border-edge">
+    <div className="rounded-[14px] border border-sandstone bg-white overflow-hidden">
+      <div className="flex items-center justify-between bg-page px-5 py-3 border-b border-sandstone">
         <h3 className="text-sm font-semibold text-ink">{title}</h3>
         <button
           onClick={onEdit}

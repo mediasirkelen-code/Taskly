@@ -217,7 +217,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
             ].map((step, i) => (
               <StaggerChild
                 key={step.num}
-                className="overflow-hidden rounded-[14px] border border-sandstone bg-white shadow-sm"
+                className="overflow-hidden rounded-[14px] border border-sandstone bg-white"
               >
                 <div className="p-6 text-center">
                   <div className="mx-auto mb-4 flex size-10 items-center justify-center rounded-full bg-navy-600 text-sm font-bold text-white shadow-md">
@@ -261,7 +261,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
             {benefits.map((benefit) => (
               <StaggerChild
                 key={benefit.title}
-                className="overflow-hidden rounded-[14px] border bg-white shadow-sm"
+                className="overflow-hidden rounded-[14px] border border-edge bg-white"
               >
                 <div className="flex items-start gap-4 p-6">
                   <div className="flex size-12 shrink-0 items-center justify-center rounded-[10px] bg-navy-50">
@@ -298,7 +298,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
             {testimonials.map((review) => (
               <StaggerChild
                 key={review.name}
-                className="flex flex-col overflow-hidden rounded-[14px] border border-sandstone bg-white shadow-sm"
+                className="flex flex-col overflow-hidden rounded-[14px] border border-sandstone bg-white"
               >
                 <div className="flex flex-1 flex-col p-6">
                   <div className="flex gap-0.5 mb-4">
@@ -365,7 +365,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
             <StaggerChildren className="space-y-3">
               {faqs.map((faq) => (
                 <StaggerChild key={faq.q}>
-                <details className="group overflow-hidden rounded-[14px] border border-edge bg-white shadow-sm">
+                <details className="group overflow-hidden rounded-[14px] bg-white shadow-sm">
                   <summary className="flex cursor-pointer items-center justify-between px-6 py-4 text-sm font-semibold text-ink [&::-webkit-details-marker]:hidden">
                     {faq.q}
                     <span className="ml-4 shrink-0 text-lg text-dim transition-transform group-open:rotate-45">
@@ -394,7 +394,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
               </span>
               -prosjekt?
             </h2>
-            <p className="mt-5 text-lg text-white/70 leading-relaxed">
+            <p className="mt-5 text-lg text-navy-300 leading-relaxed">
               Beskriv jobben du trenger hjelp med og motta anbud fra
               kvalifiserte fagfolk i ditt område — helt gratis.
             </p>
@@ -406,13 +406,13 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
               </Button>
               <Link
                 href="/slik-fungerer-det"
-                className="inline-flex items-center gap-1.5 text-sm font-medium text-white/60 hover:text-white transition-colors"
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-navy-400 hover:text-white transition-colors"
               >
                 Slik fungerer det <ArrowRight className="size-3.5" />
               </Link>
             </div>
 
-            <div className="mt-10 flex flex-wrap justify-center gap-6 text-sm text-white/50">
+            <div className="mt-10 flex flex-wrap justify-center gap-6 text-sm text-navy-400">
               <span className="flex items-center gap-2">
                 <CheckCircle className="size-4 text-coral-400" />
                 Gratis og uforpliktende
@@ -455,7 +455,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
               <StaggerChild key={related.slug}>
               <Link
                 href={`/tjenester/${related.slug}`}
-                className="group block overflow-hidden rounded-[14px] border border-sandstone bg-white shadow-sm transition-all hover:border-coral-600 hover:shadow-md hover:shadow-coral-600/10"
+                className="group block overflow-hidden rounded-[14px] border border-sandstone bg-white transition-all hover:border-coral-600 hover:shadow-md hover:shadow-coral-600/10"
               >
                 <div className="flex items-center gap-4 p-5">
                   <div className="min-w-0 flex-1">

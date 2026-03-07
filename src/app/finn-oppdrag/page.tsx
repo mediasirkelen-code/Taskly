@@ -105,7 +105,7 @@ export default function FinnOppdragPage() {
             {stats.map((stat) => (
               <StaggerChild
                 key={stat.label}
-                className="rounded-xl border border-edge bg-page p-6 text-center"
+                className="rounded-[14px] border border-edge bg-page p-6 text-center"
               >
                 <p className="text-3xl font-extrabold text-navy-600">
                   {stat.value}
@@ -157,7 +157,7 @@ export default function FinnOppdragPage() {
             {benefits.map((benefit) => (
               <StaggerChild
                 key={benefit.title}
-                className="rounded-xl border border-edge bg-white p-6"
+                className="rounded-[14px] border border-edge bg-white p-6"
               >
                 <benefit.icon className="h-8 w-8 text-navy-600" />
                 <h3 className="mt-4 text-lg font-semibold text-ink">

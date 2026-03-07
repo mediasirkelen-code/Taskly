@@ -298,7 +298,7 @@ export function ProfileForm({
                 <p className="text-xs text-coral-700">{brregError}</p>
               )}
               {verificationStatus === "none" && !business.org_number && (
-                <div className="rounded-lg border border-coral-200 bg-coral-50 px-3 py-2 text-xs text-coral-700">
+                <div className="rounded-[10px] border border-coral-200 bg-coral-50 px-3 py-2 text-xs text-coral-700">
                   Legg til org.nr. for å øke tilliten og bli verifisert.
                 </div>
               )}
@@ -459,7 +459,7 @@ export function ProfileForm({
                             key={cat.slug}
                             type="button"
                             onClick={() => toggleCategory(cat.slug)}
-                            className={`group flex items-center gap-2.5 rounded-lg border-2 p-2.5 text-left transition-all cursor-pointer ${
+                            className={`group flex items-center gap-2.5 rounded-[14px] border-2 p-2.5 text-left transition-all cursor-pointer ${
                               isSelected
                                 ? "border-navy-600 bg-navy-50 shadow-sm"
                                 : "border-transparent bg-white hover:border-navy-100 hover:shadow-sm"

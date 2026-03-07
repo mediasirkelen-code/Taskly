@@ -96,14 +96,14 @@ export default function ForBedrifterPage() {
             <RevealOnScroll>
               <div className="inline-flex items-center gap-2 bg-white/[0.07] backdrop-blur-sm border border-white/10 rounded-full px-4 py-1.5 mb-8">
                 <span className="w-2 h-2 rounded-full bg-coral-500 animate-pulse" />
-                <span className="text-sm text-white/70 font-medium">
+                <span className="text-sm text-navy-200 font-medium">
                   Åpent for nye bedrifter
                 </span>
               </div>
               <h1 className="font-extrabold text-4xl md:text-5xl lg:text-6xl text-white mb-6 leading-tight">
                 Få flere kunder uten markedsføring
               </h1>
-              <p className="text-white/50 text-lg md:text-xl leading-relaxed mb-10 max-w-2xl">
+              <p className="text-navy-300 text-lg md:text-xl leading-relaxed mb-10 max-w-2xl">
                 Taskly matcher deg med kunder som trenger akkurat det du tilbyr.
                 Ingen kald-ringing, ingen annonser — bare relevante henvendelser
                 fra motiverte kunder.
@@ -190,7 +190,7 @@ export default function ForBedrifterPage() {
             {benefits.map((benefit) => (
               <StaggerChild
                 key={benefit.title}
-                className="bg-white rounded-xl p-8 border border-edge"
+                className="bg-white rounded-[14px] p-8 border border-edge"
               >
                 <benefit.icon className="w-10 h-10 text-navy-600 mb-5" />
                 <h3 className="font-semibold text-lg text-ink mb-3">
@@ -210,20 +210,20 @@ export default function ForBedrifterPage() {
         <div className="max-w-6xl mx-auto">
           <div className="grid md:grid-cols-2 gap-16 items-center">
             <RevealOnScroll>
-              <div className="bg-navy-950 rounded-xl p-8 text-white relative overflow-hidden">
+              <div className="bg-navy-950 rounded-[14px] p-8 text-white relative overflow-hidden">
                 <div className="absolute top-0 right-0 w-40 h-40 bg-navy-800 rounded-full -translate-y-1/2 translate-x-1/2 opacity-30" />
                 <div className="relative z-10">
                   <h3 className="font-bold text-2xl mb-2">
                     Bedrifts-dashboard
                   </h3>
-                  <p className="text-white/60 text-sm mb-8">
+                  <p className="text-navy-400 text-sm mb-8">
                     Alt du trenger for å vokse
                   </p>
                   <div className="space-y-4">
                     <div className="bg-white/10 backdrop-blur-sm rounded-lg p-4 flex items-center justify-between">
                       <div>
                         <p className="text-sm font-medium">Nye forespørsler</p>
-                        <p className="text-xs text-white/50">Denne uken</p>
+                        <p className="text-xs text-navy-400">Denne uken</p>
                       </div>
                       <span className="font-bold text-2xl text-coral-400 tabular-nums">
                         12
@@ -232,7 +232,7 @@ export default function ForBedrifterPage() {
                     <div className="bg-white/10 backdrop-blur-sm rounded-lg p-4 flex items-center justify-between">
                       <div>
                         <p className="text-sm font-medium">Konvertering</p>
-                        <p className="text-xs text-white/50">
+                        <p className="text-xs text-navy-400">
                           Tilbud &rarr; bestilling
                         </p>
                       </div>
@@ -243,7 +243,7 @@ export default function ForBedrifterPage() {
                     <div className="bg-white/10 backdrop-blur-sm rounded-lg p-4 flex items-center justify-between">
                       <div>
                         <p className="text-sm font-medium">Snittrating</p>
-                        <p className="text-xs text-white/50">
+                        <p className="text-xs text-navy-400">
                           Siste 30 dager
                         </p>
                       </div>
@@ -304,7 +304,7 @@ export default function ForBedrifterPage() {
           <StaggerChildren className="grid md:grid-cols-3 gap-8">
             {testimonials.map((testimonial) => (
               <StaggerChild key={testimonial.name}>
-                <div className="rounded-xl border border-edge bg-white p-6 h-full">
+                <div className="rounded-[14px] border border-edge bg-white p-6 h-full">
                   <p className="text-sm leading-relaxed text-dim">
                     &ldquo;{testimonial.quote}&rdquo;
                   </p>
@@ -398,7 +398,7 @@ export default function ForBedrifterPage() {
             <h2 className="font-bold text-3xl md:text-5xl text-white mb-6 leading-tight">
               Klar for flere kunder?
             </h2>
-            <p className="text-white/60 text-lg mb-10 max-w-xl mx-auto">
+            <p className="text-navy-300 text-lg mb-10 max-w-xl mx-auto">
               Registrer bedriften din i dag og begynn å motta oppdrag. Det tar
               under 5 minutter.
             </p>

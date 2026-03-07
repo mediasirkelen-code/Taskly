@@ -246,14 +246,14 @@ export function CategoryIcon({
   return (
     <div
       className={cn(
-        "flex items-center justify-center bg-primary/10",
+        "flex items-center justify-center bg-navy-600/10",
         rounded,
         container,
         className
       )}
     >
       <Icon
-        className={cn("text-primary", icon)}
+        className={cn("text-navy-600", icon)}
         strokeWidth={1.5}
       />
     </div>

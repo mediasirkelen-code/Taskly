@@ -37,40 +37,40 @@ export function MobileNav({
           <Link
             href="/tjenester"
             onClick={() => setOpen(false)}
-            className="rounded-lg px-3 py-2.5 text-base font-medium text-foreground hover:bg-secondary transition-colors"
+            className="rounded-[10px] px-3 py-2.5 text-base font-medium text-ink hover:bg-navy-100 transition-colors"
           >
             Tjenester
           </Link>
           <Link
             href="/slik-fungerer-det"
             onClick={() => setOpen(false)}
-            className="rounded-lg px-3 py-2.5 text-base font-medium text-foreground hover:bg-secondary transition-colors"
+            className="rounded-[10px] px-3 py-2.5 text-base font-medium text-ink hover:bg-navy-100 transition-colors"
           >
             Slik fungerer det
           </Link>
           <Link
             href="/priser"
             onClick={() => setOpen(false)}
-            className="rounded-lg px-3 py-2.5 text-base font-medium text-foreground hover:bg-secondary transition-colors"
+            className="rounded-[10px] px-3 py-2.5 text-base font-medium text-ink hover:bg-navy-100 transition-colors"
           >
             Priser
           </Link>
           <Link
             href={forBedrifterHref}
             onClick={() => setOpen(false)}
-            className="rounded-lg px-3 py-2.5 text-base font-medium text-foreground hover:bg-secondary transition-colors"
+            className="rounded-[10px] px-3 py-2.5 text-base font-medium text-ink hover:bg-navy-100 transition-colors"
           >
             For bedrifter
           </Link>
 
-          <div className="my-3 h-px bg-muted" />
+          <div className="my-3 h-px bg-edge" />
 
           {!isLoggedIn && (
             <>
               <Link
                 href="/logg-inn"
                 onClick={() => setOpen(false)}
-                className="rounded-lg px-3 py-2.5 text-base font-medium text-foreground hover:bg-secondary transition-colors"
+                className="rounded-[10px] px-3 py-2.5 text-base font-medium text-ink hover:bg-navy-100 transition-colors"
               >
                 Logg inn
               </Link>

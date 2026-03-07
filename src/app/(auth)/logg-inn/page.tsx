@@ -39,12 +39,12 @@ export default function LoginPage() {
       </p>
 
       {error && (
-        <div className="bg-red-600/10 text-red-600 text-sm p-3 rounded-md mb-4">
+        <div className="bg-coral-50 text-coral-700 border border-coral-200 text-sm p-3 rounded-[10px] mb-4">
           {error}
         </div>
       )}
       {success && (
-        <div className="bg-navy-50 text-navy-600 text-sm p-3 rounded-md mb-4">
+        <div className="bg-navy-50 text-navy-600 text-sm p-3 rounded-[10px] mb-4">
           {success}
         </div>
       )}

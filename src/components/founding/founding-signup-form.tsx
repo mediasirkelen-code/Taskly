@@ -53,11 +53,11 @@ export function FoundingSignupForm() {
   if (submitted) {
     return (
       <div className="text-center py-12">
-        <CheckCircle2 className="size-16 text-primary mx-auto mb-6" />
-        <h3 className="font-heading text-2xl font-bold text-foreground mb-3">
+        <CheckCircle2 className="size-16 text-navy-600 mx-auto mb-6" />
+        <h3 className="font-heading text-2xl font-bold text-navy-950 mb-3">
           Takk for søknaden!
         </h3>
-        <p className="text-muted-foreground max-w-md mx-auto">
+        <p className="text-dim max-w-md mx-auto">
           Vi har mottatt søknaden din og tar kontakt innen 2 virkedager.
           Sjekk e-posten din for bekreftelse.
         </p>
@@ -120,7 +120,7 @@ export function FoundingSignupForm() {
           {topCategories.map((cat) => (
             <label
               key={cat.slug}
-              className="flex items-center gap-2 rounded-lg border border-muted px-3 py-2.5 text-sm cursor-pointer hover:bg-secondary transition-colors has-[button[data-state=checked]]:border-primary has-[button[data-state=checked]]:bg-primary/5"
+              className="flex items-center gap-2 rounded-[10px] border border-edge px-3 py-2.5 text-sm cursor-pointer hover:bg-navy-50 transition-colors has-[button[data-state=checked]]:border-navy-600 has-[button[data-state=checked]]:bg-navy-600/5"
             >
               <Checkbox
                 checked={selectedCategories.includes(cat.slug)}
@@ -137,7 +137,7 @@ export function FoundingSignupForm() {
         <select
           id="referral_source"
           name="referral_source"
-          className="flex h-10 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+          className="flex h-10 w-full rounded-[10px] border border-edge bg-white px-3 py-2 text-sm ring-offset-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy-600 focus-visible:ring-offset-2"
         >
           <option value="">Velg...</option>
           {referralOptions.map((opt) => (
@@ -162,13 +162,13 @@ export function FoundingSignupForm() {
         {isPending ? "Sender søknad..." : "Send søknad"}
       </Button>
 
-      <p className="text-xs text-muted-foreground text-center">
+      <p className="text-xs text-dim text-center">
         Ved å sende inn samtykker du til våre{" "}
-        <a href="/vilkar" className="underline hover:text-foreground">
+        <a href="/vilkar" className="underline hover:text-ink">
           vilkår
         </a>{" "}
         og{" "}
-        <a href="/personvern" className="underline hover:text-foreground">
+        <a href="/personvern" className="underline hover:text-ink">
           personvernregler
         </a>
         .

@@ -38,7 +38,7 @@ export default function AuthLayout({
           <h1 className="text-4xl font-bold tracking-tight text-white">
             Finn riktig h&aring;ndverker
           </h1>
-          <p className="mt-4 text-lg leading-relaxed text-white/70">
+          <p className="mt-4 text-lg leading-relaxed text-navy-200">
             Legg ut en jobb og motta anbud fra kvalifiserte h&aring;ndverkere i
             ditt n&aelig;romr&aring;de.
           </p>
@@ -52,10 +52,10 @@ export default function AuthLayout({
             ].map((badge) => (
               <div
                 key={badge.text}
-                className="flex items-center gap-3 rounded-lg bg-white/[0.08] px-4 py-3"
+                className="flex items-center gap-3 rounded-[10px] bg-white/[0.08] px-4 py-3"
               >
-                <badge.icon className="h-5 w-5 shrink-0 text-white/80" />
-                <span className="text-sm font-medium text-white/90">
+                <badge.icon className="h-5 w-5 shrink-0 text-navy-200" />
+                <span className="text-sm font-medium text-white">
                   {badge.text}
                 </span>
               </div>
@@ -79,8 +79,8 @@ export default function AuthLayout({
                 </div>
               ))}
             </div>
-            <p className="text-sm text-white/60">
-              <span className="font-semibold text-white/80">
+            <p className="text-sm text-navy-300">
+              <span className="font-semibold text-white">
                 2 400+
               </span>{" "}
               forn&oslash;yde kunder

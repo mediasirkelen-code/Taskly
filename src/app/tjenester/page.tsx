@@ -115,7 +115,7 @@ export default function TjenesterPage() {
         </div>
 
         {/* Bottom CTA — just a nudge, not a billboard */}
-        <div className="mt-16 rounded-xl border border-edge bg-page p-8 sm:p-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+        <div className="mt-16 rounded-[14px] border border-sandstone bg-page p-8 sm:p-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
           <div>
             <h3 className="text-lg font-bold text-ink">
               Vet du allerede hva du trenger?

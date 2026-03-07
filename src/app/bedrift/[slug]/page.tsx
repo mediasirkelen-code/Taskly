@@ -50,8 +50,8 @@ export async function generateMetadata({
 
 const availabilityConfig = {
   available: { label: "Tilgjengelig", className: "text-navy-600" },
-  busy: { label: "Opptatt", className: "text-coral-600" },
-  unavailable: { label: "Utilgjengelig", className: "text-red-600" },
+  busy: { label: "Opptatt", className: "text-coral-700" },
+  unavailable: { label: "Utilgjengelig", className: "text-destructive" },
 } as const;
 
 export default async function BusinessProfilePage({ params }: PageProps) {

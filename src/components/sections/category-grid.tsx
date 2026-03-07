@@ -26,7 +26,7 @@ export function CategoryGrid({
         <StaggerChild key={cat.slug}>
           <Link
             href={getHref(cat)}
-            className="group flex flex-col items-center gap-3 rounded-xl border border-muted bg-white p-6 transition-all hover:border-primary/40 hover:shadow-md h-full"
+            className="group flex flex-col items-center gap-3 rounded-[14px] border border-edge bg-white p-6 transition-all hover:border-navy-600/40 hover:shadow-md h-full"
           >
             <CategoryIcon
               slug={cat.slug}
@@ -34,7 +34,7 @@ export function CategoryGrid({
               size={200}
               className="h-28 w-28"
             />
-            <span className="text-sm font-medium text-foreground group-hover:text-primary transition-colors">
+            <span className="text-sm font-medium text-ink group-hover:text-navy-600 transition-colors">
               {cat.name}
             </span>
           </Link>

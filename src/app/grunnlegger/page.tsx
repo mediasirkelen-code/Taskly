@@ -105,14 +105,14 @@ export default function GrunnleggerPage() {
           <RevealOnScroll>
             <div className="inline-flex items-center gap-2 bg-white/[0.07] backdrop-blur-sm border border-white/10 rounded-full px-4 py-1.5 mb-8">
               <Crown className="size-4 text-coral-400" />
-              <span className="text-sm text-white/70 font-medium">
+              <span className="text-sm text-navy-300 font-medium">
                 Begrenset til 50 plasser
               </span>
             </div>
             <h1 className="font-heading font-extrabold text-4xl md:text-5xl lg:text-6xl text-white mb-6 leading-tight">
               Bli grunnlegger av Taskly
             </h1>
-            <p className="text-white/50 text-lg md:text-xl max-w-2xl mx-auto mb-10">
+            <p className="text-navy-300 text-lg md:text-xl max-w-2xl mx-auto mb-10">
               Vi inviterer de første 50 bedriftene til å forme fremtidens
               håndverkerplattform — helt gratis, med varige fordeler.
             </p>
@@ -123,9 +123,9 @@ export default function GrunnleggerPage() {
                 <span className="font-heading text-4xl font-extrabold text-white tabular-nums">
                   {REMAINING}
                 </span>
-                <span className="text-white/50 text-sm">av {TOTAL_SPOTS}</span>
+                <span className="text-navy-300 text-sm">av {TOTAL_SPOTS}</span>
               </div>
-              <span className="text-white/60 text-sm font-medium">
+              <span className="text-navy-400 text-sm font-medium">
                 plasser igjen
               </span>
               <div className="w-full mt-3 h-2 bg-white/10 rounded-full overflow-hidden">
@@ -139,7 +139,7 @@ export default function GrunnleggerPage() {
             <div className="mt-10">
               <a
                 href="#soknad"
-                className="inline-flex items-center gap-2 bg-coral-600 text-white hover:bg-coral-700 px-7 py-3 rounded-lg font-medium transition-colors"
+                className="inline-flex items-center gap-2 bg-coral-600 text-white hover:bg-coral-700 px-7 py-3 rounded-[10px] font-medium transition-colors"
               >
                 Søk nå
                 <ArrowRight className="size-4" />
@@ -163,9 +163,9 @@ export default function GrunnleggerPage() {
             {benefits.map((benefit) => (
               <StaggerChild
                 key={benefit.title}
-                className="bg-white rounded-xl p-8 border border-edge"
+                className="bg-white rounded-[14px] p-8 border border-edge"
               >
-                <div className="w-12 h-12 rounded-xl bg-navy-600/10 flex items-center justify-center mb-5">
+                <div className="w-12 h-12 rounded-[10px] bg-navy-600/10 flex items-center justify-center mb-5">
                   <benefit.icon className="size-6 text-navy-600" />
                 </div>
                 <h3 className="font-semibold text-lg text-ink mb-3">
@@ -192,7 +192,7 @@ export default function GrunnleggerPage() {
             </p>
           </RevealOnScroll>
           <RevealOnScroll>
-            <div className="bg-white rounded-2xl border border-edge p-6 md:p-8">
+            <div className="bg-white rounded-[14px] border border-sandstone p-6 md:p-8">
               <FoundingSignupForm />
             </div>
           </RevealOnScroll>

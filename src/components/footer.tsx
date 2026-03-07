@@ -8,7 +8,7 @@ export function Footer() {
       {/* Business CTA strip */}
       <div className="border-b border-white/10">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 py-6 sm:flex-row sm:px-6 lg:px-8">
-          <p className="text-base font-medium text-white/90">
+          <p className="text-base font-medium text-white">
             Er du fagperson? Registrer bedriften din og motta nye oppdrag.
           </p>
           <Button variant="cta" asChild>
@@ -30,7 +30,7 @@ export function Footer() {
                 height={28}
               />
             </Link>
-            <p className="text-sm text-white/60 leading-relaxed max-w-xs">
+            <p className="text-sm text-navy-300 leading-relaxed max-w-xs">
               Norges markedsplass for håndverkstjenester. Vi kobler deg med
               kvalifiserte fagfolk.
             </p>
@@ -41,7 +41,7 @@ export function Footer() {
             <h4 className="text-sm font-semibold text-white mb-4">
               Tjenester
             </h4>
-            <ul className="space-y-3 text-sm text-white/60">
+            <ul className="space-y-3 text-sm text-navy-300">
               <li>
                 <Link href="/tjenester/baderom" className="hover:text-white transition-colors">
                   Baderomsrenovering
@@ -70,7 +70,7 @@ export function Footer() {
             <h4 className="text-sm font-semibold text-white mb-4">
               For forbrukere
             </h4>
-            <ul className="space-y-3 text-sm text-white/60">
+            <ul className="space-y-3 text-sm text-navy-300">
               <li>
                 <Link href="/opprett-jobb" className="hover:text-white transition-colors">
                   Legg ut jobb
@@ -94,7 +94,7 @@ export function Footer() {
             <h4 className="text-sm font-semibold text-white mb-4">
               For bedrifter
             </h4>
-            <ul className="space-y-3 text-sm text-white/60">
+            <ul className="space-y-3 text-sm text-navy-300">
               <li>
                 <Link href="/registrer-bedrift" className="hover:text-white transition-colors">
                   Registrer bedrift
@@ -128,7 +128,7 @@ export function Footer() {
             <h4 className="text-sm font-semibold text-white mb-4">
               Kontakt
             </h4>
-            <ul className="space-y-3 text-sm text-white/60">
+            <ul className="space-y-3 text-sm text-navy-300">
               <li>
                 <Link href="/kontakt" className="hover:text-white transition-colors">
                   Kontakt oss
@@ -145,14 +145,14 @@ export function Footer() {
 
         {/* Bottom bar */}
         <div className="mt-10 border-t border-white/10 pt-8 flex flex-col items-center gap-4 sm:flex-row sm:justify-between">
-          <p className="text-sm text-white/40">
+          <p className="text-sm text-navy-400">
             &copy; {new Date().getFullYear()} Taskly. Alle rettigheter reservert.
           </p>
-          <div className="flex gap-6 text-sm text-white/40">
-            <Link href="/personvern" className="hover:text-white/60 transition-colors">
+          <div className="flex gap-6 text-sm text-navy-400">
+            <Link href="/personvern" className="hover:text-navy-300 transition-colors">
               Personvern
             </Link>
-            <Link href="/vilkar" className="hover:text-white/60 transition-colors">
+            <Link href="/vilkar" className="hover:text-navy-300 transition-colors">
               Vilkår
             </Link>
           </div>

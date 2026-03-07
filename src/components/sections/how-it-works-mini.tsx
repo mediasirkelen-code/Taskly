@@ -27,10 +27,10 @@ export function HowItWorksMini() {
     <section className="bg-white">
       <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
         <RevealOnScroll className="text-center mb-12">
-          <p className="text-sm font-semibold text-primary mb-2">
+          <p className="text-sm font-semibold text-navy-600 mb-2">
             Enklere enn du tror
           </p>
-          <h2 className="text-2xl font-bold text-foreground sm:text-3xl">
+          <h2 className="text-2xl font-bold text-navy-950 sm:text-3xl">
             Slik fungerer det
           </h2>
         </RevealOnScroll>
@@ -38,13 +38,13 @@ export function HowItWorksMini() {
         <StaggerChildren className="grid gap-8 md:grid-cols-3">
           {steps.map((step) => (
             <StaggerChild key={step.num} className="text-center">
-              <div className="mx-auto mb-4 flex h-10 w-10 items-center justify-center rounded-full bg-primary text-sm font-bold text-white">
+              <div className="mx-auto mb-4 flex h-10 w-10 items-center justify-center rounded-full bg-navy-600 text-sm font-bold text-white">
                 {step.num}
               </div>
-              <h3 className="text-lg font-bold text-foreground">
+              <h3 className="text-lg font-bold text-navy-950">
                 {step.title}
               </h3>
-              <p className="mt-2 text-sm text-muted-foreground">
+              <p className="mt-2 text-sm text-dim">
                 {step.description}
               </p>
             </StaggerChild>

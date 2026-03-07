@@ -41,8 +41,8 @@ export function BookmarkButton({
         className={cn(
           "h-4 w-4 transition-colors",
           optimisticBookmarked
-            ? "fill-primary text-primary"
-            : "text-muted-foreground"
+            ? "fill-navy-600 text-navy-600"
+            : "text-dim"
         )}
       />
     </Button>

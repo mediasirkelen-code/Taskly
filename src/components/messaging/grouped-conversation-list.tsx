@@ -69,7 +69,7 @@ export function GroupedConversationList({
 
   if (grouped.length === 0) {
     return (
-      <div className="py-12 text-center text-sm text-muted-foreground">
+      <div className="py-12 text-center text-sm text-dim">
         Ingen samtaler ennaa
       </div>
     );
@@ -77,7 +77,7 @@ export function GroupedConversationList({
 
   if (filtered.length === 0 && search.trim()) {
     return (
-      <div className="py-12 text-center text-sm text-muted-foreground">
+      <div className="py-12 text-center text-sm text-dim">
         Ingen treff for &ldquo;{search}&rdquo;
       </div>
     );
@@ -113,22 +113,22 @@ function JobGroup({
     <div>
       <button
         onClick={() => setOpen(!open)}
-        className="flex w-full cursor-pointer items-center justify-between gap-2 px-4 py-2.5 text-left text-sm hover:bg-muted/50 transition-colors"
+        className="flex w-full cursor-pointer items-center justify-between gap-2 px-4 py-2.5 text-left text-sm hover:bg-navy-50 transition-colors"
       >
         <span className="flex items-center gap-2 min-w-0">
           <ChevronDown
             className={cn(
-              "h-4 w-4 shrink-0 text-muted-foreground transition-transform duration-200",
+              "h-4 w-4 shrink-0 text-dim transition-transform duration-200",
               open ? "rotate-0" : "-rotate-90"
             )}
           />
           <span className="truncate font-medium">{group.jobTitle}</span>
-          <span className="shrink-0 text-xs text-muted-foreground">
+          <span className="shrink-0 text-xs text-dim">
             ({group.conversations.length})
           </span>
         </span>
         {totalUnread > 0 && (
-          <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-primary text-[10px] font-bold text-primary-foreground">
+          <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-navy-600 text-[10px] font-bold text-white">
             {totalUnread}
           </span>
         )}
@@ -146,8 +146,8 @@ function JobGroup({
                 href={`/meldinger/${conv.id}`}
                 onClick={() => onSelect?.()}
                 className={cn(
-                  "flex min-h-14 items-center gap-3 border-l-[3px] border-transparent px-4 py-3 pl-8 transition-colors hover:bg-background",
-                  isActive && "border-primary bg-background"
+                  "flex min-h-14 items-center gap-3 border-l-[3px] border-transparent px-4 py-3 pl-8 transition-colors hover:bg-page",
+                  isActive && "border-navy-600 bg-page"
                 )}
               >
                 <Avatar size="sm" className="shrink-0">
@@ -167,14 +167,14 @@ function JobGroup({
                     >
                       {conv.otherName}
                     </span>
-                    <span className="shrink-0 text-[10px] text-muted-foreground">
+                    <span className="shrink-0 text-[10px] text-dim">
                       {formatTimeAgo(conv.lastMessageAt)}
                     </span>
                   </div>
                   <p
                     className={cn(
                       "truncate text-xs",
-                      hasUnread ? "font-medium text-foreground" : "text-muted-foreground"
+                      hasUnread ? "font-medium text-ink" : "text-dim"
                     )}
                   >
                     {conv.lastMessage ?? "Ingen meldinger ennaa"}
@@ -182,7 +182,7 @@ function JobGroup({
                 </div>
 
                 {hasUnread && (
-                  <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-primary text-[10px] font-bold text-primary-foreground">
+                  <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-navy-600 text-[10px] font-bold text-white">
                     {conv.unreadCount}
                   </span>
                 )}

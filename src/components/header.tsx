@@ -48,7 +48,7 @@ export async function Header() {
         : "/for-bedrifter";
 
   const linkClass =
-    "text-lg font-bold text-ink transition-colors hover:text-navy-600 group-data-[transparent]:text-white/90 group-data-[transparent]:hover:text-white";
+    "text-lg font-bold text-ink transition-colors hover:text-navy-600 group-data-[transparent]:text-white group-data-[transparent]:hover:text-white";
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50">

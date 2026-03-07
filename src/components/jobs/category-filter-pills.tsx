@@ -24,8 +24,8 @@ export function CategoryFilterPills({
         className={cn(
           "shrink-0 rounded-full px-4 py-2 text-sm font-medium transition-colors",
           allSelected
-            ? "bg-primary text-primary-foreground"
-            : "bg-secondary text-secondary-foreground hover:bg-secondary/80"
+            ? "bg-navy-600 text-white"
+            : "bg-navy-100 text-navy-950 hover:bg-navy-100/80"
         )}
       >
         Alle
@@ -39,8 +39,8 @@ export function CategoryFilterPills({
             className={cn(
               "shrink-0 rounded-full px-4 py-2 text-sm font-medium transition-colors",
               isActive
-                ? "bg-primary text-primary-foreground"
-                : "bg-secondary text-secondary-foreground hover:bg-secondary/80"
+                ? "bg-navy-600 text-white"
+                : "bg-navy-100 text-navy-950 hover:bg-navy-100/80"
             )}
           >
             {cat.name}

@@ -113,7 +113,7 @@ export function PostalCodeInput({
           readOnly
           disabled={disabled}
           tabIndex={-1}
-          className="bg-muted"
+          className="bg-page"
           placeholder="Fylles inn automatisk"
         />
       </div>

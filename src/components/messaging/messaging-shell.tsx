@@ -33,7 +33,7 @@ export function MessagingShell({
     return (
       <div className="rounded-2xl border border-dashed p-12 text-center">
         <h3 className="text-lg font-semibold">Kunne ikke laste meldinger</h3>
-        <p className="mt-1 text-sm text-muted-foreground">
+        <p className="mt-1 text-sm text-dim">
           Prøv igjen senere.
         </p>
       </div>
@@ -58,11 +58,11 @@ export function MessagingShell({
         </SheetContent>
       </Sheet>
 
-      <div className="flex h-[calc(100vh-5rem)] overflow-hidden rounded-xl border bg-background">
+      <div className="flex h-[calc(100vh-5rem)] overflow-hidden rounded-[14px] border bg-page">
         {/* Left column — conversation list */}
         <div
           className={cn(
-            "shrink-0 flex-col border-r bg-background",
+            "shrink-0 flex-col border-r bg-page",
             isConversationOpen
               ? "hidden lg:flex lg:w-72 xl:w-80"
               : "flex w-full lg:w-72 xl:w-80"
@@ -72,14 +72,14 @@ export function MessagingShell({
           <div className="shrink-0 space-y-3 border-b px-4 py-3">
             <Link
               href="/dashboard"
-              className="inline-flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
+              className="inline-flex items-center gap-1.5 text-sm text-dim transition-colors hover:text-ink"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               Tilbake
             </Link>
             <h2 className="text-lg font-semibold">Meldinger</h2>
             <div className="relative">
-              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-dim" />
               <Input
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
@@ -89,7 +89,7 @@ export function MessagingShell({
               {search && (
                 <button
                   onClick={() => setSearch("")}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground cursor-pointer"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-dim hover:text-ink cursor-pointer"
                 >
                   <X className="h-3.5 w-3.5" />
                 </button>

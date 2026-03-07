@@ -12,7 +12,7 @@ const buttonVariants = cva(
         default: "bg-navy-600 text-white hover:bg-navy-500",
         cta: "bg-coral-600 text-white hover:bg-coral-500 shadow-[0_4px_14px_rgba(208,90,78,0.25)] focus-visible:ring-coral-600/50",
         destructive:
-          "bg-red-600 text-white hover:bg-red-600/90 focus-visible:ring-red-600/20",
+          "bg-destructive text-white hover:bg-destructive/90 focus-visible:ring-destructive/20",
         outline:
           "border border-edge bg-page shadow-xs hover:bg-coral-50 hover:text-coral-600",
         secondary:

@@ -93,7 +93,7 @@ export function ConversationContextPanel({ job, bid, otherParty, conversationId,
     <div className="space-y-3 p-4">
       {/* Job card */}
       {job && (
-        <div className="rounded-xl border bg-white p-4 space-y-3">
+        <div className="rounded-[14px] border bg-white p-4 space-y-3">
           <div className="flex items-center justify-between gap-2">
             <h3 className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-dim">
               <Briefcase className="h-3.5 w-3.5" />
@@ -128,7 +128,7 @@ export function ConversationContextPanel({ job, bid, otherParty, conversationId,
 
       {/* Bid card */}
       {bid ? (
-        <div className="rounded-xl border bg-white p-4 space-y-3">
+        <div className="rounded-[14px] border bg-white p-4 space-y-3">
           <div className="flex items-center justify-between gap-2">
             <h3 className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-dim">
               Anbud
@@ -151,7 +151,7 @@ export function ConversationContextPanel({ job, bid, otherParty, conversationId,
           )}
         </div>
       ) : isBusiness && conversationId && jobId && job?.status === "open" ? (
-        <div className="rounded-xl border bg-white p-4 space-y-3">
+        <div className="rounded-[14px] border bg-white p-4 space-y-3">
           <h3 className="text-xs font-semibold uppercase tracking-wide text-dim">
             Anbud
           </h3>
@@ -160,7 +160,7 @@ export function ConversationContextPanel({ job, bid, otherParty, conversationId,
       ) : null}
 
       {/* Profile card */}
-      <div className="rounded-xl border bg-white p-4 space-y-3">
+      <div className="rounded-[14px] border bg-white p-4 space-y-3">
         <h3 className="text-xs font-semibold uppercase tracking-wide text-dim">
           {otherParty.isBusiness ? "Bedrift" : "Oppdragsgiver"}
         </h3>
@@ -212,7 +212,7 @@ export function ConversationContextPanel({ job, bid, otherParty, conversationId,
 
       {/* Status timeline */}
       {job && (
-        <div className="rounded-xl border bg-white p-4 space-y-3">
+        <div className="rounded-[14px] border bg-white p-4 space-y-3">
           <h3 className="text-xs font-semibold uppercase tracking-wide text-dim">
             Status
           </h3>

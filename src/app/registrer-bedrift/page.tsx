@@ -507,7 +507,7 @@ export default function RegistrerBedriftPage() {
       {/* ── Content ── */}
       <div className="mx-auto max-w-2xl px-4 py-10 sm:px-6 sm:py-14">
         {error && (
-          <div className="mb-6 rounded-lg border border-red-600/20 bg-red-600/10 p-3 text-sm text-red-600">
+          <div className="mb-6 rounded-[10px] border border-coral-200 bg-coral-50 p-3 text-sm text-coral-700">
             {error}
           </div>
         )}
@@ -523,11 +523,11 @@ export default function RegistrerBedriftPage() {
 
             <div className="space-y-5">
               {/* Org number — moved to TOP with brreg auto-lookup */}
-              <div className="rounded-xl border border-edge bg-white p-5">
+              <div className="rounded-[14px] border border-sandstone bg-white p-5">
                 <div className="space-y-2">
                   <Label htmlFor="org_number">
                     Organisasjonsnummer{" "}
-                    <span className="text-red-600">*</span>
+                    <span className="text-destructive">*</span>
                   </Label>
                   <div className="relative">
                     <Input
@@ -552,7 +552,7 @@ export default function RegistrerBedriftPage() {
                     )}
                   </div>
                   {brregError && (
-                    <p className="text-xs text-red-600">{brregError}</p>
+                    <p className="text-xs text-destructive">{brregError}</p>
                   )}
                   {brregLocked && (
                     <div className="flex items-center justify-between">
@@ -576,10 +576,10 @@ export default function RegistrerBedriftPage() {
                 </div>
               </div>
 
-              <div className="rounded-xl border border-edge bg-white p-5">
+              <div className="rounded-[14px] border border-sandstone bg-white p-5">
                 <div className="space-y-2">
                   <Label htmlFor="company_name">
-                    Bedriftsnavn <span className="text-red-600">*</span>
+                    Bedriftsnavn <span className="text-destructive">*</span>
                   </Label>
                   <div className="relative">
                     <Input
@@ -599,7 +599,7 @@ export default function RegistrerBedriftPage() {
                 </div>
               </div>
 
-              <div className="rounded-xl border border-edge bg-white p-5">
+              <div className="rounded-[14px] border border-sandstone bg-white p-5">
                 <div className="space-y-2">
                   <Label htmlFor="description">
                     Kort beskrivelse{" "}
@@ -639,7 +639,7 @@ export default function RegistrerBedriftPage() {
             <div className="space-y-4">
               {/* Verification buttons */}
               {!verificationResult?.verified && (
-                <div className="rounded-xl border border-edge bg-white p-6 space-y-3">
+                <div className="rounded-[14px] border border-sandstone bg-white p-6 space-y-3">
                   <p className="text-sm text-dim mb-4">
                     Velg hvordan du vil verifisere identiteten din. Vi sjekker
                     deretter om du har en registrert rolle i{" "}
@@ -654,9 +654,9 @@ export default function RegistrerBedriftPage() {
                       startCriiptoAuth("urn:grn:authn:no:bankid:substantial")
                     }
                     disabled={verificationLoading}
-                    className="flex w-full items-center gap-4 rounded-lg border-2 border-edge bg-white p-4 text-left transition-all hover:border-navy-600 hover:shadow-sm disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+                    className="flex w-full items-center gap-4 rounded-[14px] border-2 border-sandstone bg-white p-4 text-left transition-all hover:border-navy-600 hover:shadow-sm disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
                   >
-                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#00315C]">
+                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-[10px] bg-navy-800">
                       <span className="text-lg font-bold text-white">B</span>
                     </div>
                     <div>
@@ -677,9 +677,9 @@ export default function RegistrerBedriftPage() {
                       startCriiptoAuth("urn:grn:authn:no:vipps")
                     }
                     disabled={verificationLoading}
-                    className="flex w-full items-center gap-4 rounded-lg border-2 border-edge bg-white p-4 text-left transition-all hover:border-navy-600 hover:shadow-sm disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+                    className="flex w-full items-center gap-4 rounded-[14px] border-2 border-sandstone bg-white p-4 text-left transition-all hover:border-navy-600 hover:shadow-sm disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
                   >
-                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#FF5B24]">
+                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-[10px] bg-coral-600">
                       <span className="text-lg font-bold text-white">V</span>
                     </div>
                     <div>
@@ -699,14 +699,14 @@ export default function RegistrerBedriftPage() {
 
               {/* Verification error */}
               {verificationError && !verificationResult?.verified && (
-                <div className="rounded-xl border border-red-600/20 bg-red-600/5 p-4">
+                <div className="rounded-[10px] border border-coral-200 bg-coral-50 p-4">
                   <div className="flex items-start gap-3">
-                    <AlertCircle className="size-5 text-red-600 shrink-0 mt-0.5" />
+                    <AlertCircle className="size-5 text-coral-700 shrink-0 mt-0.5" />
                     <div>
-                      <p className="text-sm font-medium text-red-600">
+                      <p className="text-sm font-medium text-coral-700">
                         Verifisering mislyktes
                       </p>
-                      <p className="mt-1 text-sm text-red-600/80">
+                      <p className="mt-1 text-sm text-coral-700">
                         {verificationError}
                       </p>
                       <button
@@ -725,7 +725,7 @@ export default function RegistrerBedriftPage() {
 
               {/* Verification success */}
               {verificationResult?.verified && (
-                <div className="rounded-xl border border-navy-200 bg-navy-50 p-6">
+                <div className="rounded-[14px] border border-navy-200 bg-navy-50 p-6">
                   <div className="flex items-start gap-3">
                     <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-navy-100">
                       <ShieldCheck className="size-5 text-navy-700" />
@@ -757,7 +757,7 @@ export default function RegistrerBedriftPage() {
               )}
 
               {/* Info box */}
-              <div className="rounded-xl border border-edge bg-page p-4">
+              <div className="rounded-[10px] border border-sandstone bg-page p-4">
                 <p className="text-xs text-dim leading-relaxed">
                   Vi sjekker om din identitet matcher en person med en offisiell
                   rolle (daglig leder, styreleder, styremedlem, o.l.) i{" "}
@@ -836,7 +836,7 @@ export default function RegistrerBedriftPage() {
                 return (
                   <div
                     key={group.title}
-                    className="overflow-hidden rounded-xl border border-edge bg-white transition-shadow hover:shadow-sm"
+                    className="overflow-hidden rounded-[14px] border border-sandstone bg-white transition-shadow hover:shadow-sm"
                   >
                     <button
                       onClick={() => toggleGroup(group.title)}
@@ -865,7 +865,7 @@ export default function RegistrerBedriftPage() {
                     </button>
 
                     {isExpanded && (
-                      <div className="border-t border-edge bg-page/50 px-3 py-3">
+                      <div className="border-t border-sandstone bg-page/50 px-3 py-3">
                         <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
                           {group.items.map((cat) => {
                             const isSelected = selectedCategories.includes(
@@ -875,7 +875,7 @@ export default function RegistrerBedriftPage() {
                               <button
                                 key={cat.slug}
                                 onClick={() => toggleCategory(cat.slug)}
-                                className={`group flex items-center gap-2.5 rounded-lg border-2 p-2.5 text-left transition-all cursor-pointer ${
+                                className={`group flex items-center gap-2.5 rounded-[14px] border-2 p-2.5 text-left transition-all cursor-pointer ${
                                   isSelected
                                     ? "border-navy-600 bg-navy-50 shadow-sm"
                                     : "border-transparent bg-white hover:border-edge hover:shadow-sm"
@@ -942,7 +942,7 @@ export default function RegistrerBedriftPage() {
             <div className="space-y-5">
               {/* Section 1: Offisiell adresse (fra Brønnøysundregistrene) */}
               {brregLocked && (
-                <div className="rounded-xl border border-edge bg-white p-5 space-y-4">
+                <div className="rounded-[14px] border border-sandstone bg-white p-5 space-y-4">
                   <div className="flex items-center gap-2">
                     <Lock className="size-4 text-dim" />
                     <h3 className="text-sm font-semibold text-ink">
@@ -997,7 +997,7 @@ export default function RegistrerBedriftPage() {
               )}
 
               {/* Section 2: Besøksadresse (valgfritt) */}
-              <div className="rounded-xl border border-edge bg-white p-5 space-y-4">
+              <div className="rounded-[14px] border border-sandstone bg-white p-5 space-y-4">
                 <div>
                   <h3 className="text-sm font-semibold text-ink">
                     Besøksadresse{" "}
@@ -1015,7 +1015,7 @@ export default function RegistrerBedriftPage() {
                     <div className="grid grid-cols-2 gap-4">
                       <div className="space-y-2">
                         <Label htmlFor="city">
-                          By / Sted <span className="text-red-600">*</span>
+                          By / Sted <span className="text-destructive">*</span>
                         </Label>
                         <Input
                           id="city"
@@ -1027,7 +1027,7 @@ export default function RegistrerBedriftPage() {
                       </div>
                       <div className="space-y-2">
                         <Label htmlFor="postal_code">
-                          Postnummer <span className="text-red-600">*</span>
+                          Postnummer <span className="text-destructive">*</span>
                         </Label>
                         <Input
                           id="postal_code"
@@ -1083,10 +1083,10 @@ export default function RegistrerBedriftPage() {
               </div>
 
               {/* Section 3: Dekningsområde */}
-              <div className="rounded-xl border border-edge bg-white p-5 space-y-4">
+              <div className="rounded-[14px] border border-sandstone bg-white p-5 space-y-4">
                 <div>
                   <h3 className="text-sm font-semibold text-ink">
-                    Dekningsområde <span className="text-red-600">*</span>
+                    Dekningsområde <span className="text-destructive">*</span>
                   </h3>
                   <p className="text-xs text-dim mt-1">
                     Velg hvilke områder du tilbyr tjenester i
@@ -1347,8 +1347,8 @@ function ReviewSection({
   children: React.ReactNode;
 }) {
   return (
-    <div className="rounded-xl border border-edge bg-white overflow-hidden">
-      <div className="flex items-center justify-between bg-page px-5 py-3 border-b border-edge">
+    <div className="rounded-[14px] border border-sandstone bg-white overflow-hidden">
+      <div className="flex items-center justify-between bg-page px-5 py-3 border-b border-sandstone">
         <h3 className="text-sm font-semibold text-ink">{title}</h3>
         <button
           onClick={onEdit}
